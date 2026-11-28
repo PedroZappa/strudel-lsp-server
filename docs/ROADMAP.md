@@ -14,7 +14,7 @@ Authority: `AGENTS.md` sections 2–18 and the other documents in `docs/`.
 
 Expansion inputs: open questions in `docs/LANGUAGE_SPECIFICATION.md` and `docs/SEMANTIC_ENGINE.md`; deferred providers and conservative policies in `docs/LSP_FEATURES.md`; advisory performance notes in `docs/PERFORMANCE.md`; compatibility, packaging and tooling notes in `docs/PROJECT_SPEC.md`, `README.md` and `docs/DECISIONS.md`; and the current gap audit across the server, tests and validation harness.
 
-Labels: a **proposed** phase needs phase-specific authorization before implementation; a **research** task produces evidence and an ADR recommendation, not a capability; a **candidate** needs a concrete usefulness and safety case before it enters a phase; a **watch item** has no phase until its trigger occurs. Phase 28 is authorized by ADR-099 and accepted by ADR-100; Phases 29–31 remain proposed and unauthorized until their own phase-specific authorization.
+Labels: a **proposed** phase needs phase-specific authorization before implementation; a **research** task produces evidence and an ADR recommendation, not a capability; a **candidate** needs a concrete usefulness and safety case before it enters a phase; a **watch item** has no phase until its trigger occurs. Phase 28 is authorized by ADR-099 and accepted by ADR-100; Phase 29 is authorized by ADR-101; Phases 30–31 remain proposed and unauthorized until their own phase-specific authorization.
 
 ## Planning gates
 
@@ -59,11 +59,13 @@ Exit criteria:
 
 Working-tree Phase 28 decisions: ADR-087 models `$:` markers, ADR-088 rejects unknown-sample diagnostics because the catalog gate fails, ADR-090 adds pinned scale-type completion without filtering note tokens, ADR-091 rejects additional malformed mini-notation diagnostics because no candidate passes the evidence, range and live-edit gates, and ADR-092 recommends a bounded extension for substitution-free backticks without implementing it or lexing `${...}` substitutions. ADR-093 implements that bounded extension for substitution-free backticks without lexing `${...}` substitutions, ADR-094 refreshes the corpus evidence after ADR-087's `activePattern` symbols so the blocking validation gate matches the current engine, and ADR-095 records that eval/hush code lenses fail the command-contract gate; no code lens, command or runtime execution is added. These are evidence-backed outcomes; ADR-100 accepts the phase under the SemVer rules in ADR-063, so the checkboxes above are complete without a version, tag or publication.
 
-### Phase 29 — v1.x protocol efficiency and workspace correctness (proposed, post-v1)
+### Phase 29 — v1.x protocol efficiency and workspace correctness (authorized, post-v1)
 
 Dependencies: the published `v1.0.0` baseline; Phase 28 only where its semantic additions are accepted before this phase.
 
 Provisional release intent: additive MINOR for new providers or user-visible protocol behaviour; PATCH for correctness fixes and documentation-only changes.
+
+Authorization: ADR-101 records the user's phase-specific authorization for Phase 29 implementation, validation and release-preparation work. It does not accept the phase, authorize a version, tag or publication, alter the evidence gates below or authorize Phases 30–31.
 
 Tasks:
 
@@ -85,7 +87,7 @@ Exit criteria:
 - [ ] No standing non-goal is reversed without an explicit ADR.
 - [ ] Performance evidence is recorded in `docs/PERFORMANCE.md` with p50/p95/p99 and no unmeasured editor-latency claim.
 
-Working-tree Phase 29 decisions: ADR-096 implements capability-negotiated document pull diagnostics with full reports, stable-version waits and `ServerCancelled` handling, while push diagnostics remain the unchanged fallback for clients that do not advertise `textDocument.diagnostic`. Diagnostic tags are evaluated but rejected for the current seven codes because none means unnecessary or deprecated code. ADR-097 evaluates VS Code and Neovim range/delta workloads and adds capability-negotiated semantic-token range and delta requests with a bounded result-id cache; full-document tokens and the exact `range: false, full: true` payload remain the fallback for clients that do not request the new modes. ADR-098 reviews the remaining deferred providers and records that none meets the usefulness-and-safety gate; the capability matrix, triggers, handlers and negative assertions are unchanged. The Phase 29 checkbox remains unchecked because these are additive MINOR candidates and a research-only record, not a phase release gate.
+Working-tree Phase 29 decisions: ADR-096 implements capability-negotiated document pull diagnostics with full reports, stable-version waits and `ServerCancelled` handling, while push diagnostics remain the unchanged fallback for clients that do not advertise `textDocument.diagnostic`. Diagnostic tags are evaluated but rejected for the current seven codes because none means unnecessary or deprecated code. ADR-097 evaluates VS Code and Neovim range/delta workloads and adds capability-negotiated semantic-token range and delta requests with a bounded result-id cache; full-document tokens and the exact `range: false, full: true` payload remain the fallback for clients that do not request the new modes. ADR-098 reviews the remaining deferred providers and records that none meets the usefulness-and-safety gate; the capability matrix, triggers, handlers and negative assertions are unchanged. ADR-101 authorizes the phase; every Phase 29 checkbox remains unchecked until a Phase 29 release gate accepts the work under the SemVer rules in ADR-063.
 
 ### Phase 30 — v1.x semantic depth and workspace navigation (proposed, post-v1)
 

@@ -386,6 +386,32 @@ void test('ADR-100 accepts Phase 28 as additive MINOR scope without a release', 
   assert.doesNotMatch(roadmap.slice(roadmap.indexOf('### Phase 29 —')), /^- \[x\]/m);
 });
 
+void test('ADR-101 records Phase 29 authorization without accepting the phase', () => {
+  assert.match(decisions, /^## ADR-101 — Phase 29 authorization$/m);
+  assert.match(
+    decisions,
+    /phase-specific authorization for Phase 29 implementation, validation and release-preparation work/,
+  );
+  assert.match(decisions, /does not accept the phase/);
+  assert.match(
+    decisions,
+    /separate explicit authorization naming the exact npm version, Git tag and operator/,
+  );
+  assert.match(roadmap, /Phase 29 is authorized by ADR-101/);
+  assert.match(roadmap, /ADR-101 records the user's phase-specific authorization/);
+  assert.match(
+    roadmap,
+    /^### Phase 29 — v1\.x protocol efficiency and workspace correctness \(authorized, post-v1\)$/m,
+  );
+  assert.match(featuresDoc, /Phase 29 was authorized by ADR-101 without acceptance or release/);
+  const phase29Section = roadmap.slice(
+    roadmap.indexOf('### Phase 29 —'),
+    roadmap.indexOf('### Phase 30 —'),
+  );
+  assert.equal(phase29Section.match(/^- \[x\]/gm)?.length ?? 0, 0);
+  assert.equal(phase29Section.match(/^- \[ \] /gm)?.length ?? 0, 14);
+});
+
 void test('release workflow publishes only from a tagged commit after approval', () => {
   assert.match(workflow, /^[ ]{2}push:\n[ ]{4}tags:\n[ ]{6}- 'v\*'$/m);
   assert.doesNotMatch(workflow, /^[ ]{4}branches:/m);
