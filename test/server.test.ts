@@ -385,7 +385,8 @@ void test('stdio server advertises and serves implemented language capabilities'
   assert.match(hover.contents.value, /Select a sound/);
 
   const stepUri = 'file:///test/steps.strudel';
-  const stepText = 'samples({ bd: "bd.wav" })\ns("b")\nnote("c")\ns("bd")';
+  const stepText =
+    'samples({ bd: "bd.wav" })\ns("b")\nnote("c")\ns("bd")\nn("0 2").scale("C:maj")\nn("0 2").scale("C:major")';
   const stepDiagnostics = client.waitForNotification('textDocument/publishDiagnostics');
   client.notify('textDocument/didOpen', {
     textDocument: { uri: stepUri, languageId: 'strudel', version: 1, text: stepText },
@@ -422,6 +423,24 @@ void test('stdio server advertises and serves implemented language capabilities'
     noteCompletion.some((item) => item.label === 'c'),
     true,
   );
+
+  const scaleCompletion = (await client.request('textDocument/completion', {
+    textDocument: { uri: stepUri },
+    position: { line: 4, character: 21 },
+  })) as { label: string; textEdit?: { range: { start: { character: number } } } }[];
+  assert.equal(
+    scaleCompletion.some(
+      (item) => item.label === 'major' && item.textEdit?.range.start.character === 18,
+    ),
+    true,
+  );
+
+  const scaleHover = (await client.request('textDocument/hover', {
+    textDocument: { uri: stepUri },
+    position: { line: 5, character: 19 },
+  })) as { contents: { value: string } } | null;
+  assert.ok(scaleHover !== null);
+  assert.match(scaleHover.contents.value, /scale type/);
 
   const deprecatedUri = 'file:///test/deprecated.strudel';
   const deprecatedText = 'cpm';

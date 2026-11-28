@@ -9,6 +9,7 @@ Version `0.3.0` was published on 2026-11-27 from tag `v0.3.0` at commit `b3451e2
 ### Added
 
 - Static `$:` active-pattern markers in document symbols and hover, inferred from the labelled pattern expression without claiming playback, scheduler, mute or solo state (ADR-087).
+- Pinned scale-type completion and hover in explicit `scale("…")` mini notation, derived only from Strudel 1.2.6 metadata; documented note tokens are not filtered by an observed scale (ADR-090).
 
 ### Fixed
 

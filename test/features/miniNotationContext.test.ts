@@ -133,6 +133,87 @@ void test('note-name completion and hover are gated on pinned note metadata', ()
   );
 });
 
+void test('scale-type completion and hover use pinned scale metadata without filtering note tokens', () => {
+  const text = 'n("0 2").scale("C:maj")\nnote("c")';
+  const offset = text.indexOf('maj') + 3;
+  const candidates = provideCompletion(createFeatureHarness(text, offset).context, offset);
+  const labels = candidates.map((candidate) => candidate.label);
+
+  assert.deepEqual(labels, ['major']);
+  assert.equal(candidates[0]?.detail, 'scale type');
+  assert.match(candidates[0]?.documentation ?? '', /Turns numbers into notes/);
+  assert.deepEqual(
+    [candidates[0]?.replacementRange.startOffset, candidates[0]?.replacementRange.endOffset],
+    [offset - 3, offset],
+  );
+
+  for (const [prefix, expected] of [
+    ['min', 'minor'],
+    ['blu', 'blues'],
+  ] as const) {
+    const prefixedText = `n("0 2").scale("C:${prefix}")`;
+    const prefixedOffset = prefixedText.indexOf(prefix) + prefix.length;
+    assert.deepEqual(
+      provideCompletion(
+        createFeatureHarness(prefixedText, prefixedOffset).context,
+        prefixedOffset,
+      ).map((candidate) => candidate.label),
+      [expected],
+    );
+  }
+
+  const noteText = 'n("0 2").scale("C:minor")\nnote("c")';
+  const noteOffset = noteText.lastIndexOf('c');
+  const noteLabels = provideCompletion(
+    createFeatureHarness(noteText, noteOffset).context,
+    noteOffset,
+  ).map((candidate) => candidate.label);
+  assert.ok(noteLabels.includes('c'));
+
+  const hoverText = 'n("0 2").scale("C:major")';
+  const hoverOffset = hoverText.indexOf('major') + 1;
+  const hover = provideHover(createFeatureHarness(hoverText, hoverOffset).context, hoverOffset);
+  assert.ok(hover !== undefined);
+  assert.match(hover.contents, /scale type/);
+  assert.match(hover.contents, /quantizes notes to a scale/);
+  assert.deepEqual(
+    [hover.range.startOffset, hover.range.endOffset],
+    [hoverText.indexOf('major'), hoverText.indexOf('major') + 5],
+  );
+
+  const strippedGenerated: GeneratedMetadataSnapshot = {
+    ...generatedMetadata,
+    symbols: generatedMetadata.symbols.map((symbol) =>
+      symbol.longName === 'scale' ? { ...symbol, examples: [] } : symbol,
+    ),
+  };
+  const strippedDatabase = createLanguageDatabase({
+    versions: [{ generated: strippedGenerated, manual: manualSemanticSnapshot }],
+  });
+  assert.deepEqual(
+    provideCompletion(
+      createFeatureHarness(text, offset, { database: strippedDatabase }).context,
+      offset,
+    ),
+    [],
+  );
+});
+
+void test('scale-type completion stays safe during an incomplete live-coding chain', () => {
+  const text = 'n("0 2").scale("C:maj").fa';
+  const offset = text.indexOf('maj') + 3;
+  const harness = createFeatureHarness(text, offset);
+
+  assert.deepEqual(
+    provideCompletion(harness.context, offset).map((candidate) => candidate.label),
+    ['major'],
+  );
+  assert.equal(
+    provideDiagnostics(harness.context).some((diagnostic) => diagnostic.severity === 'error'),
+    false,
+  );
+});
+
 void test('literal sample completion stays safe during an incomplete live-coding chain', () => {
   const text = 'samples({ bd: "bd.wav" })\ns("b").fa';
   const offset = text.indexOf('b', text.lastIndexOf('s("')) + 1;

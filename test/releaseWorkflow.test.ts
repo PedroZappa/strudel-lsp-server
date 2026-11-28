@@ -114,6 +114,24 @@ void test('ADR-089 records scoped TypeDoc remediation without changing runtime p
   assert.match(changelog, /local backport of TypeDoc PR #3151 \(ADR-089\)/);
 });
 
+void test('ADR-090 records pinned scale completion without changing frozen contracts', () => {
+  assert.match(decisions, /^## ADR-090 — Phase 28 note\/scale-aware mini-notation completion$/m);
+  assert.match(decisions, /@strudel\/tonal@1\.2\.6/);
+  assert.match(decisions, /not a closed set of valid source tokens|runtime value transform/);
+  assert.match(decisions, /Do not filter, rank by validity, or suppress `note\(\)` candidates/);
+  const languageSpec = readFileSync(
+    join(repositoryRoot, 'docs', 'LANGUAGE_SPECIFICATION.md'),
+    'utf8',
+  );
+  assert.match(languageSpec, /ADR-090/);
+  assert.match(languageSpec, /transforms values after the pattern is written/);
+  assert.match(featuresDoc, /pinned scale type names inside explicit `scale\("…"\)` strings/);
+  assert.match(featuresDoc, /No capability, trigger, configuration or diagnostic-code change/);
+  assert.match(testingStrategy, /^## Phase 28 note\/scale-aware completion \(working tree\)$/m);
+  assert.match(roadmap, /ADR-090 adds pinned scale-type completion/);
+  assert.match(changelog, /Pinned scale-type completion and hover/);
+});
+
 void test('release workflow publishes only from a tagged commit after approval', () => {
   assert.match(workflow, /^[ ]{2}push:\n[ ]{4}tags:\n[ ]{6}- 'v\*'$/m);
   assert.doesNotMatch(workflow, /^[ ]{4}branches:/m);

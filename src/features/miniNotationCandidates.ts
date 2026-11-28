@@ -1,10 +1,15 @@
 import type { LanguageMetadataRecord } from '../languageDatabase/index.js';
 import {
+  analyzeMiniNotation,
   isMiniNotationStepText,
   type MiniNotationAnalysis,
   type MiniNotationToken,
 } from '../miniNotation/index.js';
-import type { MiniNotationArgument, SemanticRange } from '../semantic/index.js';
+import {
+  MINI_NOTATION_PATTERN_TYPE,
+  type MiniNotationArgument,
+  type SemanticRange,
+} from '../semantic/index.js';
 import type { SyntaxNode } from '../syntax/index.js';
 import { offsetsToRange } from '../syntax/textCoordinates.js';
 
@@ -24,6 +29,8 @@ interface LiteralSampleKey {
 const NOTE_NAME_PATTERN = /^[A-Ga-g][b#]*-?\d*$/;
 const NOTE_NAME_TOKEN_PATTERN = /(?<![A-Za-z0-9#])[A-Ga-g][b#]*-?\d*(?![A-Za-z0-9#])/g;
 const NOTE_NAME_EXAMPLES_MARKER = 'Examples of valid note names:';
+const SCALE_CALL_PATTERN = /scale\(\s*(['"])(.*?)\1\s*\)/g;
+const SCALE_TYPE_NAME_PATTERN = /^[a-z]+$/i;
 
 export function findMiniNotationStepToken(
   analysis: MiniNotationAnalysis,
@@ -146,8 +153,71 @@ function noteNamesFromRecord(record: LanguageMetadataRecord): readonly string[] 
   return [...names].sort((left, right) => left.localeCompare(right));
 }
 
+function scaleTypeNamesFromRecord(record: LanguageMetadataRecord): readonly string[] {
+  const names = new Set<string>();
+
+  for (const example of record.examples) {
+    for (const match of example.matchAll(SCALE_CALL_PATTERN)) {
+      const scaleText = match[2] ?? '';
+      const separator = scaleText.indexOf(':');
+      if (separator < 0) {
+        continue;
+      }
+      for (const candidate of scaleText.slice(separator + 1).match(/[A-Za-z]+/g) ?? []) {
+        if (SCALE_TYPE_NAME_PATTERN.test(candidate) && isMiniNotationStepText(candidate)) {
+          names.add(candidate.toLowerCase());
+        }
+      }
+    }
+  }
+
+  return [...names].sort((left, right) => left.localeCompare(right));
+}
+
 function matchesPrefix(label: string, prefix: string): boolean {
   return label.toLowerCase().startsWith(prefix.toLowerCase());
+}
+
+/**
+ * `.scale(...)` strings are not yet registered as mini-notation method
+ * arguments in the semantic catalog. Recognize the exact literal method shape
+ * here so the documented method form receives the same pinned candidate
+ * enrichment as the global call. No receiver type or runtime value is
+ * inferred from this syntax fallback.
+ */
+export function scaleMethodArguments(context: FeatureContext): readonly MiniNotationArgument[] {
+  const argumentsFound: MiniNotationArgument[] = [];
+
+  const visit = (node: SyntaxNode): void => {
+    if (node.kind === 'callExpression') {
+      const callee = node.children.find((child) => child.kind === 'memberExpression');
+      const isScale =
+        callee?.children.some((child) => child.kind === 'identifier' && child.text === 'scale') ??
+        false;
+      const args = node.children.find((child) => child.kind === 'arguments');
+      const literal = args?.children.find(
+        (child) => child.kind === 'string' && child.text.startsWith('"') && child.text.length >= 2,
+      );
+      if (isScale && literal !== undefined) {
+        const start = literal.range.startOffset + 1;
+        const end = literal.range.endOffset - 1;
+        if (end > start) {
+          argumentsFound.push({
+            range: literal.range,
+            ownerName: 'scale',
+            inferredType: MINI_NOTATION_PATTERN_TYPE,
+            analysis: analyzeMiniNotation(context.text, start, end),
+          });
+        }
+      }
+    }
+    for (const child of node.children) {
+      visit(child);
+    }
+  };
+
+  visit(context.syntax.root);
+  return argumentsFound;
 }
 
 export function provideMiniNotationStepCompletion(
@@ -210,6 +280,21 @@ export function provideMiniNotationStepCompletion(
     }
   }
 
+  if (argument.ownerName === 'scale') {
+    const record = context.database.getGlobalRecord('scale');
+    if (record !== undefined) {
+      for (const name of scaleTypeNamesFromRecord(record)) {
+        add({
+          label: name,
+          kind: 'value',
+          detail: 'scale type',
+          documentation: recordDocumentation(record),
+          replacementRange,
+        });
+      }
+    }
+  }
+
   return [...candidates.values()];
 }
 
@@ -260,6 +345,19 @@ export function provideMiniNotationStepHover(
       return {
         range: step.token.range,
         contents: [`**${text}** — note name`, documentation, '_Owner: note_']
+          .filter((section): section is string => section !== undefined)
+          .join('\n\n'),
+      };
+    }
+  }
+
+  if (argument.ownerName === 'scale') {
+    const record = context.database.getGlobalRecord('scale');
+    if (record !== undefined && scaleTypeNamesFromRecord(record).includes(text)) {
+      const documentation = recordDocumentation(record);
+      return {
+        range: step.token.range,
+        contents: [`**${text}** — scale type`, documentation, '_Owner: scale_']
           .filter((section): section is string => section !== undefined)
           .join('\n\n'),
       };

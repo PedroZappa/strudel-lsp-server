@@ -1884,3 +1884,33 @@ Consequences:
 
 Implementation note: final validation ran `npm run check` with typecheck, lint, formatting, TypeDoc and the full test suite passing. `npm audit --omit=dev --json` reports zero vulnerabilities, as does `npm audit --json`. Benchmarks were not rerun because runtime code did not change.
 
+## ADR-090 — Phase 28 note/scale-aware mini-notation completion
+
+Status: accepted on 2026-11-28 for the authorized next Phase 28 task. This decision adds feature-layer completion and hover enrichment for documented scale type names. It does not add an LSP capability, trigger character, diagnostic code, configuration key, metadata snapshot, runtime evaluation, version, tag or publication.
+
+Problem: the v1 step context offers source-local sample keys, catalog samples and metadata-backed note names. Phase 28 permits richer note/scale-aware completion only with pinned language evidence. A naive scale-aware note filter would be unsound because `scale()` transforms or quantizes values after the pattern is written rather than defining the literal input vocabulary.
+
+Evidence:
+
+- The pinned `strudel-1.2.6` `note` record (`src/languageDatabase/generated.ts:8273-8292`, source `controls.mjs:367`) documents letters a–g/A–G, optional `b`/`#` accidentals, an optional possibly negative octave 0–9, default octave 3, and MIDI numbers. Its pinned examples include `c`, `bb`, `Bb`, `f#`, `c3`, `A4`, `Eb2`, `c#5` and `60 69 65 64`. Official Strudel documentation agrees at <https://strudel.cc/understand/pitch/> and <https://strudel.cc/workshop/first-notes/>.
+- The pinned `scale` record (`src/languageDatabase/generated.ts:10203-10235`, source `tonal.mjs:231`) states that `scale` “Turns numbers into notes in the scale (zero indexed) or quantizes notes to a scale”, that negative numbers and accidentals may be used, and that a scale is a root note followed by `:` and a scale type. Its examples contain `C:major`, `C:<major minor>/2`, `C:ritusen`, `C:major:blues` and `Cb2 major` (<https://strudel.cc/workshop/first-notes/> documents the same form). The generated snapshot records its exact pinned provenance at `src/languageDatabase/generated.ts:3-45`.
+- In `@strudel/tonal@1.2.6`, a note string passed through `scale()` is quantized to the nearest scale note while a number is interpreted as a zero-based scale degree; this is a runtime value transform, not a restriction on which note names or numbers a user may type (<https://unpkg.com/@strudel/tonal@1.2.6/tonal.mjs>). A scale-filter would therefore reject valid source such as `note("db3").scale("C:minor")`.
+- The semantic catalog registers the global `scale` record but does not attach `miniNotationArguments` to the `.scale(...)` method form. The exact member-call string shape is available from the syntax layer, so a bounded feature-layer fallback can enrich method strings without changing semantic inference or the generated snapshot.
+
+Decision:
+
+- Add `scale type` completion candidates only inside a literal `.scale("...")` or `scale("...")` mini-notation step. Derive candidates deterministically from the pinned `scale` record: take string literals in examples, require a `:` separator, and collect alphabetic mini-notation step names after it. This yields `blues`, `major`, `minor` and `ritusen` from the pinned snapshot; no scale name is hardcoded and a record with stripped examples produces no candidates.
+- Add matching hover for an exact completed scale type name. Replace only the pinned lexer's exact step-token range and preserve case-insensitive prefix matching.
+- Do not filter, rank by validity, or suppress `note()` candidates based on an observed scale. A scale may quantize a note at runtime, but every documented note token remains valid source input.
+- Recognize the exact `.scale(...)` string shape in the feature layer only when the callee is a member expression named `scale` and the first argument is a plain double-quoted literal. Do not infer the receiver type, evaluate the pattern, or add a new semantic mini-notation argument.
+- Keep completion trigger characters, the advertised capability matrix, diagnostic codes, configuration keys, generated metadata and the AST unchanged.
+
+Rationale: scale types are documented input to a value transform, while note names and degrees remain valid independently of that transform. Deriving candidates from the pinned record avoids inventing an incomplete scale catalog, and the narrow syntax fallback covers the documented method form without turning the language server into a pattern evaluator. This is an additive completion enrichment with a conservative fallback on dynamic, incomplete or unrecognized syntax.
+
+Consequences:
+
+- `docs/LANGUAGE_SPECIFICATION.md`, `docs/LSP_FEATURES.md`, `docs/TESTING_STRATEGY.md`, `CHANGELOG.md` and package contract tests record the bounded behavior. Frozen capability and diagnostic-code contracts remain authoritative.
+- Feature tests cover pinned extraction from simple, alternation and colon-chain examples, exact replacement ranges, note-token preservation, stripping the pinned scale record, hover parity, and an incomplete live-coding chain. A stdio test covers the same method form without changing the capability matrix.
+- Any future scale-degree or note-quantization diagnostic requires a separate ADR with an exact closed-world contract; this decision merely offers documented scale type names as completion candidates.
+
+Implementation note: final validation ran `npm run check` with typecheck, ESLint, Prettier, TypeDoc and 189/189 tests passing. `npm run benchmark:check` reran all 20 advisory workloads within existing p50/p95/p99 thresholds after the completion/hover path changed; the directly affected workloads reported completion-medium 0.146/0.170/0.211 ms and hover-large 0.002/0.003/0.003 ms on darwin-arm64 with Node v26.8.2. `git diff --check` was clean. The earlier ADR-089 audit results (`npm audit --json` and `npm audit --omit=dev --json` both zero findings) remain preserved; no dependency or runtime code changed in this decision.

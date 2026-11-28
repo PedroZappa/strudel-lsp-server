@@ -84,9 +84,10 @@ Phase 28 catalog gate (ADR-088): no complete, versioned and authoritative sample
 - The pinned lexer remains the source of token ranges, descriptions and the four stable structural diagnostic codes.
 - The additive AST supplies group nesting, operator targets and explicit `empty`, `incomplete`, `error` and `unknown` states without introducing a new capability or diagnostic.
 - Hover uses the smallest AST node or token at the cursor; delimiter hovers report the exact delimiter text rather than the enclosing group.
-- Operator completion is offered only on a pinned operator token and replaces that exact range. Step completion uses the exact step-token range and only source-local literal `samples({...})` keys, pinned runtime catalog samples or metadata-backed note names; it never turns a step into a JavaScript identifier completion.
+- Operator completion is offered only on a pinned operator token and replaces that exact range. Step completion uses the exact step-token range and only source-local literal `samples({...})` keys, pinned runtime catalog samples, metadata-backed note names or pinned scale type names inside explicit `scale("…")` strings; it never turns a step into a JavaScript identifier completion.
 - Signature help remains host-call scoped because the pinned mini grammar defines no call signatures; the existing `s(...)` signature is still available inside a mini argument.
-- The recovery AST does not infer pitch, sample identity, velocity, random outcomes or the experimental haskellish layer from mini-notation strings. Step hover enriches only explicit source-local keys or pinned metadata-backed note names, and no unknown-sample diagnostic is emitted.
+- The recovery AST does not infer pitch, sample identity, velocity, random outcomes or the experimental haskellish layer from mini-notation strings. Step hover enriches only explicit source-local keys, pinned metadata-backed note names or pinned scale type names, and no unknown-sample diagnostic is emitted.
+- Phase 28 scale-type candidates (ADR-090) come only from string literals in the pinned `scale` record's examples. They are offered inside a literal `scale("…")` step or `.scale("…")` method string without evaluating the receiver, adding a semantic mini-notation argument or filtering note tokens: `scale()` quantizes values at runtime and is not a closed set of valid source tokens. No capability, trigger, configuration or diagnostic-code change is involved.
 
 ## Quick fix policy
 

@@ -2,7 +2,11 @@ import { miniNotationAstNodes } from '../miniNotation/index.js';
 import { findReferenceAt, findSymbolAt, resolveReference } from '../semantic/index.js';
 
 import { formatStrudelType, metadataRecordForSymbol, recordDocumentation } from './metadata.js';
-import { provideMiniNotationStepHover, stepContextAt } from './miniNotationCandidates.js';
+import {
+  provideMiniNotationStepHover,
+  scaleMethodArguments,
+  stepContextAt,
+} from './miniNotationCandidates.js';
 import type { FeatureContext, HoverResult } from './types.js';
 
 function symbolLabel(kind: string): string {
@@ -30,7 +34,11 @@ function provideMiniNotationHover(
   context: FeatureContext,
   offset: number,
 ): HoverResult | undefined {
-  for (const argument of context.semantic.miniNotationArguments) {
+  const argumentsToCheck = [
+    ...context.semantic.miniNotationArguments,
+    ...scaleMethodArguments(context),
+  ];
+  for (const argument of argumentsToCheck) {
     const analysis = argument.analysis;
     if (
       analysis === undefined ||

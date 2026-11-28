@@ -55,6 +55,7 @@ Mini-notation is a compact rhythm/pattern language embedded in strings. Verified
 - `:` supplies list/sample parameters such as `bd:0:0.3`.
 - `(beats, segments[, rotation])` expresses Euclidean rhythms.
 - `^` marks the first step of a sequence; `a . b c` is feet syntax equivalent to `a [b c]`, while `a.b` is one atom.
+- `note()` accepts a letter a–g/A–G, optional `b`/`#` accidentals and an optional possibly negative octave, or a MIDI number; `n()` accepts a zero-based number or sample index. `scale()` turns numbers into scale degrees or quantizes note strings to the nearest scale note, but it transforms values after the pattern is written rather than restricting the literal token vocabulary. The pinned `scale` metadata also documents the `C:major` root/type form and alternations such as `C:<major minor>/2` (ADR-090).
 
 The authoritative grammar is `node_modules/@strudel/mini/krill.pegjs` from the pinned `@strudel/mini@1.2.6`. The generated `krill-parser.js` and `@strudel/mini/test/mini.test.mjs` confirm token boundaries and defaults; `@strudel/core@1.2.6` JSDoc documents `*` as `.fast()`, `/` as `.slow()`, `~` as silence, `:` as sample parameters and Euclidean calls. `@strudel/reference@1.2.2` is the pinned JSDoc metadata source and is one minor version behind mini/core, so grammar evidence takes precedence when the two conflict.
 

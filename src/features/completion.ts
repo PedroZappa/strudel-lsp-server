@@ -9,7 +9,11 @@ import {
   recordDocumentation,
 } from './metadata.js';
 import { findImportPathCompletion, provideImportPathCompletion } from './importPathCompletion.js';
-import { provideMiniNotationStepCompletion, stepContextAt } from './miniNotationCandidates.js';
+import {
+  provideMiniNotationStepCompletion,
+  scaleMethodArguments,
+  stepContextAt,
+} from './miniNotationCandidates.js';
 import type {
   CompletionCandidate,
   CompletionCandidateKind,
@@ -56,7 +60,11 @@ function provideMiniNotationCompletion(
   context: FeatureContext,
   offset: number,
 ): MiniCompletionResult {
-  for (const argument of context.semantic.miniNotationArguments) {
+  const argumentsToCheck = [
+    ...context.semantic.miniNotationArguments,
+    ...scaleMethodArguments(context),
+  ];
+  for (const argument of argumentsToCheck) {
     const analysis = argument.analysis;
     if (
       analysis === undefined ||
