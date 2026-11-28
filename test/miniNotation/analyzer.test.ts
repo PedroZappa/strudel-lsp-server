@@ -75,3 +75,27 @@ void test('unsupported characters advance without speculative diagnostics', () =
     assert.deepEqual(analysis.issues, [], source);
   }
 });
+
+void test('ADR-091 gate keeps grammar-rejected but live-edit-ambiguous forms silent', () => {
+  // The pinned krill parser rejects these forms, but a text-only lexer cannot
+  // distinguish a settled typo from an edit in progress. See ADR-091.
+  for (const source of ['a%4', '[a]%4', 'a%', 'a**2', 'a::b', 'a,|b', 'a|,b', 'a//2', 'a+b']) {
+    const analysis = analyze(source);
+    assert.deepEqual(analysis.issues, [], source);
+    assert.equal(
+      analysis.tokens.every((token) => token.range.startOffset < token.range.endOffset),
+      true,
+      source,
+    );
+  }
+
+  const polymeter = analyze('a%4');
+  assert.deepEqual(
+    polymeter.tokens.map((token) => [token.kind, token.text, token.range.startOffset]),
+    [
+      ['step', 'a', 1],
+      ['polymeter', '%', 2],
+      ['number', '4', 3],
+    ],
+  );
+});

@@ -361,6 +361,15 @@ void test('mini-notation diagnostics report structural faults but not incomplete
   assert.deepEqual(provideDiagnostics(incomplete.context), []);
 });
 
+void test('ADR-091 gate publishes no new mini diagnostic for ambiguous grammar failures', () => {
+  for (const source of ['a%4', '[a]%4', 'a**2', 'a::b', 'a,|b', 'a+b']) {
+    const harness = createFeatureHarness(`s("${source}")`);
+    assert.deepEqual(provideDiagnostics(harness.context), [], source);
+  }
+  const incomplete = createFeatureHarness('s("a%")');
+  assert.deepEqual(provideDiagnostics(incomplete.context), []);
+});
+
 void test('hover documents mini-notation operators and grouped structure', () => {
   const text = 's("bd [hh]*2")';
   const offset = text.indexOf('*');

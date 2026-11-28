@@ -80,7 +80,7 @@ Token boundaries and semantics were validated against pinned sources: `@strudel/
 
 ## Diagnostics inputs
 
-The engine exposes semantic facts only. Feature providers decide which facts become diagnostics, quick fixes and presentation, and suppress them when context is insufficient. Current categories include unknown identifiers in Strudel-specific contexts, invalid pattern method use and validated mini-notation structural faults; invalid sample identifiers remain unimplemented.
+The engine exposes semantic facts only. Feature providers decide which facts become diagnostics, quick fixes and presentation, and suppress them when context is insufficient. Current categories include unknown identifiers in Strudel-specific contexts, invalid pattern method use and validated mini-notation structural faults; invalid sample identifiers remain unimplemented. ADR-091 closes the Phase 28 malformed-input investigation without extending that category: although pinned `krill` rejects misplaced `%`, adjacent operand-taking operators and unsupported atoms, it exposes one broad failure position and locates incomplete input at its injected closing quote. Without cursor or debounce context, the parser-independent lexer cannot suppress live-edit false positives or prevent cascades, so it records exact token ranges for those forms as recovery facts only.
 
 ## Current limitations
 

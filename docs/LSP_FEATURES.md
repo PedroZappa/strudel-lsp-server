@@ -79,6 +79,8 @@ Current implementation: outermost non-empty syntax error nodes produce warnings;
 
 Phase 28 catalog gate (ADR-088): no complete, versioned and authoritative sample catalog exists for Strudel 1.2.6. No global unknown-sample diagnostic is added; unmatched sample names, dynamic keys, imports and locally registered sounds remain silent. Literal `samples({...})` keys and explicitly injected runtime records remain authoritative only for completion and hover.
 
+Phase 28 malformed-input gate (ADR-091): the pinned grammar definitively rejects forms such as `a%4`, `a**2`, `a::b`, `a,|b` and unsupported atoms, but no candidate satisfies pinned evidence, a stable user-visible range and live-edit suppression at once. The parser reports one broad failure position and locates incomplete input at its injected closing quote, while many visually similar adjacent operators are valid. Those forms therefore remain silent, the four structural codes keep their established meaning, and the seven-code diagnostic vocabulary, severities, configuration schema, quick fixes and capability matrix are unchanged. Re-evaluation requires cursor-aware or debounced use of raw parser locations and an additive MINOR contract update.
+
 ## Mini-notation policy
 
 - The pinned lexer remains the source of token ranges, descriptions and the four stable structural diagnostic codes.

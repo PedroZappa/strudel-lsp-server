@@ -65,7 +65,7 @@ Example from the official documentation:
 note('<[g3,b3,e4] [a3,c3,e4] [b3,d3,f#4]>*2');
 ```
 
-The language server's submodel is lexical plus a Strudel-owned recovery AST. The AST nests `[...]`, `<...>`, `{...}` and `(...)` groups, classifies steps, rests and numbers, and records operator nodes with the preceding node's range. It marks empty groups, unclosed groups, trailing operators and separators, and closer errors with precise absolute ranges, but it is not a full mini parser or pattern evaluator. Speculative issues for unclosed delimiters, trailing operators and unsupported characters remain suppressed during live coding; the four existing structural diagnostic codes are unchanged.
+The language server's submodel is lexical plus a Strudel-owned recovery AST. The AST nests `[...]`, `<...>`, `{...}` and `(...)` groups, classifies steps, rests and numbers, and records operator nodes with the preceding node's range. It marks empty groups, unclosed groups, trailing operators and separators, and closer errors with precise absolute ranges, but it is not a full mini parser or pattern evaluator. Speculative issues for unclosed delimiters, trailing operators and unsupported characters remain suppressed during live coding; the four existing structural diagnostic codes are unchanged. ADR-091 records why additional grammar-rejected forms remain silent.
 
 ## Semantic information to model
 
@@ -87,5 +87,5 @@ The language server's submodel is lexical plus a Strudel-owned recovery AST. The
 
 - How optional, rest and overloaded parameters should be represented if authoritative metadata gains them.
 - Whether the additive recovery AST should later become an evaluable mini-notation syntax tree with new, evidence-backed language facts.
-- Exact diagnostic rules for malformed mini-notation beyond verified structural faults; global unknown-sample diagnostics are blocked by ADR-088 unless a complete, versioned and authoritative catalog becomes available.
+- Exact diagnostic rules for malformed mini-notation beyond verified structural faults; ADR-091 found no additional form that passes the pinned-evidence, exact-range and live-edit-suppression gate, so misplaced `%` and adjacent operators stay silent until cursor-aware parser location mapping exists. Global unknown-sample diagnostics are blocked by ADR-088 unless a complete, versioned and authoritative catalog becomes available.
 - How much JavaScript expression evaluation is needed for useful constant folding without building a JS type checker.

@@ -132,6 +132,34 @@ void test('ADR-090 records pinned scale completion without changing frozen contr
   assert.match(changelog, /Pinned scale-type completion and hover/);
 });
 
+void test('ADR-091 records the malformed mini-notation gate without new diagnostics', () => {
+  assert.match(
+    decisions,
+    /^## ADR-091 — Phase 28 additional malformed mini-notation diagnostic gate$/m,
+  );
+  assert.match(decisions, /Fail the additional-diagnostic gate/);
+  assert.match(decisions, /Do not add a new diagnostic code/);
+  assert.match(decisions, /Misplaced `%` is the first candidate to revisit/);
+  assert.match(decisions, /krill\.pegjs:107-110/);
+  assert.match(featuresDoc, /Phase 28 malformed-input gate \(ADR-091\)/);
+  assert.match(
+    featuresDoc,
+    /the seven-code diagnostic vocabulary, severities, configuration schema, quick fixes and capability matrix are unchanged/,
+  );
+  const languageSpec = readFileSync(
+    join(repositoryRoot, 'docs', 'LANGUAGE_SPECIFICATION.md'),
+    'utf8',
+  );
+  assert.match(languageSpec, /ADR-091 found no additional form/);
+  const semanticEngine = readFileSync(join(repositoryRoot, 'docs', 'SEMANTIC_ENGINE.md'), 'utf8');
+  assert.match(semanticEngine, /ADR-091 closes the Phase 28 malformed-input investigation/);
+  assert.match(
+    testingStrategy,
+    /^## Phase 28 malformed mini-notation diagnostic gate \(working tree\)$/m,
+  );
+  assert.match(roadmap, /ADR-091 rejects additional malformed mini-notation diagnostics/);
+});
+
 void test('release workflow publishes only from a tagged commit after approval', () => {
   assert.match(workflow, /^[ ]{2}push:\n[ ]{4}tags:\n[ ]{6}- 'v\*'$/m);
   assert.doesNotMatch(workflow, /^[ ]{4}branches:/m);
