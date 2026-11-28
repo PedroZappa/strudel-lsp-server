@@ -160,6 +160,30 @@ void test('ADR-091 records the malformed mini-notation gate without new diagnost
   assert.match(roadmap, /ADR-091 rejects additional malformed mini-notation diagnostics/);
 });
 
+void test('ADR-092 recommends bounded template attachment without implementation', () => {
+  assert.match(
+    decisions,
+    /^## ADR-092 — Phase 28 template-literal mini-notation attachment gate$/m,
+  );
+  assert.match(decisions, /Accept a bounded extension as a future recommendation/);
+  assert.match(decisions, /substitution-free backticks/);
+  assert.match(decisions, /quasis\[0\]\.value\.raw/);
+  assert.match(decisions, /Do not analyze the first quasi of a substituted template/);
+  assert.match(featuresDoc, /Phase 28 template-literal gate \(ADR-092\)/);
+  const languageSpec = readFileSync(
+    join(repositoryRoot, 'docs', 'LANGUAGE_SPECIFICATION.md'),
+    'utf8',
+  );
+  assert.match(languageSpec, /ADR-092 recommends analyzing only substitution-free backticks/);
+  const semanticEngine = readFileSync(join(repositoryRoot, 'docs', 'SEMANTIC_ENGINE.md'), 'utf8');
+  assert.match(semanticEngine, /ADR-092 recommends a future bounded extension/);
+  assert.match(
+    testingStrategy,
+    /^## Phase 28 template-literal mini-notation attachment gate \(working tree\)$/m,
+  );
+  assert.match(roadmap, /ADR-092 recommends a bounded extension/);
+});
+
 void test('release workflow publishes only from a tagged commit after approval', () => {
   assert.match(workflow, /^[ ]{2}push:\n[ ]{4}tags:\n[ ]{6}- 'v\*'$/m);
   assert.doesNotMatch(workflow, /^[ ]{4}branches:/m);

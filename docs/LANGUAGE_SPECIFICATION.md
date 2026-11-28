@@ -41,7 +41,7 @@ The parser project README states that its injected mini-notation functions inclu
 
 Mini-notation is a compact rhythm/pattern language embedded in strings. Verified rules from the official documentation and pinned 1.2.6 sources:
 
-- Double-quoted literals and template literals are converted to mini notation by the pinned transpiler; single-quoted literals remain ordinary strings.
+- Double-quoted literals and template literals are converted to mini notation by the pinned transpiler; single-quoted literals remain ordinary strings. ADR-092 recommends analyzing only substitution-free backticks in a future bounded extension; `${...}` substitutions remain ordinary JavaScript and are not mini lexed.
 - Space-separated events form a sequence inside one cycle.
 - `*` speeds a pattern up and `/` slows it down; numeric and patterned operands are allowed.
 - `<...>` is slow alternation, playing one alternative per cycle.
@@ -88,4 +88,5 @@ The language server's submodel is lexical plus a Strudel-owned recovery AST. The
 - How optional, rest and overloaded parameters should be represented if authoritative metadata gains them.
 - Whether the additive recovery AST should later become an evaluable mini-notation syntax tree with new, evidence-backed language facts.
 - Exact diagnostic rules for malformed mini-notation beyond verified structural faults; ADR-091 found no additional form that passes the pinned-evidence, exact-range and live-edit-suppression gate, so misplaced `%` and adjacent operators stay silent until cursor-aware parser location mapping exists. Global unknown-sample diagnostics are blocked by ADR-088 unless a complete, versioned and authoritative catalog becomes available.
+- Exact semantics for `${...}` substitutions inside mini-notation templates; ADR-092 found no authoritative pinned contract and recommends leaving substitutions and later quasis outside the lexical seam.
 - How much JavaScript expression evaluation is needed for useful constant folding without building a JS type checker.

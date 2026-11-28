@@ -53,7 +53,7 @@ Exit criteria:
 - [ ] Unknown-sample diagnostics have a recorded catalog completeness gate before any diagnostic code is added; incomplete input and dynamic samples remain silent.
 - [ ] New mini-notation findings preserve the pinned lexer as the source of ranges and do not turn recovery nodes into false errors.
 
-Working-tree Phase 28 decisions: ADR-087 models `$:` markers, ADR-088 rejects unknown-sample diagnostics because the catalog gate fails, ADR-090 adds pinned scale-type completion without filtering note tokens, and ADR-091 rejects additional malformed mini-notation diagnostics because no candidate passes the evidence, range and live-edit gates. These are evidence-backed outcomes, not completed phase releases; every checkbox stays unchecked until a Phase 28 release gate accepts the work under the SemVer rules in ADR-063.
+Working-tree Phase 28 decisions: ADR-087 models `$:` markers, ADR-088 rejects unknown-sample diagnostics because the catalog gate fails, ADR-090 adds pinned scale-type completion without filtering note tokens, ADR-091 rejects additional malformed mini-notation diagnostics because no candidate passes the evidence, range and live-edit gates, and ADR-092 recommends a bounded extension for substitution-free backticks without implementing it or lexing `${...}` substitutions. These are evidence-backed outcomes, not completed phase releases; every checkbox stays unchecked until a Phase 28 release gate accepts the work under the SemVer rules in ADR-063.
 
 ### Phase 29 — v1.x protocol efficiency and workspace correctness (proposed, post-v1)
 

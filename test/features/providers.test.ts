@@ -370,6 +370,32 @@ void test('ADR-091 gate publishes no new mini diagnostic for ambiguous grammar f
   assert.deepEqual(provideDiagnostics(incomplete.context), []);
 });
 
+void test('ADR-092 gate keeps template substitutions outside mini notation', () => {
+  const substituted = createFeatureHarness('const seed = 2\ns(`bd ${seed} sd`)');
+  const miniArguments = substituted.context.semantic.miniNotationArguments;
+  assert.equal(miniArguments.length, 1);
+  assert.equal(miniArguments[0]?.ownerName, 's');
+  assert.equal(miniArguments[0]?.analysis, undefined);
+  assert.equal(
+    substituted.context.semantic.references.some(
+      (reference) => reference.name === 'seed' && reference.kind === 'value',
+    ),
+    true,
+  );
+  assert.deepEqual(provideDiagnostics(substituted.context), []);
+
+  // Research-only outcome: a future ADR-092 implementation must deliberately
+  // replace these assertions when attachment is authorized.
+  const plainTemplate = createFeatureHarness('s(`bd sd`)');
+  assert.equal(plainTemplate.context.semantic.miniNotationArguments[0]?.analysis, undefined);
+  assert.deepEqual(provideDiagnostics(plainTemplate.context), []);
+
+  const taggedTemplate = createFeatureHarness('s(foo`bd`)');
+  const singleQuoted = createFeatureHarness("s('bd')");
+  assert.deepEqual(taggedTemplate.context.semantic.miniNotationArguments, []);
+  assert.deepEqual(singleQuoted.context.semantic.miniNotationArguments, []);
+});
+
 void test('hover documents mini-notation operators and grouped structure', () => {
   const text = 's("bd [hh]*2")';
   const offset = text.indexOf('*');

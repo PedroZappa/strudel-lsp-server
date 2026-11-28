@@ -90,6 +90,7 @@ Phase 28 malformed-input gate (ADR-091): the pinned grammar definitively rejects
 - Signature help remains host-call scoped because the pinned mini grammar defines no call signatures; the existing `s(...)` signature is still available inside a mini argument.
 - The recovery AST does not infer pitch, sample identity, velocity, random outcomes or the experimental haskellish layer from mini-notation strings. Step hover enriches only explicit source-local keys, pinned metadata-backed note names or pinned scale type names, and no unknown-sample diagnostic is emitted.
 - Phase 28 scale-type candidates (ADR-090) come only from string literals in the pinned `scale` record's examples. They are offered inside a literal `scale("…")` step or `.scale("…")` method string without evaluating the receiver, adding a semantic mini-notation argument or filtering note tokens: `scale()` quantizes values at runtime and is not a closed set of valid source tokens. No capability, trigger, configuration or diagnostic-code change is involved.
+- Phase 28 template-literal gate (ADR-092): research recommends a future bounded extension for untagged, substitution-free backticks using existing lexical ranges and the current four issue codes. `${...}` substitutions and later quasis stay ordinary JavaScript; no capability, trigger, configuration, diagnostic-code or AST change is made by the research outcome.
 
 ## Quick fix policy
 
