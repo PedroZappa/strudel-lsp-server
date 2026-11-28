@@ -246,6 +246,50 @@ void test('ADR-094 refreshes corpus evidence without changing semantics', () => 
   assert.match(parserIntegration, /current Phase 28 report was deliberately refreshed in ADR-094/);
 });
 
+void test('ADR-095 records the eval/hush code lens research gate without a command', () => {
+  assert.match(decisions, /^## ADR-095 — Phase 28 eval\/hush code lens research gate$/m);
+  assert.match(decisions, /Fail the command-contract gate/);
+  assert.match(decisions, /Do not add a code lens provider/);
+  assert.match(decisions, /does not support block-based evaluation/);
+  assert.match(decisions, /@strudel\/codemirror@1\.2\.6/);
+  assert.match(decisions, /@strudel\/core@1\.2\.6/);
+  assert.match(featuresDoc, /Phase 28 eval\/hush code lens research \(ADR-095\)/);
+  assert.match(capabilityContract, /'codeLensProvider'/);
+  assert.match(
+    serverTest,
+    /assert\.equal\(initializeResult\.capabilities\.codeLensProvider, undefined\)/,
+  );
+  assert.match(roadmap, /ADR-095 records that eval\/hush code lenses fail/);
+  assert.match(changelog, /eval\/hush code lenses fail the Phase 28 command-contract gate/);
+});
+
+void test('ADR-096 adds negotiated pull diagnostics without changing diagnostic semantics', () => {
+  assert.match(decisions, /^## ADR-096 — Phase 29 capability-negotiated pull diagnostics$/m);
+  assert.match(
+    decisions,
+    /diagnosticProvider: \{ interFileDependencies: false, workspaceDiagnostics: false \}/,
+  );
+  assert.match(decisions, /Do not emit `resultId`/);
+  assert.match(decisions, /Diagnostic tags are not emitted/);
+  assert.match(
+    serverSource,
+    /pullDiagnosticsSupported = params\?\.capabilities\?\.textDocument\?\.diagnostic !== undefined/,
+  );
+  assert.match(serverSource, /connection\.languages\.diagnostics\.on/);
+  assert.match(serverSource, /LSPErrorCodes\.ServerCancelled/);
+  assert.match(serverSource, /awaitStableDocumentAnalysis/);
+  assert.match(capabilityContract, /'diagnosticProvider'/);
+  assert.match(featuresDoc, /Phase 29 pull diagnostics \(ADR-096\)/);
+  assert.match(architectureDoc, /ADR-096 adds document pull diagnostics/);
+  assert.match(
+    testingStrategy,
+    /^## Phase 29 capability-negotiated pull diagnostics \(working tree\)$/m,
+  );
+  assert.match(performanceDoc, /Phase 29 working-tree pull diagnostics under ADR-096/);
+  assert.match(roadmap, /ADR-096 implements capability-negotiated document pull diagnostics/);
+  assert.match(changelog, /Capability-negotiated document pull diagnostics/);
+});
+
 void test('release workflow publishes only from a tagged commit after approval', () => {
   assert.match(workflow, /^[ ]{2}push:\n[ ]{4}tags:\n[ ]{6}- 'v\*'$/m);
   assert.doesNotMatch(workflow, /^[ ]{4}branches:/m);

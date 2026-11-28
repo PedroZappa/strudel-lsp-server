@@ -5,10 +5,13 @@ import {
   CompletionItemKind,
   createConnection,
   DiagnosticSeverity,
+  DocumentDiagnosticReportKind,
   DocumentHighlightKind,
   InlayHintKind,
+  LSPErrorCodes,
   MarkupKind,
   ProposedFeatures,
+  ResponseError,
   SemanticTokensBuilder,
   SymbolKind,
   TextDocumentSyncKind,
@@ -28,7 +31,10 @@ import {
   type CompletionParams,
   type DefinitionParams,
   type Diagnostic,
+  type DiagnosticServerCancellationData,
   type DidChangeConfigurationParams,
+  type DocumentDiagnosticParams,
+  type DocumentDiagnosticReport,
   type DocumentHighlight,
   type DocumentHighlightParams,
   type DocumentFormattingParams,
@@ -146,6 +152,7 @@ let workspaceFoldersSupported = false;
 let configurationSupported = false;
 let inlayHintRefreshSupported = false;
 let workspaceSymbolRangeResolveSupported = false;
+let pullDiagnosticsSupported = false;
 let diagnosticsConfiguration = DEFAULT_DIAGNOSTICS_CONFIGURATION;
 let inlayHintsConfiguration = DEFAULT_INLAY_HINTS_CONFIGURATION;
 
@@ -227,6 +234,16 @@ async function awaitDocumentAnalysis(uri: string): Promise<void> {
   }
 }
 
+async function awaitStableDocumentAnalysis(uri: string, token: CancellationToken): Promise<void> {
+  while (!token.isCancellationRequested) {
+    const task = pendingAnalyses.get(uri);
+    if (task === undefined) {
+      return;
+    }
+    await task;
+  }
+}
+
 function cancelDocumentAnalysis(uri: string): void {
   latestVersions.delete(uri);
   pendingAnalyses.delete(uri);
@@ -296,6 +313,19 @@ function toLspDiagnostic(diagnostic: LanguageDiagnostic): Diagnostic {
     source: diagnostic.source,
     code: diagnostic.code,
   };
+}
+
+function emptyDiagnosticReport(): DocumentDiagnosticReport {
+  return { kind: DocumentDiagnosticReportKind.Full, items: [] };
+}
+
+function cancelledDiagnostics(): never {
+  const data: DiagnosticServerCancellationData = { retriggerRequest: true };
+  throw new ResponseError(
+    LSPErrorCodes.ServerCancelled,
+    'Strudel diagnostics were cancelled',
+    data,
+  );
 }
 
 function semanticRangeFromLsp(
@@ -525,6 +555,9 @@ function toLspCallHierarchyItem(item: CallHierarchyItemResult): CallHierarchyIte
 }
 
 function publishDiagnostics(analyzed: AnalyzedDocument): void {
+  if (pullDiagnosticsSupported) {
+    return;
+  }
   guard(undefined, () => {
     const context = contextFor(analyzed, 0);
     const diagnostics: Diagnostic[] = provideDiagnostics(context, diagnosticsConfiguration).map(
@@ -534,10 +567,53 @@ function publishDiagnostics(analyzed: AnalyzedDocument): void {
   });
 }
 
+function clearPublishedDiagnostics(uri: string): void {
+  if (pullDiagnosticsSupported) {
+    return;
+  }
+  void connection.sendDiagnostics({ uri, diagnostics: [] });
+}
+
+async function providePullDiagnostics(
+  params: DocumentDiagnosticParams,
+  token: CancellationToken,
+): Promise<DocumentDiagnosticReport> {
+  try {
+    if (token.isCancellationRequested) {
+      cancelledDiagnostics();
+    }
+    await awaitStableDocumentAnalysis(params.textDocument.uri, token);
+    if (token.isCancellationRequested) {
+      cancelledDiagnostics();
+    }
+    const analyzed = documents.get(params.textDocument.uri);
+    if (analyzed === undefined) {
+      return emptyDiagnosticReport();
+    }
+    const diagnostics = provideDiagnostics(contextFor(analyzed, 0), diagnosticsConfiguration).map(
+      toLspDiagnostic,
+    );
+    return { kind: DocumentDiagnosticReportKind.Full, items: diagnostics };
+  } catch (error) {
+    if (error instanceof ResponseError && error.code === LSPErrorCodes.ServerCancelled) {
+      throw error;
+    }
+    const message = error instanceof Error ? error.message : String(error);
+    connection.console.error(`Strudel pull diagnostics failed: ${message}`);
+    return emptyDiagnosticReport();
+  }
+}
+
+connection.languages.diagnostics.on(
+  (params: DocumentDiagnosticParams, token: CancellationToken): Promise<DocumentDiagnosticReport> =>
+    providePullDiagnostics(params, token),
+);
+
 connection.onInitialize((params: InitializeParams): InitializeResult => {
   rememberWorkspaceRoots(params);
   configurationSupported = params?.capabilities?.workspace?.configuration === true;
   inlayHintRefreshSupported = params?.capabilities?.workspace?.inlayHint?.refreshSupport === true;
+  pullDiagnosticsSupported = params?.capabilities?.textDocument?.diagnostic !== undefined;
   workspaceSymbolRangeResolveSupported =
     params?.capabilities?.workspace?.symbol?.resolveSupport?.properties?.includes(
       'location.range',
@@ -545,6 +621,14 @@ connection.onInitialize((params: InitializeParams): InitializeResult => {
   return {
     capabilities: {
       textDocumentSync: TextDocumentSyncKind.Incremental,
+      ...(pullDiagnosticsSupported
+        ? {
+            diagnosticProvider: {
+              interFileDependencies: false,
+              workspaceDiagnostics: false,
+            },
+          }
+        : {}),
       completionProvider: { triggerCharacters: ['.'], resolveProvider: true },
       codeActionProvider: {
         codeActionKinds: [
@@ -602,7 +686,7 @@ connection.onDidChangeTextDocument((params) => {
 connection.onDidCloseTextDocument((params) => {
   cancelDocumentAnalysis(params.textDocument.uri);
   documents.close(params);
-  void connection.sendDiagnostics({ uri: params.textDocument.uri, diagnostics: [] });
+  clearPublishedDiagnostics(params.textDocument.uri);
 });
 
 connection.onCompletion(

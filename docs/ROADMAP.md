@@ -53,7 +53,7 @@ Exit criteria:
 - [ ] Unknown-sample diagnostics have a recorded catalog completeness gate before any diagnostic code is added; incomplete input and dynamic samples remain silent.
 - [ ] New mini-notation findings preserve the pinned lexer as the source of ranges and do not turn recovery nodes into false errors.
 
-Working-tree Phase 28 decisions: ADR-087 models `$:` markers, ADR-088 rejects unknown-sample diagnostics because the catalog gate fails, ADR-090 adds pinned scale-type completion without filtering note tokens, ADR-091 rejects additional malformed mini-notation diagnostics because no candidate passes the evidence, range and live-edit gates, and ADR-092 recommends a bounded extension for substitution-free backticks without implementing it or lexing `${...}` substitutions. ADR-093 implements that bounded extension for substitution-free backticks without lexing `${...}` substitutions, and ADR-094 refreshes the corpus evidence after ADR-087's `activePattern` symbols so the blocking validation gate matches the current engine. These are evidence-backed outcomes, not completed phase releases; every checkbox stays unchecked until a Phase 28 release gate accepts the work under the SemVer rules in ADR-063.
+Working-tree Phase 28 decisions: ADR-087 models `$:` markers, ADR-088 rejects unknown-sample diagnostics because the catalog gate fails, ADR-090 adds pinned scale-type completion without filtering note tokens, ADR-091 rejects additional malformed mini-notation diagnostics because no candidate passes the evidence, range and live-edit gates, and ADR-092 recommends a bounded extension for substitution-free backticks without implementing it or lexing `${...}` substitutions. ADR-093 implements that bounded extension for substitution-free backticks without lexing `${...}` substitutions, ADR-094 refreshes the corpus evidence after ADR-087's `activePattern` symbols so the blocking validation gate matches the current engine, and ADR-095 records that eval/hush code lenses fail the command-contract gate; no code lens, command or runtime execution is added. These are evidence-backed outcomes, not completed phase releases; every checkbox stays unchecked until a Phase 28 release gate accepts the work under the SemVer rules in ADR-063.
 
 ### Phase 29 — v1.x protocol efficiency and workspace correctness (proposed, post-v1)
 
@@ -80,6 +80,8 @@ Exit criteria:
 - [ ] Protocol payload tests cover signature-help ranges and the actual advertised capability matrix.
 - [ ] No standing non-goal is reversed without an explicit ADR.
 - [ ] Performance evidence is recorded in `docs/PERFORMANCE.md` with p50/p95/p99 and no unmeasured editor-latency claim.
+
+Working-tree Phase 29 decisions: ADR-096 implements capability-negotiated document pull diagnostics with full reports, stable-version waits and `ServerCancelled` handling, while push diagnostics remain the unchanged fallback for clients that do not advertise `textDocument.diagnostic`. Diagnostic tags are evaluated but rejected for the current seven codes because none means unnecessary or deprecated code. The Phase 29 checkbox remains unchecked because this is an additive MINOR candidate, not a phase release gate.
 
 ### Phase 30 — v1.x semantic depth and workspace navigation (proposed, post-v1)
 
