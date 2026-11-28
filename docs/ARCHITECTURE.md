@@ -58,6 +58,10 @@ A resolved-symbol `documentHighlight` provider is implemented in the navigation 
 
 ADR-096 adds document pull diagnostics as an additive working-tree capability. `src/server.ts` advertises `diagnosticProvider` only after the client advertises `textDocument.diagnostic`, and the handler returns full reports from the same `provideDiagnostics` provider used by push mode. It awaits pending and superseded analysis for the requested URI, returns `ServerCancelled` on cancellation and emits no result id, cache or diagnostic tags. Clients without the capability keep the published push path unchanged.
 
+ADR-097 adds capability-negotiated semantic-token range and delta requests as an additive working-tree capability. `src/server.ts` filters the existing transport-independent token provider for `textDocument/semanticTokens/range`, and `src/lsp/semanticTokenResults.ts` owns the bounded document-scoped result-id store and single-edit diff used by `textDocument/semanticTokens/full/delta`. Range responses never become delta bases; stale or foreign result ids fall back to a full response. Full tokens keep their published payload for clients that do not negotiate delta support. The `src/features/semanticTokens.ts` provider and its legend remain unchanged.
+
+ADR-098 is a research-only deferred-provider review. It adds no architecture layer, provider interface, transport handler, trigger character or client contract. The existing feature and transport boundaries remain authoritative, and the negative capability assertions continue to pin the frozen v1 surface for every candidate that was reviewed.
+
 ## Responsibilities
 
 ### LSP transport and scheduling

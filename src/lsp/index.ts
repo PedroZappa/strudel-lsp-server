@@ -7,4 +7,10 @@ export {
   type WorkspaceScanOptions,
   type WorkspaceScanToken,
 } from './workspaceFiles.js';
+export {
+  computeSemanticTokenEdits,
+  SemanticTokenResultCache,
+  type SemanticTokenEdit,
+  type SemanticTokenSnapshot,
+} from './semanticTokenResults.js';
 export { provideWorkspaceDefinition, provideWorkspaceReferences } from './workspaceNavigation.js';

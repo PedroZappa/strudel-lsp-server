@@ -120,6 +120,27 @@ void test('end-to-end benchmark is advisory and separate from the layer baseline
   );
 });
 
+void test('semantic-token benchmark is advisory and separate from the layer baseline', () => {
+  assert.match(
+    packageJson.scripts['benchmark:semantic-tokens'],
+    /scripts\/benchmark-semantic-tokens\.mjs$/,
+  );
+  assert.doesNotMatch(packageJson.scripts['benchmark:semantic-tokens'], /--write-report/);
+
+  const baseline = JSON.parse(
+    readFileSync(join(repositoryRoot, 'benchmarks', 'baseline.json'), 'utf8'),
+  ) as { workloads: { id: string }[] };
+  assert.ok(
+    !baseline.workloads.some((workload) => workload.id.startsWith('semantic-token-')),
+    'semantic-token workloads must not enter the layer-level baseline',
+  );
+  assert.equal(
+    existsSync(join(repositoryRoot, 'benchmarks', 'semantic-tokens.json')),
+    false,
+    'the advisory semantic-token benchmark must not write a committed report',
+  );
+});
+
 void test('local timing is opt-in and performance thresholds remain advisory', () => {
   assert.match(packageJson.scripts['benchmark:timing'], /scripts\/benchmark\.mjs --timing$/);
 

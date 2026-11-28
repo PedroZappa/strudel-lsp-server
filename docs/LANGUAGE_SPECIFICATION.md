@@ -33,7 +33,7 @@ Constructs to model:
 - Chainable pattern methods such as `.fast`.
 - Object and array literals used as pattern arguments.
 - String literals that are either mini-notation or ordinary strings depending on syntax and call context.
-- Parameters, lexical scopes and references to user-defined bindings.
+- Parameters, lexical scopes and references to user-defined bindings. Official coding-syntax documentation describes functions, chained calls, comments, strings and user-defined `register` chains without defining separate declaration/definition sites, navigable type declarations or interface implementations (ADR-098).
 
 The parser project README states that its injected mini-notation functions include `s`, `sound`, `n`, `note`, `scale`, `chord`, `arp`, `gain`, `speed`, `pan`, `cutoff`, `lpf`, `hpf`, `hpq`, `delay`, `rev`, `stack` and `cat`. This list is parser metadata, not yet an authoritative semantic database.
 

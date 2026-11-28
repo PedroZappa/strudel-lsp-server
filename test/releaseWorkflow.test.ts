@@ -290,6 +290,65 @@ void test('ADR-096 adds negotiated pull diagnostics without changing diagnostic 
   assert.match(changelog, /Capability-negotiated document pull diagnostics/);
 });
 
+void test('ADR-097 adds negotiated semantic-token range and delta requests with a full fallback', () => {
+  assert.match(
+    decisions,
+    /^## ADR-097 — Phase 29 capability-negotiated semantic-token range and delta requests$/m,
+  );
+  assert.match(decisions, /Full-document tokens remain the fallback/);
+  assert.match(decisions, /bounded, document-scoped result-id cache/);
+  assert.match(decisions, /VS Code `1\.148\.0` with `vscode-languageclient@9\.0\.1`/);
+  assert.match(decisions, /Neovim `0\.12\.6`/);
+  assert.match(serverSource, /semanticTokenRangeSupported/);
+  assert.match(serverSource, /semanticTokenDeltaSupported/);
+  assert.match(serverSource, /connection\.languages\.semanticTokens\.onRange/);
+  assert.match(serverSource, /connection\.languages\.semanticTokens\.onDelta/);
+  assert.match(serverSource, /computeSemanticTokenEdits/);
+  assert.match(serverSource, /semanticTokenResults\.clear/);
+  assert.match(featuresDoc, /ADR-097 working tree/);
+  assert.match(architectureDoc, /ADR-097 adds capability-negotiated semantic-token/);
+  assert.match(
+    testingStrategy,
+    /^## Phase 29 capability-negotiated semantic tokens \(working tree\)$/m,
+  );
+  assert.match(performanceDoc, /Phase 29 semantic-token range and delta requests under ADR-097/);
+  assert.match(roadmap, /ADR-097 evaluates VS Code and Neovim range\/delta workloads/);
+  assert.match(changelog, /Capability-negotiated semantic-token range and delta requests/);
+  assert.match(
+    packageJson.scripts['benchmark:semantic-tokens'],
+    /scripts\/benchmark-semantic-tokens\.mjs$/,
+  );
+  assert.match(makefile, /^benchmark-semantic-tokens:/m);
+});
+
+void test('ADR-098 records the deferred-provider review without changing capabilities', () => {
+  const languageSpec = readFileSync(
+    join(repositoryRoot, 'docs', 'LANGUAGE_SPECIFICATION.md'),
+    'utf8',
+  );
+
+  assert.match(decisions, /^## ADR-098 — Phase 29 deferred-provider review \(research only\)$/m);
+  assert.match(decisions, /Keep every reviewed candidate unimplemented and unadvertised/);
+  assert.match(decisions, /Do not treat client protocol support/);
+  assert.match(languageSpec, /without defining separate declaration\/definition sites/);
+  assert.match(featuresDoc, /^## Phase 29 deferred-provider review \(ADR-098\)$/m);
+  assert.match(architectureDoc, /ADR-098 is a research-only deferred-provider review/);
+  assert.match(testingStrategy, /^## Phase 29 deferred-provider review evidence \(ADR-098\)$/m);
+  assert.match(performanceDoc, /ADR-098 is a research-only review/);
+  assert.match(roadmap, /ADR-098 reviews the remaining deferred providers/);
+  assert.match(changelog, /Phase 29 review of the remaining deferred providers/);
+  assert.match(capabilityContract, /'documentLinkProvider'/);
+  assert.match(serverSource, /triggerCharacters: \['\.'\]/);
+  assert.doesNotMatch(
+    serverSource,
+    /connection\.(?:onDeclaration|onTypeDefinition|onImplementation|onDocumentLinks|onDocumentColor|onLinkedEditingRange|onInlineValue|onMoniker|onDocumentOnTypeFormatting)\b/,
+  );
+  assert.doesNotMatch(
+    serverSource,
+    /\b(?:declarationProvider|typeDefinitionProvider|implementationProvider|documentLinkProvider|colorProvider|linkedEditingRangeProvider|inlineValueProvider|monikerProvider|onTypeFormattingProvider)\b/,
+  );
+});
+
 void test('release workflow publishes only from a tagged commit after approval', () => {
   assert.match(workflow, /^[ ]{2}push:\n[ ]{4}tags:\n[ ]{6}- 'v\*'$/m);
   assert.doesNotMatch(workflow, /^[ ]{4}branches:/m);

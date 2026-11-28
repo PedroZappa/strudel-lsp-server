@@ -58,6 +58,7 @@
     "benchmark:timing": "npm run build && node scripts/benchmark.mjs --timing",
     "benchmark:e2e": "npm run build && node scripts/benchmark-e2e.mjs",
     "benchmark:e2e:write": "npm run build && node scripts/benchmark-e2e.mjs --write-report",
+    "benchmark:semantic-tokens": "npm run build && node scripts/benchmark-semantic-tokens.mjs",
     "smoke:clients": "npm run build && node scripts/smoke-clients.mjs",
     "smoke:clients:write": "npm run build && node scripts/smoke-clients.mjs --write-report",
     "smoke:vscode": "npm run build && node scripts/smoke-clients.mjs --client vscode",

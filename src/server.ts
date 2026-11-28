@@ -54,8 +54,11 @@ import {
   type RenameParams,
   type SelectionRange,
   type SemanticTokens,
+  type SemanticTokensDelta,
+  type SemanticTokensDeltaParams,
   type SemanticTokensLegend,
   type SemanticTokensParams,
+  type SemanticTokensRangeParams,
   type SignatureHelp,
   type SignatureHelpParams,
   type TextEdit,
@@ -116,10 +119,12 @@ import {
   createCatalogFromLanguageDatabase,
 } from './languageDatabase/index.js';
 import {
+  computeSemanticTokenEdits,
   DocumentAnalysisService,
   provideWorkspaceDefinition,
   provideWorkspaceReferences,
   readWorkspaceFiles,
+  SemanticTokenResultCache,
   type AnalyzedDocument,
 } from './lsp/index.js';
 import { createSemanticEngine, type SemanticRange } from './semantic/index.js';
@@ -153,6 +158,8 @@ let configurationSupported = false;
 let inlayHintRefreshSupported = false;
 let workspaceSymbolRangeResolveSupported = false;
 let pullDiagnosticsSupported = false;
+let semanticTokenRangeSupported = false;
+let semanticTokenDeltaSupported = false;
 let diagnosticsConfiguration = DEFAULT_DIAGNOSTICS_CONFIGURATION;
 let inlayHintsConfiguration = DEFAULT_INLAY_HINTS_CONFIGURATION;
 
@@ -172,6 +179,7 @@ const SEMANTIC_TOKENS_LEGEND: SemanticTokensLegend = {
   tokenTypes: [...SEMANTIC_TOKEN_TYPES],
   tokenModifiers: [...SEMANTIC_TOKEN_MODIFIERS],
 };
+const semanticTokenResults = new SemanticTokenResultCache();
 
 function guard<T>(fallback: T, operation: () => T): T {
   try {
@@ -425,6 +433,87 @@ function toSemanticTokenModifiers(modifiers: readonly SemanticTokenModifier[]): 
   return bits;
 }
 
+function encodeSemanticTokens(analyzed: AnalyzedDocument, requestedRange?: LspRange): number[] {
+  const tokens = provideSemanticTokens(contextFor(analyzed, 0));
+  const range =
+    requestedRange === undefined
+      ? undefined
+      : semanticRangeFromLsp(analyzed.document, requestedRange);
+  const selected =
+    range === undefined
+      ? tokens
+      : tokens.filter(
+          ({ range: tokenRange }) =>
+            tokenRange.endOffset > range.startOffset && tokenRange.startOffset < range.endOffset,
+        );
+  const builder = new SemanticTokensBuilder();
+  for (const token of selected) {
+    const tokenType = SEMANTIC_TOKEN_TYPES.indexOf(token.type);
+    if (tokenType < 0) {
+      continue;
+    }
+    builder.push(
+      token.range.start.line,
+      token.range.start.character,
+      token.range.end.character - token.range.start.character,
+      tokenType,
+      toSemanticTokenModifiers(token.modifiers),
+    );
+  }
+  return builder.build().data;
+}
+
+async function encodedSemanticTokensFor(
+  uri: string,
+  token: CancellationToken,
+  requestedRange?: LspRange,
+): Promise<{ readonly data: number[]; readonly version: number } | undefined> {
+  await awaitStableDocumentAnalysis(uri, token);
+  if (token.isCancellationRequested) {
+    return undefined;
+  }
+  const analyzed = documents.get(uri);
+  if (analyzed === undefined) {
+    return undefined;
+  }
+  return {
+    data: encodeSemanticTokens(analyzed, requestedRange),
+    version: latestVersions.get(uri) ?? 0,
+  };
+}
+
+function fullSemanticTokens(
+  uri: string,
+  version: number,
+  data: readonly number[],
+  includeResultId = semanticTokenDeltaSupported,
+): SemanticTokens {
+  return {
+    ...(includeResultId ? { resultId: semanticTokenResults.store(uri, version, data) } : {}),
+    data: [...data],
+  };
+}
+
+function deltaSemanticTokens(
+  uri: string,
+  version: number,
+  previousResultId: string,
+  data: readonly number[],
+): SemanticTokens | SemanticTokensDelta {
+  const previous = semanticTokenResults.get(previousResultId);
+  if (previous?.uri !== uri) {
+    return fullSemanticTokens(uri, version, data, true);
+  }
+  return {
+    resultId: semanticTokenResults.store(uri, version, data),
+    edits: computeSemanticTokenEdits(previous.data, data).map((edit) => ({
+      start: edit.start,
+      deleteCount: edit.deleteCount,
+      ...(edit.data === undefined ? {} : { data: [...edit.data] }),
+    })),
+  };
+}
+
 function toCompletionItemKind(kind: CompletionCandidateKind): CompletionItemKind {
   switch (kind) {
     case 'function':
@@ -614,6 +703,13 @@ connection.onInitialize((params: InitializeParams): InitializeResult => {
   configurationSupported = params?.capabilities?.workspace?.configuration === true;
   inlayHintRefreshSupported = params?.capabilities?.workspace?.inlayHint?.refreshSupport === true;
   pullDiagnosticsSupported = params?.capabilities?.textDocument?.diagnostic !== undefined;
+  const semanticTokenRequests = params?.capabilities?.textDocument?.semanticTokens?.requests;
+  const requestedRange = semanticTokenRequests?.range;
+  const requestedFull = semanticTokenRequests?.full;
+  semanticTokenRangeSupported =
+    requestedRange === true || (typeof requestedRange === 'object' && requestedRange !== null);
+  semanticTokenDeltaSupported =
+    typeof requestedFull === 'object' && requestedFull !== null && requestedFull.delta === true;
   workspaceSymbolRangeResolveSupported =
     params?.capabilities?.workspace?.symbol?.resolveSupport?.properties?.includes(
       'location.range',
@@ -653,8 +749,8 @@ connection.onInitialize((params: InitializeParams): InitializeResult => {
       inlayHintProvider: true,
       semanticTokensProvider: {
         legend: SEMANTIC_TOKENS_LEGEND,
-        range: false,
-        full: true,
+        range: semanticTokenRangeSupported,
+        full: semanticTokenDeltaSupported ? { delta: true } : true,
       },
       renameProvider: { prepareProvider: true },
     },
@@ -687,6 +783,7 @@ connection.onDidCloseTextDocument((params) => {
   cancelDocumentAnalysis(params.textDocument.uri);
   documents.close(params);
   clearPublishedDiagnostics(params.textDocument.uri);
+  semanticTokenResults.clear(params.textDocument.uri);
 });
 
 connection.onCompletion(
@@ -1045,30 +1142,40 @@ connection.languages.inlayHint.on((params): Promise<InlayHint[]> =>
   }),
 );
 
-connection.languages.semanticTokens.on((params: SemanticTokensParams): Promise<SemanticTokens> =>
-  guardAsync({ data: [] }, async () => {
-    await awaitDocumentAnalysis(params.textDocument.uri);
-    const analyzed = documents.get(params.textDocument.uri);
-    if (analyzed === undefined) {
-      return { data: [] };
-    }
+connection.languages.semanticTokens.on(
+  (params: SemanticTokensParams, token: CancellationToken): Promise<SemanticTokens> =>
+    guardAsync({ data: [] }, async () => {
+      const result = await encodedSemanticTokensFor(params.textDocument.uri, token);
+      return result === undefined
+        ? { data: [] }
+        : fullSemanticTokens(params.textDocument.uri, result.version, result.data);
+    }),
+);
 
-    const builder = new SemanticTokensBuilder();
-    for (const token of provideSemanticTokens(contextFor(analyzed, 0))) {
-      const tokenType = SEMANTIC_TOKEN_TYPES.indexOf(token.type);
-      if (tokenType < 0) {
-        continue;
-      }
-      builder.push(
-        token.range.start.line,
-        token.range.start.character,
-        token.range.end.character - token.range.start.character,
-        tokenType,
-        toSemanticTokenModifiers(token.modifiers),
-      );
-    }
-    return builder.build();
-  }),
+connection.languages.semanticTokens.onDelta(
+  (
+    params: SemanticTokensDeltaParams,
+    token: CancellationToken,
+  ): Promise<SemanticTokens | SemanticTokensDelta> =>
+    guardAsync({ data: [] }, async () => {
+      const result = await encodedSemanticTokensFor(params.textDocument.uri, token);
+      return result === undefined
+        ? { data: [] }
+        : deltaSemanticTokens(
+            params.textDocument.uri,
+            result.version,
+            params.previousResultId,
+            result.data,
+          );
+    }),
+);
+
+connection.languages.semanticTokens.onRange(
+  (params: SemanticTokensRangeParams, token: CancellationToken): Promise<SemanticTokens> =>
+    guardAsync({ data: [] }, async () => {
+      const result = await encodedSemanticTokensFor(params.textDocument.uri, token, params.range);
+      return result === undefined ? { data: [] } : { data: result.data };
+    }),
 );
 
 connection.onPrepareRename(
