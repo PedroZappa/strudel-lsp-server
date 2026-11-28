@@ -1774,7 +1774,7 @@ Consequences:
 
 ## ADR-086 — TypeDoc API reference generation
 
-Status: accepted on 2026-11-28 for local developer documentation. This decision adds a development dependency and generated HTML reference only; it does not change the published package contents, runtime behaviour, LSP capabilities, version, tag or registry state.
+Status: accepted on 2026-11-28 for local developer documentation; the advisory acceptance recorded below is superseded by ADR-089. This decision adds a development dependency and generated HTML reference only; it does not change the published package contents, runtime behaviour, LSP capabilities, version, tag or registry state.
 
 Decision: integrate TypeDoc `0.28.20` as an exactly pinned dev dependency and configure `typedoc.json` with `entryPointStrategy: "expand"`, `entryPoints: ["src"]`, `out: "docs/api"`, `tsconfig: "tsconfig.json"`, `exclude: ["**/generated.ts"]`, `excludeExternals`, `excludeInternal` and `excludePrivate` enabled, `treatWarningsAsErrors` enabled, and the `bash`, `js`, `json` and `vim` comment languages used by existing source documentation. `npm run docs:api` writes the HTML reference; `npm run docs:api:check` runs TypeDoc with `--emit none` and is part of `npm run check`, `make check`, CI and the controlled release gate. Generated output is ignored by Git, Prettier and ESLint so the hand-authored documents under `docs/` remain authoritative.
 
@@ -1782,7 +1782,7 @@ Rationale: the project already documents public-facing TypeScript interfaces and
 
 Licence and compatibility evidence: TypeDoc `0.28.20` is Apache-2.0 licensed and declares support for TypeScript `6.0.x`, matching the pinned `typescript@6.0.3`. Its transitive `minimatch@10.2.6` currently has the moderate advisory GHSA-g3hv-75wg-m249 / CVE-2026-118764, affecting `minimatch >=7.0.0 <11.0.1`. The vulnerable optimisation path requires `optimizationLevel >= 2`; installed `minimatch@10.2.6` defaults to level `1`, and TypeDoc does not set that option. Glob patterns come from the repository-controlled `typedoc.json`, and the dependency is dev-only, so this is accepted as a toolchain advisory rather than a runtime exposure. npm reports no compatible fix within the maintained TypeDoc line: overriding to patched `minimatch@11.0.1` is not API-compatible with TypeDoc `0.28.20` because TypeDoc calls the removed public `matchOne` method, and npm's suggested `typedoc@0.23.25` only supports TypeScript `4.6.x`–`4.9.x`. The advisory is recorded here rather than silently ignored; upgrading must be a deliberate compatibility review when TypeDoc publishes a supported release with patched `minimatch`.
 
-Audit policy: CI and the controlled release workflow keep `npm audit --omit=dev` as a blocking runtime dependency gate and run full `npm audit` as an advisory step with `continue-on-error: true`. `npm audit --omit=dev --json` currently reports zero vulnerabilities, while the full audit reports the two TypeDoc/minimatch entries. This distinguishes published-runtime risk from accepted development-toolchain risk and keeps new production advisories blocking.
+Audit policy: CI and the controlled release workflow keep `npm audit --omit=dev` as a blocking runtime dependency gate and run full `npm audit` as an advisory step with `continue-on-error: true`. At ADR-086 acceptance, `npm audit --omit=dev --json` reported zero vulnerabilities while the full audit reported the two TypeDoc/minimatch entries. ADR-089 supersedes that accepted development-toolchain risk and records the scoped remediation. The policy distinguishes published-runtime risk from development-toolchain risk and keeps new production advisories blocking.
 
 Consequences:
 
@@ -1853,3 +1853,34 @@ Consequences:
 - Any later attempt to add the diagnostic must reopen this gate with immutable catalog evidence and explicit acceptance of the diagnostic-code contract change; incomplete input and dynamic samples remain silent until then.
 
 Implementation note: this is an evidence-only outcome. Final validation ran `npm run check` with typecheck, lint, formatting, TypeDoc and 184/184 tests passing. No benchmark run was required because runtime code did not change.
+
+## ADR-089 — TypeDoc minimatch advisory remediation
+
+Status: accepted on 2026-11-28 after explicit approval. This decision supersedes the accepted toolchain-advisory risk in ADR-086. It changes only development dependencies, documentation tooling and the root package manifest; runtime dependencies, published runtime code, LSP behaviour, version, tag and registry state are unchanged.
+
+Problem: GHSA-g3hv-75wg-m249 / CVE-2026-118764 affects `minimatch >=7.0.0 <11.0.1`. TypeDoc `0.28.20` declares `minimatch ^10.2.5`, so the full audit reported two moderate findings. The roadmap requires a reviewed compatibility path rather than a downgrade or an override that breaks TypeDoc.
+
+Evidence:
+
+- The GitHub advisory records the patched version as `minimatch 11.0.1` and describes denial of service through glob-part amplification when `optimizationLevel >= 2` (<https://github.com/advisories/GHSA-g3hv-75wg-m249>).
+- Registry inspection on 2026-11-28 found `typedoc@0.28.20` still latest. It declares `minimatch ^10.2.5` and supports TypeScript `6.0.x`, matching this project's pinned `typescript@6.0.3`. npm's suggested `typedoc@0.23.25` supports only TypeScript `4.6.x`–`4.9.x`; the published `1.0.0-dev.*` versions are old prereleases using `minimatch ^3`, so none is a forward fix.
+- TypeStrong/typedoc#3150 confirms that forcing `minimatch@11` alone makes TypeDoc crash with `mini.matchOne is not a function` (<https://github.com/TypeStrong/typedoc/issues/3150>). The open upstream pull request TypeStrong/typedoc#3151 changes `minimatch` to `^11.0.1` and replaces the removed `matchOne` call with the public partial-match API using a `flipNegate` matcher (<https://github.com/TypeStrong/typedoc/pull/3151>). No fixed TypeDoc release exists yet.
+- The project's installed TypeDoc `0.28.20` has the vulnerable `matchOne` call in `dist/node-utils.js`; the pinned source and package versions make a narrow backport reproducible.
+
+Decision:
+
+- Keep TypeDoc `0.28.20` pinned and add a scoped npm override for `typedoc > minimatch` to `^11.0.1`. Do not change runtime dependencies or the audit policy.
+- Apply the exact API change from TypeDoc PR #3151 through `scripts/patch-typedoc.mjs`, invoked by `predocs:api` and `predocs:api:check`. The patch is idempotent, accepts an explicit target for tests, and fails loudly if the installed TypeDoc shape is unsupported instead of silently ignoring a future upgrade.
+- Keep the patch local to the development toolchain. Remove the override, pre-scripts and patch once a released TypeDoc includes the upstream fix, then update this decision and the dependency pin deliberately.
+- Add contract tests for the override, lockfile resolution, exact public-API rewrite, idempotency and unsupported-shape failure.
+
+Rationale: a downgrade would break TypeScript 6 support, while an unpatched override would break documentation generation. The scoped override removes the vulnerable version from the lockfile; the small local backport preserves TypeDoc behaviour by using the public API that upstream selected. Keeping the patch script outside the package `files` allowlist avoids shipping it to consumers or changing runtime installs.
+
+Consequences:
+
+- `npm install` now resolves `typedoc > minimatch@11.0.9`, and the full `npm audit` reports zero vulnerabilities. `npm audit --omit=dev` remains a blocking gate; the advisory full audit remains advisory but now passes.
+- `npm run docs:api` and `npm run docs:api:check` apply the patch before TypeDoc runs. A future TypeDoc upgrade must be reviewed against the patch script; an unsupported shape fails the documentation gate.
+- `docs/TESTING_STRATEGY.md`, `docs/ROADMAP.md`, `CHANGELOG.md` and package-script contracts record the remediation. No capability, protocol, parser, metadata, metadata snapshot, version, tag or registry change is made.
+
+Implementation note: final validation ran `npm run check` with typecheck, lint, formatting, TypeDoc and the full test suite passing. `npm audit --omit=dev --json` reports zero vulnerabilities, as does `npm audit --json`. Benchmarks were not rerun because runtime code did not change.
+

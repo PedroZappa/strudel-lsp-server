@@ -103,6 +103,17 @@ void test('Phase 28 unknown-sample gate records catalog failure and preserves fr
   assert.match(languageSpec, /blocked by ADR-088/);
 });
 
+void test('ADR-089 records scoped TypeDoc remediation without changing runtime policy', () => {
+  assert.match(decisions, /^## ADR-089 — TypeDoc minimatch advisory remediation$/m);
+  assert.match(decisions, /GHSA-g3hv-75wg-m249 \/ CVE-2026-118764/);
+  assert.match(decisions, /TypeStrong\/typedoc#3150/);
+  assert.match(decisions, /TypeStrong\/typedoc#3151/);
+  assert.match(decisions, /npm audit --omit=dev --json` reports zero vulnerabilities/);
+  assert.match(testingStrategy, /ADR-089 supersedes the accepted TypeDoc development advisory/);
+  assert.match(roadmap, /Remove the ADR-089 local minimatch backport/);
+  assert.match(changelog, /local backport of TypeDoc PR #3151 \(ADR-089\)/);
+});
+
 void test('release workflow publishes only from a tagged commit after approval', () => {
   assert.match(workflow, /^[ ]{2}push:\n[ ]{4}tags:\n[ ]{6}- 'v\*'$/m);
   assert.doesNotMatch(workflow, /^[ ]{4}branches:/m);

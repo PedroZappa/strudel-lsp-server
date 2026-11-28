@@ -1,5 +1,7 @@
 import assert from 'node:assert/strict';
-import { existsSync, globSync, readFileSync } from 'node:fs';
+import { execFileSync } from 'node:child_process';
+import { existsSync, globSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
 import { test } from 'node:test';
 import { fileURLToPath } from 'node:url';
@@ -18,6 +20,7 @@ const packageJson = JSON.parse(readFileSync(join(repositoryRoot, 'package.json')
   scripts: Record<string, string>;
   dependencies: Record<string, string>;
   devDependencies: Record<string, string>;
+  overrides: Record<string, Record<string, string>>;
   optionalDependencies?: Record<string, string>;
   peerDependencies?: Record<string, string>;
 };
@@ -311,4 +314,54 @@ void test('TypeDoc API documentation is wired as a local generated artifact', ()
     'utf8',
   );
   assert.match(releaseWorkflow, /npm run docs:api:check/);
+});
+
+void test('TypeDoc minimatch override and compatibility patch are pinned', () => {
+  const patchScript = join(repositoryRoot, 'scripts', 'patch-typedoc.mjs');
+  const lockfile = JSON.parse(readFileSync(join(repositoryRoot, 'package-lock.json'), 'utf8')) as {
+    packages: Record<string, { version: string }>;
+  };
+
+  assert.deepEqual(packageJson.overrides, { typedoc: { minimatch: '^11.0.1' } });
+  assert.equal(packageJson.scripts['predocs:api'], 'node scripts/patch-typedoc.mjs');
+  assert.equal(packageJson.scripts['predocs:api:check'], 'node scripts/patch-typedoc.mjs');
+  assert.equal(lockfile.packages['node_modules/typedoc/node_modules/minimatch']?.version, '11.0.9');
+
+  const fixture = `function glob(pattern, childPath) {
+  const mini = new Minimatch2(pattern);
+  const shouldIncludeNodeModules = pattern.includes("node_modules");
+  if (childPath) {
+    if (shouldIncludeNodeModules) {
+      return mini.set.some((row) => mini.matchOne(
+        childPath,
+        row,
+        /* partial */
+        true
+      ));
+    }
+  }
+}
+`;
+  const directory = mkdtempSync(join(tmpdir(), 'strudel-typedoc-patch-'));
+  try {
+    const target = join(directory, 'node-utils.js');
+    writeFileSync(target, fixture);
+
+    execFileSync(process.execPath, [patchScript, target]);
+    const patched = readFileSync(target, 'utf8');
+    assert.match(patched, /const recurseMini = new Minimatch2\(pattern, \{ flipNegate: true \}\);/);
+    assert.match(patched, /recurseMini\.match\(childPath\.join\("\/"\), \/\* partial \*\/ true\)/);
+    assert.doesNotMatch(patched, /matchOne/);
+
+    execFileSync(process.execPath, [patchScript, target]);
+    assert.equal(readFileSync(target, 'utf8'), patched);
+
+    writeFileSync(target, 'export function glob() {}\n');
+    assert.throws(
+      () => execFileSync(process.execPath, [patchScript, target]),
+      /Unsupported TypeDoc node-utils\.js shape/,
+    );
+  } finally {
+    rmSync(directory, { recursive: true, force: true });
+  }
 });

@@ -121,7 +121,7 @@ Tasks:
 - [ ] Research a Node-compatible runtime extraction path that reads authoritative Strudel facts without duplicating definitions or relying on browser-IIFE packaging.
 - [ ] Verify the exact `vN.N.N` tag policy in the `npm-release` environment before a controlled publish, avoiding a predictable blocked job and rerun; treat this as release preflight evidence, not a workflow change until authorized.
 - [ ] Reevaluate the published-package evidence surface, including changelog allowlist, SBOM and attestation options; adding a tool requires explicit dependency approval and an ADR.
-- [ ] Follow the TypeDoc/minimatch advisory until a compatible upstream fix exists; any upgrade requires deliberate compatibility review under ADR-086 rather than an override that breaks TypeDoc.
+- [ ] Remove the ADR-089 local minimatch backport only when a released TypeDoc includes PR #3151; any upgrade requires deliberate compatibility review under ADR-086 and ADR-089 rather than an override that breaks TypeDoc.
 - [ ] Decide whether to retire or quarantine legacy prototype directories that remain outside lint, format and build scopes, preserving repository history and any still-useful evidence.
 - [ ] Keep the runtime dependency audit blocking and the full audit advisory under ADR-086; revisit that split only with explicit evidence and approval.
 
@@ -159,7 +159,7 @@ This section records evidence-backed project improvements that are not capabilit
 - Release preflight for environment policy — verify that the exact `vN.N.N` tag policy exists in the `npm-release` environment before a controlled publish; see ADR-085.
 - Best-effort platform validation — gather observed evidence for Linux arm64, macOS x64 and Windows arm64 before expanding the supported matrix; see ADR-078.
 - Node-compatible runtime extraction research — investigate authoritative facts that can be read without duplicating Strudel definitions or relying on browser-IIFE packaging; see `docs/PROJECT_SPEC.md` and ADR-014.
-- Toolchain advisory follow-up — monitor the TypeDoc/minimatch advisory and TypeScript-aware lint compatibility; adopt only reviewed upgrades under ADR-086 and ADR-006.
+- Toolchain advisory follow-up — retire the ADR-089 backport when TypeDoc releases the public partial-match fix, and monitor TypeScript-aware lint compatibility; adopt only reviewed upgrades under ADR-086, ADR-089 and ADR-006.
 
 ## Standing non-goals (not proposed for v1 or post-v1 unless explicitly reopened)
 

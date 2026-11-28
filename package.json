@@ -35,7 +35,9 @@
     "lint": "eslint .",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
+    "predocs:api": "node scripts/patch-typedoc.mjs",
     "docs:api": "typedoc",
+    "predocs:api:check": "node scripts/patch-typedoc.mjs",
     "docs:api:check": "typedoc --emit none",
     "test": "npm run build && node --test \"dist/test/**/*.test.js\"",
     "test:parser": "npm run build && node --test \"dist/test/parser/**/*.test.js\"",
@@ -85,5 +87,10 @@
     "typedoc": "0.28.20",
     "typescript": "6.0.3",
     "typescript-eslint": "8.74.0"
+  },
+  "overrides": {
+    "typedoc": {
+      "minimatch": "^11.0.1"
+    }
   }
 }
