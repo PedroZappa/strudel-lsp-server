@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { execFileSync } from 'node:child_process';
+import { execFileSync, spawnSync } from 'node:child_process';
 import { existsSync, globSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
@@ -357,10 +357,9 @@ void test('TypeDoc minimatch override and compatibility patch are pinned', () =>
     assert.equal(readFileSync(target, 'utf8'), patched);
 
     writeFileSync(target, 'export function glob() {}\n');
-    assert.throws(
-      () => execFileSync(process.execPath, [patchScript, target]),
-      /Unsupported TypeDoc node-utils\.js shape/,
-    );
+    const rejected = spawnSync(process.execPath, [patchScript, target], { encoding: 'utf8' });
+    assert.notEqual(rejected.status, 0);
+    assert.match(rejected.stderr, /Unsupported TypeDoc node-utils\.js shape/);
   } finally {
     rmSync(directory, { recursive: true, force: true });
   }

@@ -214,6 +214,21 @@ void test('scale-type completion stays safe during an incomplete live-coding cha
   );
 });
 
+void test('ADR-093 leaves the scale fallback limited to double-quoted literals', () => {
+  const templateText = 'n("0 2").scale(`C:maj`)';
+  const templateOffset = templateText.indexOf('maj') + 3;
+  const template = createFeatureHarness(templateText, templateOffset);
+  assert.deepEqual(provideCompletion(template.context, templateOffset), []);
+
+  const stringText = 'n("0 2").scale("C:maj")';
+  const stringOffset = stringText.indexOf('maj') + 3;
+  const stringLiteral = createFeatureHarness(stringText, stringOffset);
+  assert.deepEqual(
+    provideCompletion(stringLiteral.context, stringOffset).map((candidate) => candidate.label),
+    ['major'],
+  );
+});
+
 void test('literal sample completion stays safe during an incomplete live-coding chain', () => {
   const text = 'samples({ bd: "bd.wav" })\ns("b").fa';
   const offset = text.indexOf('b', text.lastIndexOf('s("')) + 1;

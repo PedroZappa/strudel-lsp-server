@@ -183,6 +183,102 @@ void test('builds parser-independent symbols, scopes, references and pattern typ
   assert.equal(findReferenceAt(result, text.indexOf('pat.gain') + 1)?.name, 'pat');
 });
 
+void test('ADR-093 analyzes substitution-free template literals but not template substitutions', () => {
+  const templateText = 's(`bd sd`)';
+  const templateCall: FixtureNodeSpec = {
+    kind: 'expressionStatement',
+    text: templateText,
+    children: [
+      {
+        kind: 'callExpression',
+        text: templateText,
+        children: [
+          { kind: 'identifier', text: 's' },
+          {
+            kind: 'arguments',
+            text: '(`bd sd`)',
+            children: [{ kind: 'templateString', text: '`bd sd`' }],
+          },
+        ],
+      },
+    ],
+  };
+  const templateResult = createSemanticEngine(catalog).analyze(
+    createFixtureDocument(templateText, [templateCall]).document,
+  );
+  const templateArgument = templateResult.miniNotationArguments[0];
+  assert.ok(templateArgument !== undefined);
+  assert.equal(templateArgument.ownerName, 's');
+  assert.equal(templateArgument.inferredType, MINI_NOTATION_PATTERN_TYPE);
+  assert.deepEqual([templateArgument.range.startOffset, templateArgument.range.endOffset], [2, 9]);
+  const analysis = templateArgument.analysis;
+  assert.ok(analysis !== undefined);
+  assert.deepEqual(
+    analysis.tokens.map((token) => [token.kind, token.text, token.range.startOffset]),
+    [
+      ['step', 'bd', 3],
+      ['whitespace', ' ', 5],
+      ['step', 'sd', 6],
+    ],
+  );
+  assert.deepEqual(
+    [analysis.ast.root.range.startOffset, analysis.ast.root.range.endOffset],
+    [3, 8],
+  );
+  assert.deepEqual(
+    analysis.ast.root.children?.map((node) => [node.kind, node.text, node.range.startOffset]),
+    [
+      ['step', 'bd', 3],
+      ['step', 'sd', 6],
+    ],
+  );
+
+  const substitutedText = 's(`bd ${seed} sd`)';
+  const substitutedCall: FixtureNodeSpec = {
+    kind: 'expressionStatement',
+    text: substitutedText,
+    children: [
+      {
+        kind: 'callExpression',
+        text: substitutedText,
+        children: [
+          { kind: 'identifier', text: 's' },
+          {
+            kind: 'arguments',
+            text: '(`bd ${seed} sd`)',
+            children: [
+              {
+                kind: 'templateString',
+                text: '`bd ${seed} sd`',
+                children: [
+                  {
+                    kind: 'templateSubstitution',
+                    text: '${seed}',
+                    children: [{ kind: 'identifier', text: 'seed' }],
+                  },
+                ],
+              },
+            ],
+          },
+        ],
+      },
+    ],
+  };
+  const substitutedResult = createSemanticEngine(catalog).analyze(
+    createFixtureDocument(substitutedText, [substitutedCall]).document,
+  );
+  const substitutedArgument = substitutedResult.miniNotationArguments[0];
+  assert.ok(substitutedArgument !== undefined);
+  assert.equal(substitutedArgument.analysis, undefined);
+  assert.deepEqual(
+    substitutedResult.references.map((reference) => [reference.name, reference.kind]),
+    [
+      ['s', 'call'],
+      ['seed', 'value'],
+    ],
+  );
+});
+
 void test('models dollar active patterns without creating an identifier binding', () => {
   const text = '$: s("bd")\n$';
   const body: FixtureNodeSpec = {

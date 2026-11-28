@@ -91,7 +91,7 @@ void test('Phase 18 records the accepted pins and dependency-update policy', () 
   assert.match(readme, /Strudel version selection is not exposed/);
 });
 
-void test('Phase 18 pins and Phase 20 record the current corpus baseline', () => {
+void test('Phase 18 pins and Phase 28 records the current corpus baseline', () => {
   assert.equal(corpusReport.source.version, '1.2.2');
   assert.equal(corpusReport.layers.parser, '2.0.2');
   assert.match(corpusReport.layers.catalog, /^strudel-1\.2\.6:0243e023$/);
@@ -101,9 +101,9 @@ void test('Phase 18 pins and Phase 20 record the current corpus baseline', () =>
   assert.equal(corpusReport.totals.parsesWithErrors, 7);
   assert.equal(corpusReport.totals.errorNodes, 7);
   assert.equal(corpusReport.totals.missingNodes, 2);
-  assert.equal(corpusReport.totals.symbols, 726);
-  assert.equal(corpusReport.totals.references, 2044);
-  assert.equal(corpusReport.totals.unresolvedReferences, 1277);
+  assert.equal(corpusReport.totals.symbols, 747);
+  assert.equal(corpusReport.totals.references, 2023);
+  assert.equal(corpusReport.totals.unresolvedReferences, 1256);
   assert.equal(corpusReport.totals.miniNotationArguments, 364);
   assert.equal(corpusReport.parserGaps.length, 7);
   assert.deepEqual(corpusReport.parserGaps.map((gap) => gap.name).sort(), [

@@ -10,10 +10,13 @@ Version `0.3.0` was published on 2026-11-27 from tag `v0.3.0` at commit `b3451e2
 
 - Static `$:` active-pattern markers in document symbols and hover, inferred from the labelled pattern expression without claiming playback, scheduler, mute or solo state (ADR-087).
 - Pinned scale-type completion and hover in explicit `scale("…")` mini notation, derived only from Strudel 1.2.6 metadata; documented note tokens are not filtered by an observed scale (ADR-090).
+- Mini-notation analysis for untagged, substitution-free backtick templates, using exact ranges between delimiters; `${...}` substitutions remain ordinary JavaScript and no capability or diagnostic-code contract changes (ADR-093).
 
 ### Fixed
 
 - Replaced the accepted TypeDoc/minimatch development advisory with a scoped override and local backport of TypeDoc PR #3151 (ADR-089); runtime dependencies are unchanged.
+- Refreshed the committed real-corpus evidence after ADR-087's `activePattern` symbols so `npm run validate:corpus` passes again; historical phase totals remain unchanged (ADR-094).
+- Captured the expected TypeDoc unsupported-shape negative-test stderr instead of printing it during validation.
 
 ## [1.0.0] - 2026-11-28
 

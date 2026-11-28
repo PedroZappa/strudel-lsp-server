@@ -184,6 +184,68 @@ void test('ADR-092 recommends bounded template attachment without implementation
   assert.match(roadmap, /ADR-092 recommends a bounded extension/);
 });
 
+void test('ADR-093 implements bounded template attachment without new contracts', () => {
+  assert.match(
+    decisions,
+    /^## ADR-093 — Phase 28 bounded template-literal mini-notation attachment$/m,
+  );
+  assert.match(decisions, /supersedes the double-quoted-only lexical seam/);
+  assert.match(decisions, /no direct `templateSubstitution` child/);
+  assert.match(decisions, /additive MINOR behaviour change under ADR-063/);
+  assert.match(featuresDoc, /Phase 28 template-literal implementation \(ADR-093\)/);
+  assert.match(featuresDoc, /Substituted templates remain silent in mini notation/);
+  const languageSpec = readFileSync(
+    join(repositoryRoot, 'docs', 'LANGUAGE_SPECIFICATION.md'),
+    'utf8',
+  );
+  assert.match(languageSpec, /ADR-093 implements that bounded seam/);
+  const semanticEngine = readFileSync(join(repositoryRoot, 'docs', 'SEMANTIC_ENGINE.md'), 'utf8');
+  assert.match(semanticEngine, /ADR-093 implements it/);
+  assert.match(
+    testingStrategy,
+    /^## Phase 28 bounded template-literal attachment \(working tree\)$/m,
+  );
+  assert.match(roadmap, /ADR-093 implements that bounded extension/);
+  assert.match(changelog, /substitution-free backtick templates/);
+});
+
+void test('ADR-094 refreshes corpus evidence without changing semantics', () => {
+  assert.match(
+    decisions,
+    /^## ADR-094 — Phase 28 corpus evidence refresh for active-pattern symbols$/m,
+  );
+  assert.match(
+    decisions,
+    /accept `747` symbols, `2023` references and `1256` unresolved references/,
+  );
+  assert.match(
+    decisions,
+    /This is an evidence correction, not a language-semantics or SemVer behaviour change/,
+  );
+  assert.match(testingStrategy, /^## Phase 28 corpus evidence refresh \(working tree\)$/m);
+  assert.match(roadmap, /ADR-094 refreshes the corpus evidence/);
+  assert.match(changelog, /committed real-corpus evidence.*ADR-094/);
+
+  const compatibilityPolicy = readFileSync(
+    join(repositoryRoot, 'test', 'compatibilityPolicy.test.ts'),
+    'utf8',
+  );
+  assert.match(compatibilityPolicy, /assert\.equal\(corpusReport\.totals\.symbols, 747\);/);
+  assert.match(compatibilityPolicy, /assert\.equal\(corpusReport\.totals\.references, 2023\);/);
+  assert.match(
+    compatibilityPolicy,
+    /assert\.equal\(corpusReport\.totals\.unresolvedReferences, 1256\);/,
+  );
+
+  const validationReadme = readFileSync(join(repositoryRoot, 'validation', 'README.md'), 'utf8');
+  assert.match(validationReadme, /Phase 28 then refreshed the current totals to 747 symbols/);
+  const parserIntegration = readFileSync(
+    join(repositoryRoot, 'docs', 'PARSER_INTEGRATION.md'),
+    'utf8',
+  );
+  assert.match(parserIntegration, /current Phase 28 report was deliberately refreshed in ADR-094/);
+});
+
 void test('release workflow publishes only from a tagged commit after approval', () => {
   assert.match(workflow, /^[ ]{2}push:\n[ ]{4}tags:\n[ ]{6}- 'v\*'$/m);
   assert.doesNotMatch(workflow, /^[ ]{4}branches:/m);

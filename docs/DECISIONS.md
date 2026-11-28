@@ -1979,3 +1979,65 @@ Consequences:
 - A later implementation ADR must test exact content ranges, incremental edits that insert or remove `${`, tagged templates, single-quoted strings, unchanged diagnostics and the untouched ADR-090 fallback before changing any source behaviour.
 
 Implementation note: focused suites passed with `npm run test:features` (71/71) and `node --test dist/test/releaseWorkflow.test.js` (32/32). The full `npm run check` then passed strict TypeScript, ESLint, Prettier, TypeDoc and 194/194 tests on darwin-arm64 with Node v26.8.2. `git diff --check` was clean. The expected error from the ADR-089 unsupported-shape negative test was printed but did not fail that test. No runtime code path changed, so `npm run benchmark:check` was not rerun; the ADR-090 latency evidence remains current.
+
+## ADR-093 — Phase 28 bounded template-literal mini-notation attachment
+
+Status: accepted on 2026-11-28 as the implementation decision for ADR-092's bounded recommendation. This decision deliberately supersedes the double-quoted-only lexical seam in ADR-021 and ADR-069 for untagged templates without substitutions. It changes semantic analysis behaviour but adds no capability, trigger, configuration key, diagnostic code, token kind, AST kind, metadata snapshot, parser dependency, version, tag or publication.
+
+Problem: the language server already attached untagged template literals to a catalog-declared mini argument, but `MiniNotationArgument.analysis` stayed undefined. Official Strudel examples and the pinned transpiler show that substitution-free backticks are mini notation, while substituted templates lack a stable source-level contract. The implementation must close only the evidenced gap without inferring pattern evaluation.
+
+Evidence:
+
+- ADR-092 records the authoritative evidence: official Strudel documentation describes backticks as multi-line mini notation and double quotes as single-line mini notation; `@strudel/transpiler@1.2.6` converts untagged backticks using `quasis[0].value.raw` while tagged templates are preserved (`transpiler.mjs:71-89`, `:375-384`); and the local grammar exposes `templateSubstitution` as a named child (`node_modules/tree-sitter-strudel/grammar.js:370-376`).
+- `src/semantic/statementAnalyzer.ts` already qualified `templateString` through `isMiniNotationString` but returned `undefined` from `miniNotationAnalysis` for every template. `analyzeMiniNotation` accepts absolute content offsets and already shifts tokens, issues, AST nodes and operator targets through `cloneStatementAnalysis`, so no new range model is needed.
+- Probe of the committed `@strudel/reference@1.2.2` corpus found zero `templateString` and zero `templateSubstitution` nodes across its 484 examples. Implementing this seam cannot change the pinned `364` mini arguments or `2034` AST nodes in `validation/real-corpus.json`.
+- Feature providers already consume `argument.analysis` through exact ranges, so populating that existing field does not require a new provider or protocol contract. The ADR-090 `.scale(...)` fallback remains a separate, plain-double-quoted feature-layer rule.
+
+Decision:
+
+- Analyze an argument when it is an untagged `templateString` with no direct `templateSubstitution` child and the catalog declares that argument position as mini notation. Use the existing analyzer over the raw source between backticks (`startOffset + 1` to `endOffset - 1`). Preserve absolute ranges for tokens, issues and every recovery AST node.
+- Keep every substituted template outside mini analysis. Do not lex `${`, the substitution expression, the closing `}` or any later quasi; do not add a substitution token or AST kind; do not infer whether an interpolated value is a note, sample, number or pattern. Substitution expressions continue through ordinary JavaScript inference, and nested call arguments attach only through the existing catalog rule.
+- Keep sample-name inference limited to identifier-like plain double-quoted arguments under ADR-068/ADR-088, keep ADR-090 scale candidates limited to double-quoted `scale("…")` strings, and leave formatting, refactoring and code-action protection of template content unchanged.
+- Keep all frozen contracts authoritative: exact capabilities, five severities, seven diagnostic codes, configuration schema, four mini issue codes, diagnostic suppression rules and AST node kinds. This is an additive MINOR behaviour change under ADR-063, not a release gate acceptance.
+- Replace the deliberately pinned ADR-092 assertions rather than weakening them. Tests now require exact template token/AST ranges, mini diagnostics, hover, completion and host-call signature help, while pinning the substitution, tagged-template, single-quoted and sample-inference boundaries. Incremental tests require range shifting, analysis removal when `${` is inserted and analysis restoration when it is removed.
+- Leave every Phase 28 roadmap checkbox unchecked. No version bump, tag, release notes, publication or capability announcement is part of this decision.
+
+Rationale: the pinned evidence gives an exact range-preserving rule for substitution-free backticks, and the existing analyzer/provider pipeline already expresses that rule. Analyzing only that subset closes a documented gap without guessing interpolation intent. Keeping substituted templates silent avoids false diagnostics in ordinary JavaScript and during live edits, while preserving the conservative ADR-069 recovery model.
+
+Consequences:
+
+- Untagged substitution-free templates now produce the same conservative structural diagnostics, hover, completion and semantic tokens as double-quoted mini arguments. Users can use the documented multi-line backtick form for mini notation.
+- No new protocol surface or user setting is introduced. This decision does not change the corpus mini totals, but `npm run validate:corpus` currently fails on a pre-existing symbol/reference/unresolved drift that also reproduces from unmodified `HEAD`; deliberately regenerating that evidence is outside this decision.
+- A future substitution-aware extension requires a versioned authoritative contract, stable source ranges for quasis and expressions, live-edit suppression evidence and a new ADR. It must not be introduced by broadening this lexical seam.
+
+Implementation note: focused suites passed with `npm run test:semantic` (15/15), `npm run test:features` (73/73) and `node --test dist/test/releaseWorkflow.test.js` (33/33). The full `npm run check` then passed strict TypeScript, ESLint, Prettier, TypeDoc and 198/198 tests on darwin-arm64 with Node v26.8.2. The expected ADR-089 unsupported-shape error is now captured by the negative test's `spawnSync` assertion, so it is verified without polluting validation output. `npm run benchmark:check` reran all 20 advisory workloads within existing thresholds; the affected paths reported parse-analyze-medium 0.656/0.772/1.496 ms, completion-medium 0.152/0.178/0.224 ms and hover-large 0.002/0.002/0.003 ms for p50/p95/p99. Before ADR-093, `npm run validate:corpus` failed at `totals.symbols` because the committed report recorded 726 symbols/2044 references/1277 unresolved while a fresh run computed 747/2023/1256; the same drift reproduced from unmodified `HEAD` and the mini totals remained 364 arguments/2034 AST nodes. ADR-093 itself did not rewrite the corpus report; ADR-094 performed the deliberate evidence refresh below, after which `npm run validate:corpus` passes. `npm run format:check` and `git diff --check` were clean.
+
+## ADR-094 — Phase 28 corpus evidence refresh for active-pattern symbols
+
+Status: accepted on 2026-11-28 to correct the committed corpus evidence after ADR-087. This decision changes no source behaviour, capability, diagnostic code, configuration key, metadata snapshot, parser dependency, version, tag or publication. It refreshes a generated validation report and the current baseline assertions that consume it.
+
+Problem: `npm run validate:corpus` failed at `totals.symbols` after ADR-087. The committed report still recorded the Phase 20/21 totals even though the semantic engine now models `$:` labels as internal `activePattern` symbols rather than ordinary `$` identifier references.
+
+Evidence:
+
+- Commit `6bff18e` (`feat(semantic): model dollar active patterns`) added the `activePattern` symbol kind and excluded `$` from global bindings under ADR-087. It did not regenerate `validation/real-corpus.json`.
+- A deterministic probe of the pinned 484 `@strudel/reference@1.2.2` examples found 21 `activePattern` symbols across 13 examples and zero `$` value references. This exactly explains the shift from committed `726` symbols/`2044` references/`1277` unresolved to recomputed `747`/`2023`/`1256`.
+- Parse totals, the seven accepted parser gaps, `364` mini-notation arguments, `2034` recovery AST nodes, zero structural mini issues, range invariants and incremental facts are unchanged.
+- The same drift reproduced from unmodified `HEAD` before ADR-093, so the ADR-093 lexical template seam did not cause it.
+
+Decision:
+
+- Deliberately regenerate `validation/real-corpus.json` with `npm run validate:corpus:write` and accept `747` symbols, `2023` references and `1256` unresolved references as the current corpus baseline.
+- Update the current compatibility-policy assertions to those values while retaining the historical Phase 18/20/21 records and documentation as historical evidence. Phase 21 mini totals remain `364` arguments and `2034` AST nodes.
+- Leave source analysis, parser, metadata, capabilities, severities, diagnostic codes and frozen protocol contracts unchanged. This is an evidence correction, not a language-semantics or SemVer behaviour change.
+- Keep `npm run validate:corpus` as a blocking local and CI gate; future generated-report changes require the same review and deliberate regeneration.
+
+Rationale: ADR-087 intentionally converted a source-level Strudel marker from a misleading identifier reference into an internal symbol. The committed evidence must describe the current engine or the corpus gate will keep failing. Regenerating only the affected totals preserves auditability and avoids hiding the earlier baseline.
+
+Consequences:
+
+- `npm run validate:corpus` passes against the refreshed report. Historical numbers in `ROADMAP_ARCHIVE.md`, earlier ADRs, `docs/PARSER_INTEGRATION.md` historical paragraphs and `CHANGELOG.md` release entries remain unchanged as records of their phases.
+- `test/compatibilityPolicy.test.ts` distinguishes the current report from historical documentation; `docs/TESTING_STRATEGY.md`, `validation/README.md` and `docs/PARSER_INTEGRATION.md` record the Phase 28 refresh.
+- No new ADR behaviour, diagnostic or protocol contract is introduced. Later semantic changes still require fresh corpus validation and explicit review of any report drift.
+
+Implementation note: focused release-workflow tests passed 34/34 after the documentation contract was added, including the new ADR-094 assertion. The full `npm run check` then passed strict TypeScript, ESLint, Prettier, TypeDoc and 199/199 tests on darwin-arm64 with Node v26.8.2; the expected TypeDoc negative-test error is asserted without printed stack output. `npm run validate:corpus` passed with 484 examples, 477 clean parses, seven parser gaps and zero invariant failures. `npm run benchmark:check` passed all 20 advisory workloads within existing thresholds; parse-analyze-medium was 0.672/0.878/1.406 ms, completion-medium 0.157/0.202/0.221 ms, hover-large 0.002/0.002/0.003 ms, parse-analyze-real-corpus 2.191/3.077/4.350 ms and incremental-edit-real-corpus 2.284/2.485/3.181 ms for p50/p95/p99. `npm run format:check` and `git diff --check` were clean.

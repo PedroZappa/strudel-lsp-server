@@ -66,8 +66,8 @@ function isWhitespace(character: string | undefined): boolean {
 }
 
 /**
- * Analyses the content of a double-quoted mini-notation string. Ranges are
- * absolute document offsets, so incremental statement shifting can reuse them.
+ * Analyses the content of a mini-notation string between its delimiters. Ranges
+ * are absolute document offsets, so incremental statement shifting can reuse them.
  *
  * Only clearly invalid structures are reported. Unclosed delimiters and bare
  * trailing operators are expected during live coding and are deliberately

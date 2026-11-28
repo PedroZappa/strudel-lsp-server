@@ -370,12 +370,88 @@ void test('ADR-091 gate publishes no new mini diagnostic for ambiguous grammar f
   assert.deepEqual(provideDiagnostics(incomplete.context), []);
 });
 
-void test('ADR-092 gate keeps template substitutions outside mini notation', () => {
-  const substituted = createFeatureHarness('const seed = 2\ns(`bd ${seed} sd`)');
-  const miniArguments = substituted.context.semantic.miniNotationArguments;
+void test('ADR-093 attaches substitution-free templates and keeps substitutions outside mini notation', () => {
+  const plainText = 's(`bd sd`)';
+  const plain = createFeatureHarness(plainText, plainText.indexOf('sd'));
+  const miniArguments = plain.context.semantic.miniNotationArguments;
   assert.equal(miniArguments.length, 1);
   assert.equal(miniArguments[0]?.ownerName, 's');
-  assert.equal(miniArguments[0]?.analysis, undefined);
+  assert.deepEqual(
+    [miniArguments[0]?.range.startOffset, miniArguments[0]?.range.endOffset],
+    [plainText.indexOf('`'), plainText.lastIndexOf('`') + 1],
+  );
+  const analysis = miniArguments[0]?.analysis;
+  assert.ok(analysis !== undefined);
+  assert.equal(analysis.ast.root.kind, 'sequence');
+  assert.deepEqual(
+    [analysis.ast.root.range.startOffset, analysis.ast.root.range.endOffset],
+    [plainText.indexOf('bd'), plainText.indexOf('sd') + 2],
+  );
+  assert.deepEqual(
+    analysis.tokens
+      .filter((token) => token.kind !== 'whitespace')
+      .map((token) => [token.kind, token.text, token.range.startOffset, token.range.endOffset]),
+    [
+      ['step', 'bd', plainText.indexOf('bd'), plainText.indexOf('bd') + 2],
+      ['step', 'sd', plainText.indexOf('sd'), plainText.indexOf('sd') + 2],
+    ],
+  );
+  assert.deepEqual(
+    analysis.ast.root.children?.map((node) => [
+      node.kind,
+      node.text,
+      node.range.startOffset,
+      node.range.endOffset,
+    ]),
+    [
+      ['step', 'bd', plainText.indexOf('bd'), plainText.indexOf('bd') + 2],
+      ['step', 'sd', plainText.indexOf('sd'), plainText.indexOf('sd') + 2],
+    ],
+  );
+  assert.deepEqual(provideDiagnostics(plain.context), []);
+
+  const invalidText = 's(`[]`)';
+  const invalid = createFeatureHarness(invalidText);
+  const invalidDiagnostics = provideDiagnostics(invalid.context);
+  assert.equal(invalidDiagnostics.length, 1);
+  assert.equal(invalidDiagnostics[0]?.code, 'empty-group');
+  assert.deepEqual(
+    [invalidDiagnostics[0]?.range.startOffset, invalidDiagnostics[0]?.range.endOffset],
+    [invalidText.indexOf('[]'), invalidText.indexOf('[]') + 2],
+  );
+
+  const operatorText = 's(`bd [hh]*2`)';
+  const operatorOffset = operatorText.indexOf('*');
+  const operator = createFeatureHarness(operatorText, operatorOffset);
+  const candidates = provideCompletion(operator.context, operatorOffset);
+  assert.deepEqual(
+    candidates.map((candidate) => candidate.label),
+    ['*'],
+  );
+  assert.deepEqual(
+    [candidates[0]?.replacementRange.startOffset, candidates[0]?.replacementRange.endOffset],
+    [operatorOffset, operatorOffset + 1],
+  );
+  const hover = provideHover(operator.context, operatorOffset);
+  assert.ok(hover !== undefined);
+  assert.match(hover.contents, /mini notation repeat/);
+  assert.deepEqual(
+    [hover.range.startOffset, hover.range.endOffset],
+    [operatorOffset, operatorOffset + 1],
+  );
+  assert.equal(
+    provideSignatureHelp(operator.context, operatorOffset)?.signatures[0]?.label,
+    's(sound: string | Pattern)',
+  );
+  const stepOffset = operatorText.indexOf('hh');
+  const step = createFeatureHarness(operatorText, stepOffset);
+  assert.deepEqual(provideCompletion(step.context, stepOffset), []);
+
+  const substituted = createFeatureHarness('const seed = 2\ns(`bd ${seed} sd`)');
+  const substitutedArguments = substituted.context.semantic.miniNotationArguments;
+  assert.equal(substitutedArguments.length, 1);
+  assert.equal(substitutedArguments[0]?.ownerName, 's');
+  assert.equal(substitutedArguments[0]?.analysis, undefined);
   assert.equal(
     substituted.context.semantic.references.some(
       (reference) => reference.name === 'seed' && reference.kind === 'value',
@@ -384,16 +460,15 @@ void test('ADR-092 gate keeps template substitutions outside mini notation', () 
   );
   assert.deepEqual(provideDiagnostics(substituted.context), []);
 
-  // Research-only outcome: a future ADR-092 implementation must deliberately
-  // replace these assertions when attachment is authorized.
-  const plainTemplate = createFeatureHarness('s(`bd sd`)');
-  assert.equal(plainTemplate.context.semantic.miniNotationArguments[0]?.analysis, undefined);
-  assert.deepEqual(provideDiagnostics(plainTemplate.context), []);
-
   const taggedTemplate = createFeatureHarness('s(foo`bd`)');
   const singleQuoted = createFeatureHarness("s('bd')");
+  const sampleTemplate = createFeatureHarness('s(`bd`)');
   assert.deepEqual(taggedTemplate.context.semantic.miniNotationArguments, []);
   assert.deepEqual(singleQuoted.context.semantic.miniNotationArguments, []);
+  assert.equal(
+    sampleTemplate.context.semantic.references.some((reference) => reference.name === 'bd'),
+    false,
+  );
 });
 
 void test('hover documents mini-notation operators and grouped structure', () => {
@@ -512,4 +587,82 @@ void test('incremental edits keep mini-notation AST ranges aligned through rapid
     ],
   });
   assertAligned();
+});
+
+void test('ADR-093 template substitution edits drop and restore mini analysis with shifted ranges', () => {
+  const database = createDefaultLanguageDatabase();
+  const engine = createSemanticEngine(createCatalogFromLanguageDatabase(database));
+  const documents = new DocumentAnalysisService(createSyntaxAdapter(), engine);
+  const uri = 'file:///test/template-incremental.strudel';
+
+  const assertTemplateAligned = (): void => {
+    const analyzed = documents.get(uri);
+    assert.ok(analyzed !== undefined);
+    const text = analyzed.document.getText();
+    const argument = analyzed.semantic.miniNotationArguments[0];
+    assert.equal(analyzed.semantic.miniNotationArguments.length, 1);
+    assert.equal(argument?.ownerName, 's');
+    const analysis = argument?.analysis;
+    assert.ok(analysis !== undefined);
+    assert.deepEqual(
+      [analysis.ast.root.range.startOffset, analysis.ast.root.range.endOffset],
+      [text.indexOf('bd'), text.indexOf('sd') + 2],
+    );
+    assert.deepEqual(
+      analysis.tokens
+        .filter((token) => token.kind !== 'whitespace')
+        .map((token) => [token.text, token.range.startOffset, token.range.endOffset]),
+      [
+        ['bd', text.indexOf('bd'), text.indexOf('bd') + 2],
+        ['sd', text.indexOf('sd'), text.indexOf('sd') + 2],
+      ],
+    );
+  };
+
+  documents.open({
+    textDocument: { uri, languageId: 'strudel', version: 1, text: 's(`bd sd`)' },
+  });
+  assertTemplateAligned();
+
+  documents.change({
+    textDocument: { uri, version: 2 },
+    contentChanges: [
+      {
+        range: { start: { line: 0, character: 0 }, end: { line: 0, character: 0 } },
+        text: 'const intro = 1\n',
+      },
+    ],
+  });
+  assertTemplateAligned();
+
+  documents.change({
+    textDocument: { uri, version: 3 },
+    contentChanges: [
+      {
+        range: { start: { line: 1, character: 6 }, end: { line: 1, character: 6 } },
+        text: '${seed} ',
+      },
+    ],
+  });
+  const substituted = documents.get(uri);
+  assert.ok(substituted !== undefined);
+  assert.equal(substituted.document.getText(), 'const intro = 1\ns(`bd ${seed} sd`)');
+  assert.equal(substituted.semantic.miniNotationArguments[0]?.analysis, undefined);
+  assert.equal(
+    substituted.semantic.references.some(
+      (reference) => reference.name === 'seed' && reference.kind === 'value',
+    ),
+    true,
+  );
+
+  documents.change({
+    textDocument: { uri, version: 4 },
+    contentChanges: [
+      {
+        range: { start: { line: 1, character: 6 }, end: { line: 1, character: 14 } },
+        text: '',
+      },
+    ],
+  });
+  assertTemplateAligned();
 });

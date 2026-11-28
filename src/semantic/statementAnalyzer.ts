@@ -849,10 +849,17 @@ export class StatementAnalyzer {
   }
 
   private miniNotationAnalysis(node: SyntaxNode): MiniNotationAnalysis | undefined {
-    // Template substitutions require mapping through nested expressions, which
-    // is outside this lightweight token model. Plain double-quoted literals
-    // are the form the pinned transpiler converts to mini notation.
-    if (node.kind !== 'string' || !node.text.startsWith('"') || node.text.length < 2) {
+    // ADR-093: untagged, substitution-free backticks use the same lexical seam
+    // as double-quoted literals. Substitution expressions and later quasis
+    // remain ordinary JavaScript and keep no mini analysis.
+    if (node.kind === 'templateString') {
+      if (namedChildren(node).some((child) => child.kind === 'templateSubstitution')) {
+        return undefined;
+      }
+    } else if (node.kind !== 'string' || !node.text.startsWith('"')) {
+      return undefined;
+    }
+    if (node.text.length < 2) {
       return undefined;
     }
     const startOffset = node.range.startOffset + 1;
