@@ -2179,3 +2179,34 @@ Consequences:
 - This is not a phase release, version bump, tag, publication or removal of any published v1 feature.
 
 Implementation note: focused build and release-workflow tests passed after the documentation contract was added, and Prettier was applied to the three files it flagged. Final `npm run check` passed strict TypeScript, ESLint, Prettier, TypeDoc and 213/213 tests on darwin-arm64 with Node `v26.8.2`; `git diff --check` was clean. No benchmark was rerun because this review adds no protocol traffic, provider, cache or workload. No version bump, tag, publication or Phase 29 acceptance was performed.
+
+## ADR-099 — Phase 28 authorization
+
+Status: accepted on 2026-11-28. The user explicitly authorized Phase 28 with the message “Authorize phase 28” after being told that phase-specific authorization is the first roadmap gate. This is phase-specific authorization for Phase 28 implementation, validation and release-preparation work only. It does not accept the phase, mark any roadmap checkbox complete, bump the version, create a tag, publish, mutate the registry, create a GitHub release or name a release operator. It does not authorize Phases 29–31.
+
+Problem: `docs/ROADMAP.md` states that a proposed phase needs phase-specific authorization before implementation or release work begins, and that nothing below the active phase sequence is authorized without it. Phase 28 already has evidence-backed outcomes in ADR-087 through ADR-095 and committed working-tree behaviour, but there is no record that the phase itself was authorized. Work on the phase and any later release gate must not be inferred from the roadmap alone.
+
+Evidence:
+
+- The authorization was given directly by the user after a status report identified phase-specific authorization as the first remaining gate and listed the Phase 28 outcomes and the unauthorised Phases 29–31. No version number, Git tag, operator identity, credential, token, password, OTP, recovery code or registry action was named or supplied.
+- At the time of authorization the working tree was clean at HEAD `d2fd2fdc633737c55db5638f72104672136ce25c`; the published baseline remains `strudel-lsp-server@1.0.0` from tag `v1.0.0` at commit `447736d3d1664e34d17e9fe6b5394e64f4327518`, recorded by ADR-084 and ADR-085.
+- Phase 28 scope, dependencies and exit criteria are recorded in `docs/ROADMAP.md`. ADR-087 through ADR-095 record the pinned evidence and current outcomes for the six phase tasks. ADR-063 defines the SemVer impact of additive changes; ADR-082 froze the published v1 capability matrix.
+
+Decision:
+
+- Accept the user's message as satisfying the roadmap's phase-specific authorization gate for Phase 28 only.
+- Authorize Phase 28 implementation, validation and release-preparation work bounded by the phase tasks, exit criteria and the existing ADR outcomes for `$:` active-pattern markers, the unknown-sample catalog gate, scale-type completion, malformed mini-notation diagnostics, substitution-free backtick attachment and the eval/hush code lens research gate. A rejected gate is not reopened by this authorization; changing one requires a new ADR with fresh evidence.
+- Keep every roadmap evidence gate in force: authoritative Strudel documentation or source evidence, exact source ranges, live-edit suppression, cancellation and recovery fixtures, negative capability tests, additive MINOR classification under ADR-063 where applicable, and unchanged frozen capability, configuration and diagnostic-code contracts unless a separate ADR accepts a change. No capability may claim runtime execution, editor-specific behaviour or telemetry.
+- Leave every Phase 28 checkbox unchecked until a distinct phase release gate accepts the work under ADR-063. The `v1.1.0` release intent in the roadmap remains provisional; research-only outcomes produce no release.
+- Require a separate explicit authorization naming the exact npm version, Git tag and operator for any version bump, changelog release section, tag, controlled workflow publish, provenance and smoke evidence, GitHub release or other registry mutation, as in ADR-084 and ADR-085. This decision names none and performs none.
+- Keep Phases 29 and 30 unauthorised; ADR-096, ADR-097 and ADR-098 remain current records for work under their own phase gate.
+
+Rationale: the phase gate exists to prevent roadmap suggestions from being treated as approved work. A direct phase authorization removes that blocker without pre-claiming evidence that has not been gathered or an immutable release that requires its own named identity and operator. Recording the boundary also prevents the already-recorded research rejections from being silently converted into new capabilities.
+
+Consequences:
+
+- Phase 28 implementation and release-preparation work may proceed within the recorded scope. No existing source behaviour, capability, diagnostic code, setting, metadata snapshot or published release is changed by this decision.
+- `docs/ROADMAP.md` labels Phase 28 as authorized and states that Phases 29–31 remain unauthorized. `test/releaseWorkflow.test.ts` pins the authorization record and the absence of completed phase checkboxes.
+- A later Phase 28 acceptance or release decision must record SemVer classification under ADR-063, the exact validation gate and, for a publication, a separate authorization with exact version, tag and operator. Historical release evidence remains immutable.
+
+Implementation note: final validation ran `npm run check` with strict TypeScript, ESLint, Prettier, TypeDoc and 214/214 tests passing on darwin-arm64 with Node `v26.8.2`; `git diff --check` was clean. No benchmark or corpus rerun was needed because this authorization changes documentation and its contract test only. No source behaviour, version, tag, publication or registry mutation was performed.

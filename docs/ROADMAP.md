@@ -14,7 +14,7 @@ Authority: `AGENTS.md` sections 2–18 and the other documents in `docs/`.
 
 Expansion inputs: open questions in `docs/LANGUAGE_SPECIFICATION.md` and `docs/SEMANTIC_ENGINE.md`; deferred providers and conservative policies in `docs/LSP_FEATURES.md`; advisory performance notes in `docs/PERFORMANCE.md`; compatibility, packaging and tooling notes in `docs/PROJECT_SPEC.md`, `README.md` and `docs/DECISIONS.md`; and the current gap audit across the server, tests and validation harness.
 
-Labels: a **proposed** phase needs phase-specific authorization before implementation; a **research** task produces evidence and an ADR recommendation, not a capability; a **candidate** needs a concrete usefulness and safety case before it enters a phase; a **watch item** has no phase until its trigger occurs. Nothing below is authorized for implementation.
+Labels: a **proposed** phase needs phase-specific authorization before implementation; a **research** task produces evidence and an ADR recommendation, not a capability; a **candidate** needs a concrete usefulness and safety case before it enters a phase; a **watch item** has no phase until its trigger occurs. Phase 28 is authorized by ADR-099; Phases 29–31 remain proposed and unauthorized until their own phase-specific authorization.
 
 ## Planning gates
 
@@ -30,11 +30,13 @@ Labels: a **proposed** phase needs phase-specific authorization before implement
 
 The sequence below is provisional. Research tasks may run independently after authorization, but implementation and release tasks wait for their phase gate. A phase may be split or reordered when evidence shows a better boundary; significant changes are recorded here or in `docs/DECISIONS.md`.
 
-### Phase 28 — v1.1 live-coding semantics (proposed, post-v1)
+### Phase 28 — v1.1 live-coding semantics (authorized, post-v1)
 
 Dependencies: the published `v1.0.0` baseline and a phase-specific ADR recording authoritative evidence for `$:` active-pattern semantics and any new diagnostic behaviour.
 
 Provisional release intent: candidate `v1.1.0` if the accepted changes remain additive under ADR-063. Research-only outcomes produce no release.
+
+Authorization: ADR-099 records the user's phase-specific authorization for Phase 28 implementation, validation and release-preparation work. It does not accept the phase, authorize a version, tag or publication, alter the evidence gates below or authorize Phases 29–31.
 
 Tasks:
 

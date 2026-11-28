@@ -349,6 +349,23 @@ void test('ADR-098 records the deferred-provider review without changing capabil
   );
 });
 
+void test('ADR-099 records Phase 28 authorization without accepting a release', () => {
+  assert.match(decisions, /^## ADR-099 — Phase 28 authorization$/m);
+  assert.match(
+    decisions,
+    /phase-specific authorization for Phase 28 implementation, validation and release-preparation work/,
+  );
+  assert.match(decisions, /does not accept the phase/);
+  assert.match(
+    decisions,
+    /separate explicit authorization naming the exact npm version, Git tag and operator/,
+  );
+  assert.match(roadmap, /Phase 28 is authorized by ADR-099/);
+  assert.match(roadmap, /ADR-099 records the user's phase-specific authorization/);
+  assert.match(roadmap, /^### Phase 28 — v1\.1 live-coding semantics \(authorized, post-v1\)$/m);
+  assert.doesNotMatch(roadmap, /^- \[x\]/m);
+});
+
 void test('release workflow publishes only from a tagged commit after approval', () => {
   assert.match(workflow, /^[ ]{2}push:\n[ ]{4}tags:\n[ ]{6}- 'v\*'$/m);
   assert.doesNotMatch(workflow, /^[ ]{4}branches:/m);
