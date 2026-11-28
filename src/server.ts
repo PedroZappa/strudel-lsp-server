@@ -130,6 +130,15 @@ import {
 import { createSemanticEngine, type SemanticRange } from './semantic/index.js';
 import { createSyntaxAdapter } from './syntax/index.js';
 
+/**
+ * LSP 3.17 and 3.18 define no standard callable-range field on `SignatureHelp`.
+ * The provider resolves the innermost call, so expose its exact range as an
+ * additive response property that unaware clients can ignore.
+ */
+interface SignatureHelpWithRange extends SignatureHelp {
+  readonly range: LspRange;
+}
+
 type StrudelServerFeatures = ServerFeatures<
   ServerFeaturePlaceholder,
   ServerFeaturePlaceholder,
@@ -1207,7 +1216,7 @@ connection.onRenameRequest((params: RenameParams): Promise<WorkspaceEdit | null>
   }),
 );
 
-connection.onSignatureHelp((params: SignatureHelpParams): Promise<SignatureHelp | null> =>
+connection.onSignatureHelp((params: SignatureHelpParams): Promise<SignatureHelpWithRange | null> =>
   guardAsync(null, async () => {
     await awaitDocumentAnalysis(params.textDocument.uri);
     const analyzed = documents.get(params.textDocument.uri);
@@ -1233,6 +1242,7 @@ connection.onSignatureHelp((params: SignatureHelpParams): Promise<SignatureHelp 
       })),
       activeSignature: result.activeSignature,
       activeParameter: result.activeParameter,
+      range: toLspRange(result.range),
     };
   }),
 );

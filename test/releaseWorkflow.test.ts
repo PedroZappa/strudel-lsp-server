@@ -412,6 +412,28 @@ void test('ADR-101 records Phase 29 authorization without accepting the phase', 
   assert.equal(phase29Section.match(/^- \[ \] /gm)?.length ?? 0, 14);
 });
 
+void test('ADR-102 pins additive signature-help range propagation', () => {
+  assert.match(decisions, /^## ADR-102 — Phase 29 signature-help range propagation$/m);
+  assert.match(decisions, /additive protocol-response candidate under ADR-063/);
+  assert.match(decisions, /no standard callable-range property/);
+  assert.match(decisions, /Return `range` from `connection\.onSignatureHelp`/);
+  assert.match(
+    decisions,
+    /No version, tag, changelog release section, publication or registry mutation is performed/,
+  );
+  assert.match(roadmap, /ADR-102 propagates the provider-computed signature-help call range/);
+  assert.match(
+    featuresDoc,
+    /ADR-102 adds a signature-help response range as an additive working-tree candidate/,
+  );
+  assert.match(architectureDoc, /additive JSON-RPC property under ADR-102/);
+  assert.match(testingStrategy, /## Phase 29 signature-help range evidence \(ADR-102\)/);
+  assert.match(performanceDoc, /ADR-102 adds one exact range/);
+  assert.match(changelog, /\(ADR-102\)\./);
+  assert.match(serverSource, /interface SignatureHelpWithRange/);
+  assert.match(serverSource, /range: toLspRange\(result\.range\)/);
+});
+
 void test('release workflow publishes only from a tagged commit after approval', () => {
   assert.match(workflow, /^[ ]{2}push:\n[ ]{4}tags:\n[ ]{6}- 'v\*'$/m);
   assert.doesNotMatch(workflow, /^[ ]{4}branches:/m);

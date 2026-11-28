@@ -13,6 +13,7 @@ Version `0.3.0` was published on 2026-11-27 from tag `v0.3.0` at commit `b3451e2
 - Mini-notation analysis for untagged, substitution-free backtick templates, using exact ranges between delimiters; `${...}` substitutions remain ordinary JavaScript and no capability or diagnostic-code contract changes (ADR-093).
 - Capability-negotiated document pull diagnostics using the existing provider and full reports; push diagnostics remain the fallback for clients that do not advertise `textDocument.diagnostic` (ADR-096).
 - Capability-negotiated semantic-token range and delta requests backed by the existing token provider and a bounded, document-scoped result-id cache; unchanged full-document tokens remain the fallback (ADR-097).
+- The provider-computed innermost call range in signature-help responses as an additive JSON-RPC property, with a nested-call stdio regression and no capability, trigger or setting change (ADR-102).
 
 ### Changed
 
