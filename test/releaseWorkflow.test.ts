@@ -53,7 +53,13 @@ void test('active roadmap contains only post-v1 planning and links the completed
   assert.match(roadmap, /^### Phase 30 — v1\.x semantic depth and workspace navigation/m);
   assert.match(roadmap, /^### Phase 31 — v1\.x compatibility and release engineering/m);
   assert.doesNotMatch(roadmap, /^### Phase (?:[0-9]|1[0-9]|2[0-7]) —/m);
-  assert.doesNotMatch(roadmap, /^- \[x\]/m);
+  const phase28Start = roadmap.indexOf('### Phase 28 —');
+  const phase29Start = roadmap.indexOf('### Phase 29 —');
+  assert.ok(phase28Start >= 0 && phase29Start > phase28Start);
+  const phase28Section = roadmap.slice(phase28Start, phase29Start);
+  assert.equal(phase28Section.match(/^- \[x\]/gm)?.length ?? 0, 11);
+  assert.equal(roadmap.match(/^- \[x\]/gm)?.length ?? 0, 11);
+  assert.doesNotMatch(roadmap.slice(phase29Start), /^- \[x\]/m);
   assert.match(roadmap, /workspace\/didChangeWorkspaceFolders/);
   assert.match(roadmap, /signature-help `range`/);
   assert.match(roadmap, /optional, rest and overloaded parameters/);
@@ -362,8 +368,22 @@ void test('ADR-099 records Phase 28 authorization without accepting a release', 
   );
   assert.match(roadmap, /Phase 28 is authorized by ADR-099/);
   assert.match(roadmap, /ADR-099 records the user's phase-specific authorization/);
-  assert.match(roadmap, /^### Phase 28 — v1\.1 live-coding semantics \(authorized, post-v1\)$/m);
-  assert.doesNotMatch(roadmap, /^- \[x\]/m);
+});
+
+void test('ADR-100 accepts Phase 28 as additive MINOR scope without a release', () => {
+  assert.match(decisions, /^## ADR-100 — Phase 28 acceptance$/m);
+  assert.match(decisions, /Accept Phase 28 as complete under ADR-063/);
+  assert.match(decisions, /additive MINOR scope/);
+  assert.match(decisions, /does not authorize a version bump, tag/);
+  assert.match(roadmap, /^### Phase 28 — v1\.1 live-coding semantics \(accepted, post-v1\)$/m);
+  assert.match(roadmap, /ADR-100 accepts Phase 28 as complete under the ADR-063 SemVer framework/);
+  assert.match(featuresDoc, /accepted as additive MINOR scope by ADR-100 without a release/);
+  const phase28Section = roadmap.slice(
+    roadmap.indexOf('### Phase 28 —'),
+    roadmap.indexOf('### Phase 29 —'),
+  );
+  assert.equal(phase28Section.match(/^- \[x\]/gm)?.length ?? 0, 11);
+  assert.doesNotMatch(roadmap.slice(roadmap.indexOf('### Phase 29 —')), /^- \[x\]/m);
 });
 
 void test('release workflow publishes only from a tagged commit after approval', () => {

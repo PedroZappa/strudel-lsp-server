@@ -47,7 +47,7 @@ None of this behaviour is treated as a specification.
 | Deprecation metadata               | Implemented (v1)       | Phase 26       | Pinned deprecation flags reach completion/resolve and hover through the standard `deprecated` field and Markdown notes; no generated metadata or diagnostic-code change. |
 | Document highlight                 | Implemented (v1)       | Phase 26       | Resolved declarations and writes are read/write highlights with exact UTF-16 ranges; advertised by ADR-082 without adding index, watcher or diagnostic code.             |
 
-Status labels describe the published, re-frozen `v1.0.0` contract; features marked `0.5.0` were published there, and rows marked `v1` were added by ADR-082 and published in `1.0.0` under ADR-085. Priorities are proposed by phase in `docs/ROADMAP.md` and remain subject to approval; completed phase records and their evidence are preserved in `docs/ROADMAP_ARCHIVE.md`. The parser redistribution licence decision is recorded in ADR-032, and the pinned metadata snapshot is documented in `docs/PARSER_INTEGRATION.md`.
+Status labels describe the published, re-frozen `v1.0.0` contract; features marked `0.5.0` were published there, and rows marked `v1` were added by ADR-082 and published in `1.0.0` under ADR-085. Priorities are proposed by phase in `docs/ROADMAP.md` and remain subject to approval; Phase 28 was authorized by ADR-099 and accepted as additive MINOR scope by ADR-100 without a release, and completed phase records and their evidence are preserved in `docs/ROADMAP_ARCHIVE.md`. The parser redistribution licence decision is recorded in ADR-032, and the pinned metadata snapshot is documented in `docs/PARSER_INTEGRATION.md`.
 
 ## v1 contract classification
 

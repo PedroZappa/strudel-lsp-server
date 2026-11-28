@@ -14,7 +14,7 @@ Authority: `AGENTS.md` sections 2–18 and the other documents in `docs/`.
 
 Expansion inputs: open questions in `docs/LANGUAGE_SPECIFICATION.md` and `docs/SEMANTIC_ENGINE.md`; deferred providers and conservative policies in `docs/LSP_FEATURES.md`; advisory performance notes in `docs/PERFORMANCE.md`; compatibility, packaging and tooling notes in `docs/PROJECT_SPEC.md`, `README.md` and `docs/DECISIONS.md`; and the current gap audit across the server, tests and validation harness.
 
-Labels: a **proposed** phase needs phase-specific authorization before implementation; a **research** task produces evidence and an ADR recommendation, not a capability; a **candidate** needs a concrete usefulness and safety case before it enters a phase; a **watch item** has no phase until its trigger occurs. Phase 28 is authorized by ADR-099; Phases 29–31 remain proposed and unauthorized until their own phase-specific authorization.
+Labels: a **proposed** phase needs phase-specific authorization before implementation; a **research** task produces evidence and an ADR recommendation, not a capability; a **candidate** needs a concrete usefulness and safety case before it enters a phase; a **watch item** has no phase until its trigger occurs. Phase 28 is authorized by ADR-099 and accepted by ADR-100; Phases 29–31 remain proposed and unauthorized until their own phase-specific authorization.
 
 ## Planning gates
 
@@ -30,7 +30,7 @@ Labels: a **proposed** phase needs phase-specific authorization before implement
 
 The sequence below is provisional. Research tasks may run independently after authorization, but implementation and release tasks wait for their phase gate. A phase may be split or reordered when evidence shows a better boundary; significant changes are recorded here or in `docs/DECISIONS.md`.
 
-### Phase 28 — v1.1 live-coding semantics (authorized, post-v1)
+### Phase 28 — v1.1 live-coding semantics (accepted, post-v1)
 
 Dependencies: the published `v1.0.0` baseline and a phase-specific ADR recording authoritative evidence for `$:` active-pattern semantics and any new diagnostic behaviour.
 
@@ -38,24 +38,26 @@ Provisional release intent: candidate `v1.1.0` if the accepted changes remain ad
 
 Authorization: ADR-099 records the user's phase-specific authorization for Phase 28 implementation, validation and release-preparation work. It does not accept the phase, authorize a version, tag or publication, alter the evidence gates below or authorize Phases 29–31.
 
+Acceptance: ADR-100 accepts Phase 28 as complete under the ADR-063 SemVer framework. The accepted changes are an additive MINOR scope for a future `v1.1.0` candidate; no version, tag, changelog release section, publication or registry mutation is authorized by this acceptance.
+
 Tasks:
 
-- [ ] Model `$:` labelled active-pattern declarations and evaluate document-symbol or context hints that do not claim runtime playback state.
-- [ ] Define unknown-sample diagnostics only with a complete, versioned and authoritative sample catalog whose source, version and coverage gate are recorded; suppress all speculative cases during incomplete edits.
-- [ ] Extend note/scale-aware mini-notation completion beyond the v1 baseline only with pinned language evidence.
-- [ ] Investigate additional malformed mini-notation diagnostics beyond the four verified structural faults; require pinned lexer evidence, exact ranges and live-edit suppression before any diagnostic code is added.
-- [ ] Research template-literal and nested-substitution mini-notation attachment as a bounded lexical extension; do not infer pattern evaluation or alter the structured recovery AST without evidence.
-- [ ] Research editor-agnostic eval/hush code lens commands without implementing or advertising a command; runtime execution remains a standing non-goal unless a command contract and explicit ADR are accepted.
+- [x] Model `$:` labelled active-pattern declarations and evaluate document-symbol or context hints that do not claim runtime playback state.
+- [x] Define unknown-sample diagnostics only with a complete, versioned and authoritative sample catalog whose source, version and coverage gate are recorded; suppress all speculative cases during incomplete edits.
+- [x] Extend note/scale-aware mini-notation completion beyond the v1 baseline only with pinned language evidence.
+- [x] Investigate additional malformed mini-notation diagnostics beyond the four verified structural faults; require pinned lexer evidence, exact ranges and live-edit suppression before any diagnostic code is added.
+- [x] Research template-literal and nested-substitution mini-notation attachment as a bounded lexical extension; do not infer pattern evaluation or alter the structured recovery AST without evidence.
+- [x] Research editor-agnostic eval/hush code lens commands without implementing or advertising a command; runtime execution remains a standing non-goal unless a command contract and explicit ADR are accepted.
 
 Exit criteria:
 
-- [ ] Each added behaviour is backed by official Strudel documentation or source evidence, or by bounded local declarations, with tests for incomplete input, cancellation and recovery.
-- [ ] No capability claims runtime execution, editor-specific behaviour or telemetry.
-- [ ] Any new diagnostic code is additive under the ADR-063 SemVer framework and has documented suppression semantics.
-- [ ] Unknown-sample diagnostics have a recorded catalog completeness gate before any diagnostic code is added; incomplete input and dynamic samples remain silent.
-- [ ] New mini-notation findings preserve the pinned lexer as the source of ranges and do not turn recovery nodes into false errors.
+- [x] Each added behaviour is backed by official Strudel documentation or source evidence, or by bounded local declarations, with tests for incomplete input, cancellation and recovery.
+- [x] No capability claims runtime execution, editor-specific behaviour or telemetry.
+- [x] Any new diagnostic code is additive under the ADR-063 SemVer framework and has documented suppression semantics.
+- [x] Unknown-sample diagnostics have a recorded catalog completeness gate before any diagnostic code is added; incomplete input and dynamic samples remain silent.
+- [x] New mini-notation findings preserve the pinned lexer as the source of ranges and do not turn recovery nodes into false errors.
 
-Working-tree Phase 28 decisions: ADR-087 models `$:` markers, ADR-088 rejects unknown-sample diagnostics because the catalog gate fails, ADR-090 adds pinned scale-type completion without filtering note tokens, ADR-091 rejects additional malformed mini-notation diagnostics because no candidate passes the evidence, range and live-edit gates, and ADR-092 recommends a bounded extension for substitution-free backticks without implementing it or lexing `${...}` substitutions. ADR-093 implements that bounded extension for substitution-free backticks without lexing `${...}` substitutions, ADR-094 refreshes the corpus evidence after ADR-087's `activePattern` symbols so the blocking validation gate matches the current engine, and ADR-095 records that eval/hush code lenses fail the command-contract gate; no code lens, command or runtime execution is added. These are evidence-backed outcomes, not completed phase releases; every checkbox stays unchecked until a Phase 28 release gate accepts the work under the SemVer rules in ADR-063.
+Working-tree Phase 28 decisions: ADR-087 models `$:` markers, ADR-088 rejects unknown-sample diagnostics because the catalog gate fails, ADR-090 adds pinned scale-type completion without filtering note tokens, ADR-091 rejects additional malformed mini-notation diagnostics because no candidate passes the evidence, range and live-edit gates, and ADR-092 recommends a bounded extension for substitution-free backticks without implementing it or lexing `${...}` substitutions. ADR-093 implements that bounded extension for substitution-free backticks without lexing `${...}` substitutions, ADR-094 refreshes the corpus evidence after ADR-087's `activePattern` symbols so the blocking validation gate matches the current engine, and ADR-095 records that eval/hush code lenses fail the command-contract gate; no code lens, command or runtime execution is added. These are evidence-backed outcomes; ADR-100 accepts the phase under the SemVer rules in ADR-063, so the checkboxes above are complete without a version, tag or publication.
 
 ### Phase 29 — v1.x protocol efficiency and workspace correctness (proposed, post-v1)
 
