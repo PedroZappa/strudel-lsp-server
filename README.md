@@ -107,7 +107,7 @@ server/       Legacy TypeScript prototype, excluded from the package build
 
 ## Legacy prototype reference (not part of the published npm package)
 
-The original prototype directories and editor files are retained but are not authoritative for the npm package. They remain excluded from the package build, lint and test scopes until an explicit retirement decision is made. The commands below are historical reference only; use the installation and launch instructions above for the latest published release, `strudel-lsp-server@1.0.0`.
+The original `client/` and `server/` prototype directories are quarantined in place by ADR-128: retained, unchanged and non-authoritative historical reference only. They remain outside the package build, lint, format and test scopes and receive no maintenance; do not delete or move them without a separate explicit decision. `smoke/` is active local evidence rather than prototype source and keeps its documented dependency on the prototype client's local `node_modules`. The commands below are historical reference only; use the installation and launch instructions above for the latest published release, `strudel-lsp-server@1.0.0`.
 
 ### Historical Neovim prototype test
 

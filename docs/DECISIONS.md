@@ -3158,3 +3158,40 @@ Recommendation: keep the local backport until a stable TypeDoc release includes 
 Implementation note: `npm run check` passed strict TypeScript, ESLint, Prettier, TypeDoc and 261/261 tests on darwin-arm64 with Node `v26.8.2`; `git diff --check` was clean. `npm audit --json` reported zero findings and `npm ls typedoc minimatch --depth=1` confirmed the retained toolchain shape. GitHub PR and npm registry inspections were read-only; corpus, benchmark, package-install and registry-mutation suites were not rerun because this decision changes only review records and contract tests. No dependency installation or upgrade was performed.
 
 Monitoring: a daily read-only automation `aut_22897c6eb001u2Lv08xLRlA6ya` checks the GitHub PR state and npm `latest` at 09:00 `Europe/Lisbon`. It reports and stops only when PR #3151 is merged and npm `latest` declares a patched `minimatch` 11 range. A dry run on 2026-11-29 returned `open`, `0.28.20`, `^10.2.5` and `wouldTrigger: false`. It does not edit files, install dependencies, change a workflow or publish; a trigger still requires a fresh authoritative recheck and explicit dependency approval.
+
+## ADR-128 — Legacy prototype quarantine
+
+Status: accepted on 2026-11-29 as a Phase 31 disposition decision. It does not accept Phase 31, delete or move files, change any workflow or manifest, add or remove a dependency, bump the package version, create a tag or publish.
+
+Problem: `client/` and `server/` are the original prototype projects retained from the pre-reimplementation repository. They are outside the build, lint, format, test and publication scopes. The earlier "retain until an explicit retirement decision" note is no longer a decision; Phase 31 requires choosing retirement or quarantine while preserving repository history and evidence that is still used.
+
+Inventory and current use (read-only inspection on 2026-11-29):
+
+- `client/` has nine tracked files: manifests and lockfile, four VS Code extension and test sources, two test fixtures and a TypeScript configuration. Its `node_modules` tree is untracked but present locally.
+- `server/` has nine tracked files: the prototype TypeScript source, two compiled JavaScript outputs with maps, `wrapper.js`, manifests and lockfile, and a TypeScript configuration.
+- `smoke/` has five tracked files and is active local evidence, not legacy prototype source. `smoke/vscode/node_modules` is an untracked symlink to `client/node_modules`; ADR-058 and ADR-106 depend on that language-client dependency, and `validation/client-smoke.json` records both clients passing against installed `1.0.0`.
+- `.github/workflows/ci.yml:151` and `.github/workflows/release.yml:133` run `npm audit --prefix client` as a blocking step; ADR-027, ADR-041, ADR-086 and ADR-123 record prototype audit evidence.
+- `README.md:108` retains historical Neovim and TCP prototype instructions, and `scripts/e2e.sh` still points at the prototype client's compiled test path.
+- Tooling boundaries are explicit: `tsconfig.json:21` includes only `src/**/*.ts` and `test/**/*.ts`; `eslint.config.mjs:13-21` ignores `client/`, `server/` and `smoke/`; `.prettierignore:3-5` ignores `client/`, `dist/` and `server/`; `package.json:28-31` allows only `dist/src` and `LICENSE`; `scripts/verify-package.mjs:51,55` forbids `client/` and `server/` in the tarball.
+
+Decision:
+
+- **Quarantine `client/` and `server/` in place.** They remain tracked, unchanged and non-authoritative historical reference. No file is deleted, moved, renamed or edited inside those directories by this decision.
+- Treat `smoke/` as active local evidence and leave it outside the quarantine; its symlinked dependency on `client/node_modules` is documented and retained.
+- Keep the current tooling exclusions and package allowlist. Do not add prototype sources to build, lint, format, test or publication scopes.
+- Keep the blocking `npm audit --prefix client` step unchanged. Any change to that audit policy, or any future deletion of the prototype trees, requires a separate explicit authorization, a replacement for the smoke dependency and updated evidence.
+- Mark the quarantine in `README.md` and record it in the roadmap, testing strategy, feature status and contract tests.
+
+Rationale: retirement would break reproducibility of ADR-106's passed VS Code smoke evidence, remove the prototype audit signal that has been part of the release gate since ADR-041, and discard historical configuration reference that is still documented. Git history could restore deleted tracked files, but the working-tree evidence and untracked dependency tree could not be recreated without installing dependencies. Quarantine preserves all of it at zero behavioural risk and matches the standing non-goal of not preserving prototype architecture as a foundation.
+
+Consequences:
+
+- No repository file is deleted or moved; no dependency is installed or removed; no package, workflow, version, tag, release section or registry state changes.
+- The quarantined directories receive no maintenance beyond the existing audit step; historical advisories and manifests remain point-in-time records.
+- `client/` remains a local dependency source for the smoke harness only; it is not imported by the published server.
+- The eighth Phase 31 task is complete; the TypeDoc removal task and the audit-policy task remain unchecked, and all Phase 31 exit criteria remain unchecked. Phase 31 is not accepted.
+- A new offline contract test pins the decision and the unchanged boundaries without reading network resources.
+
+Recommendation: keep the prototype trees quarantined indefinitely. Revisit retirement only with explicit approval that first replaces the smoke harness dependency, decides the audit-policy change deliberately and records the evidence migration.
+
+Implementation note: `npm run check` passed strict TypeScript, ESLint, Prettier, TypeDoc and 262/262 tests on darwin-arm64 with Node `v26.8.2`; `git diff --check` was clean. Read-only inspection used `git ls-files`, `grep`, `tsconfig.json`, `eslint.config.mjs`, `.prettierignore`, `package.json`, both workflows and `validation/client-smoke.json`; no dependency install, package build, registry query or mutation was performed. Corpus, benchmark, package-install and registry-mutation suites were not rerun because this decision changes only review records and contract tests.

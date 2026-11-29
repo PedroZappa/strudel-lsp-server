@@ -44,6 +44,7 @@ Version `0.3.0` was published on 2026-11-27 from tag `v0.3.0` at commit `b3451e2
 - Recorded `npm-release` tag-policy preflight under ADR-125: no exact `v1.1.0` tag policy exists, so operator action is required before any future controlled publish; no workflow, environment, tag or registry change was made (ADR-125).
 - Recorded the published-package evidence review under ADR-126: retained the minimal allowlist and npm provenance, recorded built-in SBOM and GitHub attestation options, and made no package, workflow, dependency or release change (ADR-126).
 - Rechecked the ADR-089 TypeDoc backport removal gate: PR #3151 remains open, npm `latest` remains `0.28.20`, and the local patch and scoped override stay with no dependency or toolchain change. A read-only daily watch now reports when the upstream release gate is met (ADR-127).
+- Recorded the Phase 31 legacy-prototype disposition: quarantined `client/` and `server/` in place to preserve smoke-harness dependency, audit evidence and historical reference, with no file deletion, move or workflow change (ADR-128).
 
 ### Fixed
 
