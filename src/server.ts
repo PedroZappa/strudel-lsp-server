@@ -64,6 +64,7 @@ import {
   type TextEdit,
   type WorkspaceEdit,
   type WorkspaceFolder,
+  type WorkspaceFoldersChangeEvent,
   type WorkspaceSymbol,
   type WorkspaceSymbolParams,
 } from 'vscode-languageserver/node';
@@ -162,6 +163,9 @@ const documents = new DocumentAnalysisService(adapter, engine);
 const pendingAnalyses = new Map<string, Promise<void>>();
 const latestVersions = new Map<string, number>();
 let workspaceRootUris: readonly string[] = [];
+let workspaceRootsKnown = false;
+let workspaceRootsQuery: Promise<readonly string[]> | undefined;
+let workspaceRootsGeneration = 0;
 let workspaceFoldersSupported = false;
 let configurationSupported = false;
 let inlayHintRefreshSupported = false;
@@ -402,8 +406,17 @@ function toLspWorkspaceSymbol(symbol: WorkspaceSymbolResult): WorkspaceSymbol {
   };
 }
 
+function normalizeWorkspaceRootUris(uris: readonly unknown[]): readonly string[] {
+  return [
+    ...new Set(
+      uris.flatMap((uri) => (typeof uri === 'string' && uri.startsWith('file:') ? [uri] : [])),
+    ),
+  ];
+}
+
 function rememberWorkspaceRoots(params: InitializeParams | undefined): void {
   workspaceFoldersSupported = params?.capabilities?.workspace?.workspaceFolders === true;
+  workspaceRootsGeneration += 1;
 
   const folders: readonly WorkspaceFolder[] | undefined = Array.isArray(params?.workspaceFolders)
     ? params.workspaceFolders
@@ -413,22 +426,61 @@ function rememberWorkspaceRoots(params: InitializeParams | undefined): void {
   );
   const rootUri = typeof params?.rootUri === 'string' ? [params.rootUri] : [];
   const candidates = folderUris.length > 0 ? folderUris : rootUri;
-  workspaceRootUris = [...new Set(candidates)].filter((uri) => uri.startsWith('file:'));
+  workspaceRootUris = normalizeWorkspaceRootUris(candidates);
+  workspaceRootsKnown = workspaceRootUris.length > 0;
+  workspaceRootsQuery = undefined;
+}
+
+function applyWorkspaceFolderChange(event: WorkspaceFoldersChangeEvent): void {
+  const nextUris = new Set(workspaceRootUris);
+  const added: readonly WorkspaceFolder[] = Array.isArray(event?.added) ? event.added : [];
+  const removed: readonly WorkspaceFolder[] = Array.isArray(event?.removed) ? event.removed : [];
+  for (const folder of removed) {
+    if (typeof folder?.uri === 'string') {
+      nextUris.delete(folder.uri);
+    }
+  }
+  for (const folder of added) {
+    if (typeof folder?.uri === 'string' && folder.uri.startsWith('file:')) {
+      nextUris.add(folder.uri);
+    }
+  }
+  workspaceRootUris = [...nextUris];
+  workspaceRootsKnown = true;
+  workspaceRootsQuery = undefined;
+  workspaceRootsGeneration += 1;
+}
+
+function queryWorkspaceRoots(generation: number): Promise<readonly string[]> {
+  return connection.workspace
+    .getWorkspaceFolders()
+    .then((folders) => {
+      if (generation !== workspaceRootsGeneration) {
+        return workspaceRootUris;
+      }
+      workspaceRootUris = normalizeWorkspaceRootUris(
+        (folders ?? []).flatMap((folder) => (typeof folder?.uri === 'string' ? [folder.uri] : [])),
+      );
+      workspaceRootsKnown = true;
+      return workspaceRootUris;
+    })
+    .finally(() => {
+      if (generation === workspaceRootsGeneration) {
+        workspaceRootsQuery = undefined;
+      }
+    });
 }
 
 async function workspaceRoots(): Promise<readonly string[]> {
-  if (workspaceRootUris.length > 0) {
+  if (workspaceRootsKnown) {
     return workspaceRootUris;
   }
   if (!workspaceFoldersSupported) {
+    workspaceRootsKnown = true;
     return [];
   }
-  const folders = await connection.workspace.getWorkspaceFolders();
-  return [
-    ...new Set(
-      (folders ?? []).flatMap((folder) => (typeof folder?.uri === 'string' ? [folder.uri] : [])),
-    ),
-  ].filter((uri) => uri.startsWith('file:'));
+  workspaceRootsQuery ??= queryWorkspaceRoots(workspaceRootsGeneration);
+  return workspaceRootsQuery;
 }
 
 function toSemanticTokenModifiers(modifiers: readonly SemanticTokenModifier[]): number {
@@ -769,6 +821,21 @@ connection.onInitialize((params: InitializeParams): InitializeResult => {
 connection.onInitialized(() => {
   if (configurationSupported) {
     void refreshConfiguration();
+  }
+  if (workspaceFoldersSupported) {
+    try {
+      connection.workspace.onDidChangeWorkspaceFolders((event) => {
+        try {
+          applyWorkspaceFolderChange(event);
+        } catch (error) {
+          const message = error instanceof Error ? error.message : String(error);
+          connection.console.error(`Strudel workspace folder update failed: ${message}`);
+        }
+      });
+    } catch (error) {
+      const message = error instanceof Error ? error.message : String(error);
+      connection.console.error(`Strudel workspace folder registration failed: ${message}`);
+    }
   }
 });
 

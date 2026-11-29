@@ -434,6 +434,35 @@ void test('ADR-102 pins additive signature-help range propagation', () => {
   assert.match(serverSource, /range: toLspRange\(result\.range\)/);
 });
 
+void test('ADR-103 pins dynamic workspace-folder correctness', () => {
+  assert.match(decisions, /^## ADR-103 — Phase 29 dynamic workspace-folder updates$/m);
+  assert.match(decisions, /backward-compatible correctness candidate under ADR-063/);
+  assert.match(
+    decisions,
+    /Register `connection\.workspace\.onDidChangeWorkspaceFolders` only when the client advertised/,
+  );
+  assert.match(
+    decisions,
+    /No version, tag, changelog release section, publication or registry mutation is performed/,
+  );
+  assert.match(
+    roadmap,
+    /ADR-103 updates workspace roots from `workspace\/didChangeWorkspaceFolders`/,
+  );
+  assert.match(featuresDoc, /ADR-103 keeps workspace roots synchronized with dynamic folder/);
+  assert.match(
+    architectureDoc,
+    /Workspace roots are updated from `workspace\/didChangeWorkspaceFolders`/,
+  );
+  assert.match(testingStrategy, /## Phase 29 dynamic workspace-folder evidence \(ADR-103\)/);
+  assert.match(performanceDoc, /ADR-103 changes only the workspace-root set/);
+  assert.match(changelog, /\(ADR-103\)\./);
+  assert.match(serverSource, /function applyWorkspaceFolderChange/);
+  assert.match(serverSource, /connection\.workspace\.onDidChangeWorkspaceFolders/);
+  assert.match(serverSource, /workspaceRootsKnown/);
+  assert.match(serverSource, /workspaceRootsGeneration/);
+});
+
 void test('release workflow publishes only from a tagged commit after approval', () => {
   assert.match(workflow, /^[ ]{2}push:\n[ ]{4}tags:\n[ ]{6}- 'v\*'$/m);
   assert.doesNotMatch(workflow, /^[ ]{4}branches:/m);

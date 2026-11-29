@@ -25,6 +25,7 @@ Version `0.3.0` was published on 2026-11-27 from tag `v0.3.0` at commit `b3451e2
 - Replaced the accepted TypeDoc/minimatch development advisory with a scoped override and local backport of TypeDoc PR #3151 (ADR-089); runtime dependencies are unchanged.
 - Refreshed the committed real-corpus evidence after ADR-087's `activePattern` symbols so `npm run validate:corpus` passes again; historical phase totals remain unchanged (ADR-094).
 - Captured the expected TypeDoc unsupported-shape negative-test stderr instead of printing it during validation.
+- Kept workspace symbols, relative import-path completion and cross-file navigation synchronized with `workspace/didChangeWorkspaceFolders` through the existing bounded scan, without a watcher, index or capability change (ADR-103).
 
 ## [1.0.0] - 2026-11-28
 
