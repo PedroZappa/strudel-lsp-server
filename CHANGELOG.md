@@ -29,6 +29,7 @@ Version `0.3.0` was published on 2026-11-27 from tag `v0.3.0` at commit `b3451e2
 - Authorized Phases 30 and 31 for `v1.1.0` roadmap work under ADR-108 without accepting either phase or authorizing a release.
 - Recorded a research-only gate for bounded numeric constant folding and evaluable mini-notation ASTs: folding is deferred, the recovery AST stays syntax-only, and no evaluator, capability, diagnostic or configuration was added (ADR-111).
 - Recorded a research-only gate for unresolved-value diagnostics: bounded local declarations remain resolution facts, no closed-world contract exists, and no diagnostic, severity, quick fix or configuration was added (ADR-112).
+- Recorded a research-only gate for dynamic sample keys: computed, numeric, spread and incomplete keys remain silent, and no catalog, inference rule, diagnostic or configuration was added (ADR-113).
 
 ### Fixed
 

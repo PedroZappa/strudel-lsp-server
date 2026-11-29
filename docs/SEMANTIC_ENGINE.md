@@ -93,6 +93,7 @@ The engine exposes semantic facts only. Feature providers decide which facts bec
 - Bare identifier arrow parameters are not modeled; inference applies to function and parenthesized arrow formal parameter lists.
 - Real-corpus validation now records a Phase 20 baseline of 1,277 unresolved references across 484 documentation examples. ADR-068 classifies them as 913 method-style uses of catalog globals that are not registered Pattern methods, 252 other method uses outside the Pattern catalog, 100 unknown values and 12 unknown calls. They remain unresolved rather than speculative diagnostics; see `validation/real-corpus.json`.
 - Local declarations, scopes and stable ranges support navigation and presentation, but they do not close the set of valid Strudel names (ADR-112). Runtime globals, registration, aliases and imports remain open-world, so unresolved `value` and `assignment` references are deliberately not diagnostics.
+- Sample-name facts remain limited to literal identifier or quoted-string keys in source-local `samples({...})` calls and explicitly injected catalog records (ADR-113). Computed, numeric, spread and incomplete object keys require runtime value knowledge, so they produce no completion hints, semantic sample references or diagnostics.
 
 ## Open questions
 
