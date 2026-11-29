@@ -1264,7 +1264,7 @@ ADR-126 records the second Phase 31 release-engineering review. It retains the c
 
 ## Phase 31 TypeDoc backport removal gate recheck (ADR-127)
 
-ADR-127 records a read-only recheck of the ADR-089 removal precondition. It retains the local patch, scoped override and TypeDoc pin, and it does not mark the roadmap task complete.
+ADR-127 records a read-only recheck of the ADR-089 removal precondition. It retains the local patch, scoped override and TypeDoc pin, and it does not mark the roadmap task complete. A daily read-only watch (`aut_22897c6eb001u2Lv08xLRlA6ya`) checks PR state and npm `latest`; its dry run correctly reported no trigger without changing the repository.
 
 | Check                                | Result | Evidence                                                                                                                                                                                                                                                                                                                                                      |
 | ------------------------------------ | ------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |

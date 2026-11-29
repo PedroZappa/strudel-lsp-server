@@ -181,7 +181,7 @@ This section records evidence-backed project improvements that are not capabilit
 - Release preflight for environment policy — ADR-125 records that no exact `v1.1.0` tag policy exists and that operator action is required before a future controlled publish; see ADR-085.
 - Best-effort platform validation — ADR-123 records observed advisory evidence for Linux arm64, macOS x64 and Windows arm64 without expanding the supported matrix; see ADR-078.
 - Node-compatible runtime extraction research — ADR-124 records a narrow build-time Node resolution path and its semantic limits; no extractor, runtime import or capability is added; see `docs/PROJECT_SPEC.md` and ADR-014.
-- Toolchain advisory follow-up — ADR-127 rechecked the ADR-089 backport gate: PR #3151 remains open and npm `latest` remains `0.28.20`, so the local patch stays. Retire it only when TypeDoc releases the public partial-match fix; monitor TypeScript-aware lint compatibility and adopt only reviewed upgrades under ADR-086, ADR-089 and ADR-006.
+- Toolchain advisory follow-up — ADR-127 rechecked the ADR-089 backport gate: PR #3151 remains open and npm `latest` remains `0.28.20`, so the local patch stays. A read-only daily watch (`aut_22897c6eb001u2Lv08xLRlA6ya`) reports when the upstream release gate is met; retire the patch only after that fresh recheck and explicit approval. Monitor TypeScript-aware lint compatibility and adopt only reviewed upgrades under ADR-086, ADR-089 and ADR-006.
 
 ## Standing non-goals (not proposed for v1 or post-v1 unless explicitly reopened)
 
