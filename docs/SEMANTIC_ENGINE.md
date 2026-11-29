@@ -92,10 +92,11 @@ The engine exposes semantic facts only. Feature providers decide which facts bec
 - Curated signatures cover an evidence-backed set of high-frequency calls with recorded provenance; generated signatures carry authoritative optional/rest markers and future overloads, but records with neither curated nor generated signatures still fall back to the flat JSDoc parameter list, and overloaded selection is arity-based rather than type-based.
 - Bare identifier arrow parameters are not modeled; inference applies to function and parenthesized arrow formal parameter lists.
 - Real-corpus validation now records a Phase 20 baseline of 1,277 unresolved references across 484 documentation examples. ADR-068 classifies them as 913 method-style uses of catalog globals that are not registered Pattern methods, 252 other method uses outside the Pattern catalog, 100 unknown values and 12 unknown calls. They remain unresolved rather than speculative diagnostics; see `validation/real-corpus.json`.
+- Local declarations, scopes and stable ranges support navigation and presentation, but they do not close the set of valid Strudel names (ADR-112). Runtime globals, registration, aliases and imports remain open-world, so unresolved `value` and `assignment` references are deliberately not diagnostics.
 
 ## Open questions
 
-- How imports and REPL-style global injections should be selected per document or workspace.
+- How imports and REPL-style global injections should be selected per document or workspace. ADR-112 records that no closed-world contract exists today: bounded local declarations resolve lexical names but cannot prove that an unresolved value is invalid, and no version selection or unresolved-value diagnostic is added.
 - Whether the additive recovery AST should later grow into an evaluable mini-notation syntax tree without changing the pinned diagnostics contract. ADR-111 records a research-only rejection under the current contract: mini numbers remain text-and-range facts, operator nodes retain only syntax targets, and no value domain, pattern evaluator or new diagnostic is added.
 - Whether curated signatures should expand further only where additional authoritative Strudel sources supply a complete user-facing parameter contract.
 - How version-specific metadata is selected per document or workspace.
