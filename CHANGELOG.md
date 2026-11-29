@@ -35,6 +35,7 @@ Version `0.3.0` was published on 2026-11-27 from tag `v0.3.0` at commit `b3451e2
 - Recorded a research-only gate for workspace symbol relevance ranking: the existing matching, ordering and 500-result cap remain unchanged, no deterministic locale-independent editor-workload-backed ranking exists, and no capability or configuration was added (ADR-116).
 - Recorded a research-only gate for verified mini-notation step semantic tokens: source-local keys and metadata-backed notes do not justify a legend change, unknown samples and runtime pitch remain uninferred, and no capability or configuration was added (ADR-117).
 - Recorded a research-only gate for additional inlay-hint types and resolve-token enrichment: hints stay opt-in and type-only, resolve enrichment stays limited to validated current-snapshot tokens, stale tokens remain inert, and no capability or configuration was added (ADR-118).
+- Recorded a research-only gate for causal diagnostic suppression and additional quick fixes: current suppression and the four structural mini fixes remain unchanged, no before/after fixtures prove cascade or stale-edit safety, and no diagnostic code, severity, quick fix or configuration was added (ADR-119).
 
 ### Fixed
 

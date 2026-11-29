@@ -98,6 +98,7 @@ The engine exposes semantic facts only. Feature providers decide which facts bec
 - Cross-file navigation locations are not call edges (ADR-115). Call hierarchy item tokens bind one URI, semantic version, symbol ID and name to one document context, and incoming/outgoing resolution uses resolved call references and owner-function scopes from that context only; no cross-file edge is returned.
 - ADR-117 keeps step text outside the semantic token model. Source-local `samples({...})` keys, injected sample records and pinned `note` metadata names support completion/hover lookups only; they do not establish a new token category, sample identity claim, pitch value or runtime evaluation fact. Ordinary steps, unknown samples and incomplete input produce no step semantic token.
 - ADR-118 keeps inlay hints limited to resolved types and resolve tokens inert on stale snapshots. Hints still require a resolved reference with a known non-`Unknown` Strudel type, exact current source text and a non-error document; completion and workspace-symbol tokens remain bound to the current catalog version, item name/kind and exact range, with no new inference rule or resolve field.
+- ADR-119 keeps suppression and fixes derived only from fresh current-snapshot diagnostics. Syntax-error documents and incomplete mini input suppress speculative findings, and only the four validated mini structural issues carry fixes; client-supplied diagnostics and stale ranges cannot authorize edits.
 
 ## Open questions
 
