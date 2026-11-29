@@ -14,7 +14,7 @@ An editor-agnostic Language Server Protocol implementation for [Strudel](https:/
 
 ## Requirements
 
-The package supports Node.js 24 and 26 with npm 11.x. The validated matrix is Linux x64 with glibc, macOS arm64 and Windows x64; the parser also ships prebuilds for Linux arm64, macOS x64 and Windows arm64, which remain best-effort until validated. See [ADR-035](https://github.com/PedroZappa/strudel-lsp-server/blob/main/docs/DECISIONS.md).
+The package supports Node.js 24 and 26 with npm 11.x. The validated matrix is Linux x64 with glibc, macOS arm64 and Windows x64; the parser also ships prebuilds for Linux arm64, macOS x64 and Windows arm64. ADR-123 records passing advisory install evidence on those three targets, but they remain best-effort until the supported matrix is explicitly expanded. See [ADR-035](https://github.com/PedroZappa/strudel-lsp-server/blob/main/docs/DECISIONS.md).
 
 Supported Strudel snapshot: `1.2.6`, with `@strudel/core`, `@strudel/mini` and `@strudel/transpiler` pinned to that version. `@strudel/reference@1.2.2` is the pinned JSDoc metadata source, not a second supported language version. Strudel version selection is not exposed in `0.1.0` or `0.2.0`; ADR-065 records the dependency-update policy.
 
@@ -60,7 +60,7 @@ The published `0.1.0` through `0.4.0` releases deliberately limit scope; the pub
 - Workspace symbols use a bounded on-demand scan of `.strudel` files rather than a persistent workspace index or cross-file module graph; symlink entries and paths outside the workspace root are skipped. The cross-file definition/reference path added in `0.5.0` is bounded by that same scan and requires explicit relative imports and verified exported declarations.
 - In `0.5.0`, inlay hints default to off, `workspaceSymbol/resolve` only restores a withheld exact range for clients that advertise partial-result support, and stale or malformed resolve tokens provide no enrichment.
 - Only stdio transport is provided; the package has no TCP mode.
-- Platforms other than the required Linux x64, macOS arm64 and Windows x64 matrix are best-effort until validated.
+- Platforms other than the required Linux x64, macOS arm64 and Windows x64 matrix remain best-effort; ADR-123 records advisory evidence for Linux arm64, macOS x64 and Windows arm64 without making them supported targets.
 - The pinned `tree-sitter-strudel@2.0.3` grammar closes the historical `//`-inside-strings gap. `%` modulo in JavaScript expressions and `??` nullish coalescing remain upstream gaps; semantic analysis still completes for affected examples. ADR-065 records the historical 2.0.2 acceptance and ADR-122 records the upstream parser revisit.
 
 ## Configuration

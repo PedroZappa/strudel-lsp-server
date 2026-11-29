@@ -18,7 +18,7 @@ Build an editor-agnostic Language Server Protocol implementation for **Strudel**
 
 ## Supported runtime
 
-Published `0.1.0` and `0.2.0` support Node.js 24 and 26 with npm 11.x, recorded in `package.json` `engines` and ADR-035. The validated matrix is Linux x64 with glibc, macOS arm64 and Windows x64 across both Node majors (ADR-035 and ADR-061). Linux arm64, macOS x64 and Windows arm64 have parser prebuilds but remain best-effort until separately validated.
+Published `0.1.0` and `0.2.0` support Node.js 24 and 26 with npm 11.x, recorded in `package.json` `engines` and ADR-035. The validated matrix is Linux x64 with glibc, macOS arm64 and Windows x64 across both Node majors (ADR-035 and ADR-061). Linux arm64, macOS x64 and Windows arm64 have parser prebuilds and ADR-123 records passing advisory clean-install evidence for all three on Node 24 and 26, but they remain best-effort until a later ADR explicitly expands the supported matrix.
 
 ## Target language version
 

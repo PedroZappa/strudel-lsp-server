@@ -2980,3 +2980,36 @@ Consequences:
 Recommendation: keep `tree-sitter-strudel@2.0.3` and the conservative `%`/`??` behavior. Revisit either remaining gap only after a released upstream version provides direct grammar, corpus or changelog evidence for that construct, then repeat the parser suite, deliberate corpus regeneration, compatibility checks and benchmark regression check under a new ADR.
 
 Implementation note: `npm run test:parser` passed the dedicated parser suite; `npm run validate:corpus` passed 484 examples with 482 clean parses, two parser gaps and zero invariant failures; `npm run benchmark:check` kept all 20 baseline workloads within thresholds and reported two advisory workloads, including `parse-small` at 0.158/0.182/0.195 ms and `parse-analyze-real-corpus` at 2.246/2.337/4.882 ms p50/p95/p99 on darwin-arm64 with Node `v26.8.2`; `npm run verify:package` and `npm run verify:consumer` passed both install modes and installed parser prebuild checks; `npm run check` passed strict TypeScript, ESLint, Prettier, TypeDoc and 255/255 tests; `git diff --check` was clean. No metadata source version, Strudel snapshot, server version, tag, changelog release section, publication or registry mutation was changed.
+
+## ADR-123 — Advisory platform evidence for remaining prebuild targets
+
+Status: accepted on 2026-11-29 as the third Phase 31 investigation task. It records advisory observed evidence only. It does not accept Phase 31, select `v1.1.0` as a release, bump the package version, create a tag, publish, mutate a registry or authorize another phase. It does not expand the supported matrix in ADR-035 or ADR-065, expose a compatibility setting, add a capability, diagnostic code, metadata snapshot or parser workaround, or change the pinned parser, Strudel snapshot, package contents or release state.
+
+Problem: ADR-035 records Linux arm64, macOS x64 and Windows arm64 as best-effort parser prebuild targets because they had not been observed with the installed package. Phase 31 asks for best-effort observed evidence before any later support-matrix expansion, explicitly without treating advisory results as a support claim. ADR-108 authorizes the investigation but excludes workflow changes by default.
+
+Evidence:
+
+- GitHub's hosted-runner reference names `ubuntu-24.04-arm`, `macos-15-intel` and `windows-11-arm` as the Linux arm64, macOS x64 and Windows arm64 labels (<https://docs.github.com/en/actions/reference/runners/github-hosted-runners>). The installed `tree-sitter-strudel@2.0.3` package contains `linux-arm64`, `darwin-x64` and `win32-arm64` prebuilds in addition to the three supported targets.
+- The user explicitly approved adding a manual-dispatch-only workflow after being told that ADR-108 excludes workflow changes. `.github/workflows/platform-advisory.yml` therefore runs only on `workflow_dispatch`, uses `continue-on-error: true`, crosses the three target runners with Node 24 and 26, builds the package and runs `npm run verify:package`. `.github/workflows/compatibility.yml` remains the unchanged six-job required matrix from ADR-036 and ADR-078.
+- The first dispatch, <https://github.com/PedroZappa/strudel-lsp-server/actions/runs/46290811759>, used an `include`-only matrix and produced only the two Windows arm64 jobs; both passed. The matrix was corrected to explicit `os` and `node-version` axes and the final advisory run on commit `67f4695` was <https://github.com/PedroZappa/strudel-lsp-server/actions/runs/46291240907>.
+- All six final jobs passed. Each packed the same 174-file `strudel-lsp-server-1.0.0.tgz`, installed it offline with and without scripts, loaded the native parser prebuild with an actual parse, and completed the installed stdio initialize/shutdown handshake. The detected environments were: `linux-arm64` with Node `v24.22.3`/npm `11.19.1` and Node `v26.13.1`/npm `11.20.0`; `darwin-x64` with Node `v24.19.0`/npm `11.17.0` and Node `v26.13.1`/npm `11.20.0`; and `win32-arm64` with Node `v24.22.3`/npm `11.19.1` and Node `v26.13.1`/npm `11.20.0`. The macOS Node 24 patch differs from the other runners but remains within the declared Node 24 and npm 11 ranges.
+- `test/compatibilityPolicy.test.ts` pins the advisory workflow's manual trigger, target matrix, advisory failure policy and unchanged required matrix. `test/releaseWorkflow.test.ts` pins ADR-123, the checked roadmap task, documentation updates and unchanged release state.
+
+Decision:
+
+- **Record the third Phase 31 task complete with advisory observed evidence.** Linux arm64, macOS x64 and Windows arm64 now have passing package-install, parser-binding and stdio evidence on both supported Node majors.
+- **Keep the supported matrix unchanged.** ADR-035 and ADR-065 continue to claim Linux x64 with glibc, macOS arm64 and Windows x64 only. The three observed targets remain best-effort until a later ADR explicitly accepts them and updates the required CI matrix, documentation and SemVer boundary.
+- **Keep the advisory workflow outside required CI.** It is manual-dispatch only and advisory by job policy; no push or pull-request trigger, no blocking gate and no change to `.github/workflows/compatibility.yml`. This is the narrow workflow exception expressly approved for this task, not authority for release or support changes.
+- Record no capability, trigger, configuration, diagnostic code, metadata, parser pin, server version, tag, changelog release section or registry change. Phase 30 remains unaccepted, Phase 31 remains authorized but unaccepted, and no `v1.1.0` release is authorized.
+
+Rationale: actual observed installs on the remaining prebuild targets are substantially stronger than static prebuild inspection, but a manually dispatched advisory matrix is not the same promise as a required support matrix. Keeping the support claim unchanged respects ADR-035, ADR-065 and the SemVer rules in ADR-063 while giving a later support decision concrete evidence.
+
+Consequences:
+
+- `docs/PROJECT_SPEC.md`, `README.md`, `docs/LSP_FEATURES.md`, `docs/TESTING_STRATEGY.md`, `docs/ROADMAP.md`, `CHANGELOG.md` and the compatibility/release contract tests distinguish advisory evidence from supported status.
+- Expanding the support matrix still requires an explicit ADR, a blocking CI matrix change under ADR-078 and a deliberate SemVer classification under ADR-063.
+- The first incomplete dispatch and the corrected six-job run remain point-in-time GitHub Actions records; neither is rewritten.
+
+Recommendation: do not expand the supported matrix solely from this advisory evidence. If support expansion is desired, accept it in a new ADR that updates the required compatibility workflow, README and frozen baseline together, then verify the exact release candidate.
+
+Implementation note: the advisory workflow was committed as `f836bff` and corrected as `67f4695`; neither commit changes source, dependencies, metadata, package version or release state. `npm run check` passed strict TypeScript, ESLint, Prettier, TypeDoc and 257/257 tests on darwin-arm64 with Node `v26.8.2`; `git diff --check` was clean. Corpus and benchmark suites were not rerun because this decision changes workflow, documentation and contract-test records only. No tag, changelog release section, publication or registry mutation was performed.

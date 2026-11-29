@@ -49,6 +49,7 @@ const validationReadme = readProjectFile('validation', 'README.md');
 const compatibilityWorkflow = readProjectFile('.github', 'workflows', 'compatibility.yml');
 const ciWorkflow = readProjectFile('.github', 'workflows', 'ci.yml');
 const releaseWorkflow = readProjectFile('.github', 'workflows', 'release.yml');
+const platformAdvisoryWorkflow = readProjectFile('.github', 'workflows', 'platform-advisory.yml');
 const corpusReport = JSON.parse(readProjectFile('validation', 'real-corpus.json')) as CorpusReport;
 
 function adrSection(number: number): string {
@@ -261,4 +262,32 @@ void test('Phase 26 keeps consumer verification outside the compatibility matrix
   );
   assert.match(phase, /ADR-078/);
   assert.match(phase, /Compatibility-matrix decision evidence/);
+});
+
+void test('Phase 31 advisory platform evidence keeps the supported matrix unchanged', () => {
+  const roadmap = readProjectFile('docs', 'ROADMAP.md');
+  const testingStrategy = readProjectFile('docs', 'TESTING_STRATEGY.md');
+
+  assert.match(platformAdvisoryWorkflow, /^on:\n[ ]{2}workflow_dispatch:$/m);
+  assert.doesNotMatch(platformAdvisoryWorkflow, /^[ ]{2}(?:push|pull_request):$/m);
+  assert.match(platformAdvisoryWorkflow, /^[ ]{4}continue-on-error: true$/m);
+  assert.match(
+    platformAdvisoryWorkflow,
+    /os: \['ubuntu-24\.04-arm', 'macos-15-intel', 'windows-11-arm'\]/,
+  );
+  assert.match(platformAdvisoryWorkflow, /node-version: \['24', '26'\]/);
+  assert.match(platformAdvisoryWorkflow, /npm run verify:package/);
+  assert.match(compatibilityWorkflow, /os: \['ubuntu-latest', 'macos-15', 'windows-latest'\]/);
+  assert.doesNotMatch(compatibilityWorkflow, /platform-advisory/);
+
+  const adr = adrSection(123);
+  assert.match(adr, /^## ADR-123 — Advisory platform evidence for remaining prebuild targets$/m);
+  assert.match(adr, /does not expand the supported matrix/);
+  assert.match(adr, /actions\/runs\/46291240907/);
+  assert.match(adr, /All six final jobs passed/);
+
+  assert.match(roadmap, /^- \[x\] Gather best-effort platform evidence.*\(ADR-123\)\.$/m);
+  assert.match(testingStrategy, /^## Phase 31 advisory platform evidence \(ADR-123\)$/m);
+  assert.match(testingStrategy, /46291240907/);
+  assert.match(readme, /ADR-123 records passing advisory install evidence/);
 });
