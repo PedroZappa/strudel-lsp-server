@@ -1,6 +1,6 @@
 # Parser Integration
 
-Status: **version 2.0.2 adopted; compatibility, adapter integration, real-corpus validation, accepted upstream gaps and AGPL licensing policy resolved.**
+Status: **version 2.0.3 adopted; compatibility, adapter integration, real-corpus revalidation, resolved string-comment gap, remaining upstream operator gaps and AGPL licensing policy resolved.**
 
 Authority: `AGENTS.md` section 3, "Tree-sitter integration".
 
@@ -41,18 +41,18 @@ Historical facts (2026-11-25): the repository named in `AGENTS.md` had an AGPL-3
 
 The user initially decided that **MIT was authoritative** for the 1.1.8-era plan and intended an owner-owned correction to the original `PedroZappa/tree-sitter-strdl` repository. No issue or pull request was opened, and no action was taken against the fork. That plan is retained for provenance in ADR-003 but is superseded.
 
-Current resolution (2026-11-27): the adopted `tree-sitter-strudel@2.0.2` package declares `AGPL-3.0-only` in `package.json` and bundles a matching AGPL-3.0 `LICENSE`. Strudel itself uses AGPL-3.0, while the Tree-sitter runtime is MIT. By explicit user decision in ADR-032, this project is now `AGPL-3.0-only`, so no MIT-corrected parser release is required. Publication of `0.2.0` was completed under ADR-060 and ADR-061; future releases still require separate explicit authorization.
+Current resolution (2026-11-29): the adopted `tree-sitter-strudel@2.0.3` package declares `AGPL-3.0-only` in `package.json` and bundles a matching AGPL-3.0 `LICENSE`, as did 2.0.2. Strudel itself uses AGPL-3.0, while the Tree-sitter runtime is MIT. By explicit user decision in ADR-032, this project is now `AGPL-3.0-only`, so no MIT-corrected parser release is required. Publication of `0.2.0` was completed under ADR-060 and ADR-061; future releases still require separate explicit authorization.
 
-## Adopted versions and provenance (updated 2026-11-26)
+## Adopted versions and provenance (updated 2026-11-29)
 
 | Item                    | Value                                                                                             |
 | ----------------------- | ------------------------------------------------------------------------------------------------- |
-| Parser package          | `tree-sitter-strudel@2.0.2`                                                                       |
+| Parser package          | `tree-sitter-strudel@2.0.3`                                                                       |
 | Parser repository       | `git+https://github.com/pedrozappa/tree-sitter-strdl.git`                                         |
-| Parser tarball          | `https://registry.npmjs.org/tree-sitter-strudel/-/tree-sitter-strudel-2.0.2.tgz`                  |
-| Parser integrity        | `sha512-5pCUygbKamQoRh+d/gqaVsTi4/bJp2ErZw+cdvuHx49J77tAI19VK0DS7V/7geVTa79u9MTDPGOOxNMksv6FmQ==` |
-| Parser SHA-1            | `bb73b375473f8f9d7b1e64908762559bbc7f1c2b`                                                        |
-| Parser declared licence | `AGPL-3.0-only` in `package.json`; AGPL-3.0 `LICENSE` file — now consistent                       |
+| Parser tarball          | `https://registry.npmjs.org/tree-sitter-strudel/-/tree-sitter-strudel-2.0.3.tgz`                  |
+| Parser integrity        | `sha512-DFqwb3hJz3JpHqfJ20fxvIVzS3zwUbvrGceeOLT7ZSzRMfqCX8ltVkNcobUE6PfB+n8VNxCWdCJXfowB/3fhYQ==` |
+| Parser SHA-1            | `e8dc72afc884a35a032ecd4f8a4af0cbe4a4d5e4`                                                        |
+| Parser declared licence | `AGPL-3.0-only` in `package.json`; AGPL-3.0 `LICENSE` file — consistent                           |
 | Tree-sitter runtime     | `tree-sitter@0.25.1`                                                                              |
 | Runtime integrity       | `sha512-mrcEdkYtHfrK1A6fs3O6FxkBo0Qig5XUXqHhxUOQu0bmPo00QF4XaSx4edpazdHwxnSCjlGKGgIqWdaN4dvTLA==` |
 | Runtime peer range      | `tree-sitter@^0.25.0` — accurate for the 0.25 runtime family                                      |
@@ -67,6 +67,12 @@ The 2.0.2 package resolves two earlier concerns:
 
 - **Licence metadata is now consistent**: both `package.json` (`AGPL-3.0-only`) and the bundled `LICENSE` file declare AGPL-3.0. The previous 1.1.8 contradiction between MIT metadata and an AGPL licence file no longer applies to the adopted version.
 - **Peer range is now accurate**: 2.0.2 declares `tree-sitter ^0.25.0`, matching the pinned `tree-sitter@0.25.1`. The stale-peer workaround is no longer needed for this parser.
+
+### Upgrade from 2.0.2 to 2.0.3 (2026-11-29, ADR-122)
+
+With explicit user approval, the exact parser pin was upgraded to `tree-sitter-strudel@2.0.3`, published 2026-11-28. Upstream raised string and template character token precedence so `//` and `/*` inside literal content cannot be lexed as comments while template substitutions still parse. The grammar, generated parser and bindings remain an external npm dependency; no parser source was copied, patched or vendored. The node-kind set consumed by `kinds.ts` did not change, and the `tree-sitter@0.25.1` peer range and AGPL-3.0-only licence metadata remained compatible.
+
+The parser suite, full corpus, compatibility contract and benchmark regression check were rerun for this pin. `%` modulo remains unsupported upstream; `??` nullish coalescing was isolated from the previously grouped 2.0.2 gap evidence. Both remain conservative parser limitations with no local workaround. See the evidence section below and ADR-122.
 
 ### Node type changes in 2.0.2
 
@@ -89,7 +95,7 @@ New named node types in 2.0.2 include `arguments`, `assignment_pattern`, `await_
 
 `tree-sitter@0.22.4` was tested first against 1.1.8 and failed at `Parser.setLanguage` with `TypeError: Cannot read properties of undefined (reading 'length')` while initialising node-type metadata. The generated parser declares `LANGUAGE_VERSION 15`, which aligns with the 0.25 runtime family.
 
-`tree-sitter@0.25.1` is pinned. With 2.0.2, the parser's peer range (`^0.25.0`) matches the runtime, so the earlier `legacy-peer-deps` rationale no longer applies. The repository `.npmrc` was removed on 2026-11-27 after clean consumer and development installs were verified with `legacy-peer-deps=false`; evidence is in `docs/TESTING_STRATEGY.md` and ADR-054.
+`tree-sitter@0.25.1` is pinned. With 2.0.2 and 2.0.3, the parser's peer range (`^0.25.0`) matches the runtime, so the earlier `legacy-peer-deps` rationale no longer applies. The repository `.npmrc` was removed on 2026-11-27 after clean consumer and development installs were verified with `legacy-peer-deps=false`; evidence is in `docs/TESTING_STRATEGY.md` and ADR-054.
 
 ## Compatibility validation
 
@@ -131,8 +137,8 @@ The temporary Phase 1 smoke script has been replaced by the persistent `test/par
 
 The syntax adapter lives in `src/syntax/` and implements the parser-independent `SyntaxAdapter` contract from `docs/ARCHITECTURE.md`:
 
-- `types.ts` defines `SyntaxDocument`, `SyntaxNode`, `SyntaxRange`, `SyntaxEdit`, `SyntaxKind` and `TextDocumentSnapshot` without Tree-sitter types. The `SyntaxKind` union reflects the 2.0.2 node set.
-- `kinds.ts` maps `tree-sitter-strudel@2.0.2` node names into stable `SyntaxKind` values. Parser node names appear only in this file.
+- `types.ts` defines `SyntaxDocument`, `SyntaxNode`, `SyntaxRange`, `SyntaxEdit`, `SyntaxKind` and `TextDocumentSnapshot` without Tree-sitter types. The `SyntaxKind` union reflects the 2.0.2 node set, which 2.0.3 preserves.
+- `kinds.ts` maps `tree-sitter-strudel@2.0.3` node names into stable `SyntaxKind` values. Parser node names appear only in this file.
 - `textCoordinates.ts` converts parser indices into UTF-16 LSP positions, verified against non-ASCII source.
 - `treeSitterSyntaxAdapter.ts` retains the native Tree-sitter tree in a `WeakMap` keyed by `SyntaxDocument`, supports `parse`, `update` with incremental edits, and `nodeAt` lookup.
 - `index.ts` is the public entry point for the syntax layer.
@@ -147,9 +153,9 @@ Corpus: 577 documentation records, 484 non-empty examples, 34,842 UTF-16 code un
 
 | Check                                                            | Result                                                        |
 | ---------------------------------------------------------------- | ------------------------------------------------------------- |
-| Pinned source and pinned parser version                          | Pass; `@strudel/reference@1.2.2`, `tree-sitter-strudel@2.0.2` |
+| Pinned source and pinned parser version                          | Pass; `@strudel/reference@1.2.2`, `tree-sitter-strudel@2.0.3` |
 | Parse without throwing                                           | 484/484                                                       |
-| Clean parses                                                     | 477/484                                                       |
+| Clean parses                                                     | 482/484                                                       |
 | Syntax node ranges and exact source text                         | 0 violations                                                  |
 | Semantic analysis without throwing                               | 484/484                                                       |
 | Semantic symbol, reference, mini-notation and issue ranges       | 0 violations                                                  |
@@ -161,7 +167,9 @@ Totals from the historical Phase 20 run: 726 symbols, 2,044 references (1,277 un
 
 The current Phase 28 report was deliberately refreshed in ADR-094 after ADR-087 changed `$:` labels into internal `activePattern` symbols. It records 747 symbols, 2,023 references (1,256 unresolved), the same 364 mini-notation arguments, 7 error nodes and 2 missing nodes. Parse totals, range invariants, incremental facts, the seven parser gaps and mini-notation totals are unchanged; the earlier figures above remain historical phase evidence.
 
-Seven documentation examples produce parser error or missing nodes. Direct minimal-case checks against `tree-sitter-strudel@2.0.2` isolate two upstream grammar gaps: the `%` modulo operator in a JavaScript expression, and `//` inside a string literal (URL strings in the `samples` documentation). The affected documentation names are `filterHaps`, `register`, `chop`, `loopAt`, `loopAtCps`, `fit` and `samples`; their SHA-256 identifiers are in `validation/real-corpus.json`. Phase 18 and ADR-065 formally accept both gaps for this pinned snapshot: the grammar remains an external versioned dependency and is not vendored, patched or locally worked around. Semantic analysis completes for all seven examples with in-bounds ranges. A parser upgrade must reassess the gaps and rerun the parser suite and full corpus; any parser or corpus change alters the committed report, so `npm run validate:corpus` fails until the change is reviewed and the report is regenerated deliberately.
+Historically, seven documentation examples produced parser error or missing nodes. Direct minimal-case checks against `tree-sitter-strudel@2.0.2` isolated two upstream grammar gaps: the `%` modulo operator in a JavaScript expression, and `//` inside a string literal (URL strings in the `samples` documentation). The affected documentation names were `filterHaps`, `register`, `chop`, `loopAt`, `loopAtCps`, `fit` and `samples`; their SHA-256 identifiers were recorded in the previous committed report, which Git history preserves as point-in-time evidence. Phase 18 and ADR-065 formally accept both gaps for this pinned snapshot: the grammar remains an external versioned dependency and is not vendored, patched or locally worked around. Semantic analysis completed for all seven examples with in-bounds ranges.
+
+ADR-122 deliberately regenerated the report with `tree-sitter-strudel@2.0.3` after upstream fixed comment markers inside quoted strings and template text. Five of the seven 2.0.2 corpus gaps are now clean parses: `chop`, `loopAt`, `loopAtCps`, `fit` and `samples`. The current report records 482 clean parses, two parser errors, `filterHaps` and `register` as the only gaps, and no missing nodes. Minimal cases confirm `%` modulo is still rejected; the `register` example isolates `??` nullish coalescing, which the earlier grouped classification did not distinguish. Both remain upstream gaps with no local workaround. Semantic analysis still completes for both examples with in-bounds ranges, and no grammar, generated parser or binding source was copied into this repository.
 
 The check runs as `npm run validate:corpus` or `make validate-corpus`, with deliberate regeneration through `npm run validate:corpus:write` or `make validate-corpus-write`. CI runs the check on Node 24 and 26; `validation/README.md` describes the evidence format.
 
@@ -172,4 +180,5 @@ The check runs as `npm run validate:corpus` or `make validate-corpus`, with deli
 - [x] Expand validation beyond the smoke script to the real Strudel language corpus (Phase 11): 484 pinned documentation examples parsed and analyzed with no invariant failures; results and parser gaps recorded in `validation/real-corpus.json`.
 - [x] Do not copy grammar, generated parser or bindings into this repository.
 - [x] Re-run compatibility validation deliberately on every parser upgrade.
-- [x] Resolve AGPL-3.0 licensing implications of `tree-sitter-strudel@2.0.2` before redistributing the parser package. The 2.0.2 package declares AGPL-3.0-only consistently in both metadata and LICENSE, and ADR-032 aligns the published project with that identifier.
+- [x] Revisit the accepted parser gaps only after an upstream release fixes them. ADR-122 records the 2.0.3 string-comment fix, the regenerated corpus evidence and the remaining `%` and `??` gaps without vendoring the grammar.
+- [x] Resolve AGPL-3.0 licensing implications of `tree-sitter-strudel@2.0.2` before redistributing the parser package. The 2.0.2 package declares AGPL-3.0-only consistently in both metadata and LICENSE, and ADR-032 aligns the published project with that identifier. The 2.0.3 metadata and bundled licence remain consistent.

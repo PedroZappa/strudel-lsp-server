@@ -61,7 +61,7 @@ The published `0.1.0` through `0.4.0` releases deliberately limit scope; the pub
 - In `0.5.0`, inlay hints default to off, `workspaceSymbol/resolve` only restores a withheld exact range for clients that advertise partial-result support, and stale or malformed resolve tokens provide no enrichment.
 - Only stdio transport is provided; the package has no TCP mode.
 - Platforms other than the required Linux x64, macOS arm64 and Windows x64 matrix are best-effort until validated.
-- The pinned `tree-sitter-strudel@2.0.2` grammar has two accepted upstream gaps: `%` modulo in JavaScript expressions and `//` inside string literals. Semantic analysis still completes for affected examples; see ADR-065.
+- The pinned `tree-sitter-strudel@2.0.3` grammar closes the historical `//`-inside-strings gap. `%` modulo in JavaScript expressions and `??` nullish coalescing remain upstream gaps; semantic analysis still completes for affected examples. ADR-065 records the historical 2.0.2 acceptance and ADR-122 records the upstream parser revisit.
 
 ## Configuration
 
@@ -180,4 +180,4 @@ Redact tokens, passwords, OTP or recovery codes, private keys, internal URLs, pr
 
 ## License
 
-AGPL-3.0-only. See `LICENSE`. The pinned `tree-sitter-strudel@2.0.2` parser is also AGPL-3.0-only, Strudel packages are AGPL-3.0-or-later, and the Tree-sitter runtime is MIT. Dependency provenance and licensing decisions are documented in `docs/PARSER_INTEGRATION.md` and `docs/DECISIONS.md`.
+AGPL-3.0-only. See `LICENSE`. The pinned `tree-sitter-strudel@2.0.3` parser is also AGPL-3.0-only, Strudel packages are AGPL-3.0-or-later, and the Tree-sitter runtime is MIT. Dependency provenance and licensing decisions are documented in `docs/PARSER_INTEGRATION.md` and `docs/DECISIONS.md`.

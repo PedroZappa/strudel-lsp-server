@@ -27,7 +27,7 @@ const EXPECTED_REFERENCE = {
   license: 'AGPL-3.0-or-later',
   repository: 'git+https://codeberg.org/uzu/strudel.git',
 };
-const EXPECTED_PARSER_VERSION = '2.0.2';
+const EXPECTED_PARSER_VERSION = '2.0.3';
 
 function parseArguments(argv) {
   let writeReport = false;

@@ -50,7 +50,7 @@ The committed layer harness is `scripts/benchmark.mjs`. It imports the compiled 
 
 ### Real-corpus provenance and redistribution
 
-The two real workloads read examples from the pinned development dependency `@strudel/reference@1.2.2`, whose tarball, integrity hash, repository and `AGPL-3.0-or-later` licence are recorded in `validation/real-corpus.json`. The project licence is `AGPL-3.0-only`, so the `or-later` grant permits use under the project's terms. No example text was copied into this repository: the runner verifies the installed package's provenance and the SHA-256 corpus hash against the committed validation report, excludes the seven accepted parser-gap examples, then selects every 20th clean example for a deterministic 24-example sample. Benchmark runs are offline after installation and do not fetch the tarball.
+The two real workloads read examples from the pinned development dependency `@strudel/reference@1.2.2`, whose tarball, integrity hash, repository and `AGPL-3.0-or-later` licence are recorded in `validation/real-corpus.json`. The project licence is `AGPL-3.0-only`, so the `or-later` grant permits use under the project's terms. No example text was copied into this repository: the runner verifies the installed package's provenance and the SHA-256 corpus hash against the committed validation report, excludes the parser-gap examples listed in that report (currently two under ADR-122), then selects every 20th clean example for a deterministic 24-example sample. Benchmark runs are offline after installation and do not fetch the tarball.
 
 This is authoritative JSDoc example material rather than a capture of private user projects. It supplements, and does not replace, the synthetic fixtures that deliberately cover malformed live-coding states and large composition shapes.
 
@@ -86,6 +86,8 @@ The committed baseline was generated on 2026-11-27 with:
 - Development build via `tsc`, no minification and no editor client process.
 
 The published `0.4.0` Phase 18 baseline used the same machine and dependency versions. CI runs on different hardware, so its latency results are advisory. No hardware-normalisation multiplier is invented: comparisons are made against the committed baseline only when the recorded environment matches, and the CI job reports rather than blocks. A persistent local failure must be investigated with the recorded environment.
+
+ADR-122 upgraded the pinned parser to 2.0.3 and reran `npm run benchmark:check` on darwin-arm64 with Node `v26.8.2`. All 20 committed workloads remained within thresholds; two advisory workloads were reported without thresholds. Representative p50/p95/p99 results were 0.158/0.182/0.195 ms for `parse-small`, 0.599/0.747/1.537 ms for `parse-analyze-medium`, 2.246/2.337/4.882 ms for `parse-analyze-real-corpus` and 2.340/2.709/3.612 ms for `incremental-edit-real-corpus`. The committed baseline remains the historical linux-x64/2.0.2 measurement; it was not silently repointed. These are advisory layer measurements, not editor-perceived latency claims.
 
 ## Results and targets
 

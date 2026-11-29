@@ -191,3 +191,31 @@ void test('recovers from malformed input and repairs it incrementally', () => {
   assert.equal(repaired.hasErrors, false);
   assert.equal(repaired.root.range.endOffset, repairedText.length);
 });
+
+void test('keeps comment markers inside quoted strings and templates literal', () => {
+  const adapter = createSyntaxAdapter();
+  const texts = ['s("https://example.com/samples/bd.wav")', 's(`bd // hh ${note("c3")}`)'];
+
+  for (const text of texts) {
+    const document = adapter.parse(snapshot(text));
+    assert.equal(document.hasErrors, false, text);
+    assert.equal(findNodes(document.root, 'comment').length, 0, text);
+    assert.ok(
+      findNodes(document.root, 'string').length +
+        findNodes(document.root, 'templateString').length >
+        0,
+      text,
+    );
+  }
+});
+
+void test('keeps unsupported host operators as upstream parser gaps', () => {
+  const adapter = createSyntaxAdapter();
+  const texts = ['const x = 5 % 2;', 'const y = value ?? 1;'];
+
+  for (const text of texts) {
+    const document = adapter.parse(snapshot(text));
+    assert.equal(document.hasErrors, true, text);
+    assert.ok(findNodes(document.root, 'error').length > 0, text);
+  }
+});

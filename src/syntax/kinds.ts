@@ -1,7 +1,7 @@
 import type { SyntaxKind } from './types.js';
 
 /**
- * Parser node names observed from `tree-sitter-strudel@2.0.2` node type
+ * Parser node names observed from `tree-sitter-strudel@2.0.3` node type
  * metadata. These names stay inside this file; other layers receive only the
  * stable `SyntaxKind` values.
  */
