@@ -167,13 +167,11 @@ void test('pull diagnostics wait for the latest analysis and report cancellation
     textDocument: { uri: PULL_URI, version: 4 },
     contentChanges: [{ text: 'unknownFn()' }],
   });
-  const id = 900;
-  const pending = client.request(
+  const pending = client.requestAndCancel(
     'textDocument/diagnostic',
     { textDocument: { uri: PULL_URI } },
-    id,
+    900,
   );
-  client.cancel(id);
   const cancelled = await pending;
   assert.equal(cancelled.error?.code, -32802);
   assert.deepEqual((cancelled.error as { data?: unknown } | undefined)?.data, {

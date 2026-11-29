@@ -7,7 +7,7 @@ import {
   type SyntaxNode,
   type TextDocumentSnapshot,
 } from '../../src/syntax/index.js';
-import { positionToOffset } from '../../src/syntax/textCoordinates.js';
+import { offsetsToRange, positionToOffset } from '../../src/syntax/textCoordinates.js';
 
 function snapshot(text: string, version = 1): TextDocumentSnapshot {
   return { uri: 'file:///pattern.strdl', version, text };
@@ -140,6 +140,35 @@ void test('applies an incremental edit and preserves accurate ranges', () => {
   assert.equal(updated.root.range.endOffset, updatedText.length);
   assert.equal(findNodes(updated.root, 'string')[0].text, '"bd sd cp"');
   assert.equal(adapter.nodeAt(updated, updatedText.indexOf('cp'))?.kind, 'string');
+});
+
+void test('preserves text-derived ranges after a CRLF and Unicode incremental edit', () => {
+  const adapter = createSyntaxAdapter();
+  const initialText = '// 🎵\r\nnote("bd sd").fast(2)\r\n$: s("sd")';
+  const updatedText = initialText.replace('fast(2)', 'fast(3)');
+  const editOffset = initialText.indexOf('fast(2)') + 'fast('.length;
+  const initial = adapter.parse(snapshot(initialText, 1));
+  const updated = adapter.update(initial, snapshot(updatedText, 2), [
+    {
+      startOffset: editOffset,
+      oldEndOffset: editOffset + 1,
+      newEndOffset: editOffset + 1,
+    },
+  ]);
+
+  const assertRanges = (node: SyntaxNode): void => {
+    assert.deepEqual(
+      node.range,
+      offsetsToRange(updatedText, node.range.startOffset, node.range.endOffset),
+    );
+    for (const child of node.children) {
+      assertRanges(child);
+    }
+  };
+
+  assert.equal(updated.hasErrors, false);
+  assert.equal(updated.text, updatedText);
+  assertRanges(updated.root);
 });
 
 void test('recovers from malformed input and repairs it incrementally', () => {

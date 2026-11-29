@@ -58,10 +58,23 @@ export class RawStdioClient {
   }
 
   request(method: string, params: unknown = {}, id = this.nextId++): Promise<JsonRpcMessage> {
+    return this.requestAndCancel(method, params, id, false);
+  }
+
+  requestAndCancel(
+    method: string,
+    params: unknown = {},
+    id = this.nextId++,
+    cancel = true,
+  ): Promise<JsonRpcMessage> {
     const response = this.waitForMessage(
       (message) => message.id === id && message.method === undefined,
     );
-    this.send({ jsonrpc: '2.0', id, method, params });
+    const messages = [JSON.stringify({ jsonrpc: '2.0', id, method, params })];
+    if (cancel) {
+      messages.push(JSON.stringify({ jsonrpc: '2.0', method: '$/cancelRequest', params: { id } }));
+    }
+    this.sendRawMessages(messages);
     return response;
   }
 
@@ -78,9 +91,18 @@ export class RawStdioClient {
   }
 
   sendRawBody(body: string): void {
-    const payload = Buffer.from(body, 'utf8');
-    this.child.stdin.write(`Content-Length: ${payload.byteLength}\r\n\r\n`);
-    this.child.stdin.write(payload);
+    this.sendRawMessages([body]);
+  }
+
+  sendRawMessages(bodies: readonly string[]): void {
+    const frames = bodies.map((body) => {
+      const payload = Buffer.from(body, 'utf8');
+      return Buffer.concat([
+        Buffer.from(`Content-Length: ${payload.byteLength}\r\n\r\n`, 'utf8'),
+        payload,
+      ]);
+    });
+    this.child.stdin.write(Buffer.concat(frames));
   }
 
   waitForMessage(

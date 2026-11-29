@@ -463,6 +463,76 @@ void test('ADR-103 pins dynamic workspace-folder correctness', () => {
   assert.match(serverSource, /workspaceRootsGeneration/);
 });
 
+void test('ADR-104 pins parser-dominant edit profiling and line indexing', () => {
+  const adapterSource = readFileSync(
+    join(repositoryRoot, 'src', 'syntax', 'treeSitterSyntaxAdapter.ts'),
+    'utf8',
+  );
+  const coordinatesSource = readFileSync(
+    join(repositoryRoot, 'src', 'syntax', 'textCoordinates.ts'),
+    'utf8',
+  );
+  const baseline = JSON.parse(
+    readFileSync(join(repositoryRoot, 'benchmarks', 'baseline.json'), 'utf8'),
+  ) as {
+    workloads: readonly { id: string; p50: number; p95: number; p99: number }[];
+  };
+  const incrementalLarge = baseline.workloads.find(
+    (workload) => workload.id === 'incremental-edit-large',
+  );
+
+  assert.match(
+    decisions,
+    /^## ADR-104 — Phase 29 incremental-edit profiling and syntax position indexing$/m,
+  );
+  assert.match(decisions, /internal performance correctness candidate under ADR-063/);
+  assert.match(decisions, /Do not adopt native point values/);
+  assert.match(roadmap, /ADR-104 profiles incremental edits/);
+  assert.match(architectureDoc, /ephemeral per-document line-start index under ADR-104/);
+  assert.match(featuresDoc, /ADR-104 records a parser-independent syntax position index/);
+  assert.match(testingStrategy, /^## Phase 29 incremental-edit profiling evidence \(ADR-104\)$/m);
+  assert.match(performanceDoc, /ADR-104 replaces repeated document-prefix scans/);
+  assert.match(changelog, /ephemeral per-document line index/);
+  assert.match(adapterSource, /createTextLineIndex/);
+  assert.match(adapterSource, /lineIndexes/);
+  assert.match(coordinatesSource, /offsetToPositionWithIndex/);
+  assert.deepEqual(
+    incrementalLarge && {
+      p50: incrementalLarge.p50,
+      p95: incrementalLarge.p95,
+      p99: incrementalLarge.p99,
+    },
+    { p50: 6.532, p95: 6.668, p99: 6.918 },
+  );
+});
+
+void test('ADR-105 pins advisory layer workloads and the frozen baseline', () => {
+  const benchmarkSource = readFileSync(join(repositoryRoot, 'scripts', 'benchmark.mjs'), 'utf8');
+  const baseline = JSON.parse(
+    readFileSync(join(repositoryRoot, 'benchmarks', 'baseline.json'), 'utf8'),
+  ) as {
+    workloads: readonly { id: string }[];
+  };
+  const baselineIds = new Set(baseline.workloads.map((workload) => workload.id));
+
+  assert.match(
+    decisions,
+    /^## ADR-105 — Phase 29 dedicated layer benchmarks for import completion and document highlights$/m,
+  );
+  assert.match(decisions, /Keep.*benchmarks\/baseline\.json.*unchanged/s);
+  assert.match(roadmap, /ADR-105 adds advisory `completion-import-path`/);
+  assert.match(performanceDoc, /ADR-105 adds dedicated advisory layer workloads/);
+  assert.match(testingStrategy, /^## Phase 29 advisory layer benchmark evidence \(ADR-105\)$/m);
+  assert.match(changelog, /Added advisory layer workloads for relative import-path completion/);
+  assert.match(benchmarkSource, /id: 'completion-import-path'/);
+  assert.match(benchmarkSource, /id: 'document-highlight-large'/);
+  assert.match(benchmarkSource, /advisory: true/);
+  assert.match(benchmarkSource, /if \(result\.advisory === true\) \{\s*continue;\s*\}/);
+  assert.equal(baseline.workloads.length, 20);
+  assert.equal(baselineIds.has('completion-import-path'), false);
+  assert.equal(baselineIds.has('document-highlight-large'), false);
+});
+
 void test('release workflow publishes only from a tagged commit after approval', () => {
   assert.match(workflow, /^[ ]{2}push:\n[ ]{4}tags:\n[ ]{6}- 'v\*'$/m);
   assert.doesNotMatch(workflow, /^[ ]{4}branches:/m);

@@ -22,6 +22,7 @@ import {
   provideCompletion,
   provideDefinition,
   provideDiagnostics,
+  provideDocumentHighlights,
   provideDocumentSymbols,
   provideFormatting,
   provideHover,
@@ -230,6 +231,9 @@ const unformattedMediumText = mediumText
   .map((line) => (line.length > 0 ? `  ${line}` : line))
   .join('\n');
 const workspaceRootUri = pathToFileURL(join(FIXTURES, 'workspace')).href;
+const workspaceFileUris = (await readWorkspaceFiles([workspaceRootUri])).map((file) => file.uri);
+const importSpecifierText = 'import { kick } from "./dr';
+const importOffset = importSpecifierText.length;
 const realExamples = await loadRealCorpusSample();
 
 function realExampleUri(example) {
@@ -260,8 +264,21 @@ const definitionContext = contextFor(
   largeText,
   offsetAfter(largeText, 'const v30 = v29', 'const v30 = '),
 );
+const highlightOffset = offsetAfter(largeText, 'const v30 = v29', 'const v30 = ');
+const importUri = `${workspaceRootUri}/main.strudel`;
+const importContext = contextFor(importSpecifierText, importOffset, importUri);
 const refactorContext = contextFor(smallText);
 const formattingContext = contextFor(unformattedMediumText);
+assert.ok(
+  provideCompletion(importContext, importOffset, { workspaceFileUris }).some(
+    (candidate) => candidate.kind === 'file',
+  ),
+  'Import-path benchmark context did not produce a workspace file candidate',
+);
+assert.ok(
+  provideDocumentHighlights(definitionContext, highlightOffset).length > 1,
+  'Document-highlight benchmark context did not resolve a referenced declaration',
+);
 localTiming?.reset();
 
 const workloads = [
@@ -351,6 +368,13 @@ const workloads = [
     run: () => provideCompletion(completionContext, offsetAfter(mediumText, 'line.gain', 'line.')),
   },
   {
+    id: 'completion-import-path',
+    description: 'Relative .strudel import-path completion from bounded workspace URIs',
+    fixture: 'workspace/ + incomplete import string',
+    advisory: true,
+    run: () => provideCompletion(importContext, importOffset, { workspaceFileUris }),
+  },
+  {
     id: 'hover-large',
     description: 'Hover for a resolved declaration in a large pattern set',
     fixture: 'large-pattern-set.strudel',
@@ -365,6 +389,13 @@ const workloads = [
         definitionContext,
         offsetAfter(largeText, 'const v30 = v29', 'const v30 = '),
       ),
+  },
+  {
+    id: 'document-highlight-large',
+    description: 'Document highlights for a resolved declaration in a large pattern set',
+    fixture: 'large-pattern-set.strudel',
+    advisory: true,
+    run: () => provideDocumentHighlights(definitionContext, highlightOffset),
   },
   {
     id: 'signature-help-medium',
@@ -513,6 +544,7 @@ async function collectResults() {
       description: workload.description,
       fixture: workload.fixture,
       unit: 'ms',
+      ...(workload.advisory === true ? { advisory: true } : {}),
       ...stats,
       thresholds: buildThresholds(stats),
     });
@@ -623,6 +655,9 @@ async function checkBaseline(results) {
   const expected = new Map(baseline.workloads.map((workload) => [workload.id, workload]));
   const regressions = [];
   for (const result of results) {
+    if (result.advisory === true) {
+      continue;
+    }
     const previous = expected.get(result.id);
     if (previous === undefined) {
       regressions.push(`${result.id}: missing from baseline`);
@@ -644,7 +679,10 @@ async function checkBaseline(results) {
   }
 
   if (regressions.length === 0) {
-    console.log(`All ${results.length} workloads are within baseline thresholds.`);
+    const advisoryCount = results.filter((result) => result.advisory === true).length;
+    console.log(
+      `All ${expected.size} baseline workloads are within thresholds; ${advisoryCount} advisory workload(s) reported without thresholds.`,
+    );
     return true;
   }
   console.error('Benchmark regression check failed:');

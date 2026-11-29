@@ -1,7 +1,12 @@
 import { createRequire } from 'node:module';
 
 import { normalizeKind } from './kinds.js';
-import { offsetToPosition, offsetsToRange } from './textCoordinates.js';
+import {
+  createTextLineIndex,
+  offsetToPositionWithIndex,
+  offsetsToRangeWithIndex,
+  type TextLineIndex,
+} from './textCoordinates.js';
 import type {
   SyntaxAdapter,
   SyntaxDocument,
@@ -61,6 +66,7 @@ const strudelLanguage: unknown = runtimeRequire('tree-sitter-strudel');
 class TreeSitterSyntaxAdapter implements SyntaxAdapter {
   private readonly parser: NativeParser;
   private readonly trees = new WeakMap<SyntaxDocument, NativeTree>();
+  private readonly lineIndexes = new WeakMap<SyntaxDocument, TextLineIndex>();
 
   constructor() {
     this.parser = new Parser();
@@ -86,11 +92,17 @@ class TreeSitterSyntaxAdapter implements SyntaxAdapter {
       return this.parse(snapshot);
     }
 
+    const previousLineIndex = this.lineIndexes.get(previous) ?? createTextLineIndex(previous.text);
+    const nextLineIndex = createTextLineIndex(snapshot.text);
     for (const edit of edits) {
-      previousTree.edit(this.toNativeEdit(edit, previous, snapshot));
+      previousTree.edit(this.toNativeEdit(edit, previousLineIndex, nextLineIndex));
     }
 
-    return this.createDocument(snapshot, this.parser.parse(snapshot.text, previousTree));
+    return this.createDocument(
+      snapshot,
+      this.parser.parse(snapshot.text, previousTree),
+      nextLineIndex,
+    );
   }
 
   nodeAt(document: SyntaxDocument, offset: number): SyntaxNode | undefined {
@@ -98,19 +110,24 @@ class TreeSitterSyntaxAdapter implements SyntaxAdapter {
     return this.findDeepest(document.root, target);
   }
 
-  private createDocument(snapshot: TextDocumentSnapshot, tree: NativeTree): SyntaxDocument {
+  private createDocument(
+    snapshot: TextDocumentSnapshot,
+    tree: NativeTree,
+    lineIndex = createTextLineIndex(snapshot.text),
+  ): SyntaxDocument {
     const document: SyntaxDocument = {
       uri: snapshot.uri,
       version: snapshot.version,
       hasErrors: tree.rootNode.hasError,
-      root: this.toSyntaxNode(tree.rootNode, snapshot.text),
+      root: this.toSyntaxNode(tree.rootNode, lineIndex),
       text: snapshot.text,
     };
     this.trees.set(document, tree);
+    this.lineIndexes.set(document, lineIndex);
     return document;
   }
 
-  private toSyntaxNode(node: NativeNode, text: string): SyntaxNode {
+  private toSyntaxNode(node: NativeNode, lineIndex: TextLineIndex): SyntaxNode {
     return {
       id: node.id,
       kind: normalizeKind(node.type, node.isNamed, node.isError),
@@ -119,23 +136,25 @@ class TreeSitterSyntaxAdapter implements SyntaxAdapter {
       isError: node.isError,
       isMissing: node.isMissing,
       text: node.text,
-      range: offsetsToRange(text, node.startIndex, node.endIndex),
-      children: node.children.map((child) => this.toSyntaxNode(child, text)),
+      range: offsetsToRangeWithIndex(lineIndex, node.startIndex, node.endIndex),
+      children: node.children.map((child) => this.toSyntaxNode(child, lineIndex)),
     };
   }
 
   private toNativeEdit(
     edit: SyntaxEdit,
-    previous: SyntaxDocument,
-    snapshot: TextDocumentSnapshot,
+    previousLineIndex: TextLineIndex,
+    nextLineIndex: TextLineIndex,
   ): NativeEdit {
     return {
       startIndex: edit.startOffset,
       oldEndIndex: edit.oldEndOffset,
       newEndIndex: edit.newEndOffset,
-      startPosition: toNativePoint(offsetToPosition(previous.text, edit.startOffset)),
-      oldEndPosition: toNativePoint(offsetToPosition(previous.text, edit.oldEndOffset)),
-      newEndPosition: toNativePoint(offsetToPosition(snapshot.text, edit.newEndOffset)),
+      startPosition: toNativePoint(offsetToPositionWithIndex(previousLineIndex, edit.startOffset)),
+      oldEndPosition: toNativePoint(
+        offsetToPositionWithIndex(previousLineIndex, edit.oldEndOffset),
+      ),
+      newEndPosition: toNativePoint(offsetToPositionWithIndex(nextLineIndex, edit.newEndOffset)),
     };
   }
 

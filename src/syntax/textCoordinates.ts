@@ -4,6 +4,40 @@ function clampOffset(offset: number, maximum: number): number {
   return Math.max(0, Math.min(offset, maximum));
 }
 
+/** Precomputed newline starts used to convert many offsets in one document. */
+export interface TextLineIndex {
+  readonly text: string;
+  readonly starts: readonly number[];
+}
+
+export function createTextLineIndex(text: string): TextLineIndex {
+  const starts = [0];
+  for (let index = 0; index < text.length; index += 1) {
+    if (text[index] === '\n') {
+      starts.push(index + 1);
+    }
+  }
+  return { text, starts };
+}
+
+function lineAt(index: TextLineIndex, target: number): number {
+  let low = 0;
+  let high = index.starts.length - 1;
+  let line = 0;
+
+  while (low <= high) {
+    const middle = (low + high) >> 1;
+    if ((index.starts[middle] ?? 0) <= target) {
+      line = middle;
+      low = middle + 1;
+    } else {
+      high = middle - 1;
+    }
+  }
+
+  return line;
+}
+
 /**
  * The pinned Node binding reports indices and column offsets in UTF-16 code
  * units, matching LSP character offsets. Source positions are derived directly
@@ -22,6 +56,12 @@ export function offsetToPosition(text: string, offset: number): SyntaxPosition {
   }
 
   return { line, character: target - lineStart };
+}
+
+export function offsetToPositionWithIndex(index: TextLineIndex, offset: number): SyntaxPosition {
+  const target = clampOffset(offset, index.text.length);
+  const line = lineAt(index, target);
+  return { line, character: target - (index.starts[line] ?? 0) };
 }
 
 export function positionToOffset(text: string, position: SyntaxPosition): number {
@@ -49,6 +89,22 @@ export function offsetsToRange(text: string, startOffset: number, endOffset: num
   return {
     start: offsetToPosition(text, start),
     end: offsetToPosition(text, end),
+    startOffset: start,
+    endOffset: end,
+  };
+}
+
+export function offsetsToRangeWithIndex(
+  index: TextLineIndex,
+  startOffset: number,
+  endOffset: number,
+): SyntaxRange {
+  const start = clampOffset(startOffset, index.text.length);
+  const end = clampOffset(endOffset, index.text.length);
+
+  return {
+    start: offsetToPositionWithIndex(index, start),
+    end: offsetToPositionWithIndex(index, end),
     startOffset: start,
     endOffset: end,
   };

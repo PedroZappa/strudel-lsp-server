@@ -19,6 +19,8 @@ Version `0.3.0` was published on 2026-11-27 from tag `v0.3.0` at commit `b3451e2
 
 - Recorded that eval/hush code lenses fail the Phase 28 command-contract gate; no provider, command or runtime execution was added (ADR-095).
 - Recorded the Phase 29 review of the remaining deferred providers; none met the usefulness-and-safety gate, so no capability, trigger character or protocol handler was added (ADR-098).
+- Profiled parser-dominant incremental edits and replaced repeated per-node text scans with an ephemeral per-document line index, preserving UTF-16 ranges without changing the parser, capabilities or benchmarks (ADR-104).
+- Added advisory layer workloads for relative import-path completion and document highlights, reporting p50/p95/p99 without changing the committed 20-workload baseline (ADR-105).
 
 ### Fixed
 
