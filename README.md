@@ -1,6 +1,6 @@
 # Strudel LSP Server
 
-An editor-agnostic Language Server Protocol implementation for [Strudel](https://strudel.cc/). The npm package is named `strudel-lsp-server`; `1.0.0` is the latest published release and earlier releases remain available. The server core speaks LSP over stdio and does not depend on any editor client.
+An editor-agnostic Language Server Protocol implementation for [Strudel](https://strudel.cc/). The npm package is named `strudel-lsp-server`; `1.1.0` is the latest published release and earlier releases remain available. The server core speaks LSP over stdio and does not depend on any editor client.
 
 ## Features
 
@@ -26,7 +26,7 @@ Install the package and configure an LSP client to launch `strudel-lsp-server` o
 npm install --global strudel-lsp-server
 ```
 
-The latest published version is `1.0.0`; pin `@1.0.0` for a reproducible install. The release was published from tag `v1.0.0` through the controlled OIDC workflow and verified under ADR-085. Installation uses default npm peer resolution; `legacy-peer-deps=true` is not required.
+The latest published version is `1.1.0`; pin `@1.1.0` for a reproducible install. The release was published from tag `v1.1.0` through the controlled OIDC workflow and verified under ADR-138. Installation uses default npm peer resolution; `legacy-peer-deps=true` is not required.
 
 ```json
 {
@@ -46,7 +46,7 @@ The core server does not provide a TCP mode. Editor-specific clients and configu
 
 ## Capabilities
 
-The published `1.0.0` artifact advertises the `0.5.0` surface plus the final v1 additions: source-local mini-notation step completion and hover, bounded relative `.strudel` import-path completion, pinned deprecation metadata in completion and hover, and document highlights. The full surface includes incremental text document sync, diagnostics, completion, hover, signature help, definition, references, document symbols, workspace symbols, rename, whole-document formatting, semantic tokens, and `quickfix` and `refactor.inline` code actions. It also includes completion resolution, `refactor.extract`, call hierarchy, `workspaceSymbol/resolve`, range formatting, folding ranges, selection ranges and opt-in inlay hints. Definition and references can also resolve bounded cross-file targets from explicit relative `.strudel` imports in files supplied by the on-demand workspace scan. Workspace symbols still use a bounded `.strudel` scan with symlink, path-traversal and unreadable-file guards; no persistent workspace index or file watcher is created. Phase 24 added internal real-corpus benchmarks, incremental semantic reuse and opt-in local timing; it adds no new LSP capability and produces no production telemetry.
+The published `1.0.0` artifact advertises the `0.5.0` surface plus the final v1 additions: source-local mini-notation step completion and hover, bounded relative `.strudel` import-path completion, pinned deprecation metadata in completion and hover, and document highlights. The full surface includes incremental text document sync, diagnostics, completion, hover, signature help, definition, references, document symbols, workspace symbols, rename, whole-document formatting, semantic tokens, and `quickfix` and `refactor.inline` code actions. It also includes completion resolution, `refactor.extract`, call hierarchy, `workspaceSymbol/resolve`, range formatting, folding ranges, selection ranges and opt-in inlay hints. Definition and references can also resolve bounded cross-file targets from explicit relative `.strudel` imports in files supplied by the on-demand workspace scan. Workspace symbols still use a bounded `.strudel` scan with symlink, path-traversal and unreadable-file guards; no persistent workspace index or file watcher is created. Phase 24 added internal real-corpus benchmarks, incremental semantic reuse and opt-in local timing; it adds no new LSP capability and produces no production telemetry. The published `1.1.0` artifact retains that surface and adds negotiated pull diagnostics, semantic-token range and delta responses, and an additive signature-help range, without changing advertised capabilities, triggers, configuration keys or diagnostic codes (ADR-096, ADR-097, ADR-102, ADR-136 and ADR-138).
 
 See [LSP_FEATURES.md](https://github.com/PedroZappa/strudel-lsp-server/blob/main/docs/LSP_FEATURES.md) for exact capability details and [PERFORMANCE.md](https://github.com/PedroZappa/strudel-lsp-server/blob/main/docs/PERFORMANCE.md) for measured latency baselines.
 
@@ -107,7 +107,7 @@ server/       Legacy TypeScript prototype, excluded from the package build
 
 ## Legacy prototype reference (not part of the published npm package)
 
-The original `client/` and `server/` prototype directories are quarantined in place by ADR-128: retained, unchanged and non-authoritative historical reference only. They remain outside the package build, lint, format and test scopes and receive no maintenance; do not delete or move them without a separate explicit decision. `smoke/` is active local evidence rather than prototype source and keeps its documented dependency on the prototype client's local `node_modules`. The commands below are historical reference only; use the installation and launch instructions above for the latest published release, `strudel-lsp-server@1.0.0`.
+The original `client/` and `server/` prototype directories are quarantined in place by ADR-128: retained, unchanged and non-authoritative historical reference only. They remain outside the package build, lint, format and test scopes and receive no maintenance; do not delete or move them without a separate explicit decision. `smoke/` is active local evidence rather than prototype source and keeps its documented dependency on the prototype client's local `node_modules`. The commands below are historical reference only; use the installation and launch instructions above for the latest published release, `strudel-lsp-server@1.1.0`.
 
 ### Historical Neovim prototype test
 

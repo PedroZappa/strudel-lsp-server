@@ -55,7 +55,7 @@ Configure the LSP client to launch `strudel-lsp-server` over stdio. For a source
 
 ## Verification
 
-The candidate gate is recorded in `docs/TESTING_STRATEGY.md`: strict TypeScript, ESLint, Prettier, API-documentation check, full tests, parser/semantic/metadata/configuration/LSP/feature/mini suites, protocol and soak suites, corpus validation, package and consumer checks, dependency audits and advisory benchmarks. ADR-137 records the exact local-tag audit and exact `npm-release` tag policy for commit `3194bdb`; the tag remains unpushed. The exact tagged commit will repeat the controlled release validation job before publication. Performance thresholds remain advisory; correctness gates block release.
+The candidate gate is recorded in `docs/TESTING_STRATEGY.md`: strict TypeScript, ESLint, Prettier, API-documentation check, full tests, parser/semantic/metadata/configuration/LSP/feature/mini suites, protocol and soak suites, corpus validation, package and consumer checks, dependency audits and advisory benchmarks. At candidate preparation time ADR-137 recorded the exact local-tag audit and exact `npm-release` tag policy for commit `3194bdb`; the tag was unpushed then. The controlled workflow repeated the gate on that immutable commit before publication. Performance thresholds remain advisory; correctness gates block release. ADR-138 records the completed publication and post-publication smoke checks.
 
 ## Corrections and rollback
 
@@ -63,7 +63,7 @@ npm versions are immutable. If a defect is found after publication, the fix will
 
 ## Publication record
 
-Pending. After the controlled workflow and smoke checks complete, this section will record the operator, tag, commit, workflow run, registry identity, signatures, provenance, clean installs and release record. Until then, this file is candidate-only evidence and makes no publication claim.
+Published by operator `pedrozappa` from tag `v1.1.0` at commit `3194bdbb4be602222a1a820a5c10e2637a921bb8` through controlled workflow run `46305978190`. Validation job `141481268840` and publish job `141482070022` completed successfully. The publish job used OIDC trusted publishing in the protected `npm-release` environment and made no local publish or credential handling. The registry reported `dist-tags.latest` `1.1.0`, `gitHead` equal to the release commit, 177 files, shasum `e612bbf8722923fbefca5c398cb7b40280705f09` and integrity `sha512-rViK0dkmk9RuTPvQXigEcO5GAEl+Bbqr6f1qAmScFlxfezO6bkiIu3ozDXG7sL7S4dQVRRFJj8VrT0DXUNLCyg==`. Registry signatures, SLSA v1 provenance for `refs/tags/v1.1.0`, clean local and global installs, native parser prebuild loading and the installed stdio handshake passed independent checks. ADR-136 authorized the release, ADR-137 records its exact pre-push audit, and ADR-138 records the immutable publication evidence. No deprecation, dist-tag change, unpublish, retag, second publish or other registry mutation was performed. The versioned release record is <https://github.com/PedroZappa/strudel-lsp-server/releases/tag/v1.1.0>.
 
 ## Links
 

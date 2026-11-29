@@ -579,10 +579,10 @@ void test('ADR-106 pins published-v1 editor-client smoke evidence and current-st
   assert.match(featuresDoc, /26 isolated tests/);
   assert.match(featuresDoc, /ten parser-integration tests/);
   assert.match(featuresDoc, /ten isolated tests/);
-  assert.match(featuresDoc, /274 tests in the current working tree/);
+  assert.match(featuresDoc, /275 tests in the current working tree/);
   assert.doesNotMatch(featuresDoc, /175\/175/);
   assert.doesNotMatch(featuresDoc, /174 tests/);
-  assert.match(testingStrategy, /current working-tree gate is 274\/274/);
+  assert.match(testingStrategy, /current working-tree gate is 275\/275/);
   assert.doesNotMatch(testingStrategy, /current working-tree gate is 179\/179/);
   assert.match(testingStrategy, /`documentHighlightProvider` is advertised/);
   assert.doesNotMatch(testingStrategy, /documentHighlightProvider.*remain absent/);
@@ -1613,14 +1613,52 @@ void test('ADR-137 records the exact v1.1.0 candidate audit and tag policy', () 
   assert.match(testingStrategy, /^## v1\.1\.0 candidate evidence \(ADR-136\)$/m);
   assert.match(testingStrategy, /68777376/);
   assert.match(testingStrategy, /e612bbf8722923fbefca5c398cb7b40280705f09/);
-  assert.match(testingStrategy, /current working-tree gate is 274\/274/);
-  assert.match(featuresDoc, /274 tests in the current working tree/);
+  assert.match(testingStrategy, /current working-tree gate is 275\/275/);
+  assert.match(featuresDoc, /275 tests in the current working tree/);
   assert.match(featuresDoc, /ADR-137 exact local-tag audit contract/);
   assert.match(
     changelog,
     /Recorded the exact local `v1\.1\.0` tag audit and exact `npm-release` tag policy/,
   );
-  assert.match(currentReleaseNotes, /ADR-137 records the exact local-tag audit/);
+  assert.match(currentReleaseNotes, /ADR-137 recorded the exact local-tag audit/);
+  assert.equal(packageJson.version, '1.1.0');
+  assert.doesNotMatch(workflow, /1\.1\.0/);
+});
+
+void test('ADR-138 records the exact v1.1.0 publication evidence', () => {
+  const marker = '## ADR-138 — `v1.1.0` publication evidence';
+  const start = decisions.indexOf(marker);
+  assert.notEqual(start, -1);
+  const section = decisions.slice(start);
+
+  for (const required of [
+    '3194bdbb4be602222a1a820a5c10e2637a921bb8',
+    '7a7ffcd8e19770a6ba9b10d119266fc33ad8feeb',
+    '46305978190',
+    '141481268840',
+    '141482070022',
+    '8150882268',
+    'e612bbf8722923fbefca5c398cb7b40280705f09',
+    'sha512-rViK0dkmk9RuTPvQXigEcO5GAEl+Bbqr6f1qAmScFlxfezO6bkiIu3ozDXG7sL7S4dQVRRFJj8VrT0DXUNLCyg==',
+    'ad588ad1d92693d46e4cfbd05e280470ee4600497e05baabe9fd6a02649c165c5f7b33ba6e4888bb7a330d71bbb0bed2e1d4154511498fc56b4f40d750d2c2ca',
+    'refs/tags/v1.1.0',
+    'SLSA v1',
+    'releases/tag/v1.1.0',
+  ]) {
+    assert.ok(section.includes(required), `publication evidence omits: ${required}`);
+  }
+  assert.match(
+    section,
+    /No local publish, republish, deprecation, dist-tag change, unpublish, retag/,
+  );
+  assert.match(testingStrategy, /^## v1\.1\.0 publication evidence \(ADR-138\)$/m);
+  assert.match(testingStrategy, /current working-tree gate is 275\/275/);
+  assert.match(featuresDoc, /275 tests in the current working tree/);
+  assert.match(featuresDoc, /ADR-138 publication-evidence contract/);
+  assert.match(roadmap, /ADR-138 records the subsequent controlled publication/);
+  assert.match(changelog, /Published the audited tag through unchanged workflow run `46305978190`/);
+  assert.match(currentReleaseNotes, /Published by operator `pedrozappa`/);
+  assert.match(readme, /latest published version is `1\.1\.0`/);
   assert.equal(packageJson.version, '1.1.0');
   assert.doesNotMatch(workflow, /1\.1\.0/);
 });
@@ -1772,9 +1810,9 @@ void test('changelog and current release notes match the release manifest', () =
   assert.match(currentReleaseNotes, /^## Verification$/m);
   assert.match(currentReleaseNotes, /^## Corrections and rollback$/m);
   assert.match(currentReleaseNotes, /^## Publication record$/m);
-  assert.match(currentReleaseNotes, /Pending\./);
+  assert.match(currentReleaseNotes, /Published by operator `pedrozappa`/);
   assert.match(currentReleaseNotes, /not published and the tag is not created/);
-  assert.doesNotMatch(currentReleaseNotes, /Published by operator/);
+  assert.doesNotMatch(currentReleaseNotes, /Pending\./);
 });
 
 void test('Phase 26 prepares candidate-only v1 changelog and release notes', () => {
@@ -1953,7 +1991,7 @@ void test('Phase 27 records controlled publication evidence without unapproved m
     releaseNotesV1_0_0,
     /No local publish, republish, deprecation, dist-tag change, unpublish or retag was performed/,
   );
-  assert.match(readme, /The latest published version is `1\.0\.0`/);
+  assert.match(readme, /The latest published version is `1\.1\.0`/);
 });
 
 void test('post-publication smoke plan covers registry, installed launch and release record', () => {
@@ -2032,8 +2070,8 @@ void test('Phase 19 publication evidence records the exact release and completed
   assert.match(roadmapArchive, /^### Phase 19 — `v0\.3\.0` controlled release \(complete\)$/m);
   assert.match(changelog, /Version `0\.3\.0` was published on 2026-11-27/);
   // The README is live documentation and must name the current registry release.
-  assert.match(readme, /latest published version is `1\.0\.0`/);
-  assert.match(readme, /release was published from tag `v1\.0\.0`/);
+  assert.match(readme, /latest published version is `1\.1\.0`/);
+  assert.match(readme, /release was published from tag `v1\.1\.0`/);
 });
 
 void test('Phase 22 authorization records the exact version tag and operator', () => {
