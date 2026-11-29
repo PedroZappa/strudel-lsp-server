@@ -40,6 +40,7 @@ Version `0.3.0` was published on 2026-11-27 from tag `v0.3.0` at commit `b3451e2
 - Recorded an unexposed multi-snapshot metadata design under ADR-121 covering snapshot identity, provenance, compatibility-setting shape, selection scope and fallbacks without changing metadata, configuration, capabilities or release state.
 - Recorded the upstream parser-gap revisit under ADR-122: pinned `tree-sitter-strudel@2.0.3`, closed the `//`-inside-strings gap, regenerated corpus evidence with two remaining upstream gaps and rerun parser, compatibility, package and benchmark gates without vendoring the grammar or authorizing a release.
 - Recorded advisory platform evidence under ADR-123: manual-dispatch clean-install, parser-prebuild and stdio checks passed on Linux arm64, macOS x64 and Windows arm64 with Node 24 and 26 without expanding the supported matrix or authorizing a release.
+- Recorded Node-compatible runtime-extraction research under ADR-124: a narrow build-time ESM resolution path can read pinned Strudel runtime facts without the browser IIFE, but no extractor, runtime import, metadata change or capability is added (ADR-124).
 
 ### Fixed
 

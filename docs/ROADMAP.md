@@ -133,14 +133,14 @@ Authorization: ADR-108 records the user's authorization for Phase 31 investigati
 
 Provisional release intent: `v1.1.0` roadmap target for user-facing compatibility or version configuration changes as additive MINOR candidates under ADR-063; research, preflight and documentation-only outcomes produce no registry action.
 
-Design status: ADR-121 records the first task as an unexposed multi-snapshot metadata design covering snapshot identity, provenance, setting shape, selection scope and fallbacks. ADR-122 records the upstream parser revisit: `tree-sitter-strudel@2.0.3` closes the `//`-inside-strings gap and five corpus examples, while `%` modulo and `??` nullish coalescing remain upstream gaps. ADR-123 records passing advisory clean-install evidence on Linux arm64, macOS x64 and Windows arm64 with Node 24 and 26 without changing the supported matrix. No compatibility setting is present, and the remaining Phase 31 tasks and all Phase 31 exit criteria remain unchecked.
+Design status: ADR-121 records the first task as an unexposed multi-snapshot metadata design covering snapshot identity, provenance, setting shape, selection scope and fallbacks. ADR-122 records the upstream parser revisit: `tree-sitter-strudel@2.0.3` closes the `//`-inside-strings gap and five corpus examples, while `%` modulo and `??` nullish coalescing remain upstream gaps. ADR-123 records passing advisory clean-install evidence on Linux arm64, macOS x64 and Windows arm64 with Node 24 and 26 without changing the supported matrix. ADR-124 records a build-time-only Node resolution path for authoritative runtime facts without an implemented extractor or exposed capability. No compatibility setting is present, and the remaining Phase 31 tasks and all Phase 31 exit criteria remain unchecked.
 
 Tasks:
 
 - [x] Complete the multi-snapshot metadata design spike: snapshot identity, provenance, compatibility-setting shape, per-document or per-workspace selection and explicit fallback rules. Expose a setting only after the design, tests and ADR are accepted (ADR-121).
 - [x] Revisit upstream parser gaps for `%` in JavaScript expressions and `//` inside strings only after an upstream `tree-sitter-strudel` release fixes them; revalidate parser, corpus and compatibility gates without vendoring the grammar (ADR-122).
 - [x] Gather best-effort platform evidence for Linux arm64, macOS x64 and Windows arm64 before expanding the supported matrix; advisory evidence does not itself expand support claims (ADR-123).
-- [ ] Research a Node-compatible runtime extraction path that reads authoritative Strudel facts without duplicating definitions or relying on browser-IIFE packaging.
+- [x] Research a Node-compatible runtime extraction path that reads authoritative Strudel facts without duplicating definitions or relying on browser-IIFE packaging (ADR-124).
 - [ ] Verify the exact `vN.N.N` tag policy in the `npm-release` environment before a controlled publish, avoiding a predictable blocked job and rerun; treat this as release preflight evidence, not a workflow change until authorized.
 - [ ] Reevaluate the published-package evidence surface, including changelog allowlist, SBOM and attestation options; adding a tool requires explicit dependency approval and an ADR.
 - [ ] Remove the ADR-089 local minimatch backport only when a released TypeDoc includes PR #3151; any upgrade requires deliberate compatibility review under ADR-086 and ADR-089 rather than an override that breaks TypeDoc.
@@ -180,7 +180,7 @@ This section records evidence-backed project improvements that are not capabilit
 - Editor-client smoke refresh — ADR-106 refreshed both local clients against the installed public `1.0.0` surface with eleven behaviours each; further runs remain advisory and do not rewrite the committed evidence report.
 - Release preflight for environment policy — verify that the exact `vN.N.N` tag policy exists in the `npm-release` environment before a controlled publish; see ADR-085.
 - Best-effort platform validation — ADR-123 records observed advisory evidence for Linux arm64, macOS x64 and Windows arm64 without expanding the supported matrix; see ADR-078.
-- Node-compatible runtime extraction research — investigate authoritative facts that can be read without duplicating Strudel definitions or relying on browser-IIFE packaging; see `docs/PROJECT_SPEC.md` and ADR-014.
+- Node-compatible runtime extraction research — ADR-124 records a narrow build-time Node resolution path and its semantic limits; no extractor, runtime import or capability is added; see `docs/PROJECT_SPEC.md` and ADR-014.
 - Toolchain advisory follow-up — retire the ADR-089 backport when TypeDoc releases the public partial-match fix, and monitor TypeScript-aware lint compatibility; adopt only reviewed upgrades under ADR-086, ADR-089 and ADR-006.
 
 ## Standing non-goals (not proposed for v1 or post-v1 unless explicitly reopened)

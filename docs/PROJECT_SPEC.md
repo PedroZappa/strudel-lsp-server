@@ -22,7 +22,7 @@ Published `0.1.0` and `0.2.0` support Node.js 24 and 26 with npm 11.x, recorded 
 
 ## Target language version
 
-The target remains the latest stable Strudel release; the supported snapshot for the current release is Strudel `1.2.6`, and ADR-065 records its dependency-update policy. The 2026-11-25 latest-release observation was `@strudel/core@1.2.6` (published 2026-01-17). Metadata generation must pin authoritative source versions, and the metadata design must permit future support for multiple Strudel versions. ADR-121 records that design, including its unexposed compatibility-setting shape and conservative fallbacks; the published language snapshot remains `1.2.6`.
+The target remains the latest stable Strudel release; the supported snapshot for the current release is Strudel `1.2.6`, and ADR-065 records its dependency-update policy. The 2026-11-25 latest-release observation was `@strudel/core@1.2.6` (published 2026-01-17). Metadata generation must pin authoritative source versions, and the metadata design must permit future support for multiple Strudel versions. ADR-121 records that design, including its unexposed compatibility-setting shape and conservative fallbacks; the published language snapshot remains `1.2.6`. ADR-124 records a build-time-only Node resolution path for corroborating authoritative runtime facts without duplicating definitions or relying on browser-IIFE packaging; no runtime import or extractor is part of the published server.
 
 Source: <https://registry.npmjs.org/@strudel/core>
 
