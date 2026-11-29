@@ -3,6 +3,10 @@ import type { DocumentSymbolResult, FeatureContext, WorkspaceSymbolResult } from
 
 const DEFAULT_RESULT_LIMIT = 500;
 
+function compareStrings(left: string, right: string): number {
+  return left < right ? -1 : left > right ? 1 : 0;
+}
+
 /**
  * LSP workspace-symbol queries use relaxed, case-insensitive subsequence
  * matching rather than strict prefix or substring matching.
@@ -72,10 +76,10 @@ export function provideWorkspaceSymbols(
   return results
     .sort(
       (left, right) =>
-        left.name.localeCompare(right.name) ||
-        left.uri.localeCompare(right.uri) ||
+        compareStrings(left.name, right.name) ||
+        compareStrings(left.uri, right.uri) ||
         left.range.startOffset - right.range.startOffset ||
-        (left.containerName ?? '').localeCompare(right.containerName ?? ''),
+        compareStrings(left.containerName ?? '', right.containerName ?? ''),
     )
     .slice(0, Math.max(0, limit));
 }

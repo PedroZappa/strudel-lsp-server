@@ -32,6 +32,7 @@ Version `0.3.0` was published on 2026-11-27 from tag `v0.3.0` at commit `b3451e2
 - Recorded a research-only gate for dynamic sample keys: computed, numeric, spread and incomplete keys remain silent, and no catalog, inference rule, diagnostic or configuration was added (ADR-113).
 - Recorded a research-only gate for bounded cross-file rename: navigation facts fail the multi-file safety contract, rename remains document-scoped, and no workspace edit, capability or configuration was added (ADR-114).
 - Recorded a research-only gate for bounded cross-file call hierarchy: navigation locations are not call edges, per-document token and repeated-scan-cost evidence is missing, call hierarchy remains document-local, and no cross-file edge, capability or configuration was added (ADR-115).
+- Recorded a research-only gate for workspace symbol relevance ranking: the existing matching, ordering and 500-result cap remain unchanged, no deterministic locale-independent editor-workload-backed ranking exists, and no capability or configuration was added (ADR-116).
 
 ### Fixed
 
@@ -39,6 +40,7 @@ Version `0.3.0` was published on 2026-11-27 from tag `v0.3.0` at commit `b3451e2
 - Refreshed the committed real-corpus evidence after ADR-087's `activePattern` symbols so `npm run validate:corpus` passes again; historical phase totals remain unchanged (ADR-094).
 - Captured the expected TypeDoc unsupported-shape negative-test stderr instead of printing it during validation.
 - Kept workspace symbols, relative import-path completion and cross-file navigation synchronized with `workspace/didChangeWorkspaceFolders` through the existing bounded scan, without a watcher, index or capability change (ADR-103).
+- Made workspace-symbol result ordering locale-independent by replacing host-locale comparison with code-unit comparison, preserving subsequence matching and the result limit (ADR-116).
 
 ## [1.0.0] - 2026-11-28
 

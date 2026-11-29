@@ -75,3 +75,22 @@ void test('workspace symbols respect the result limit', () => {
   assert.equal(provideWorkspaceSymbols(contexts, '', 1).length, 1);
   assert.deepEqual(provideWorkspaceSymbols(contexts, '', 0), []);
 });
+
+void test('workspace symbols sort by code unit rather than host locale', () => {
+  const nameContexts = [
+    createContext('file:///workspace/a.strudel', 'function alpha() {}\nfunction Zed() {}'),
+  ];
+  assert.deepEqual(
+    provideWorkspaceSymbols(nameContexts, '').map((symbol) => symbol.name),
+    ['Zed', 'alpha'],
+  );
+
+  const uriContexts = [
+    createContext('file:///workspace/Zeta.strudel', 'function same() {}'),
+    createContext('file:///workspace/alpha.strudel', 'function same() {}'),
+  ];
+  assert.deepEqual(
+    provideWorkspaceSymbols(uriContexts, '').map((symbol) => symbol.uri),
+    ['file:///workspace/Zeta.strudel', 'file:///workspace/alpha.strudel'],
+  );
+});
