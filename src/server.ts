@@ -1013,8 +1013,7 @@ connection.onReferences((params: ReferenceParams, token: CancellationToken): Pro
   }),
 );
 
-// Implemented for the ADR-077 gate but deliberately not advertised until an
-// explicit re-freeze amends the published 0.5.0 capability surface.
+// ADR-082 re-froze the ADR-077 resolved-symbol provider into the published v1 matrix.
 connection.onDocumentHighlight((params: DocumentHighlightParams): Promise<DocumentHighlight[]> =>
   guardAsync([], async () => {
     await awaitDocumentAnalysis(params.textDocument.uri);

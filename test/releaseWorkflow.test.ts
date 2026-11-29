@@ -533,7 +533,7 @@ void test('ADR-105 pins advisory layer workloads and the frozen baseline', () =>
   assert.equal(baselineIds.has('document-highlight-large'), false);
 });
 
-void test('ADR-106 pins published-v1 editor-client smoke evidence', () => {
+void test('ADR-106 pins published-v1 editor-client smoke evidence and current-state reconciliation', () => {
   const smokeOrchestrator = readFileSync(
     join(repositoryRoot, 'scripts', 'smoke-clients.mjs'),
     'utf8',
@@ -572,6 +572,24 @@ void test('ADR-106 pins published-v1 editor-client smoke evidence', () => {
     assert.equal(client.status, 'pass');
     assert.equal(client.behaviours.length, 11);
   }
+
+  assert.match(serverSource, /ADR-082 re-froze the ADR-077 resolved-symbol provider/);
+  assert.doesNotMatch(serverSource, /deliberately not advertised until an explicit re-freeze/);
+  assert.match(featuresDoc, /73 provider tests/);
+  assert.match(featuresDoc, /26 isolated tests/);
+  assert.match(featuresDoc, /ten parser-integration tests/);
+  assert.match(featuresDoc, /ten isolated tests/);
+  assert.match(featuresDoc, /229 tests in the current working tree/);
+  assert.doesNotMatch(featuresDoc, /175\/175/);
+  assert.doesNotMatch(featuresDoc, /174 tests/);
+  assert.match(testingStrategy, /current working-tree gate is 229\/229/);
+  assert.doesNotMatch(testingStrategy, /current working-tree gate is 179\/179/);
+  assert.match(testingStrategy, /`documentHighlightProvider` is advertised/);
+  assert.doesNotMatch(testingStrategy, /documentHighlightProvider.*remain absent/);
+  assert.match(testingStrategy, /post-audit working-tree gate is 229\/229/);
+  assert.doesNotMatch(roadmap, /currently have no dedicated workloads/);
+  assert.match(roadmap, /ADR-105 added the advisory workloads/);
+  assert.match(roadmap, /ADR-106 completed the refresh/);
 });
 
 void test('release workflow publishes only from a tagged commit after approval', () => {
@@ -821,7 +839,7 @@ void test('Phase 26 exact v1 candidate audit records the local tag identity and 
     /^- \[x\] Repeat dependency, licence, provenance and secret audits on the exact v1 candidate\. ADR-083/m,
   );
   assert.match(testingStrategy, /^## Phase 26 exact local `v1\.0\.0` candidate audit$/m);
-  assert.match(testingStrategy, /post-audit working-tree gate is 174\/174/);
+  assert.match(testingStrategy, /post-audit working-tree gate is 229\/229/);
   assert.match(performanceDoc, /ADR-083 records the exact tagged gate/);
   assert.match(changelog, /ADR-083 records the exact local `v1\.0\.0` tag audit/);
   assert.match(currentReleaseNotes, /ADR-083 records the exact local-tag audit/);
