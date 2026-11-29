@@ -96,7 +96,7 @@ The engine exposes semantic facts only. Feature providers decide which facts bec
 ## Open questions
 
 - How imports and REPL-style global injections should be selected per document or workspace.
-- Whether the additive recovery AST should later grow into an evaluable mini-notation syntax tree without changing the pinned diagnostics contract.
+- Whether the additive recovery AST should later grow into an evaluable mini-notation syntax tree without changing the pinned diagnostics contract. ADR-111 records a research-only rejection under the current contract: mini numbers remain text-and-range facts, operator nodes retain only syntax targets, and no value domain, pattern evaluator or new diagnostic is added.
 - Whether curated signatures should expand further only where additional authoritative Strudel sources supply a complete user-facing parameter contract.
 - How version-specific metadata is selected per document or workspace.
 - What invalidation granularity gives the best measured responsiveness.

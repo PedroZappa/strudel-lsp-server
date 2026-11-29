@@ -58,7 +58,7 @@ void test('active roadmap contains only post-v1 planning and links the completed
   assert.ok(phase28Start >= 0 && phase29Start > phase28Start);
   const phase28Section = roadmap.slice(phase28Start, phase29Start);
   assert.equal(phase28Section.match(/^- \[x\]/gm)?.length ?? 0, 11);
-  assert.equal(roadmap.match(/^- \[x\]/gm)?.length ?? 0, 27);
+  assert.equal(roadmap.match(/^- \[x\]/gm)?.length ?? 0, 28);
   assert.match(roadmap, /workspace\/didChangeWorkspaceFolders/);
   assert.match(roadmap, /signature-help `range`/);
   assert.match(roadmap, /optional, rest and overloaded parameters/);
@@ -571,14 +571,14 @@ void test('ADR-106 pins published-v1 editor-client smoke evidence and current-st
   assert.match(featuresDoc, /26 isolated tests/);
   assert.match(featuresDoc, /ten parser-integration tests/);
   assert.match(featuresDoc, /ten isolated tests/);
-  assert.match(featuresDoc, /239 tests in the current working tree/);
+  assert.match(featuresDoc, /240 tests in the current working tree/);
   assert.doesNotMatch(featuresDoc, /175\/175/);
   assert.doesNotMatch(featuresDoc, /174 tests/);
-  assert.match(testingStrategy, /current working-tree gate is 239\/239/);
+  assert.match(testingStrategy, /current working-tree gate is 240\/240/);
   assert.doesNotMatch(testingStrategy, /current working-tree gate is 179\/179/);
   assert.match(testingStrategy, /`documentHighlightProvider` is advertised/);
   assert.doesNotMatch(testingStrategy, /documentHighlightProvider.*remain absent/);
-  assert.match(testingStrategy, /post-audit working-tree gate is 239\/239/);
+  assert.match(testingStrategy, /post-audit working-tree gate is 240\/240/);
   assert.doesNotMatch(roadmap, /currently have no dedicated workloads/);
   assert.match(roadmap, /ADR-105 added the advisory workloads/);
   assert.match(roadmap, /ADR-106 completed the refresh/);
@@ -626,8 +626,8 @@ void test('ADR-108 authorizes Phases 30 and 31 without acceptance or release', (
   assert.match(testingStrategy, /^## Phase 30 and 31 authorization evidence \(ADR-108\)$/m);
   assert.match(changelog, /Authorized Phases 30 and 31 for `v1\.1\.0` roadmap work/);
   const phase30And31 = roadmap.slice(roadmap.indexOf('### Phase 30 —'));
-  assert.equal(phase30And31.match(/^- \[x\]/gm)?.length ?? 0, 2);
-  assert.equal(phase30And31.match(/^- \[ \] /gm)?.length ?? 0, 28);
+  assert.equal(phase30And31.match(/^- \[x\]/gm)?.length ?? 0, 3);
+  assert.equal(phase30And31.match(/^- \[ \] /gm)?.length ?? 0, 27);
 });
 
 void test('ADR-109 completes the first Phase 30 task without release authority', () => {
@@ -641,8 +641,8 @@ void test('ADR-109 completes the first Phase 30 task without release authority',
   assert.match(testingStrategy, /^## Phase 30 generated signature evidence \(ADR-109\)$/m);
   assert.match(changelog, /Authoritative optional\/rest markers and generated signatures/);
   const phase30And31 = roadmap.slice(roadmap.indexOf('### Phase 30 —'));
-  assert.equal(phase30And31.match(/^- \[x\]/gm)?.length ?? 0, 2);
-  assert.equal(phase30And31.match(/^- \[ \] /gm)?.length ?? 0, 28);
+  assert.equal(phase30And31.match(/^- \[x\]/gm)?.length ?? 0, 3);
+  assert.equal(phase30And31.match(/^- \[ \] /gm)?.length ?? 0, 27);
 });
 
 void test('ADR-110 completes the second Phase 30 task without release authority', () => {
@@ -656,8 +656,27 @@ void test('ADR-110 completes the second Phase 30 task without release authority'
   assert.match(testingStrategy, /^## Phase 30 curated signature evidence \(ADR-110\)$/m);
   assert.match(changelog, /Provenance-backed curated signatures for high-frequency/);
   const phase30And31 = roadmap.slice(roadmap.indexOf('### Phase 30 —'));
-  assert.equal(phase30And31.match(/^- \[x\]/gm)?.length ?? 0, 2);
-  assert.equal(phase30And31.match(/^- \[ \] /gm)?.length ?? 0, 28);
+  assert.equal(phase30And31.match(/^- \[x\]/gm)?.length ?? 0, 3);
+  assert.equal(phase30And31.match(/^- \[ \] /gm)?.length ?? 0, 27);
+});
+
+void test('ADR-111 completes the third Phase 30 task as research only', () => {
+  assert.match(decisions, /^## ADR-111 — Phase 30 numeric folding and mini-evaluator gate$/m);
+  assert.match(decisions, /research-only outcome for the third Phase 30 task/);
+  assert.match(decisions, /does not accept Phase 30/);
+  assert.match(decisions, /Defer bounded numeric constant folding/);
+  assert.match(decisions, /Reject an evaluable mini-notation AST/);
+  assert.match(roadmap, /ADR-111 completes the third task/);
+  assert.match(roadmap, /^- \[x\] Research bounded numeric constant folding/m);
+  assert.match(featuresDoc, /ADR-111 defers bounded numeric constant folding/);
+  assert.match(
+    testingStrategy,
+    /^## Phase 30 numeric folding and mini-evaluator research evidence \(ADR-111\)$/m,
+  );
+  assert.match(changelog, /research-only gate for bounded numeric constant folding/);
+  const phase30And31 = roadmap.slice(roadmap.indexOf('### Phase 30 —'));
+  assert.equal(phase30And31.match(/^- \[x\]/gm)?.length ?? 0, 3);
+  assert.equal(phase30And31.match(/^- \[ \] /gm)?.length ?? 0, 27);
 });
 
 void test('release workflow publishes only from a tagged commit after approval', () => {
@@ -907,7 +926,7 @@ void test('Phase 26 exact v1 candidate audit records the local tag identity and 
     /^- \[x\] Repeat dependency, licence, provenance and secret audits on the exact v1 candidate\. ADR-083/m,
   );
   assert.match(testingStrategy, /^## Phase 26 exact local `v1\.0\.0` candidate audit$/m);
-  assert.match(testingStrategy, /post-audit working-tree gate is 239\/239/);
+  assert.match(testingStrategy, /post-audit working-tree gate is 240\/240/);
   assert.match(performanceDoc, /ADR-083 records the exact tagged gate/);
   assert.match(changelog, /ADR-083 records the exact local `v1\.0\.0` tag audit/);
   assert.match(currentReleaseNotes, /ADR-083 records the exact local-tag audit/);
