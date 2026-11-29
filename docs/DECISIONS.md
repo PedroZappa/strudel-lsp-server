@@ -2812,3 +2812,36 @@ Consequences:
 - `docs/ROADMAP.md`, `docs/LANGUAGE_SPECIFICATION.md`, `docs/SEMANTIC_ENGINE.md`, `docs/LSP_FEATURES.md`, `docs/TESTING_STRATEGY.md`, `CHANGELOG.md` and `test/releaseWorkflow.test.ts` record the research outcome and its limits.
 
 Implementation note: `npm run check` passed strict TypeScript, ESLint, Prettier, TypeDoc and 247/247 tests on darwin-arm64 with Node `v26.8.2`; `npm run validate:corpus` passed all 484 pinned examples with 477 clean parses, seven parser gaps and zero invariant failures; `git diff --check` was clean. No corpus data, metadata source version, dependency, package version, tag, changelog release section, publication or registry mutation was changed.
+
+## ADR-118 — Phase 30 inlay hint and resolve token enrichment gate
+
+Status: accepted on 2026-11-29 as a research-only outcome for the tenth Phase 30 task. It does not accept Phase 30, select `v1.1.0` as a released version, authorize a version bump, tag or publication, or change the frozen capability, configuration, diagnostic-code or resolution contracts.
+
+Problem: determine whether additional inlay-hint types or richer resolve-token enrichment are justified by sound inference or authoritative metadata while keeping hints opt-in and stale tokens inert.
+
+Evidence:
+
+- Inlay hints are disabled by default behind the single frozen `strudelLsp.inlayHints.enabled` boolean, emit only `InlayHintKind.Type` labels of `: <type>` for resolved variable, parameter, function and import references with known non-`Unknown` types, and carry no `data`, tooltip, text edit or resolve path (`src/configuration/inlayHints.ts:3-16`, `src/features/structural.ts:140-190`, `src/features/types.ts:206-214`, `src/server.ts:1200-1218`). The provider suppresses syntax-error documents, assignments, unresolved references and stale reference text; `inlayHintProvider: true` is exact-pinned (`test/lsp/frozenBaselineContract.test.ts:14-43`).
+- Pinned metadata carries authoritative parameter names, optional/rest markers, return types and curated provenance (`src/languageDatabase/types.ts:19-27`, `src/languageDatabase/generated.ts:3-48`, `src/languageDatabase/manual.ts:3-31`). The semantic model stores references without a positional argument-to-parameter mapping, and signature help reconstructs active parameters on demand (`src/semantic/types.ts:80-89`, `src/features/signatureHelp.ts:72-80`, `:182-189`). Several high-frequency calls are deliberately uncurated, so call-site parameter-name hints would not be uniformly sound (`docs/DECISIONS.md:2563-2572`).
+- Completion resolve enriches only pinned catalog candidates from a token bound to the current catalog version, record kind and name; stale, mismatched and malformed tokens return no enrichment. Workspace-symbol resolve is limited to the exact withheld `location.range` without file access or client-supplied paths (`src/features/resolve.ts:47-53`, `:94-161`, `src/features/types.ts:74-89`, `:178-184`). ADR-109 and ADR-110 deliberately kept generated-only signature details and provenance audit strings out of default presentation (`docs/DECISIONS.md:2524-2547`, `:2566-2572`).
+- Numeric value, mini-step, active-pattern and runtime-state claims remain blocked by ADR-111, ADR-112, ADR-113, ADR-087 and ADR-117 (`docs/DECISIONS.md:1809-1821`, `:2592-2686`, `:2784-2806`). The inlay handler awaits one captured analysis task and does not currently expose cancellation, range filtering or a document-versioned token; expanding hint kinds would inherit those gaps and require an explicit contract rather than silent enrichment.
+- VS Code and Neovim smoke evidence exercises eleven behaviours per client without an inlay-hint request or hint-density assertion, and no inlay-hint workload appears in the advisory p50/p95/p99 baseline (`validation/client-smoke.json:18-50`, `docs/PERFORMANCE.md:92-117`). No fixture or report demonstrates a user-visible failure from the current type-only policy.
+
+Decision:
+
+- **Fail the additional inlay-hint and resolve enrichment gate. Do not add new hint types or resolve-token enrichment in this task.**
+- **Keep inlay hints opt-in, type-only and derived only from resolved symbols with known Strudel types.** Preserve the single enabled boolean, the reference-end position, the exact `: <type>` label and `InlayHintKind.Type` mapping.
+- **Keep stale, mismatched and malformed tokens inert.** Completion resolve remains catalog-record-only and metadata-version validated; workspace-symbol resolve remains range-only; no inlay `data` or `inlayHint/resolve` capability is added.
+- Use a uniform conservative fallback for later proposals: unknown or uncurated calls, spread/rest arguments, computed values, mini steps, active patterns, runtime state, syntax errors, stale text, malformed tokens and superseded analyses produce no new hint or enrichment claim.
+- Any later proposal needs a separate ADR with exact argument or annotation ranges, source-text and version validation, cancellation and incremental live-edit fixtures, explicit negative cases for unknown values and tokens, VS Code and Neovim before/after workload evidence, repeated-request p50/p95/p99 evidence where relevant, and a frozen-contract or additive MINOR update under ADR-063 and ADR-082 for any observable provider, configuration, token or capability change.
+- Record the tenth Phase 30 task as complete with a written research recommendation. The remaining one Phase 30 task, all Phase 31 tasks and every exit criterion remain unchecked. Phase 30 is not accepted.
+
+Rationale: parameter names and return types exist as metadata facts, but emitting them as hints requires an exact mapping from source arguments to parameters that the semantic model does not provide, and enriching resolve responses with generated details or provenance would change deliberately frozen presentation. The existing opt-in type hints and opaque, version-checked resolve tokens already avoid unsupported claims. Without editor-workload evidence or a stale-safe contract, adding kinds or fields would increase visual density and public payload surface without a demonstrated benefit.
+
+Consequences:
+
+- No LSP capability, trigger, configuration key, diagnostic code, severity, quick fix, inlay-hint kind, resolve-token payload, semantic inference rule, metadata source version, parser, dependency, package version, tag, registry state or published release changes.
+- Inlay hints remain opt-in and type-only; completion resolve remains limited to validated catalog-record facts, and workspace-symbol resolve remains limited to the exact current token range.
+- `docs/ROADMAP.md`, `docs/LANGUAGE_SPECIFICATION.md`, `docs/SEMANTIC_ENGINE.md`, `docs/LSP_FEATURES.md`, `docs/TESTING_STRATEGY.md`, `CHANGELOG.md` and `test/releaseWorkflow.test.ts` record the research outcome and its limits.
+
+Implementation note: `npm run check` passed strict TypeScript, ESLint, Prettier, TypeDoc and 248/248 tests on darwin-arm64 with Node `v26.8.2`; `npm run validate:corpus` passed all 484 pinned examples with 477 clean parses, seven parser gaps and zero invariant failures; `git diff --check` was clean. No corpus data, metadata source version, dependency, package version, tag, changelog release section, publication or registry mutation was changed.
