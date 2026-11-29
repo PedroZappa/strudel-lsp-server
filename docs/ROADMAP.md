@@ -14,7 +14,7 @@ Authority: `AGENTS.md` sections 2–18 and the other documents in `docs/`.
 
 Expansion inputs: open questions in `docs/LANGUAGE_SPECIFICATION.md` and `docs/SEMANTIC_ENGINE.md`; deferred providers and conservative policies in `docs/LSP_FEATURES.md`; advisory performance notes in `docs/PERFORMANCE.md`; compatibility, packaging and tooling notes in `docs/PROJECT_SPEC.md`, `README.md` and `docs/DECISIONS.md`; and the current gap audit across the server, tests and validation harness.
 
-Labels: a **proposed** phase needs phase-specific authorization before implementation; a **research** task produces evidence and an ADR recommendation, not a capability; a **candidate** needs a concrete usefulness and safety case before it enters a phase; a **watch item** has no phase until its trigger occurs. Phase 28 is authorized by ADR-099 and accepted by ADR-100; Phase 29 is authorized by ADR-101 and accepted by ADR-107; Phases 30–31 are authorized by ADR-108 for `v1.1.0` roadmap work but are not accepted; ADR-120 verifies all five Phase 30 exit criteria without accepting the phase or authorizing a release, and no release is authorized.
+Labels: a **proposed** phase needs phase-specific authorization before implementation; a **research** task produces evidence and an ADR recommendation, not a capability; a **candidate** needs a concrete usefulness and safety case before it enters a phase; a **watch item** has no phase until its trigger occurs. Phase 28 is authorized by ADR-099 and accepted by ADR-100; Phase 29 is authorized by ADR-101 and accepted by ADR-107; Phases 30–31 are authorized by ADR-108 for `v1.1.0` roadmap work but are not accepted; ADR-120 verifies all five Phase 30 exit criteria without accepting the phase, ADR-121 records the first Phase 31 task as a design-only outcome, and no release is authorized.
 
 ## Planning gates
 
@@ -133,9 +133,11 @@ Authorization: ADR-108 records the user's authorization for Phase 31 investigati
 
 Provisional release intent: `v1.1.0` roadmap target for user-facing compatibility or version configuration changes as additive MINOR candidates under ADR-063; research, preflight and documentation-only outcomes produce no registry action.
 
+Design status: ADR-121 records the first task as an unexposed multi-snapshot metadata design covering snapshot identity, provenance, setting shape, selection scope and fallbacks. No compatibility setting is present, and the remaining Phase 31 tasks and all Phase 31 exit criteria remain unchecked.
+
 Tasks:
 
-- [ ] Complete the multi-snapshot metadata design spike: snapshot identity, provenance, compatibility-setting shape, per-document or per-workspace selection and explicit fallback rules. Expose a setting only after the design, tests and ADR are accepted.
+- [x] Complete the multi-snapshot metadata design spike: snapshot identity, provenance, compatibility-setting shape, per-document or per-workspace selection and explicit fallback rules. Expose a setting only after the design, tests and ADR are accepted (ADR-121).
 - [ ] Revisit upstream parser gaps for `%` in JavaScript expressions and `//` inside strings only after an upstream `tree-sitter-strudel` release fixes them; revalidate parser, corpus and compatibility gates without vendoring the grammar.
 - [ ] Gather best-effort platform evidence for Linux arm64, macOS x64 and Windows arm64 before expanding the supported matrix; advisory evidence does not itself expand support claims.
 - [ ] Research a Node-compatible runtime extraction path that reads authoritative Strudel facts without duplicating definitions or relying on browser-IIFE packaging.
