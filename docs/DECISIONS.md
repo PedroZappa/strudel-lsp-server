@@ -2780,3 +2780,35 @@ Consequences:
 - `docs/ROADMAP.md`, `docs/LSP_FEATURES.md`, `docs/TESTING_STRATEGY.md`, `CHANGELOG.md` and `test/releaseWorkflow.test.ts` record the research outcome and its limits.
 
 Implementation note: `npm run check` passed strict TypeScript, ESLint, Prettier, TypeDoc and 246/246 tests on darwin-arm64 with Node `v26.8.2`; `npm run validate:corpus` passed all 484 pinned examples with 477 clean parses, seven parser gaps and zero invariant failures; `git diff --check` was clean. No corpus data, metadata source version, dependency, package version, tag, changelog release section, publication or registry mutation was changed.
+
+## ADR-117 — Phase 30 mini-notation step semantic token gate
+
+Status: accepted on 2026-11-29 as a research-only outcome for the ninth Phase 30 task. It does not accept Phase 30, select `v1.1.0` as a released version, authorize a version bump, tag or publication, or change the frozen capability, configuration, diagnostic-code or semantic-token legend contracts.
+
+Problem: determine whether verified mini-notation step text for source-local keys and metadata-backed notes should receive semantic tokens. Any legend change must update the frozen contract, and no classification may infer unknown samples or runtime pitch.
+
+Evidence:
+
+- `provideSemanticTokens()` maps pinned mini-notation `number` tokens to `number` and a fixed operator set to `operator`; every other mini token, including ordinary `step`, returns no token (`src/features/semanticTokens.ts:36-60`, `:134-141`). The exact legend is six token types and two modifiers, pinned by `test/lsp/frozenBaselineContract.test.ts:34-41`, `test/server.test.ts:332-345` and `test/lsp/semanticTokenProtocol.test.ts:109-155`.
+- Source-local literal `samples({...})` keys, explicitly injected catalog sample records and metadata-derived note names support completion and hover as exact lookups (`src/features/miniNotationCandidates.ts:29-33`, `:62-121`, `:123-154`, `:236-367`). They are not semantic symbols or new language token categories; the default database has no sample records and no note record kind (`docs/SEMANTIC_ENGINE.md:88`).
+- The pinned mini lexer defines `step` and `number` plus operators, delimiters, whitespace and `unknown`, but no `note`, `sampleKey` or `parameter` category (`src/miniNotation/types.ts:5-25`). ADR-025 already limited mini semantic tokens to numbers and validated operators (`docs/DECISIONS.md:377-390`), and the current provider test omits sample-looking steps from token output (`test/features/semanticTokens.test.ts:18-43`).
+- ADR-088 and ADR-113 block unknown-sample claims because no complete catalog exists and dynamic, computed, numeric and spread keys remain silent (`docs/DECISIONS.md:1825-1855`, `:2659-2686`). ADR-111 and the recovery AST block note pitch, value evaluation and runtime pattern semantics (`docs/DECISIONS.md:2592-2618`, `src/miniNotation/ast.ts:132-137`). The pinned runtime keeps non-numeric mini atoms as strings, so any pitch claim would be implementation behaviour rather than a static language fact.
+- The editor smoke harness records eleven behaviours per client and does not measure whether users need step-token colours (`validation/client-smoke.json:18-50`, `smoke/vscode/test/runner.js`, `smoke/nvim/init.lua`). No fixture or report demonstrates a user-visible failure from leaving ordinary steps untokenized.
+
+Decision:
+
+- **Fail the verified mini-notation step token gate. Do not add step semantic tokens or a new legend entry in this task.**
+- **Do not infer unknown sample identity or runtime pitch.** Keep ordinary step text, source-local keys and metadata-backed note names outside semantic-token output; preserve the current `number` and operator classification and the exact six-type/two-modifier legend.
+- Use a uniform conservative fallback for later proposals: unknown or dynamic sample keys, unmatched names, scale-transformed pitch, substitution-based keys, unknown characters, stale ranges and incomplete input produce no step token or pitch claim.
+- Any later step-token proposal requires a separate ADR with pinned evidence for a stable token category, editor-workload evidence, exact stale-validated source ranges, live-edit and incremental fixtures, explicit negative cases for unknown samples and pitch, repeated-request p50/p95/p99 evidence where relevant, and a frozen-contract update plus additive MINOR ADR under ADR-063 and ADR-082 for any legend or encoded-payload change.
+- Record the ninth Phase 30 task as complete with a written research recommendation. The remaining two Phase 30 tasks, all Phase 31 tasks and every exit criterion remain unchecked. Phase 30 is not accepted.
+
+Rationale: completion and hover can expose exact document or metadata facts without claiming what a mini step means at runtime. Semantic tokens are a public classification under a frozen legend, so tokenizing steps would change protocol payload meaning without evidence that it helps users. The available authority defines lexical operators and a note-name vocabulary, not stable step identity or pitch categories; the conservative fallback preserves existing behaviour and the standing unknown-sample and non-evaluation boundaries.
+
+Consequences:
+
+- No LSP capability, trigger, configuration key, diagnostic code, severity, quick fix, semantic inference rule, semantic-token legend or modifier, metadata source version, parser, dependency, package version, tag, registry state or published release changes.
+- Source-local keys, injected sample records and metadata-backed note names remain completion/hover enrichment only. Numeric tokens and pinned operators keep their existing semantic-token classifications; no unknown sample or runtime pitch claim is added.
+- `docs/ROADMAP.md`, `docs/LANGUAGE_SPECIFICATION.md`, `docs/SEMANTIC_ENGINE.md`, `docs/LSP_FEATURES.md`, `docs/TESTING_STRATEGY.md`, `CHANGELOG.md` and `test/releaseWorkflow.test.ts` record the research outcome and its limits.
+
+Implementation note: `npm run check` passed strict TypeScript, ESLint, Prettier, TypeDoc and 247/247 tests on darwin-arm64 with Node `v26.8.2`; `npm run validate:corpus` passed all 484 pinned examples with 477 clean parses, seven parser gaps and zero invariant failures; `git diff --check` was clean. No corpus data, metadata source version, dependency, package version, tag, changelog release section, publication or registry mutation was changed.
