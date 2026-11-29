@@ -3195,3 +3195,38 @@ Consequences:
 Recommendation: keep the prototype trees quarantined indefinitely. Revisit retirement only with explicit approval that first replaces the smoke harness dependency, decides the audit-policy change deliberately and records the evidence migration.
 
 Implementation note: `npm run check` passed strict TypeScript, ESLint, Prettier, TypeDoc and 262/262 tests on darwin-arm64 with Node `v26.8.2`; `git diff --check` was clean. Read-only inspection used `git ls-files`, `grep`, `tsconfig.json`, `eslint.config.mjs`, `.prettierignore`, `package.json`, both workflows and `validation/client-smoke.json`; no dependency install, package build, registry query or mutation was performed. Corpus, benchmark, package-install and registry-mutation suites were not rerun because this decision changes only review records and contract tests.
+
+## ADR-129 — Phase 31 dependency audit policy verification
+
+Status: accepted on 2026-11-29 as a Phase 31 audit-policy verification task. It does not accept Phase 31, change the audit split, edit a workflow, add or remove a dependency, change a package manifest or lockfile, bump the version, create a tag, publish or mutate a registry.
+
+Problem: Phase 31 requires keeping the runtime dependency audit blocking and the full dependency audit advisory under ADR-086, and revisiting that split only with explicit evidence and approval. The split is part of the correctness and release gates, so a silent change would alter publication safety without a phase or release decision.
+
+Evidence:
+
+- Read-only inspection of `.github/workflows/ci.yml:143-151` and `.github/workflows/release.yml:125-133` found the same three audit steps in both correctness and release validation. `Audit runtime dependencies` runs `npm audit --omit=dev` with no `continue-on-error`, so it is blocking. `Audit all dependencies` sets `continue-on-error: true` before `run: npm audit`, so it is advisory. `Audit prototype client dependencies` runs `npm audit --prefix client` with no `continue-on-error`, so it remains blocking under the ADR-128 quarantine.
+- The separate `npm audit signatures --prefix "$check_dir"` step in the release publish job verifies registry signatures on the installed artifact. It is provenance evidence, not a change to the dependency-audit split, and is unchanged.
+- Local read-only audits on darwin-arm64 with Node `v26.8.2` and npm `11.19.1` each exited 0 with zero info, low, moderate, high and critical findings: `npm audit --omit=dev --json` (runtime gate), `npm audit --json` (full tree) and `npm audit --prefix client --json` (quarantined prototype client).
+- ADR-079 and ADR-083 remain point-in-time audits of earlier candidate trees; no dependency, lockfile, package or workflow change has been made since ADR-089's retained TypeDoc remediation, so those historical records are not repointed.
+- No production advisory or client-behaviour evidence was supplied that would justify revisiting the split. No approval for such a revisit exists.
+
+Decision:
+
+- **Retain the ADR-086 split unchanged:** `npm audit --omit=dev` stays blocking and full `npm audit` stays advisory through `continue-on-error: true` in both `.github/workflows/ci.yml` and `.github/workflows/release.yml`.
+- Keep the prototype client audit blocking as recorded by ADR-128; do not scope it to advisory as part of this task.
+- Treat any future change to this policy as a separately authorized workflow change supported by explicit evidence and an ADR. This decision records no such evidence and grants no such approval.
+- Mark the ninth Phase 31 task complete. The TypeDoc backport-removal task remains unchecked, all five Phase 31 exit criteria remain unchecked, and Phase 31 is not accepted.
+- Add an offline contract test that pins the blocking and advisory steps in both workflows and the unchanged manifest boundaries.
+
+Rationale: runtime dependencies determine consumer exposure and should fail a correctness or release gate; development-only advisories are outside the change under review and are reviewed as supporting evidence. All three current audits are clean and no new evidence supports altering that balance. Changing the split would affect release gating and needs explicit approval.
+
+Consequences:
+
+- No workflow file, dependency, lockfile, package version, tag, changelog release section, registry state or published artifact changes.
+- `test/releaseWorkflow.test.ts` gains one deterministic contract; no network request is made during tests.
+- Historical audit evidence in ADR-041, ADR-079, ADR-083 and ADR-086 remains immutable and point-in-time.
+- Documentation records a verified policy, not a policy revision.
+
+Recommendation: keep the split as-is. If a future advisory or client requirement makes a change desirable, present the evidence, obtain explicit approval, update both workflows and their contracts deliberately, and rerun the correctness and release gates before any publication.
+
+Implementation note: `npm run check` passed strict TypeScript, ESLint, Prettier, TypeDoc and 263/263 tests on darwin-arm64 with Node `v26.8.2`; `git diff --check` was clean. The three audits above were read-only. Corpus, benchmark, package-install and registry-mutation suites were not rerun because this decision changes only review records and contract tests. No dependency installation, workflow edit, version bump, tag, changelog release section or registry mutation was performed.
