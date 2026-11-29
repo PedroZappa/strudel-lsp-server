@@ -95,6 +95,7 @@ The engine exposes semantic facts only. Feature providers decide which facts bec
 - Local declarations, scopes and stable ranges support navigation and presentation, but they do not close the set of valid Strudel names (ADR-112). Runtime globals, registration, aliases and imports remain open-world, so unresolved `value` and `assignment` references are deliberately not diagnostics.
 - Sample-name facts remain limited to literal identifier or quoted-string keys in source-local `samples({...})` calls and explicitly injected catalog records (ADR-113). Computed, numeric, spread and incomplete object keys require runtime value knowledge, so they produce no completion hints, semantic sample references or diagnostics.
 - Cross-file navigation facts do not authorize multi-file edits (ADR-114). Explicit relative imports resolve to scanned exported declarations for definition and references, but the current import model lacks a verified range for aliased imported names and the bounded scan has no completeness signal; rename therefore remains document-scoped.
+- Cross-file navigation locations are not call edges (ADR-115). Call hierarchy item tokens bind one URI, semantic version, symbol ID and name to one document context, and incoming/outgoing resolution uses resolved call references and owner-function scopes from that context only; no cross-file edge is returned.
 
 ## Open questions
 
