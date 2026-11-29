@@ -1,12 +1,12 @@
 # Roadmap
 
-Status: `v1.0.0` is published and the v1 stability contract is in effect. This roadmap contains only work ahead of `v1.0.0`. Completed Phases 0–27 and their evidence are preserved in the [roadmap archive](ROADMAP_ARCHIVE.md).
+Status: `v1.0.0` is published as the historical v1 baseline; `v1.1.0` is now the latest published release, with its additive behaviour recorded in ADR-138. The v1 stability contract remains in effect. This roadmap contains post-`1.1.0` planning and the accepted post-v1 phase records. Completed Phases 0–27 and their evidence are preserved in the [roadmap archive](ROADMAP_ARCHIVE.md); accepted Phases 28–31 remain here as historical active-phase records.
 
 Current baseline:
 
 - `strudel-lsp-server@1.0.0` was published on 2026-11-28 from tag `v1.0.0` at commit `447736d3d1664e34d17e9fe6b5394e64f4327518` through the controlled OIDC workflow with `pedrozappa` as operator. ADR-084 records the authorization and ADR-085 records the registry, provenance, tarball, clean-install and stdio evidence.
 - `strudel-lsp-server@1.1.0` was prepared as the next exact candidate under ADR-136 for tag `v1.1.0` and operator `pedrozappa`. It was not published or tagged at candidate preparation time, and ADR-125's exact `v1.1.0` tag-policy preflight had to be satisfied before the immutable tag could be pushed. ADR-137 records the exact local-tag audit and exact environment policy at that point; ADR-138 records the subsequent controlled publication and smoke evidence. `1.1.0` is now the published release and `1.0.0` remains available as a historical baseline.
-- The published v1 capability matrix is the ADR-063 `0.5.0` surface plus the four ADR-077 additions re-frozen by ADR-082. The `1.1.0` candidate adds negotiated pull diagnostics, semantic-token range/delta and signature-help response ranges under ADR-096, ADR-097 and ADR-102 without removing the published surface. No capability is advertised without implementation, tests, documentation and an ADR.
+- The published v1 capability matrix is the ADR-063 `0.5.0` surface plus the four ADR-077 additions re-frozen by ADR-082. The published `1.1.0` release adds negotiated pull diagnostics, semantic-token range/delta and signature-help response ranges under ADR-096, ADR-097 and ADR-102 without removing that surface, changing triggers, adding configuration keys or adding diagnostic codes. No capability is advertised without implementation, tests, documentation and an ADR.
 - ADR-063 defines SemVer impact and additive changes. Performance targets remain advisory under ADR-080 unless a blocking threshold is accepted in a new ADR.
 - Dependency-update triggers and metadata-regeneration policy are recorded in ADR-065. Strudel compatibility/version selection stays unexposed until multiple metadata snapshots are supported.
 - ADR-086 adds local API-reference generation as a development-only toolchain change; ADR-131 replaces TypeDoc with exact-pinned typeref and removes the ADR-089 backport. Neither alters the published package, runtime behaviour or capability surface.
@@ -15,7 +15,7 @@ Authority: `AGENTS.md` sections 2–18 and the other documents in `docs/`.
 
 Expansion inputs: open questions in `docs/LANGUAGE_SPECIFICATION.md` and `docs/SEMANTIC_ENGINE.md`; deferred providers and conservative policies in `docs/LSP_FEATURES.md`; advisory performance notes in `docs/PERFORMANCE.md`; compatibility, packaging and tooling notes in `docs/PROJECT_SPEC.md`, `README.md` and `docs/DECISIONS.md`; and the current gap audit across the server, tests and validation harness.
 
-Labels: a **proposed** phase needs phase-specific authorization before implementation; a **research** task produces evidence and an ADR recommendation, not a capability; a **candidate** needs a concrete usefulness and safety case before it enters a phase; a **watch item** has no phase until its trigger occurs. Phase 28 is authorized by ADR-099 and accepted by ADR-100; Phase 29 is authorized by ADR-101 and accepted by ADR-107; Phase 30 is authorized by ADR-108 and accepted by ADR-133; Phase 31 is authorized by ADR-108 and accepted by ADR-134; ADR-120 verifies all five Phase 30 exit criteria without accepting the phase, ADR-121 records the first Phase 31 task as a design-only outcome, ADR-122 records the upstream parser-gap revisit under `tree-sitter-strudel@2.0.3`, ADR-123 records advisory platform evidence for the three remaining parser prebuild targets, ADR-132 verifies all five Phase 31 exit criteria without accepting the phase, ADR-135 records provenance-backed documented sound examples as completion and hover facts without a grammar, diagnostic, capability or release change, and ADR-136 authorizes the exact `1.1.0` candidate release, which is not yet published.
+Labels: a **proposed** phase needs phase-specific authorization before implementation; a **research** task produces evidence and an ADR recommendation, not a capability; a **candidate** needs a concrete usefulness and safety case before it enters a phase; a **watch item** has no phase until its trigger occurs. Phase 28 is authorized by ADR-099 and accepted by ADR-100; Phase 29 is authorized by ADR-101 and accepted by ADR-107; Phase 30 is authorized by ADR-108 and accepted by ADR-133; Phase 31 is authorized by ADR-108 and accepted by ADR-134; ADR-120 verifies all five Phase 30 exit criteria without accepting the phase, ADR-121 records the first Phase 31 task as a design-only outcome, ADR-122 records the upstream parser-gap revisit under `tree-sitter-strudel@2.0.3`, ADR-123 records advisory platform evidence for the three remaining parser prebuild targets, ADR-132 verifies all five Phase 31 exit criteria without accepting the phase, ADR-135 records provenance-backed documented sound examples as completion and hover facts without a grammar, diagnostic, capability or release change, and ADR-136 authorizes the exact `1.1.0` candidate release; ADR-138 records its completed publication. The post-release plan below uses the labels above and introduces no new phase.
 
 ## Planning gates
 
@@ -162,11 +162,59 @@ Exit criteria:
 - [x] Release workflow changes remain separately authorized; no phase implementation automatically publishes or mutates a registry (ADR-132).
 - [x] Licensing, provenance and dependency decisions remain documented before adoption or redistribution (ADR-132).
 
+## Post-1.1.0 candidate plan (proposal only)
+
+Status: proposal only. Nothing below authorizes implementation, dependency adoption, workflow changes, a version bump, a tag, publication or a registry mutation. Exact release identity and operator require separate authorization under ADR-084 and ADR-085, followed by the immutable-tag and controlled-publication gates in ADR-136–138. Version numbers are deliberately not assigned; SemVer labels are provisional under ADR-063.
+
+Recommended order:
+
+1. Refresh evidence for the published `1.1.0` artifact before drawing conclusions from older client or support reports. This produces no new capability and no release.
+2. Adopt upstream parser fixes only when an upstream release makes them available; never vendor or patch the grammar locally.
+3. Add multi-snapshot metadata and version selection only when a second Strudel version must actually be supported.
+4. Reopen bounded cross-file editing or hierarchy work only after a safety contract covers aliases, stale ranges, cancellation and scan completeness.
+5. Keep all deferred diagnostics, evaluator and presentation gates closed until their specific evidence requirements are met.
+
+### Foundation and correctness work
+
+| Candidate                           | Trigger and dependencies                                                                                                                           | Minimum exit criteria                                                                                                                                                                                                        | Provisional class                  |
+| ----------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------- |
+| Published-client smoke refresh      | ADR-106's VS Code and Neovim report used installed `1.0.0`; the published artifact is now `1.1.0`.                                                 | Install `1.1.0` from the public registry, retain the eleven established behaviours per client, assert the negotiated pull-diagnostic and token modes or their documented fallback, and preserve ADR-106's historical report. | Evidence only; no contract change  |
+| Upstream parser-gap closure         | An upstream `tree-sitter-strudel` release fixes `%` in JavaScript expressions or `??` nullish coalescing.                                          | Review licence and provenance, pin the exact release, regenerate corpus evidence deliberately, rerun parser, corpus and compatibility gates, and keep grammar, generated parser and bindings out of this repository.         | PATCH or MINOR by ADR-063          |
+| Support-matrix expansion            | ADR-123 records advisory evidence for Linux arm64, macOS x64 and Windows arm64, but the supported matrix is unchanged.                             | Add the target to compatibility CI, README and the frozen baseline together, then repeat the exact candidate gate. Advisory installs alone do not expand support.                                                            | Support-contract MINOR             |
+| Release-evidence and toolchain work | A concrete user, compliance or toolchain need appears for SBOMs, extra attestations, tag-policy automation or a generator/TypeScript/lint upgrade. | Require an ADR, explicit dependency or workflow approval, deterministic and offline-reproducible evidence, and validation of both supported Node majors. ADR-126 and ADR-131 remain the current decisions.                   | Separate ADR; no release by itself |
+| Performance-invalidation work       | Profiling shows a measured p95 or p99 regression after ADR-104's line-index change or a new provider.                                              | Profile before changing the analysis pipeline, report p50/p95/p99, keep local timing opt-in and add no telemetry or editor-latency SLA. Advisory thresholds stay advisory under ADR-080.                                     | Internal PATCH                     |
+
+### Conditional MINOR candidates
+
+| Candidate                                     | Existing decision                                        | Trigger and dependencies                                                                                            | Minimum exit criteria                                                                                                                                                                                                          |
+| --------------------------------------------- | -------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Multi-snapshot metadata and version selection | ADR-121 design spike; ADR-124 build-time extraction path | Users need a second pinned Strudel version or authoritative runtime facts that the reference package cannot supply. | Define snapshot identity and provenance, per-document or workspace selection, token invalidation and offline fallback; expose a setting only with its own ADR, contract tests and documentation.                               |
+| Bounded cross-file rename                     | ADR-114 safety-gate rejection                            | A real alias or multi-importer workflow is demonstrated.                                                            | Build a verified module graph with exported-declaration, imported-name and alias ranges; add closed-world or explicit refusal rules, per-URI text and version checks, deterministic cancellable edits and no watcher or index. |
+| Bounded cross-file call hierarchy             | ADR-115 evidence-gate rejection                          | Client demand for incoming or outgoing edges that cross explicit relative imports is demonstrated.                  | Add per-document item tokens, verified edges, cancellation, stale and unopened-context cases, deterministic ordering and deduplication, plus repeated-scan p50/p95/p99 evidence.                                               |
+| Sound additional diagnostics                  | ADR-088, ADR-091, ADR-112, ADR-113                       | A complete versioned catalog, closed-world inventory or cursor-aware parser mapping becomes available.              | Prove exact ranges, live-edit suppression and no false positives over the pinned corpus and rapid-edit fixtures before adding any diagnostic code. Otherwise the current findings remain silent.                               |
+| Bounded mini-notation value facts             | ADR-092, ADR-111, ADR-135                                | Authoritative pinned evidence defines `${...}` substitution or arithmetic semantics.                                | Use an explicit operand grammar, bounds and bailouts with incremental range tests; do not build a Strudel pattern evaluator or JavaScript/TypeScript type checker, and infer no pitch or playback state.                       |
+| Richer signatures and presentation            | ADR-109, ADR-116, ADR-117, ADR-118                       | New authoritative overload data or editor-workload evidence shows a concrete gap.                                   | Preserve generated/curated precedence, pin provenance, use deterministic ranking or a frozen legend/hint contract, add live-edit and negative fixtures, and measure p50/p95/p99 where request cost changes.                    |
+
+### Watch and closed gates
+
+- ADR-098's deferred providers — declaration, type-definition and implementation navigation, document links, colours, linked editing, inline values, on-type formatting, expression reflow, new completion triggers and monikers — remain deferred. Each still needs its own usefulness, safety and evidence case.
+- ADR-095 keeps eval/hush code lenses and runtime execution outside the server. A future command requires an explicit editor-agnostic command contract; editor shortcuts remain client configuration.
+- Test-framework alternatives, a watch-mode runner and unadopted documentation or import-graph tools remain the watch items in the cross-cutting backlog below.
+- Persistent workspace indexing, file watching, TCP transport, standalone binaries, editor-specific core dependencies, production telemetry, vendored grammar source and a complete JavaScript/TypeScript compiler remain standing non-goals unless explicitly reopened.
+
+### Common gate for every candidate
+
+- Use the authority hierarchy in `AGENTS.md`: official Strudel documentation and source first, then official examples and established JavaScript grammar references.
+- Preserve conservative fallbacks on incomplete, malformed, stale or cancelled input, with live-coding and recovery regressions.
+- Keep frozen capability, configuration, diagnostic-code, support-matrix and negative-capability contracts authoritative until an accepted ADR changes them.
+- Record relevant decisions and documentation, and report p50/p95/p99 when a change can affect latency.
+- Select no version, tag or operator in a planning decision; publication always requires its own exact authorization and full candidate gate.
+
 ## Cross-cutting candidate backlog
 
-This section records unassigned suggestions. Items assigned to Phases 30–31 are authorized only within those phases under ADR-108; all other items below are planning only and are not authorized for implementation.
+This section records unassigned suggestions. Items formerly assigned to Phases 30–31 were authorized only within those accepted phases under ADR-108; all other items below are planning only and are not authorized for implementation.
 
-- Compatibility/version selection — Phase 31 design spike; blocked on multiple metadata snapshots and a settings contract.
+- Compatibility/version selection — ADR-121's design spike is complete; implementation remains blocked on multiple metadata snapshots, provenance and a settings contract.
 - Changelog packaging, SBOM and release attestations — ADR-126 retains the current surface; no new dependency or workflow change without explicit approval.
 - Legacy prototype quarantine — ADR-128 retains `client/` and `server/` in place as non-authoritative historical reference; repository history and published evidence remain immutable, and retirement needs separate approval.
 - Test framework alternatives such as Vitest — watch item under ADR-013 unless current tooling proves inadequate.
@@ -177,14 +225,14 @@ This section records unassigned suggestions. Items assigned to Phases 30–31 ar
 
 ## Engineering improvement backlog
 
-This section records evidence-backed project improvements that are not capability commitments. Items assigned to Phases 30–31 are bounded by ADR-108; other items need phase authorization and an ADR where they change compatibility, support or release policy.
+This section records evidence-backed project improvements that are not capability commitments. Items formerly assigned to Phases 30–31 were bounded by ADR-108; other items need phase authorization and an ADR where they change compatibility, support or release policy.
 
-- Multi-snapshot metadata design spike — define how a future Strudel version snapshot, its provenance and a compatibility setting would be represented before version selection is exposed; see `docs/PROJECT_SPEC.md` and ADR-065.
-- Upstream parser-gap closure — revisit `%` in JavaScript expressions and `//` in string literals only when an upstream `tree-sitter-strudel` release fixes them; validate through parser, corpus and compatibility gates without vendoring the grammar; see ADR-065.
-- Workspace-folder and protocol correctness — implement the Phase 29 fixes for dynamic roots and signature-help ranges before adding features that rely on broader workspace assumptions.
-- Parser-dominant edit profiling — identify whether reparse or semantic reuse dominates rapid-edit latency before changing the analysis pipeline; report p50/p95/p99 under ADR-074.
+- Multi-snapshot metadata implementation — ADR-121 defines snapshot identity, provenance and setting shape; implementation stays proposal-only until multiple snapshots and a settings contract exist; see `docs/PROJECT_SPEC.md` and ADR-065.
+- Upstream parser-gap closure — ADR-122 closed the `//`-inside-strings gap through the `2.0.3` pin; revisit `%` in JavaScript expressions and `??` nullish coalescing only when upstream fixes them, then validate through parser, corpus and compatibility gates without vendoring the grammar.
+- Workspace-folder and protocol correctness — ADR-103 and ADR-102 implemented the Phase 29 fixes for dynamic roots and signature-help ranges under ADR-107; future work is regression coverage, not a new provider.
+- Edit-latency profiling — ADR-104 identified offset-to-position conversion rather than native reparsing as the previous bottleneck; a later pipeline change needs fresh profiling and p50/p95/p99 evidence under ADR-074.
 - Current-state documentation hygiene — keep `docs/LSP_FEATURES.md`, `docs/TESTING_STRATEGY.md`, `README.md` and source comments aligned with the published surface while preserving historical records.
-- Editor-client smoke refresh — ADR-106 refreshed both local clients against the installed public `1.0.0` surface with eleven behaviours each; further runs remain advisory and do not rewrite the committed evidence report.
+- Editor-client smoke refresh — ADR-106 refreshed both local clients against the installed public `1.0.0` surface with eleven behaviours each; an installed `1.1.0` refresh is proposal-only in the post-release plan and the committed report remains historical.
 - Release preflight for environment policy — ADR-125 records the pre-release gap; ADR-137 records the operator-approved exact `v1.1.0` policy and ADR-138 the completed controlled publish; see ADR-085 for the earlier release.
 - Best-effort platform validation — ADR-123 records observed advisory evidence for Linux arm64, macOS x64 and Windows arm64 without expanding the supported matrix; see ADR-078.
 - Node-compatible runtime extraction research — ADR-124 records a narrow build-time Node resolution path and its semantic limits; no extractor, runtime import or capability is added; see `docs/PROJECT_SPEC.md` and ADR-014.
