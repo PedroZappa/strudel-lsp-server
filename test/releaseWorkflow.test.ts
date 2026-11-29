@@ -579,10 +579,10 @@ void test('ADR-106 pins published-v1 editor-client smoke evidence and current-st
   assert.match(featuresDoc, /26 isolated tests/);
   assert.match(featuresDoc, /ten parser-integration tests/);
   assert.match(featuresDoc, /ten isolated tests/);
-  assert.match(featuresDoc, /273 tests in the current working tree/);
+  assert.match(featuresDoc, /274 tests in the current working tree/);
   assert.doesNotMatch(featuresDoc, /175\/175/);
   assert.doesNotMatch(featuresDoc, /174 tests/);
-  assert.match(testingStrategy, /current working-tree gate is 273\/273/);
+  assert.match(testingStrategy, /current working-tree gate is 274\/274/);
   assert.doesNotMatch(testingStrategy, /current working-tree gate is 179\/179/);
   assert.match(testingStrategy, /`documentHighlightProvider` is advertised/);
   assert.doesNotMatch(testingStrategy, /documentHighlightProvider.*remain absent/);
@@ -1601,6 +1601,27 @@ void test('ADR-136 authorizes the exact v1.1.0 candidate release', () => {
   assert.equal(packageJson.version, '1.1.0');
   assert.equal(packageLock.version, '1.1.0');
   assert.equal(packageLock.packages['']?.version, '1.1.0');
+  assert.doesNotMatch(workflow, /1\.1\.0/);
+});
+
+void test('ADR-137 records the exact v1.1.0 candidate audit and tag policy', () => {
+  assert.match(decisions, /^## ADR-137 — Exact `v1\.1\.0` candidate audit$/m);
+  assert.match(decisions, /tag policy `v1\.1\.0` was then created with id `68777376`/);
+  assert.match(decisions, /tag object `7a7ffcd8e19770a6ba9b10d119266fc33ad8feeb`/);
+  assert.match(decisions, /commit `3194bdbb4be602222a1a820a5c10e2637a921bb8`/);
+  assert.match(decisions, /273\/273 to 274\/274/);
+  assert.match(testingStrategy, /^## v1\.1\.0 candidate evidence \(ADR-136\)$/m);
+  assert.match(testingStrategy, /68777376/);
+  assert.match(testingStrategy, /e612bbf8722923fbefca5c398cb7b40280705f09/);
+  assert.match(testingStrategy, /current working-tree gate is 274\/274/);
+  assert.match(featuresDoc, /274 tests in the current working tree/);
+  assert.match(featuresDoc, /ADR-137 exact local-tag audit contract/);
+  assert.match(
+    changelog,
+    /Recorded the exact local `v1\.1\.0` tag audit and exact `npm-release` tag policy/,
+  );
+  assert.match(currentReleaseNotes, /ADR-137 records the exact local-tag audit/);
+  assert.equal(packageJson.version, '1.1.0');
   assert.doesNotMatch(workflow, /1\.1\.0/);
 });
 

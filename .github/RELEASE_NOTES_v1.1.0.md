@@ -55,7 +55,7 @@ Configure the LSP client to launch `strudel-lsp-server` over stdio. For a source
 
 ## Verification
 
-The candidate gate is recorded in `docs/TESTING_STRATEGY.md`: strict TypeScript, ESLint, Prettier, API-documentation check, full tests, parser/semantic/metadata/configuration/LSP/feature/mini suites, protocol and soak suites, corpus validation, package and consumer checks, dependency audits and advisory benchmarks. The exact tagged commit will repeat the controlled release validation job before publication. Performance thresholds remain advisory; correctness gates block release.
+The candidate gate is recorded in `docs/TESTING_STRATEGY.md`: strict TypeScript, ESLint, Prettier, API-documentation check, full tests, parser/semantic/metadata/configuration/LSP/feature/mini suites, protocol and soak suites, corpus validation, package and consumer checks, dependency audits and advisory benchmarks. ADR-137 records the exact local-tag audit and exact `npm-release` tag policy for commit `3194bdb`; the tag remains unpushed. The exact tagged commit will repeat the controlled release validation job before publication. Performance thresholds remain advisory; correctness gates block release.
 
 ## Corrections and rollback
 

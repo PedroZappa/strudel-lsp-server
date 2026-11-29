@@ -27,6 +27,7 @@ Prepared as the exact `1.1.0` release candidate for tag `v1.1.0` under ADR-136; 
 ### Changed
 
 - Bumped `package.json` and the two root version fields in `package-lock.json` to `1.1.0` and added candidate-only release notes without changing dependencies, runtime requirements, the file allowlist or the parser and metadata pins (ADR-136).
+- Recorded the exact local `v1.1.0` tag audit and exact `npm-release` tag policy for commit `3194bdb` without pushing the tag, starting the workflow or changing registry state (ADR-137).
 - Recorded that eval/hush code lenses fail the Phase 28 command-contract gate; no provider, command or runtime execution was added (ADR-095).
 - Recorded the Phase 29 review of the remaining deferred providers; none met the usefulness-and-safety gate, so no capability, trigger character or protocol handler was added (ADR-098).
 - Profiled parser-dominant incremental edits and replaced repeated per-node text scans with an ephemeral per-document line index, preserving UTF-16 ranges without changing the parser, capabilities or benchmarks (ADR-104).
