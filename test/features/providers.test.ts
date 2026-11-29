@@ -349,6 +349,139 @@ void test('signature help selects overloads, rest parameters and user signatures
   assert.equal(userRestResult?.activeParameter, 0);
 });
 
+void test('generated overloads use optional/rest markers and yield to curated signatures', () => {
+  const pickBase = {
+    name: 'pick',
+    longName: 'pick',
+    kind: 'function' as const,
+    scope: 'global' as const,
+    returnType: 'Pattern' as const,
+    examples: [],
+    parameters: [],
+    returns: [],
+    synonyms: [],
+  };
+  const generated: GeneratedMetadataSnapshot = {
+    schemaVersion: 1,
+    id: 'fixture-generated-signatures',
+    strudelVersion: '1.2.6',
+    sources: [],
+    symbols: [
+      {
+        ...pickBase,
+        signatures: [
+          {
+            label: 'pick(value: number)',
+            parameters: [{ label: 'value: number' }],
+            source: 'catalog',
+          },
+        ],
+      },
+      {
+        ...pickBase,
+        signatures: [
+          {
+            label: 'pick(value: string, gain?: number)',
+            parameters: [{ label: 'value: string' }, { label: 'gain?: number', optional: true }],
+            source: 'catalog',
+          },
+        ],
+      },
+      {
+        name: 'collect',
+        longName: 'collect',
+        kind: 'function',
+        scope: 'global',
+        returnType: 'Pattern',
+        examples: [],
+        parameters: [],
+        returns: [],
+        synonyms: [],
+        signatures: [
+          {
+            label: 'collect(...items: any)',
+            parameters: [{ label: '...items: any', rest: true }],
+            source: 'catalog',
+          },
+        ],
+      },
+      {
+        name: 'flat',
+        longName: 'flat',
+        kind: 'function',
+        scope: 'global',
+        returnType: 'Pattern',
+        examples: [],
+        parameters: [
+          { name: 'head', types: [] },
+          { name: 'tail', types: [], optional: true },
+          { name: 'rest', types: [], rest: true },
+        ],
+        returns: [],
+        synonyms: [],
+      },
+    ],
+  };
+  const manual: ManualSemanticSnapshot = {
+    schemaVersion: 1,
+    entries: [
+      {
+        longName: 'pick',
+        returnType: 'Pattern',
+        signatures: [
+          {
+            label: 'pick(curated: number)',
+            parameters: [{ label: 'curated: number' }],
+            source: 'catalog',
+          },
+        ],
+        evidence: [],
+      },
+    ],
+  };
+  const generatedDatabase = createLanguageDatabase({
+    versions: [{ generated, manual: { schemaVersion: 1, entries: [] } }],
+  });
+  const curatedDatabase = createLanguageDatabase({ versions: [{ generated, manual }] });
+
+  const overloadText = 'pick("a", 2)';
+  const overloadOffset = overloadText.lastIndexOf('2');
+  const overload = createFeatureHarness(overloadText, overloadOffset, {
+    database: generatedDatabase,
+  });
+  const overloadResult = provideSignatureHelp(overload.context, overloadOffset);
+  assert.ok(overloadResult !== undefined);
+  assert.equal(overloadResult.activeSignature, 1);
+  assert.equal(overloadResult.activeParameter, 1);
+  assert.equal(overloadResult.signatures[1]?.parameters[1]?.optional, true);
+
+  const curated = createFeatureHarness(overloadText, overloadOffset, {
+    database: curatedDatabase,
+  });
+  const curatedResult = provideSignatureHelp(curated.context, overloadOffset);
+  assert.ok(curatedResult !== undefined);
+  assert.equal(curatedResult.signatures.length, 1);
+  assert.equal(curatedResult.signatures[0]?.label, 'pick(curated: number)');
+  assert.equal(curatedResult.activeSignature, 0);
+
+  const restText = 'collect(1, 2, 3)';
+  const restOffset = restText.lastIndexOf('3');
+  const rest = createFeatureHarness(restText, restOffset, { database: generatedDatabase });
+  const restResult = provideSignatureHelp(rest.context, restOffset);
+  assert.equal(restResult?.signatures[0]?.label, 'collect(...items: any)');
+  assert.equal(restResult?.signatures[0]?.parameters[0]?.rest, true);
+  assert.equal(restResult?.activeParameter, 0);
+
+  const flatText = 'flat(1, 2, 3)';
+  const flatOffset = flatText.lastIndexOf('3');
+  const flat = createFeatureHarness(flatText, flatOffset, { database: generatedDatabase });
+  const flatResult = provideSignatureHelp(flat.context, flatOffset);
+  assert.equal(flatResult?.signatures[0]?.label, 'flat(head, tail?, ...rest)');
+  assert.equal(flatResult?.signatures[0]?.parameters[1]?.optional, true);
+  assert.equal(flatResult?.signatures[0]?.parameters[2]?.rest, true);
+  assert.equal(flatResult?.activeParameter, 2);
+});
+
 void test('mini-notation diagnostics report structural faults but not incomplete input', () => {
   const invalid = createFeatureHarness('s("[]")');
   const diagnostics = provideDiagnostics(invalid.context);

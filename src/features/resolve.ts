@@ -59,9 +59,8 @@ function completionDetail(record: LanguageMetadataRecord): string {
 
 function completionDocumentation(record: LanguageMetadataRecord): string | undefined {
   const sections: string[] = [];
-  const signature = record.signatures?.[0];
 
-  if (signature !== undefined) {
+  for (const signature of record.signatures ?? []) {
     sections.push(['```js', signature.label, '```'].join('\n'));
     if (signature.documentation !== undefined && signature.documentation !== '') {
       sections.push(signature.documentation);

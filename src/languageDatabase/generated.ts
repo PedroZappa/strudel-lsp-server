@@ -62,6 +62,17 @@ export const generatedMetadata = {
       ],
       returns: [],
       synonyms: [],
+      signatures: [
+        {
+          label: 'DoughVoice(value: DoughVoice)',
+          parameters: [
+            {
+              label: 'value: DoughVoice',
+            },
+          ],
+          source: 'catalog',
+        },
+      ],
       memberOf: 'DoughVoice',
       sourceFile: 'dough.mjs',
       sourceLine: 800,
@@ -1041,6 +1052,18 @@ export const generatedMetadata = {
       ],
       returns: [],
       synonyms: [],
+      signatures: [
+        {
+          label: 'Pattern(query: function)',
+          parameters: [
+            {
+              label: 'query: function',
+              documentation: 'The function that maps a State to an array of Hap .',
+            },
+          ],
+          source: 'catalog',
+        },
+      ],
       description:
         'Create a pattern. As an end user, you will most likely not create a Pattern directly.',
       memberOf: 'Pattern',
@@ -1067,6 +1090,17 @@ export const generatedMetadata = {
         },
       ],
       synonyms: [],
+      signatures: [
+        {
+          label: 'appBoth(pat_val: Pattern)',
+          parameters: [
+            {
+              label: 'pat_val: Pattern',
+            },
+          ],
+          source: 'catalog',
+        },
+      ],
       description:
         'When this method is called on a pattern of functions, it matches its haps with those in the given pattern of values. A new pattern is returned, with each matching value applied to the corresponding function. In this _appBoth variant, where timespans of the function and value haps are not the same but do intersect, the resulting hap has a timespan of the intersection. This applies to both the part and the whole timespan.',
       memberOf: 'Pattern',
@@ -1093,6 +1127,17 @@ export const generatedMetadata = {
         },
       ],
       synonyms: [],
+      signatures: [
+        {
+          label: 'appLeft(pat_val: Pattern)',
+          parameters: [
+            {
+              label: 'pat_val: Pattern',
+            },
+          ],
+          source: 'catalog',
+        },
+      ],
       description:
         'As with appBoth , but the whole timespan is not the intersection, but the timespan from the function of patterns that this method is called on. In practice, this means that the pattern structure, including onsets, are preserved from the pattern of functions (often referred to as the left hand or inner pattern).',
       memberOf: 'Pattern',
@@ -1119,6 +1164,17 @@ export const generatedMetadata = {
         },
       ],
       synonyms: [],
+      signatures: [
+        {
+          label: 'appRight(pat_val: Pattern)',
+          parameters: [
+            {
+              label: 'pat_val: Pattern',
+            },
+          ],
+          source: 'catalog',
+        },
+      ],
       description:
         'As with appLeft , but whole timespans are instead taken from the pattern of values, i.e. structure is preserved from the right hand/outer pattern.',
       memberOf: 'Pattern',
@@ -1149,6 +1205,20 @@ export const generatedMetadata = {
         },
       ],
       synonyms: [],
+      signatures: [
+        {
+          label: 'appWhole(whole_func: function, func: function)',
+          parameters: [
+            {
+              label: 'whole_func: function',
+            },
+            {
+              label: 'func: function',
+            },
+          ],
+          source: 'catalog',
+        },
+      ],
       description:
         "Assumes 'this' is a pattern of functions, and given a function to resolve wholes, applies a given pattern of values to that pattern of functions.",
       memberOf: 'Pattern',
@@ -1166,6 +1236,7 @@ export const generatedMetadata = {
         {
           types: ['any'],
           name: 'xs',
+          rest: true,
         },
       ],
       returns: [
@@ -1174,6 +1245,18 @@ export const generatedMetadata = {
         },
       ],
       synonyms: [],
+      signatures: [
+        {
+          label: 'choose(...xs: any)',
+          parameters: [
+            {
+              label: '...xs: any',
+              rest: true,
+            },
+          ],
+          source: 'catalog',
+        },
+      ],
       description:
         'Chooses from the given list of values (or patterns of values), according to the pattern that the method is called on. The pattern should be in the range 0 .. 1.',
       memberOf: 'Pattern',
@@ -1191,6 +1274,7 @@ export const generatedMetadata = {
         {
           types: ['any'],
           name: 'xs',
+          rest: true,
         },
       ],
       returns: [
@@ -1199,6 +1283,18 @@ export const generatedMetadata = {
         },
       ],
       synonyms: [],
+      signatures: [
+        {
+          label: 'choose2(...xs: any)',
+          parameters: [
+            {
+              label: '...xs: any',
+              rest: true,
+            },
+          ],
+          source: 'catalog',
+        },
+      ],
       description:
         'As with choose, but the pattern that this method is called on should be in the range -1 .. 1',
       memberOf: 'Pattern',
@@ -1265,6 +1361,19 @@ export const generatedMetadata = {
         },
       ],
       synonyms: [],
+      signatures: [
+        {
+          label: 'filterHaps(hap_test: function)',
+          parameters: [
+            {
+              label: 'hap_test: function',
+              documentation:
+                'a function which returns false for haps to be removed from the pattern',
+            },
+          ],
+          source: 'catalog',
+        },
+      ],
       description: 'Returns a new Pattern, which only returns haps that meet the given test.',
       memberOf: 'Pattern',
       sourceFile: 'pattern.mjs',
@@ -1292,6 +1401,17 @@ export const generatedMetadata = {
         },
       ],
       synonyms: [],
+      signatures: [
+        {
+          label: 'filterValues(value_test: function)',
+          parameters: [
+            {
+              label: 'value_test: function',
+            },
+          ],
+          source: 'catalog',
+        },
+      ],
       description: 'As with filterHaps , but the function is applied to values inside haps.',
       memberOf: 'Pattern',
       sourceFile: 'pattern.mjs',
@@ -1319,6 +1439,19 @@ export const generatedMetadata = {
         },
       ],
       synonyms: [],
+      signatures: [
+        {
+          label: 'firstCycle(with_context: Boolean)',
+          parameters: [
+            {
+              label: 'with_context: Boolean',
+              documentation:
+                'set to true, otherwise the context field will be stripped from the resulting haps.',
+            },
+          ],
+          source: 'catalog',
+        },
+      ],
       description:
         'Queries the pattern for the first cycle, returning Haps. Mainly of use when debugging a pattern.',
       memberOf: 'Pattern',
@@ -1409,6 +1542,22 @@ export const generatedMetadata = {
       ],
       returns: [],
       synonyms: [],
+      signatures: [
+        {
+          label: 'midi(midiport: string | number, options: object)',
+          parameters: [
+            {
+              label: 'midiport: string | number',
+              documentation: 'MIDI device name or index defaulting to 0',
+            },
+            {
+              label: 'options: object',
+              documentation: 'Additional MIDI configuration options',
+            },
+          ],
+          source: 'catalog',
+        },
+      ],
       description: 'MIDI output: Opens a MIDI output port.',
       memberOf: 'Pattern',
       sourceFile: 'midi.mjs',
@@ -1463,6 +1612,22 @@ export const generatedMetadata = {
         },
       ],
       synonyms: [],
+      signatures: [
+        {
+          label: 'queryArc(begin: Fraction | number, end: Fraction | number)',
+          parameters: [
+            {
+              label: 'begin: Fraction | number',
+              documentation: 'from time',
+            },
+            {
+              label: 'end: Fraction | number',
+              documentation: 'to time',
+            },
+          ],
+          source: 'catalog',
+        },
+      ],
       description: 'Query haps inside the given time span.',
       memberOf: 'Pattern',
       sourceFile: 'pattern.mjs',
@@ -1541,6 +1706,17 @@ export const generatedMetadata = {
         },
       ],
       synonyms: [],
+      signatures: [
+        {
+          label: 'setContext(context: *)',
+          parameters: [
+            {
+              label: 'context: *',
+            },
+          ],
+          source: 'catalog',
+        },
+      ],
       description:
         'Returns a new pattern with the context field set to every hap set to the given value.',
       memberOf: 'Pattern',
@@ -1660,6 +1836,17 @@ export const generatedMetadata = {
         },
       ],
       synonyms: [],
+      signatures: [
+        {
+          label: 'withContext(func: function)',
+          parameters: [
+            {
+              label: 'func: function',
+            },
+          ],
+          source: 'catalog',
+        },
+      ],
       description:
         'Returns a new pattern with the given function applied to the context field of every hap.',
       memberOf: 'Pattern',
@@ -1686,6 +1873,17 @@ export const generatedMetadata = {
         },
       ],
       synonyms: [],
+      signatures: [
+        {
+          label: 'withHap(func: function)',
+          parameters: [
+            {
+              label: 'func: function',
+            },
+          ],
+          source: 'catalog',
+        },
+      ],
       description:
         'As with withHaps , but applies the function to every hap, rather than every list of haps.',
       memberOf: 'Pattern',
@@ -1712,6 +1910,17 @@ export const generatedMetadata = {
         },
       ],
       synonyms: [],
+      signatures: [
+        {
+          label: 'withHapSpan(func: function)',
+          parameters: [
+            {
+              label: 'func: function',
+            },
+          ],
+          source: 'catalog',
+        },
+      ],
       description:
         'Similar to withQuerySpan , but the function is applied to the timespans of all haps returned by pattern queries (both part timespans, and where present, whole timespans).',
       memberOf: 'Pattern',
@@ -1739,6 +1948,18 @@ export const generatedMetadata = {
         },
       ],
       synonyms: [],
+      signatures: [
+        {
+          label: 'withHapTime(func: function)',
+          parameters: [
+            {
+              label: 'func: function',
+              documentation: 'the function to apply',
+            },
+          ],
+          source: 'catalog',
+        },
+      ],
       description:
         'As with withHapSpan , but the function is applied to both the begin and end time of the hap timespans.',
       memberOf: 'Pattern',
@@ -1765,6 +1986,17 @@ export const generatedMetadata = {
         },
       ],
       synonyms: [],
+      signatures: [
+        {
+          label: 'withHaps(func: function)',
+          parameters: [
+            {
+              label: 'func: function',
+            },
+          ],
+          source: 'catalog',
+        },
+      ],
       description:
         'Returns a new pattern with the given function applied to the list of haps returned by every query.',
       memberOf: 'Pattern',
@@ -1797,6 +2029,22 @@ export const generatedMetadata = {
         },
       ],
       synonyms: [],
+      signatures: [
+        {
+          label: 'withLoc(start: Number, end: Number)',
+          parameters: [
+            {
+              label: 'start: Number',
+              documentation: 'start offset',
+            },
+            {
+              label: 'end: Number',
+              documentation: 'end offset',
+            },
+          ],
+          source: 'catalog',
+        },
+      ],
       description:
         'Returns a new pattern with the given location information added to the context of every hap.',
       memberOf: 'Pattern',
@@ -1824,6 +2072,18 @@ export const generatedMetadata = {
         },
       ],
       synonyms: [],
+      signatures: [
+        {
+          label: 'withQuerySpan(func: function)',
+          parameters: [
+            {
+              label: 'func: function',
+              documentation: 'the function to apply',
+            },
+          ],
+          source: 'catalog',
+        },
+      ],
       description:
         'Returns a new pattern, where the given function is applied to the query timespan before passing it to the original pattern.',
       memberOf: 'Pattern',
@@ -1851,6 +2111,18 @@ export const generatedMetadata = {
         },
       ],
       synonyms: [],
+      signatures: [
+        {
+          label: 'withQueryTime(func: function)',
+          parameters: [
+            {
+              label: 'func: function',
+              documentation: 'the function to apply',
+            },
+          ],
+          source: 'catalog',
+        },
+      ],
       description:
         'As with withQuerySpan , but the function is applied to both the begin and end time of the query timespan.',
       memberOf: 'Pattern',
@@ -1878,6 +2150,18 @@ export const generatedMetadata = {
         },
       ],
       synonyms: ['fmap'],
+      signatures: [
+        {
+          label: 'withValue(func: function)',
+          parameters: [
+            {
+              label: 'func: function',
+              documentation: 'to to apply to the value',
+            },
+          ],
+          source: 'catalog',
+        },
+      ],
       description:
         'Returns a new pattern, with the function applied to the value of each hap. It has the alias fmap .',
       memberOf: 'Pattern',
@@ -1932,6 +2216,18 @@ export const generatedMetadata = {
         },
       ],
       synonyms: [],
+      signatures: [
+        {
+          label: 'K(expr: KabelsalatExpression | function)',
+          parameters: [
+            {
+              label: 'expr: KabelsalatExpression | function',
+              documentation: 'Kabelsalat graph definition',
+            },
+          ],
+          source: 'catalog',
+        },
+      ],
       description:
         'Produces a Kabelsalat modular sound engine. This can be used as either an effect (by including audioin() at the beginning of your kabel expression) or as a sound source (via any expression which doesn\'t start with audioin() ). Some helpers you have available to you: Strudel mini notation works fine in K(..) via "" or `` More complex Strudel expressions (like "0 1 2".fast(4) or irand(24)) can be written by wrapping them in S(..) inside your Kabel code We expose Strudel\'s note frequency under sFreq and Strudel\'s gate information under sGate You can use more complex multi-line expressions (like let x = a; let y = b; x.lpf(y); ) by wrapping them inside a function in K (see example).',
       memberOf: 'Pattern',
@@ -1990,6 +2286,26 @@ export const generatedMetadata = {
         },
       ],
       synonyms: [],
+      signatures: [
+        {
+          label: 'addVoicings(name: string, dictionary: Object, range: Array)',
+          parameters: [
+            {
+              label: 'name: string',
+              documentation: 'identifier for the voicing dictionary',
+            },
+            {
+              label: 'dictionary: Object',
+              documentation: 'maps chord symbol to possible voicings',
+            },
+            {
+              label: 'range: Array',
+              documentation: 'min, max note',
+            },
+          ],
+          source: 'catalog',
+        },
+      ],
       description: 'Adds a new custom voicing dictionary.',
       memberOf: 'Pattern',
       sourceFile: 'voicings.mjs',
@@ -2088,6 +2404,18 @@ export const generatedMetadata = {
       ],
       returns: [],
       synonyms: [],
+      signatures: [
+        {
+          label: 'begin(amount: number | Pattern)',
+          parameters: [
+            {
+              label: 'amount: number | Pattern',
+              documentation: 'between 0 and 1, where 1 is the length of the sample',
+            },
+          ],
+          source: 'catalog',
+        },
+      ],
       description:
         'A pattern of numbers from 0 to 1. Skips the beginning of each sample, e.g. 0.25 to cut off the first quarter from each sample.',
       memberOf: 'Pattern',
@@ -2256,6 +2584,18 @@ export const generatedMetadata = {
         },
       ],
       synonyms: [],
+      signatures: [
+        {
+          label: 'degradeBy(amount: number)',
+          parameters: [
+            {
+              label: 'amount: number',
+              documentation: 'a number between 0 and 1',
+            },
+          ],
+          source: 'catalog',
+        },
+      ],
       description:
         'Randomly removes events from the pattern by a given amount. 0 = 0% chance of removal 1 = 100% chance of removal',
       memberOf: 'Pattern',
@@ -2298,6 +2638,18 @@ export const generatedMetadata = {
         },
       ],
       synonyms: [],
+      signatures: [
+        {
+          label: 'early(cycles: number | Pattern)',
+          parameters: [
+            {
+              label: 'cycles: number | Pattern',
+              documentation: 'number of cycles to nudge left',
+            },
+          ],
+          source: 'catalog',
+        },
+      ],
       description: "Nudge a pattern to start earlier in time. Equivalent of Tidal's <~ operator",
       memberOf: 'Pattern',
       sourceFile: 'pattern.mjs',
@@ -2334,6 +2686,26 @@ export const generatedMetadata = {
         },
       ],
       synonyms: [],
+      signatures: [
+        {
+          label: 'echo(times: number, time: number, feedback: number)',
+          parameters: [
+            {
+              label: 'times: number',
+              documentation: 'how many times to repeat',
+            },
+            {
+              label: 'time: number',
+              documentation: 'cycle offset between iterations',
+            },
+            {
+              label: 'feedback: number',
+              documentation: 'velocity multiplicator for each iteration',
+            },
+          ],
+          source: 'catalog',
+        },
+      ],
       description: 'Superimpose and offset multiple times, gradually decreasing the velocity',
       memberOf: 'Pattern',
       sourceFile: 'pattern.mjs',
@@ -2355,6 +2727,18 @@ export const generatedMetadata = {
       ],
       returns: [],
       synonyms: [],
+      signatures: [
+        {
+          label: 'end(length: number | Pattern)',
+          parameters: [
+            {
+              label: 'length: number | Pattern',
+              documentation: '1 = whole sample, .5 = half sample, .25 = quarter sample etc..',
+            },
+          ],
+          source: 'catalog',
+        },
+      ],
       description: 'The same as .begin, but cuts off the end off each sample.',
       memberOf: 'Pattern',
       sourceFile: 'controls.mjs',
@@ -2386,6 +2770,22 @@ export const generatedMetadata = {
         },
       ],
       synonyms: [],
+      signatures: [
+        {
+          label: 'euclid(pulses: number, steps: number)',
+          parameters: [
+            {
+              label: 'pulses: number',
+              documentation: 'the number of onsets/beats',
+            },
+            {
+              label: 'steps: number',
+              documentation: 'the number of steps to fill',
+            },
+          ],
+          source: 'catalog',
+        },
+      ],
       description:
         'Changes the structure of the pattern to form an Euclidean rhythm. Euclidean rhythms are rhythms obtained using the greatest common divisor of two numbers. They were described in 2004 by Godfried Toussaint, a Canadian computer scientist. Euclidean rhythms are really useful for computer/algorithmic music because they can describe a large number of rhythms with a couple of numbers.',
       memberOf: 'Pattern',
@@ -2422,6 +2822,29 @@ export const generatedMetadata = {
       ],
       returns: [],
       synonyms: [],
+      signatures: [
+        {
+          label: 'euclidLegato(pulses: number, steps: number, rotation, pat)',
+          parameters: [
+            {
+              label: 'pulses: number',
+              documentation: 'the number of onsets/beats',
+            },
+            {
+              label: 'steps: number',
+              documentation: 'the number of steps to fill',
+            },
+            {
+              label: 'rotation',
+              documentation: 'offset in steps',
+            },
+            {
+              label: 'pat',
+            },
+          ],
+          source: 'catalog',
+        },
+      ],
       description:
         'Similar to euclid , but each pulse is held until the next pulse, so there will be no gaps.',
       memberOf: 'Pattern',
@@ -2454,6 +2877,26 @@ export const generatedMetadata = {
       ],
       returns: [],
       synonyms: [],
+      signatures: [
+        {
+          label: 'euclidLegatoRot(pulses: number, steps: number, rotation: number)',
+          parameters: [
+            {
+              label: 'pulses: number',
+              documentation: 'the number of onsets/beats',
+            },
+            {
+              label: 'steps: number',
+              documentation: 'the number of steps to fill',
+            },
+            {
+              label: 'rotation: number',
+              documentation: 'offset in steps',
+            },
+          ],
+          source: 'catalog',
+        },
+      ],
       description:
         "Similar to euclid , but each pulse is held until the next pulse, so there will be no gaps, and has an additional parameter for 'rotating' the resulting sequence",
       memberOf: 'Pattern',
@@ -2491,6 +2934,26 @@ export const generatedMetadata = {
         },
       ],
       synonyms: [],
+      signatures: [
+        {
+          label: 'euclidRot(pulses: number, steps: number, rotation: number)',
+          parameters: [
+            {
+              label: 'pulses: number',
+              documentation: 'the number of onsets/beats',
+            },
+            {
+              label: 'steps: number',
+              documentation: 'the number of steps to fill',
+            },
+            {
+              label: 'rotation: number',
+              documentation: 'offset in steps',
+            },
+          ],
+          source: 'catalog',
+        },
+      ],
       description:
         "Like euclid , but has an additional parameter for 'rotating' the resulting sequence.",
       memberOf: 'Pattern',
@@ -2524,6 +2987,27 @@ export const generatedMetadata = {
       ],
       returns: [],
       synonyms: ['eish'],
+      signatures: [
+        {
+          label: 'euclidish(pulses: number, steps: number, groove: number)',
+          parameters: [
+            {
+              label: 'pulses: number',
+              documentation: 'the number of onsets',
+            },
+            {
+              label: 'steps: number',
+              documentation: 'the number of steps to fill',
+            },
+            {
+              label: 'groove: number',
+              documentation:
+                'exists between the extremes of 0 (straight euclidian) and 1 (straight pulse)',
+            },
+          ],
+          source: 'catalog',
+        },
+      ],
       description:
         'A \'euclid\' variant with an additional parameter that morphs the resulting rhythm from 0 (no morphing) to 1 (completely \'even\'). For example sound("bd").euclidish(3,8,0) would be the same as sound("bd").euclid(3,8) , and sound("bd").euclidish(3,8,1) would be the same as sound("bd bd bd") . sound("bd").euclidish(3,8,0.5) would have a groove somewhere between. Inspired by the work of Malcom Braff.',
       memberOf: 'Pattern',
@@ -2556,6 +3040,22 @@ export const generatedMetadata = {
         },
       ],
       synonyms: [],
+      signatures: [
+        {
+          label: 'every(n: number, func: function)',
+          parameters: [
+            {
+              label: 'n: number',
+              documentation: 'how many cycles',
+            },
+            {
+              label: 'func: function',
+              documentation: 'function to apply',
+            },
+          ],
+          source: 'catalog',
+        },
+      ],
       description: 'An alias for firstOf',
       memberOf: 'Pattern',
       sourceFile: 'pattern.mjs',
@@ -2582,6 +3082,18 @@ export const generatedMetadata = {
         },
       ],
       synonyms: ['density'],
+      signatures: [
+        {
+          label: 'fast(factor: number | Pattern)',
+          parameters: [
+            {
+              label: 'factor: number | Pattern',
+              documentation: 'speed up factor',
+            },
+          ],
+          source: 'catalog',
+        },
+      ],
       description: 'Speed up a pattern by the given factor. Used by "*" in mini notation.',
       memberOf: 'Pattern',
       sourceFile: 'pattern.mjs',
@@ -2636,6 +3148,22 @@ export const generatedMetadata = {
         },
       ],
       synonyms: [],
+      signatures: [
+        {
+          label: 'firstOf(n: number, func: function)',
+          parameters: [
+            {
+              label: 'n: number',
+              documentation: 'how many cycles',
+            },
+            {
+              label: 'func: function',
+              documentation: 'function to apply',
+            },
+          ],
+          source: 'catalog',
+        },
+      ],
       description: 'Applies the given function every n cycles, starting from the first cycle.',
       memberOf: 'Pattern',
       sourceFile: 'pattern.mjs',
@@ -2766,6 +3294,22 @@ export const generatedMetadata = {
         },
       ],
       synonyms: [],
+      signatures: [
+        {
+          label: 'lastOf(n: number, func: function)',
+          parameters: [
+            {
+              label: 'n: number',
+              documentation: 'how many cycles',
+            },
+            {
+              label: 'func: function',
+              documentation: 'function to apply',
+            },
+          ],
+          source: 'catalog',
+        },
+      ],
       description: 'Applies the given function every n cycles, starting from the last cycle.',
       memberOf: 'Pattern',
       sourceFile: 'pattern.mjs',
@@ -2792,6 +3336,18 @@ export const generatedMetadata = {
         },
       ],
       synonyms: [],
+      signatures: [
+        {
+          label: 'late(cycles: number | Pattern)',
+          parameters: [
+            {
+              label: 'cycles: number | Pattern',
+              documentation: 'number of cycles to nudge right',
+            },
+          ],
+          source: 'catalog',
+        },
+      ],
       description: "Nudge a pattern to start later in time. Equivalent of Tidal's ~> operator",
       memberOf: 'Pattern',
       sourceFile: 'pattern.mjs',
@@ -2958,6 +3514,22 @@ export const generatedMetadata = {
         },
       ],
       synonyms: [],
+      signatures: [
+        {
+          label: 'off(time: Pattern | number, func: function)',
+          parameters: [
+            {
+              label: 'time: Pattern | number',
+              documentation: 'offset time',
+            },
+            {
+              label: 'func: function',
+              documentation: 'function to apply',
+            },
+          ],
+          source: 'catalog',
+        },
+      ],
       description:
         'Superimposes the function result on top of the original pattern, delayed by the given time.',
       memberOf: 'Pattern',
@@ -3215,6 +3787,18 @@ export const generatedMetadata = {
         },
       ],
       synonyms: [],
+      signatures: [
+        {
+          label: 'rootNotes(octave: octave)',
+          parameters: [
+            {
+              label: 'octave: octave',
+              documentation: 'octave to use',
+            },
+          ],
+          source: 'catalog',
+        },
+      ],
       description: 'Maps the chords of the incoming pattern to root notes in the given octave.',
       memberOf: 'Pattern',
       sourceFile: 'voicings.mjs',
@@ -3264,6 +3848,18 @@ export const generatedMetadata = {
         },
       ],
       synonyms: ['scaleTrans', 'strans'],
+      signatures: [
+        {
+          label: 'scaleTranspose(offset: offset)',
+          parameters: [
+            {
+              label: 'offset: offset',
+              documentation: 'number of steps inside the scale',
+            },
+          ],
+          source: 'catalog',
+        },
+      ],
       description:
         'Transposes notes inside the scale by the number of steps. Expected to be called on a Pattern which already has a {@link Pattern#scale}',
       memberOf: 'Pattern',
@@ -3339,6 +3935,18 @@ export const generatedMetadata = {
         },
       ],
       synonyms: ['sparsity'],
+      signatures: [
+        {
+          label: 'slow(factor: number | Pattern)',
+          parameters: [
+            {
+              label: 'factor: number | Pattern',
+              documentation: 'slow down factor',
+            },
+          ],
+          source: 'catalog',
+        },
+      ],
       description:
         'Slow down a pattern over the given number of cycles. Like the "/" operator in mini notation.',
       memberOf: 'Pattern',
@@ -3391,6 +3999,22 @@ export const generatedMetadata = {
         },
       ],
       synonyms: [],
+      signatures: [
+        {
+          label: 'someCyclesBy(probability: number | Pattern, function: function)',
+          parameters: [
+            {
+              label: 'probability: number | Pattern',
+              documentation: 'a number between 0 and 1',
+            },
+            {
+              label: 'function: function',
+              documentation: 'the transformation to apply',
+            },
+          ],
+          source: 'catalog',
+        },
+      ],
       description:
         'Randomly applies the given function by the given probability on a cycle by cycle basis. Similar to sometimesBy',
       memberOf: 'Pattern',
@@ -3418,6 +4042,18 @@ export const generatedMetadata = {
         },
       ],
       synonyms: [],
+      signatures: [
+        {
+          label: 'sometimes(function: function)',
+          parameters: [
+            {
+              label: 'function: function',
+              documentation: 'the transformation to apply',
+            },
+          ],
+          source: 'catalog',
+        },
+      ],
       description: 'Applies the given function with a 50% chance',
       memberOf: 'Pattern',
       sourceFile: 'signal.mjs',
@@ -3449,6 +4085,22 @@ export const generatedMetadata = {
         },
       ],
       synonyms: [],
+      signatures: [
+        {
+          label: 'sometimesBy(probability: number | Pattern, function: function)',
+          parameters: [
+            {
+              label: 'probability: number | Pattern',
+              documentation: 'a number between 0 and 1',
+            },
+            {
+              label: 'function: function',
+              documentation: 'the transformation to apply',
+            },
+          ],
+          source: 'catalog',
+        },
+      ],
       description:
         'Randomly applies the given function by the given probability. Similar to someCyclesBy',
       memberOf: 'Pattern',
@@ -3538,6 +4190,18 @@ export const generatedMetadata = {
         },
       ],
       synonyms: ['trans'],
+      signatures: [
+        {
+          label: 'transpose(amount: string | number)',
+          parameters: [
+            {
+              label: 'amount: string | number',
+              documentation: 'Either number of semitones or interval string.',
+            },
+          ],
+          source: 'catalog',
+        },
+      ],
       description:
         "Change the pitch of each value by the given amount. Expects numbers or note strings as values. The amount can be given as a number of semitones or as a string in interval short notation. If you don't care about enharmonic correctness, just use numbers. Otherwise, pass the interval of the form: ST where S is the degree number and T the type of interval with M = major m = minor P = perfect A = augmented d = diminished Examples intervals: 1P = unison 3M = major third 3m = minor third 4P = perfect fourth 4A = augmented fourth 5P = perfect fifth 5d = diminished fifth",
       memberOf: 'Pattern',
@@ -3592,6 +4256,18 @@ export const generatedMetadata = {
         },
       ],
       synonyms: [],
+      signatures: [
+        {
+          label: 'undegradeBy(amount: number)',
+          parameters: [
+            {
+              label: 'amount: number',
+              documentation: 'a number between 0 and 1',
+            },
+          ],
+          source: 'catalog',
+        },
+      ],
       description:
         'Inverse of degradeBy : Randomly removes events from the pattern by a given amount. 0 = 100% chance of removal 1 = 0% chance of removal Events that would be removed by degradeBy are let through by undegradeBy and vice versa (see second example).',
       memberOf: 'Pattern',
@@ -3619,6 +4295,18 @@ export const generatedMetadata = {
         },
       ],
       synonyms: [],
+      signatures: [
+        {
+          label: 'voicings(dictionary: string)',
+          parameters: [
+            {
+              label: 'dictionary: string',
+              documentation: 'which voicing dictionary to use.',
+            },
+          ],
+          source: 'catalog',
+        },
+      ],
       description:
         'DEPRECATED: still works, but it is recommended you use .voicing instead (without s). Turns chord symbols into voicings, using the smoothest voice leading possible. Uses chord-voicings package .',
       memberOf: 'Pattern',
@@ -3649,6 +4337,20 @@ export const generatedMetadata = {
         },
       ],
       synonyms: [],
+      signatures: [
+        {
+          label: 'when(binary_pat: Pattern, func: function)',
+          parameters: [
+            {
+              label: 'binary_pat: Pattern',
+            },
+            {
+              label: 'func: function',
+            },
+          ],
+          source: 'catalog',
+        },
+      ],
       description: 'Applies the given function whenever the given pattern is in a true state.',
       memberOf: 'Pattern',
       sourceFile: 'pattern.mjs',
@@ -3702,6 +4404,22 @@ export const generatedMetadata = {
         },
       ],
       synonyms: [],
+      signatures: [
+        {
+          label: 'worklet(src: string, inputs: number | Pattern)',
+          parameters: [
+            {
+              label: 'src: string',
+              documentation: 'Source code of the worklet update function',
+            },
+            {
+              label: 'inputs: number | Pattern',
+              documentation: 'Worklet inputs',
+            },
+          ],
+          source: 'catalog',
+        },
+      ],
       description:
         'Creates a worklet effect. Typically derived by writing K(...) in the REPL which will parse Kabelsalat code.',
       memberOf: 'Pattern',
@@ -3887,6 +4605,18 @@ export const generatedMetadata = {
       ],
       returns: [],
       synonyms: [],
+      signatures: [
+        {
+          label: 'accelerate(amount: number | Pattern)',
+          parameters: [
+            {
+              label: 'amount: number | Pattern',
+              documentation: 'acceleration.',
+            },
+          ],
+          source: 'catalog',
+        },
+      ],
       description:
         'A pattern of numbers that speed up (or slow down) samples while they play. Currently only supported by osc / superdirt.',
       sourceFile: 'controls.mjs',
@@ -3977,6 +4707,31 @@ export const generatedMetadata = {
       ],
       returns: [],
       synonyms: [],
+      signatures: [
+        {
+          label:
+            'adsr(time: number | Pattern, time: number | Pattern, gain: number | Pattern, time: number | Pattern)',
+          parameters: [
+            {
+              label: 'time: number | Pattern',
+              documentation: 'attack time in seconds',
+            },
+            {
+              label: 'time: number | Pattern',
+              documentation: 'decay time in seconds',
+            },
+            {
+              label: 'gain: number | Pattern',
+              documentation: 'sustain level (0 to 1)',
+            },
+            {
+              label: 'time: number | Pattern',
+              documentation: 'release time in seconds',
+            },
+          ],
+          source: 'catalog',
+        },
+      ],
       description: 'ADSR envelope: Combination of Attack, Decay, Sustain, and Release.',
       sourceFile: 'controls.mjs',
       sourceLine: 2561,
@@ -4002,6 +4757,22 @@ export const generatedMetadata = {
       ],
       returns: [],
       synonyms: [],
+      signatures: [
+        {
+          label: 'aliasBank(bank: string, alias: string)',
+          parameters: [
+            {
+              label: 'bank: string',
+              documentation: 'The bank to alias',
+            },
+            {
+              label: 'alias: string',
+              documentation: 'The alias to use for the bank',
+            },
+          ],
+          source: 'catalog',
+        },
+      ],
       description:
         'Register an alias for a bank of sounds. Optionally accepts a single argument map of bank aliases. Optionally accepts a single argument string of a path to a JSON file containing bank aliases.',
       sourceFile: 'superdough.mjs',
@@ -4023,6 +4794,18 @@ export const generatedMetadata = {
       ],
       returns: [],
       synonyms: [],
+      signatures: [
+        {
+          label: 'amp(amount: number | Pattern)',
+          parameters: [
+            {
+              label: 'amount: number | Pattern',
+              documentation: 'gain.',
+            },
+          ],
+          source: 'catalog',
+        },
+      ],
       description: 'Like gain , but linear.',
       sourceFile: 'controls.mjs',
       sourceLine: 432,
@@ -4043,6 +4826,18 @@ export const generatedMetadata = {
       ],
       returns: [],
       synonyms: [],
+      signatures: [
+        {
+          label: 'anchor(anchorNote: string | Pattern)',
+          parameters: [
+            {
+              label: 'anchorNote: string | Pattern',
+              documentation: 'the note to align the voicings to',
+            },
+          ],
+          source: 'catalog',
+        },
+      ],
       description: 'The top note to align the voicing to. Defaults to c5',
       sourceFile: 'controls.mjs',
       sourceLine: 2146,
@@ -4079,6 +4874,32 @@ export const generatedMetadata = {
       ],
       returns: [],
       synonyms: [],
+      signatures: [
+        {
+          label:
+            'applyGradualLowpass(input: AudioBuffer, lpFreqStart: number, lpFreqEnd: number, lpFreqEndAt: number, callback: function)',
+          parameters: [
+            {
+              label: 'input: AudioBuffer',
+            },
+            {
+              label: 'lpFreqStart: number',
+            },
+            {
+              label: 'lpFreqEnd: number',
+            },
+            {
+              label: 'lpFreqEndAt: number',
+            },
+            {
+              label: 'callback: function',
+              documentation:
+                'May be called immediately within the current execution context, or later.',
+            },
+          ],
+          source: 'catalog',
+        },
+      ],
       description: 'Applies a constantly changing lowpass filter to the given sound.',
       sourceFile: 'reverbGen.mjs',
       sourceLine: 85,
@@ -4149,6 +4970,18 @@ export const generatedMetadata = {
       ],
       returns: [],
       synonyms: [],
+      signatures: [
+        {
+          label: 'as(mapping: String | Array)',
+          parameters: [
+            {
+              label: 'mapping: String | Array',
+              documentation: 'the control names that are set',
+            },
+          ],
+          source: 'catalog',
+        },
+      ],
       description: 'Sets properties in a batch.',
       sourceFile: 'controls.mjs',
       sourceLine: 2763,
@@ -4174,6 +5007,22 @@ export const generatedMetadata = {
       ],
       returns: [],
       synonyms: [],
+      signatures: [
+        {
+          label: 'asym(distortion: number | Pattern, volume: number | Pattern)',
+          parameters: [
+            {
+              label: 'distortion: number | Pattern',
+              documentation: 'amount of distortion to apply',
+            },
+            {
+              label: 'volume: number | Pattern',
+              documentation: 'linear postgain of the distortion',
+            },
+          ],
+          source: 'catalog',
+        },
+      ],
       description: 'Asymmetrical diode distortion',
       sourceFile: 'pattern.mjs',
       sourceLine: 3646,
@@ -4194,6 +5043,18 @@ export const generatedMetadata = {
       ],
       returns: [],
       synonyms: ['att'],
+      signatures: [
+        {
+          label: 'attack(attack: number | Pattern)',
+          parameters: [
+            {
+              label: 'attack: number | Pattern',
+              documentation: 'time in seconds.',
+            },
+          ],
+          source: 'catalog',
+        },
+      ],
       description:
         'Amplitude envelope attack time: Specifies how long it takes for the sound to reach its peak value, relative to the onset.',
       sourceFile: 'controls.mjs',
@@ -4217,6 +5078,18 @@ export const generatedMetadata = {
       ],
       returns: [],
       synonyms: [],
+      signatures: [
+        {
+          label: 'bank(bank: string | Pattern)',
+          parameters: [
+            {
+              label: 'bank: string | Pattern',
+              documentation: 'the name of the bank',
+            },
+          ],
+          source: 'catalog',
+        },
+      ],
       description:
         'Select the sound bank to use. To be used together with s . The bank name (+ "_") will be prepended to the value of s .',
       sourceFile: 'controls.mjs',
@@ -4268,6 +5141,18 @@ export const generatedMetadata = {
       ],
       returns: [],
       synonyms: [],
+      signatures: [
+        {
+          label: 'binary(n: number)',
+          parameters: [
+            {
+              label: 'n: number',
+              documentation: 'input number to convert to binary',
+            },
+          ],
+          source: 'catalog',
+        },
+      ],
       description: 'Creates a binary pattern from a number.',
       sourceFile: 'signal.mjs',
       sourceLine: 289,
@@ -4289,6 +5174,19 @@ export const generatedMetadata = {
       ],
       returns: [],
       synonyms: [],
+      signatures: [
+        {
+          label: 'binaryL(n: number)',
+          parameters: [
+            {
+              label: 'n: number',
+              documentation:
+                'input number to convert to binary s("saw").seg(8) .partials(binaryL(irand(4096).add(1)))',
+            },
+          ],
+          source: 'catalog',
+        },
+      ],
       description: 'Creates a binary list pattern from a number.',
       sourceFile: 'signal.mjs',
       sourceLine: 320,
@@ -4316,6 +5214,22 @@ export const generatedMetadata = {
       ],
       returns: [],
       synonyms: [],
+      signatures: [
+        {
+          label: 'binaryN(n: number, nBits: number)',
+          parameters: [
+            {
+              label: 'n: number',
+              documentation: 'input number to convert to binary',
+            },
+            {
+              label: 'nBits: number',
+              documentation: 'pattern length, defaults to 16',
+            },
+          ],
+          source: 'catalog',
+        },
+      ],
       description: 'Creates a binary pattern from a number, padded to n bits long.',
       sourceFile: 'signal.mjs',
       sourceLine: 303,
@@ -4341,6 +5255,22 @@ export const generatedMetadata = {
       ],
       returns: [],
       synonyms: [],
+      signatures: [
+        {
+          label: 'binaryNL(n: number, nBits: number)',
+          parameters: [
+            {
+              label: 'n: number',
+              documentation: 'input number to convert to binary',
+            },
+            {
+              label: 'nBits: number',
+              documentation: 'pattern length, defaults to 16',
+            },
+          ],
+          source: 'catalog',
+        },
+      ],
       description: 'Creates a binary list pattern from a number, padded to n bits long.',
       sourceFile: 'signal.mjs',
       sourceLine: 333,
@@ -4369,6 +5299,22 @@ export const generatedMetadata = {
       ],
       returns: [],
       synonyms: [],
+      signatures: [
+        {
+          label: 'bite(number: number, slices: number)',
+          parameters: [
+            {
+              label: 'number: number',
+              documentation: 'of slices',
+            },
+            {
+              label: 'slices: number',
+              documentation: 'to play',
+            },
+          ],
+          source: 'catalog',
+        },
+      ],
       description:
         'Splits a pattern into the given number of slices, and plays them according to a pattern of slice numbers. Similar to slice , but slices up patterns rather than sound samples.',
       sourceFile: 'pattern.mjs',
@@ -4393,36 +5339,43 @@ export const generatedMetadata = {
           types: ['string', 'Pattern'],
           name: 'config.bus',
           description: 'Bus to get modulation signal from',
+          optional: true,
         },
         {
           types: ['string', 'Pattern'],
           name: 'config.control',
           description: 'Node to modulate. Aliases: c',
+          optional: true,
         },
         {
           types: ['string', 'Pattern'],
           name: 'config.subControl',
           description: 'Sub-control name to append to the control key. Aliases: sc',
+          optional: true,
         },
         {
           types: ['number', 'Pattern'],
           name: 'config.depth',
           description: 'Relative modulation depth. Aliases: dep, dr',
+          optional: true,
         },
         {
           types: ['number', 'Pattern'],
           name: 'config.depthabs',
           description: 'Absolute modulation depth. Aliases: da',
+          optional: true,
         },
         {
           types: ['number', 'Pattern'],
           name: 'config.dc',
           description: 'DC offset prior to application',
+          optional: true,
         },
         {
           types: ['number', 'Pattern'],
           name: 'config.fxi',
           description: 'FX index to target',
+          optional: true,
         },
         {
           types: ['string', 'Pattern'],
@@ -4437,6 +5390,58 @@ export const generatedMetadata = {
         },
       ],
       synonyms: [],
+      signatures: [
+        {
+          label:
+            'bmod(config: Object, config.bus?: string | Pattern, config.control?: string | Pattern, config.subControl?: string | Pattern, config.depth?: number | Pattern, config.depthabs?: number | Pattern, config.dc?: number | Pattern, config.fxi?: number | Pattern, id: string | Pattern)',
+          parameters: [
+            {
+              label: 'config: Object',
+              documentation: 'Bus modulation configuration.',
+            },
+            {
+              label: 'config.bus?: string | Pattern',
+              documentation: 'Bus to get modulation signal from',
+              optional: true,
+            },
+            {
+              label: 'config.control?: string | Pattern',
+              documentation: 'Node to modulate. Aliases: c',
+              optional: true,
+            },
+            {
+              label: 'config.subControl?: string | Pattern',
+              documentation: 'Sub-control name to append to the control key. Aliases: sc',
+              optional: true,
+            },
+            {
+              label: 'config.depth?: number | Pattern',
+              documentation: 'Relative modulation depth. Aliases: dep, dr',
+              optional: true,
+            },
+            {
+              label: 'config.depthabs?: number | Pattern',
+              documentation: 'Absolute modulation depth. Aliases: da',
+              optional: true,
+            },
+            {
+              label: 'config.dc?: number | Pattern',
+              documentation: 'DC offset prior to application',
+              optional: true,
+            },
+            {
+              label: 'config.fxi?: number | Pattern',
+              documentation: 'FX index to target',
+              optional: true,
+            },
+            {
+              label: 'id: string | Pattern',
+              documentation: 'ID to use for this modulator',
+            },
+          ],
+          source: 'catalog',
+        },
+      ],
       description:
         'Modulates with the output from a given bus . Can be called in sequence like pat.bmod(...).bmod(...) to set up multiple modulators Send to an audio bus with otherPat.bus(..) . There are two ways to declare which control will be modulated: Explicitly put control in the config (e.g. bmod({ id: 2, c: "lpf" }) ) If the control parameter is absent, the control immediately before the bmod call will be used (e.g. s("saw").lpf(500).bmod({ id: 2 }) to modulate lpf ) Modulators can be referred to by id so that they can be updated later e.g. inside a sometimes . See example below.',
       sourceFile: 'controls.mjs',
@@ -4460,6 +5465,18 @@ export const generatedMetadata = {
       ],
       returns: [],
       synonyms: ['bpa'],
+      signatures: [
+        {
+          label: 'bpattack(attack: number | Pattern)',
+          parameters: [
+            {
+              label: 'attack: number | Pattern',
+              documentation: 'time of the bandpass filter envelope',
+            },
+          ],
+          source: 'catalog',
+        },
+      ],
       description: 'Sets the attack duration for the bandpass filter envelope.',
       sourceFile: 'controls.mjs',
       sourceLine: 1271,
@@ -4480,6 +5497,18 @@ export const generatedMetadata = {
       ],
       returns: [],
       synonyms: [],
+      signatures: [
+        {
+          label: 'bpdc(dcoffset: number | Pattern)',
+          parameters: [
+            {
+              label: 'dcoffset: number | Pattern',
+              documentation: 'dc offset. set to 0 for unipolar',
+            },
+          ],
+          source: 'catalog',
+        },
+      ],
       description: 'DC offset of the LFO for the bandpass filter',
       sourceFile: 'controls.mjs',
       sourceLine: 1563,
@@ -4502,6 +5531,18 @@ export const generatedMetadata = {
       ],
       returns: [],
       synonyms: ['bpd'],
+      signatures: [
+        {
+          label: 'bpdecay(decay: number | Pattern)',
+          parameters: [
+            {
+              label: 'decay: number | Pattern',
+              documentation: 'time of the bandpass filter envelope',
+            },
+          ],
+          source: 'catalog',
+        },
+      ],
       description: 'Sets the decay duration for the bandpass filter envelope.',
       sourceFile: 'controls.mjs',
       sourceLine: 1311,
@@ -4522,6 +5563,18 @@ export const generatedMetadata = {
       ],
       returns: [],
       synonyms: [],
+      signatures: [
+        {
+          label: 'bpdepth(depth: number | Pattern)',
+          parameters: [
+            {
+              label: 'depth: number | Pattern',
+              documentation: 'depth of modulation',
+            },
+          ],
+          source: 'catalog',
+        },
+      ],
       description: 'Depth of the LFO for the bandpass filter',
       sourceFile: 'controls.mjs',
       sourceLine: 1535,
@@ -4544,6 +5597,18 @@ export const generatedMetadata = {
       ],
       returns: [],
       synonyms: ['bpdepthfreq'],
+      signatures: [
+        {
+          label: 'bpdepthfrequency(depth: number | Pattern)',
+          parameters: [
+            {
+              label: 'depth: number | Pattern',
+              documentation: 'depth of modulation',
+            },
+          ],
+          source: 'catalog',
+        },
+      ],
       description: 'Depth of the LFO for the bandpass filter, in HZ',
       sourceFile: 'controls.mjs',
       sourceLine: 1543,
@@ -4566,6 +5631,18 @@ export const generatedMetadata = {
       ],
       returns: [],
       synonyms: ['bpe'],
+      signatures: [
+        {
+          label: 'bpenv(modulation: number | Pattern)',
+          parameters: [
+            {
+              label: 'modulation: number | Pattern',
+              documentation: 'depth of the bandpass filter envelope between 0 and n',
+            },
+          ],
+          source: 'catalog',
+        },
+      ],
       description: 'Sets the bandpass filter envelope modulation depth.',
       sourceFile: 'controls.mjs',
       sourceLine: 1232,
@@ -4586,6 +5663,18 @@ export const generatedMetadata = {
       ],
       returns: [],
       synonyms: ['bandf', 'bp'],
+      signatures: [
+        {
+          label: 'bpf(frequency: number | Pattern)',
+          parameters: [
+            {
+              label: 'frequency: number | Pattern',
+              documentation: 'center frequency',
+            },
+          ],
+          source: 'catalog',
+        },
+      ],
       description:
         "Sets the center frequency of the b and- p ass f ilter. When using mininotation, you can also optionally supply the 'bpq' parameter separated by ':'.",
       sourceFile: 'controls.mjs',
@@ -4607,6 +5696,18 @@ export const generatedMetadata = {
       ],
       returns: [],
       synonyms: ['bandq'],
+      signatures: [
+        {
+          label: 'bpq(q: number | Pattern)',
+          parameters: [
+            {
+              label: 'q: number | Pattern',
+              documentation: 'q factor',
+            },
+          ],
+          source: 'catalog',
+        },
+      ],
       description: 'Sets the b and- p ass q -factor (resonance).',
       sourceFile: 'controls.mjs',
       sourceLine: 774,
@@ -4627,6 +5728,18 @@ export const generatedMetadata = {
       ],
       returns: [],
       synonyms: [],
+      signatures: [
+        {
+          label: 'bprate(rate: number | Pattern)',
+          parameters: [
+            {
+              label: 'rate: number | Pattern',
+              documentation: 'rate in hertz',
+            },
+          ],
+          source: 'catalog',
+        },
+      ],
       description: 'Rate of the LFO for the bandpass filter',
       sourceFile: 'controls.mjs',
       sourceLine: 1519,
@@ -4649,6 +5762,18 @@ export const generatedMetadata = {
       ],
       returns: [],
       synonyms: ['bpr'],
+      signatures: [
+        {
+          label: 'bprelease(release: number | Pattern)',
+          parameters: [
+            {
+              label: 'release: number | Pattern',
+              documentation: 'time of the bandpass filter envelope',
+            },
+          ],
+          source: 'catalog',
+        },
+      ],
       description: 'Sets the release time for the bandpass filter envelope.',
       sourceFile: 'controls.mjs',
       sourceLine: 1397,
@@ -4669,6 +5794,18 @@ export const generatedMetadata = {
       ],
       returns: [],
       synonyms: [],
+      signatures: [
+        {
+          label: 'bpshape(shape: number | Pattern)',
+          parameters: [
+            {
+              label: 'shape: number | Pattern',
+              documentation: 'Shape of the lfo (0, 1, 2, ..)',
+            },
+          ],
+          source: 'catalog',
+        },
+      ],
       description: 'Shape of the LFO for the bandpass filter',
       sourceFile: 'controls.mjs',
       sourceLine: 1555,
@@ -4689,6 +5826,18 @@ export const generatedMetadata = {
       ],
       returns: [],
       synonyms: [],
+      signatures: [
+        {
+          label: 'bpskew(skew: number | Pattern)',
+          parameters: [
+            {
+              label: 'skew: number | Pattern',
+              documentation: 'How much to bend the LFO shape',
+            },
+          ],
+          source: 'catalog',
+        },
+      ],
       description: 'Skew of the LFO for the bandpass filter',
       sourceFile: 'controls.mjs',
       sourceLine: 1571,
@@ -4711,6 +5860,18 @@ export const generatedMetadata = {
       ],
       returns: [],
       synonyms: ['bps'],
+      signatures: [
+        {
+          label: 'bpsustain(sustain: number | Pattern)',
+          parameters: [
+            {
+              label: 'sustain: number | Pattern',
+              documentation: 'amplitude of the bandpass filter envelope',
+            },
+          ],
+          source: 'catalog',
+        },
+      ],
       description: 'Sets the sustain amplitude for the bandpass filter envelope.',
       sourceFile: 'controls.mjs',
       sourceLine: 1353,
@@ -4731,6 +5892,18 @@ export const generatedMetadata = {
       ],
       returns: [],
       synonyms: [],
+      signatures: [
+        {
+          label: 'bpsync(rate: number | Pattern)',
+          parameters: [
+            {
+              label: 'rate: number | Pattern',
+              documentation: 'rate in cycles',
+            },
+          ],
+          source: 'catalog',
+        },
+      ],
       description: 'Cycle-synced rate of the LFO for the bandpass filter',
       sourceFile: 'controls.mjs',
       sourceLine: 1527,
@@ -4785,6 +5958,18 @@ export const generatedMetadata = {
       ],
       returns: [],
       synonyms: [],
+      signatures: [
+        {
+          label: 'brandBy(probability: number)',
+          parameters: [
+            {
+              label: 'probability: number',
+              documentation: 'a number between 0 and 1',
+            },
+          ],
+          source: 'catalog',
+        },
+      ],
       description:
         'A continuous pattern of 0 or 1 (binary random), with a probability for the value being 1',
       sourceFile: 'signal.mjs',
@@ -4805,6 +5990,17 @@ export const generatedMetadata = {
       ],
       returns: [],
       synonyms: [],
+      signatures: [
+        {
+          label: 'bus(number: number | Pattern)',
+          parameters: [
+            {
+              label: 'number: number | Pattern',
+            },
+          ],
+          source: 'catalog',
+        },
+      ],
       description:
         'A bus is a send which can be used for mixing patterns. It combines with.. s("bus") to play that bus through another pattern (for, say, applying non-linear effects like distortion to multiple signals) otherPat.bmod(..) (to modulate another pattern with the bus)',
       sourceFile: 'controls.mjs',
@@ -4825,6 +6021,17 @@ export const generatedMetadata = {
       ],
       returns: [],
       synonyms: ['bgain'],
+      signatures: [
+        {
+          label: 'busgain(number: number | Pattern)',
+          parameters: [
+            {
+              label: 'number: number | Pattern',
+            },
+          ],
+          source: 'catalog',
+        },
+      ],
       description: 'Postgain multiplier prior to sending the signal to the audio bus.',
       sourceFile: 'controls.mjs',
       sourceLine: 2061,
@@ -4845,6 +6052,18 @@ export const generatedMetadata = {
       ],
       returns: [],
       synonyms: ['bbexpr'],
+      signatures: [
+        {
+          label: 'byteBeatExpression(byteBeatExpression: number | Pattern)',
+          parameters: [
+            {
+              label: 'byteBeatExpression: number | Pattern',
+              documentation: 'bitwise expression for creating bytebeat',
+            },
+          ],
+          source: 'catalog',
+        },
+      ],
       description: 'Create byte beats with custom expressions',
       sourceFile: 'controls.mjs',
       sourceLine: 1040,
@@ -4867,6 +6086,18 @@ export const generatedMetadata = {
       ],
       returns: [],
       synonyms: ['bbst'],
+      signatures: [
+        {
+          label: 'byteBeatStartTime(byteBeatStartTime: number | Pattern)',
+          parameters: [
+            {
+              label: 'byteBeatStartTime: number | Pattern',
+              documentation: 'in samples (t)',
+            },
+          ],
+          source: 'catalog',
+        },
+      ],
       description: 'Create byte beats with custom expressions',
       sourceFile: 'controls.mjs',
       sourceLine: 1053,
@@ -4886,6 +6117,7 @@ export const generatedMetadata = {
           types: ['any'],
           name: 'items',
           description: 'The items to concatenate',
+          rest: true,
         },
       ],
       returns: [
@@ -4894,6 +6126,19 @@ export const generatedMetadata = {
         },
       ],
       synonyms: ['slowcat'],
+      signatures: [
+        {
+          label: 'cat(...items: any)',
+          parameters: [
+            {
+              label: '...items: any',
+              documentation: 'The items to concatenate',
+              rest: true,
+            },
+          ],
+          source: 'catalog',
+        },
+      ],
       description: 'The given items are con cat enated, where each one takes one cycle.',
       sourceFile: 'pattern.mjs',
       sourceLine: 1454,
@@ -4914,6 +6159,18 @@ export const generatedMetadata = {
       ],
       returns: [],
       synonyms: [],
+      signatures: [
+        {
+          label: 'ccn(MIDI: number | Pattern)',
+          parameters: [
+            {
+              label: 'MIDI: number | Pattern',
+              documentation: 'control number (0-127)',
+            },
+          ],
+          source: 'catalog',
+        },
+      ],
       description: 'MIDI control number: Sends a MIDI control change message.',
       sourceFile: 'controls.mjs',
       sourceLine: 2642,
@@ -4934,6 +6191,18 @@ export const generatedMetadata = {
       ],
       returns: [],
       synonyms: [],
+      signatures: [
+        {
+          label: 'ccv(MIDI: number | Pattern)',
+          parameters: [
+            {
+              label: 'MIDI: number | Pattern',
+              documentation: 'control value (0-127)',
+            },
+          ],
+          source: 'catalog',
+        },
+      ],
       description: 'MIDI control value: Sends a MIDI control change message.',
       sourceFile: 'controls.mjs',
       sourceLine: 2649,
@@ -4954,6 +6223,18 @@ export const generatedMetadata = {
       ],
       returns: [],
       synonyms: [],
+      signatures: [
+        {
+          label: 'channel(channel: number | Pattern)',
+          parameters: [
+            {
+              label: 'channel: number | Pattern',
+              documentation: 'channel number',
+            },
+          ],
+          source: 'catalog',
+        },
+      ],
       description: 'Choose the channel the pattern is sent to in superdirt',
       sourceFile: 'controls.mjs',
       sourceLine: 1172,
@@ -4974,6 +6255,18 @@ export const generatedMetadata = {
       ],
       returns: [],
       synonyms: ['ch'],
+      signatures: [
+        {
+          label: 'channels(channels: number | Pattern)',
+          parameters: [
+            {
+              label: 'channels: number | Pattern',
+              documentation: 'pattern the output channels',
+            },
+          ],
+          source: 'catalog',
+        },
+      ],
       description: 'Allows you to set the output channels on the interface',
       sourceFile: 'controls.mjs',
       sourceLine: 1066,
@@ -4999,6 +6292,22 @@ export const generatedMetadata = {
       ],
       returns: [],
       synonyms: [],
+      signatures: [
+        {
+          label: 'chebyshev(distortion: number | Pattern, volume: number | Pattern)',
+          parameters: [
+            {
+              label: 'distortion: number | Pattern',
+              documentation: 'amount of distortion to apply',
+            },
+            {
+              label: 'volume: number | Pattern',
+              documentation: 'linear postgain of the distortion',
+            },
+          ],
+          source: 'catalog',
+        },
+      ],
       description: 'Distortion via Chebyshev polynomials',
       sourceFile: 'pattern.mjs',
       sourceLine: 3676,
@@ -5015,6 +6324,7 @@ export const generatedMetadata = {
           types: ['any'],
           name: 'xs',
           description: 'values / patterns to choose from.',
+          rest: true,
         },
       ],
       returns: [
@@ -5024,6 +6334,19 @@ export const generatedMetadata = {
         },
       ],
       synonyms: [],
+      signatures: [
+        {
+          label: 'choose(...xs: any)',
+          parameters: [
+            {
+              label: '...xs: any',
+              documentation: 'values / patterns to choose from.',
+              rest: true,
+            },
+          ],
+          source: 'catalog',
+        },
+      ],
       description: 'Chooses randomly from the given list of elements.',
       sourceFile: 'signal.mjs',
       sourceLine: 532,
@@ -5069,6 +6392,20 @@ export const generatedMetadata = {
         },
       ],
       synonyms: [],
+      signatures: [
+        {
+          label: 'chooseInWith(pat: Pattern, xs: *)',
+          parameters: [
+            {
+              label: 'pat: Pattern',
+            },
+            {
+              label: 'xs: *',
+            },
+          ],
+          source: 'catalog',
+        },
+      ],
       description:
         "As with {chooseWith}, but the structure comes from the chosen values, rather than the pattern you're using to choose with.",
       sourceFile: 'signal.mjs',
@@ -5099,6 +6436,20 @@ export const generatedMetadata = {
         },
       ],
       synonyms: [],
+      signatures: [
+        {
+          label: 'chooseWith(pat: Pattern, xs: *)',
+          parameters: [
+            {
+              label: 'pat: Pattern',
+            },
+            {
+              label: 'xs: *',
+            },
+          ],
+          source: 'catalog',
+        },
+      ],
       description:
         'Choose from the list of values (or patterns of values) using the given pattern of numbers, which should be in the range of 0..1',
       sourceFile: 'signal.mjs',
@@ -5121,6 +6472,19 @@ export const generatedMetadata = {
       ],
       returns: [],
       synonyms: [],
+      signatures: [
+        {
+          label: 'chord(symbols: string | Pattern)',
+          parameters: [
+            {
+              label: 'symbols: string | Pattern',
+              documentation:
+                'chord symbols to voice e.g., C, Eb, Fm7, G7. The symbols can be defined via addVoicings',
+            },
+          ],
+          source: 'catalog',
+        },
+      ],
       description: 'The chord to voice',
       sourceFile: 'controls.mjs',
       sourceLine: 2123,
@@ -5141,6 +6505,18 @@ export const generatedMetadata = {
       ],
       returns: [],
       synonyms: [],
+      signatures: [
+        {
+          label: 'chorus(chorus: string | Pattern)',
+          parameters: [
+            {
+              label: 'chorus: string | Pattern',
+              documentation: 'mix amount between 0 and 1',
+            },
+          ],
+          source: 'catalog',
+        },
+      ],
       description: 'mix control for the chorus effect',
       sourceFile: 'controls.mjs',
       sourceLine: 709,
@@ -5175,6 +6551,18 @@ export const generatedMetadata = {
       ],
       returns: [],
       synonyms: ['legato'],
+      signatures: [
+        {
+          label: 'clip(factor: number | Pattern)',
+          parameters: [
+            {
+              label: 'factor: number | Pattern',
+              documentation: '= 0',
+            },
+          ],
+          source: 'catalog',
+        },
+      ],
       description:
         'Multiplies the duration with the given number. Also cuts samples off at the end if they exceed the duration.',
       sourceFile: 'controls.mjs',
@@ -5196,6 +6584,18 @@ export const generatedMetadata = {
       ],
       returns: [],
       synonyms: [],
+      signatures: [
+        {
+          label: 'coarse(factor: number | Pattern)',
+          parameters: [
+            {
+              label: 'factor: number | Pattern',
+              documentation: '1 for original 2 for half, 3 for a third and so on.',
+            },
+          ],
+          source: 'catalog',
+        },
+      ],
       description:
         'Fake-resampling for lowering the sample rate. Caution: This effect seems to only work in chromium based browsers',
       sourceFile: 'controls.mjs',
@@ -5217,6 +6617,18 @@ export const generatedMetadata = {
       ],
       returns: [],
       synonyms: ['colour'],
+      signatures: [
+        {
+          label: 'color(color: string)',
+          parameters: [
+            {
+              label: 'color: string',
+              documentation: 'Hexadecimal or CSS color name',
+            },
+          ],
+          source: 'catalog',
+        },
+      ],
       description: 'Sets the color of the hap in visualizations like pianoroll or highlighting.',
       sourceFile: 'controls.mjs',
       sourceLine: 2548,
@@ -5286,6 +6698,22 @@ export const generatedMetadata = {
       ],
       returns: [],
       synonyms: [],
+      signatures: [
+        {
+          label: 'control(MIDI: number | Pattern, MIDI: number | Pattern)',
+          parameters: [
+            {
+              label: 'MIDI: number | Pattern',
+              documentation: 'control number (0-127)',
+            },
+            {
+              label: 'MIDI: number | Pattern',
+              documentation: 'controller value (0-127)',
+            },
+          ],
+          source: 'catalog',
+        },
+      ],
       description: 'MIDI control: Sends a MIDI control change message.',
       sourceFile: 'controls.mjs',
       sourceLine: 2627,
@@ -5372,6 +6800,28 @@ export const generatedMetadata = {
         },
       ],
       synonyms: [],
+      signatures: [
+        {
+          label: 'crossfade(a: number, b: number, m: number)',
+          parameters: [
+            {
+              label: 'a: number',
+              documentation:
+                'Signal A (can be a single value or an array value in buffer processing).',
+            },
+            {
+              label: 'b: number',
+              documentation:
+                'Signal B (can be a single value or an array value in buffer processing).',
+            },
+            {
+              label: 'm: number',
+              documentation: 'Crossfade parameter (0.0 = all A, 1.0 = all B, 0.5 = equal mix).',
+            },
+          ],
+          source: 'catalog',
+        },
+      ],
       description:
         'Equal Power Crossfade function. Smoothly transitions between signals A and B, maintaining consistent perceived loudness.',
       sourceFile: 'dough.mjs',
@@ -5394,6 +6844,19 @@ export const generatedMetadata = {
       ],
       returns: [],
       synonyms: [],
+      signatures: [
+        {
+          label: 'crush(depth: number | Pattern)',
+          parameters: [
+            {
+              label: 'depth: number | Pattern',
+              documentation:
+                'between 1 (for drastic reduction in bit-depth) to 16 (for barely no reduction).',
+            },
+          ],
+          source: 'catalog',
+        },
+      ],
       description: 'Bit crusher effect.',
       sourceFile: 'controls.mjs',
       sourceLine: 848,
@@ -5434,6 +6897,22 @@ export const generatedMetadata = {
       ],
       returns: [],
       synonyms: [],
+      signatures: [
+        {
+          label: 'cubic(distortion: number | Pattern, volume: number | Pattern)',
+          parameters: [
+            {
+              label: 'distortion: number | Pattern',
+              documentation: 'amount of distortion to apply',
+            },
+            {
+              label: 'volume: number | Pattern',
+              documentation: 'linear postgain of the distortion',
+            },
+          ],
+          source: 'catalog',
+        },
+      ],
       description: 'Cubic polynomial distortion',
       sourceFile: 'pattern.mjs',
       sourceLine: 3626,
@@ -5454,6 +6933,18 @@ export const generatedMetadata = {
       ],
       returns: [],
       synonyms: [],
+      signatures: [
+        {
+          label: 'cut(group: number | Pattern)',
+          parameters: [
+            {
+              label: 'group: number | Pattern',
+              documentation: 'cut group number',
+            },
+          ],
+          source: 'catalog',
+        },
+      ],
       description:
         'In the style of classic drum-machines, cut will stop a playing sample as soon as another samples with in same cutgroup is to be played. An example would be an open hi-hat followed by a closed one, essentially muting the open.',
       sourceFile: 'controls.mjs',
@@ -5493,6 +6984,18 @@ export const generatedMetadata = {
       ],
       returns: [],
       synonyms: ['dec'],
+      signatures: [
+        {
+          label: 'decay(time: number | Pattern)',
+          parameters: [
+            {
+              label: 'time: number | Pattern',
+              documentation: 'decay time in seconds',
+            },
+          ],
+          source: 'catalog',
+        },
+      ],
       description:
         'Amplitude envelope decay time: the time it takes after the attack time to reach the sustain level. Note that the decay is only audible if the sustain value is lower than 1.',
       sourceFile: 'controls.mjs',
@@ -5533,6 +7036,18 @@ export const generatedMetadata = {
       ],
       returns: [],
       synonyms: [],
+      signatures: [
+        {
+          label: 'delay(level: number | Pattern)',
+          parameters: [
+            {
+              label: 'level: number | Pattern',
+              documentation: 'between 0 and 1',
+            },
+          ],
+          source: 'catalog',
+        },
+      ],
       description:
         "Sets the level of the delay signal. When using mininotation, you can also optionally add the 'delaytime' and 'delayfeedback' parameter, separated by ':'.",
       sourceFile: 'controls.mjs',
@@ -5554,6 +7069,18 @@ export const generatedMetadata = {
       ],
       returns: [],
       synonyms: ['delayfb', 'dfb'],
+      signatures: [
+        {
+          label: 'delayfeedback(feedback: number | Pattern)',
+          parameters: [
+            {
+              label: 'feedback: number | Pattern',
+              documentation: 'between 0 and 1',
+            },
+          ],
+          source: 'catalog',
+        },
+      ],
       description:
         "Sets the level of the signal that is fed back into the delay. Caution: Values >= 1 will result in a signal that gets louder and louder! Don't do it",
       sourceFile: 'controls.mjs',
@@ -5575,6 +7102,18 @@ export const generatedMetadata = {
       ],
       returns: [],
       synonyms: ['delayfb', 'dfb'],
+      signatures: [
+        {
+          label: 'delayfeedback(feedback: number | Pattern)',
+          parameters: [
+            {
+              label: 'feedback: number | Pattern',
+              documentation: 'between 0 and 1',
+            },
+          ],
+          source: 'catalog',
+        },
+      ],
       description:
         "Sets the level of the signal that is fed back into the delay. Caution: Values >= 1 will result in a signal that gets louder and louder! Don't do it",
       sourceFile: 'controls.mjs',
@@ -5598,6 +7137,18 @@ export const generatedMetadata = {
       ],
       returns: [],
       synonyms: ['delayt', 'dt'],
+      signatures: [
+        {
+          label: 'delayspeed(delayspeed: number | Pattern)',
+          parameters: [
+            {
+              label: 'delayspeed: number | Pattern',
+              documentation: 'controls the pitch of the delay feedback',
+            },
+          ],
+          source: 'catalog',
+        },
+      ],
       description: 'Sets the time of the delay effect.',
       sourceFile: 'controls.mjs',
       sourceLine: 1759,
@@ -5618,6 +7169,18 @@ export const generatedMetadata = {
       ],
       returns: [],
       synonyms: ['delayt', 'dt'],
+      signatures: [
+        {
+          label: 'delaysync(cycles: number | Pattern)',
+          parameters: [
+            {
+              label: 'cycles: number | Pattern',
+              documentation: 'delay length in cycles',
+            },
+          ],
+          source: 'catalog',
+        },
+      ],
       description: 'Sets the time of the delay effect in cycles.',
       sourceFile: 'controls.mjs',
       sourceLine: 1771,
@@ -5638,6 +7201,18 @@ export const generatedMetadata = {
       ],
       returns: [],
       synonyms: [],
+      signatures: [
+        {
+          label: 'density(density: number | Pattern)',
+          parameters: [
+            {
+              label: 'density: number | Pattern',
+              documentation: 'between 0 and x',
+            },
+          ],
+          source: 'catalog',
+        },
+      ],
       description: 'Noise crackle density',
       sourceFile: 'controls.mjs',
       sourceLine: 2459,
@@ -5657,6 +7232,17 @@ export const generatedMetadata = {
       ],
       returns: [],
       synonyms: ['det'],
+      signatures: [
+        {
+          label: 'detune(amount: number | Pattern)',
+          parameters: [
+            {
+              label: 'amount: number | Pattern',
+            },
+          ],
+          source: 'catalog',
+        },
+      ],
       description: 'Set detune for stacked voices of supported oscillators',
       sourceFile: 'controls.mjs',
       sourceLine: 1796,
@@ -5679,6 +7265,18 @@ export const generatedMetadata = {
       ],
       returns: [],
       synonyms: [],
+      signatures: [
+        {
+          label: 'dictionary(dictionaryName: string)',
+          parameters: [
+            {
+              label: 'dictionaryName: string',
+              documentation: 'which dictionary (having been defined with addVoicings ) to use',
+            },
+          ],
+          source: 'catalog',
+        },
+      ],
       description:
         'Which dictionary to use for the voicings. This falls back to the default dictionary if not provided',
       sourceFile: 'controls.mjs',
@@ -5705,6 +7303,22 @@ export const generatedMetadata = {
       ],
       returns: [],
       synonyms: [],
+      signatures: [
+        {
+          label: 'diode(distortion: number | Pattern, volume: number | Pattern)',
+          parameters: [
+            {
+              label: 'distortion: number | Pattern',
+              documentation: 'amount of distortion to apply',
+            },
+            {
+              label: 'volume: number | Pattern',
+              documentation: 'linear postgain of the distortion',
+            },
+          ],
+          source: 'catalog',
+        },
+      ],
       description: 'Diode-emulating distortion',
       sourceFile: 'pattern.mjs',
       sourceLine: 3636,
@@ -5739,6 +7353,27 @@ export const generatedMetadata = {
       ],
       returns: [],
       synonyms: ['dist'],
+      signatures: [
+        {
+          label:
+            'distort(distortion: number | Pattern, volume: number | Pattern, type: number | string | Pattern)',
+          parameters: [
+            {
+              label: 'distortion: number | Pattern',
+              documentation: 'amount of distortion to apply',
+            },
+            {
+              label: 'volume: number | Pattern',
+              documentation: 'linear postgain of the distortion',
+            },
+            {
+              label: 'type: number | string | Pattern',
+              documentation: 'type of distortion to apply',
+            },
+          ],
+          source: 'catalog',
+        },
+      ],
       description:
         'Wave shaping distortion. CAUTION: it can get loud. Second option in optional array syntax (ex: ".9:.5") applies a postgain to the output. Third option sets the waveshaping type. Most useful values are usually between 0 and 10 (depending on source gain). If you are feeling adventurous, you can turn it up to 11 and beyond ;)',
       sourceFile: 'controls.mjs',
@@ -5763,6 +7398,18 @@ export const generatedMetadata = {
       ],
       returns: [],
       synonyms: ['disttype'],
+      signatures: [
+        {
+          label: 'distorttype(type: number | string | Pattern)',
+          parameters: [
+            {
+              label: 'type: number | string | Pattern',
+              documentation: 'type of distortion to apply',
+            },
+          ],
+          source: 'catalog',
+        },
+      ],
       description: 'Type of waveshaping distortion to apply.',
       sourceFile: 'controls.mjs',
       sourceLine: 2336,
@@ -5783,6 +7430,18 @@ export const generatedMetadata = {
       ],
       returns: [],
       synonyms: ['distvol'],
+      signatures: [
+        {
+          label: 'distortvol(volume: number | Pattern)',
+          parameters: [
+            {
+              label: 'volume: number | Pattern',
+              documentation: 'linear postgain of the distortion',
+            },
+          ],
+          source: 'catalog',
+        },
+      ],
       description: 'Postgain for waveshaping distortion.',
       sourceFile: 'controls.mjs',
       sourceLine: 2325,
@@ -5803,6 +7462,18 @@ export const generatedMetadata = {
       ],
       returns: [],
       synonyms: [],
+      signatures: [
+        {
+          label: 'djf(cutoff: number | Pattern)',
+          parameters: [
+            {
+              label: 'cutoff: number | Pattern',
+              documentation: 'below 0.5 is low pass filter, above is high pass filter',
+            },
+          ],
+          source: 'catalog',
+        },
+      ],
       description: 'DJ filter, below 0.5 is low pass filter, above is high pass filter.',
       sourceFile: 'controls.mjs',
       sourceLine: 1706,
@@ -5835,6 +7506,22 @@ export const generatedMetadata = {
         },
       ],
       synonyms: [],
+      signatures: [
+        {
+          label: 'drawLine(pattern: Pattern, chars: number)',
+          parameters: [
+            {
+              label: 'pattern: Pattern',
+              documentation: 'the pattern to use',
+            },
+            {
+              label: 'chars: number',
+              documentation: 'max number of characters (approximately)',
+            },
+          ],
+          source: 'catalog',
+        },
+      ],
       description:
         'Intended for a debugging, drawLine renders the pattern as a string, where each character represents the same time span. Should only be used with single characters as values, otherwise the character slots will be messed up. Character legend: "|" cycle separator "-" hold previous value "." silence',
       sourceFile: 'drawLine.mjs',
@@ -5857,6 +7544,17 @@ export const generatedMetadata = {
       ],
       returns: [],
       synonyms: [],
+      signatures: [
+        {
+          label: 'drive(amount: number | Pattern)',
+          parameters: [
+            {
+              label: 'amount: number | Pattern',
+            },
+          ],
+          source: 'catalog',
+        },
+      ],
       description: 'Filter overdrive for supported filter types',
       sourceFile: 'controls.mjs',
       sourceLine: 943,
@@ -5901,6 +7599,18 @@ export const generatedMetadata = {
       ],
       returns: [],
       synonyms: [],
+      signatures: [
+        {
+          label: 'dry(dry: number | Pattern)',
+          parameters: [
+            {
+              label: 'dry: number | Pattern',
+              documentation: '0 = wet, 1 = dry',
+            },
+          ],
+          source: 'catalog',
+        },
+      ],
       description: 'Set dryness of reverb. See room and size for more information about reverb.',
       sourceFile: 'controls.mjs',
       sourceLine: 1828,
@@ -5924,6 +7634,18 @@ export const generatedMetadata = {
       ],
       returns: [],
       synonyms: ['duckatt'],
+      signatures: [
+        {
+          label: 'duckattack(time: number | Pattern)',
+          parameters: [
+            {
+              label: 'time: number | Pattern',
+              documentation: 'The attack time in seconds',
+            },
+          ],
+          source: 'catalog',
+        },
+      ],
       description:
         'The time required for the ducked signal(s) to return to their normal volume. Can vary across orbits with the \':\' mininotation, e.g. duckonset("0:0.003") . Note: this requires first applying the effect to multiple orbits with e.g. duckorbit("2:3") .',
       sourceFile: 'controls.mjs',
@@ -5948,6 +7670,18 @@ export const generatedMetadata = {
       ],
       returns: [],
       synonyms: [],
+      signatures: [
+        {
+          label: 'duckdepth(depth: number | Pattern)',
+          parameters: [
+            {
+              label: 'depth: number | Pattern',
+              documentation: 'depth of modulation from 0 to 1',
+            },
+          ],
+          source: 'catalog',
+        },
+      ],
       description:
         'The amount of ducking applied to target orbit Can vary across orbits with the \':\' mininotation, e.g. duckdepth("0.3:0.1") . Note: this requires first applying the effect to multiple orbits with e.g. duckorbit("2:3") .',
       sourceFile: 'controls.mjs',
@@ -5973,6 +7707,18 @@ export const generatedMetadata = {
       ],
       returns: [],
       synonyms: ['duckons'],
+      signatures: [
+        {
+          label: 'duckonset(time: number | Pattern)',
+          parameters: [
+            {
+              label: 'time: number | Pattern',
+              documentation: 'The onset time in seconds',
+            },
+          ],
+          source: 'catalog',
+        },
+      ],
       description:
         'The time required for the ducked signal(s) to reach their lowest volume. Can be used to prevent clicking or for creative rhythmic effects. Can vary across orbits with the \':\' mininotation, e.g. duckonset("0:0.003") . Note: this requires first applying the effect to multiple orbits with e.g. duckorbit("2:3") .',
       sourceFile: 'controls.mjs',
@@ -5997,6 +7743,18 @@ export const generatedMetadata = {
       ],
       returns: [],
       synonyms: ['duck'],
+      signatures: [
+        {
+          label: 'duckorbit(orbit: number | Pattern)',
+          parameters: [
+            {
+              label: 'orbit: number | Pattern',
+              documentation: 'target orbit',
+            },
+          ],
+          source: 'catalog',
+        },
+      ],
       description:
         'Modulate the amplitude of an orbit to create a "sidechain" like effect. Can be applied to multiple orbits with the \':\' mininotation, e.g. duckorbit("2:3")',
       sourceFile: 'controls.mjs',
@@ -6018,6 +7776,18 @@ export const generatedMetadata = {
       ],
       returns: [],
       synonyms: ['dur'],
+      signatures: [
+        {
+          label: 'duration(seconds: number | Pattern)',
+          parameters: [
+            {
+              label: 'seconds: number | Pattern',
+              documentation: '= 0',
+            },
+          ],
+          source: 'catalog',
+        },
+      ],
       description:
         'Sets the duration of the event in cycles. Similar to clip / legato, it also cuts samples off at the end if they exceed the duration.',
       sourceFile: 'controls.mjs',
@@ -6049,6 +7819,26 @@ export const generatedMetadata = {
       ],
       returns: [],
       synonyms: ['echowith', 'stutWith', 'stutwith'],
+      signatures: [
+        {
+          label: 'echoWith(times: number, time: number, func: function)',
+          parameters: [
+            {
+              label: 'times: number',
+              documentation: 'how many times to repeat',
+            },
+            {
+              label: 'time: number',
+              documentation: 'cycle offset between iterations',
+            },
+            {
+              label: 'func: function',
+              documentation: 'function to apply, given the pattern and the iteration index',
+            },
+          ],
+          source: 'catalog',
+        },
+      ],
       description: 'Superimpose and offset multiple times, applying the given function each time.',
       sourceFile: 'pattern.mjs',
       sourceLine: 2383,
@@ -6076,61 +7866,73 @@ export const generatedMetadata = {
           types: ['string', 'Pattern'],
           name: 'config.control',
           description: 'Node to modulate. Aliases: c',
+          optional: true,
         },
         {
           types: ['string', 'Pattern'],
           name: 'config.subControl',
           description: 'Sub-control name to append to the control key. Aliases: sc',
+          optional: true,
         },
         {
           types: ['number', 'Pattern'],
           name: 'config.depth',
           description: 'Relative modulation depth. Aliases: dep, dr',
+          optional: true,
         },
         {
           types: ['number', 'Pattern'],
           name: 'config.depthabs',
           description: 'Absolute modulation depth. Aliases: da',
+          optional: true,
         },
         {
           types: ['number', 'Pattern'],
           name: 'config.attack',
           description: 'Time to reach depth. Aliases: att, a',
+          optional: true,
         },
         {
           types: ['number', 'Pattern'],
           name: 'config.decay',
           description: 'Time to reach sustain. Aliases: dec, d',
+          optional: true,
         },
         {
           types: ['number', 'Pattern'],
           name: 'config.sustain',
           description: 'Sustain depth. Aliases: sus, s',
+          optional: true,
         },
         {
           types: ['number', 'Pattern'],
           name: 'config.release',
           description: 'Time to return to nominal value. Aliases: rel, r',
+          optional: true,
         },
         {
           types: ['number', 'Pattern'],
           name: 'config.acurve',
           description: 'Snappiness of attack curve (-1 = relaxed, 1 = snappy). Aliases: ac',
+          optional: true,
         },
         {
           types: ['number', 'Pattern'],
           name: 'config.dcurve',
           description: 'Snappiness of decay curve (-1 = relaxed, 1 = snappy). Aliases: dc',
+          optional: true,
         },
         {
           types: ['number', 'Pattern'],
           name: 'config.rcurve',
           description: 'Snappiness of release curve (-1 = relaxed, 1 = snappy). Aliases: rc',
+          optional: true,
         },
         {
           types: ['number', 'Pattern'],
           name: 'config.fxi',
           description: 'FX index to target',
+          optional: true,
         },
         {
           types: ['string', 'Pattern'],
@@ -6145,6 +7947,83 @@ export const generatedMetadata = {
         },
       ],
       synonyms: [],
+      signatures: [
+        {
+          label:
+            'env(config: Object, config.control?: string | Pattern, config.subControl?: string | Pattern, config.depth?: number | Pattern, config.depthabs?: number | Pattern, config.attack?: number | Pattern, config.decay?: number | Pattern, config.sustain?: number | Pattern, config.release?: number | Pattern, config.acurve?: number | Pattern, config.dcurve?: number | Pattern, config.rcurve?: number | Pattern, config.fxi?: number | Pattern, id: string | Pattern)',
+          parameters: [
+            {
+              label: 'config: Object',
+              documentation: 'Envelope configuration.',
+            },
+            {
+              label: 'config.control?: string | Pattern',
+              documentation: 'Node to modulate. Aliases: c',
+              optional: true,
+            },
+            {
+              label: 'config.subControl?: string | Pattern',
+              documentation: 'Sub-control name to append to the control key. Aliases: sc',
+              optional: true,
+            },
+            {
+              label: 'config.depth?: number | Pattern',
+              documentation: 'Relative modulation depth. Aliases: dep, dr',
+              optional: true,
+            },
+            {
+              label: 'config.depthabs?: number | Pattern',
+              documentation: 'Absolute modulation depth. Aliases: da',
+              optional: true,
+            },
+            {
+              label: 'config.attack?: number | Pattern',
+              documentation: 'Time to reach depth. Aliases: att, a',
+              optional: true,
+            },
+            {
+              label: 'config.decay?: number | Pattern',
+              documentation: 'Time to reach sustain. Aliases: dec, d',
+              optional: true,
+            },
+            {
+              label: 'config.sustain?: number | Pattern',
+              documentation: 'Sustain depth. Aliases: sus, s',
+              optional: true,
+            },
+            {
+              label: 'config.release?: number | Pattern',
+              documentation: 'Time to return to nominal value. Aliases: rel, r',
+              optional: true,
+            },
+            {
+              label: 'config.acurve?: number | Pattern',
+              documentation: 'Snappiness of attack curve (-1 = relaxed, 1 = snappy). Aliases: ac',
+              optional: true,
+            },
+            {
+              label: 'config.dcurve?: number | Pattern',
+              documentation: 'Snappiness of decay curve (-1 = relaxed, 1 = snappy). Aliases: dc',
+              optional: true,
+            },
+            {
+              label: 'config.rcurve?: number | Pattern',
+              documentation: 'Snappiness of release curve (-1 = relaxed, 1 = snappy). Aliases: rc',
+              optional: true,
+            },
+            {
+              label: 'config.fxi?: number | Pattern',
+              documentation: 'FX index to target',
+              optional: true,
+            },
+            {
+              label: 'id: string | Pattern',
+              documentation: 'ID to use for this modulator',
+            },
+          ],
+          source: 'catalog',
+        },
+      ],
       description:
         'Configures an envelope. Can be called in sequence like pat.env(...).env(...) to set up multiple envelopes There are two ways to declare which control will be modulated: Explicitly put control in the config (e.g. env({ c: "lpf" }) ) If the control parameter is absent, the control immediately before the env call will be used (e.g. s("saw").lpf(500).env({ a: 1 }) to modulate lpf ) Modulators can be referred to by id so that they can be updated later e.g. inside a sometimes . See example below.',
       sourceFile: 'controls.mjs',
@@ -6197,6 +8076,18 @@ export const generatedMetadata = {
       ],
       returns: [],
       synonyms: [],
+      signatures: [
+        {
+          label: 'fanchor(center: number | Pattern)',
+          parameters: [
+            {
+              label: 'center: number | Pattern',
+              documentation: '0 to 1',
+            },
+          ],
+          source: 'catalog',
+        },
+      ],
       description:
         'controls the center of the filter envelope. 0 is unipolar positive, .5 is bipolar, 1 is unipolar negative',
       sourceFile: 'controls.mjs',
@@ -6233,6 +8124,18 @@ export const generatedMetadata = {
       ],
       returns: [],
       synonyms: [],
+      signatures: [
+        {
+          label: 'filter(test: function)',
+          parameters: [
+            {
+              label: 'test: function',
+              documentation: 'function to test Hap',
+            },
+          ],
+          source: 'catalog',
+        },
+      ],
       description: 'Filters haps using the given function',
       sourceFile: 'pattern.mjs',
       sourceLine: 2705,
@@ -6253,6 +8156,18 @@ export const generatedMetadata = {
       ],
       returns: [],
       synonyms: [],
+      signatures: [
+        {
+          label: 'filterWhen(test: function)',
+          parameters: [
+            {
+              label: 'test: function',
+              documentation: 'function to test Hap.whole.begin',
+            },
+          ],
+          source: 'catalog',
+        },
+      ],
       description: 'Filters haps by their begin time',
       sourceFile: 'pattern.mjs',
       sourceLine: 2714,
@@ -6290,6 +8205,18 @@ export const generatedMetadata = {
       ],
       returns: [],
       synonyms: ['fmatt'],
+      signatures: [
+        {
+          label: 'fmattack(time: number | Pattern)',
+          parameters: [
+            {
+              label: 'time: number | Pattern',
+              documentation: 'attack time',
+            },
+          ],
+          source: 'catalog',
+        },
+      ],
       description:
         'Attack time for the FM envelope: time it takes to reach maximum modulation A number may be added afterwards to control the attack of the envelope of any of the 8 individual FMs (e.g. fmatt5 )',
       sourceFile: 'controls.mjs',
@@ -6313,6 +8240,18 @@ export const generatedMetadata = {
       ],
       returns: [],
       synonyms: ['fmdec'],
+      signatures: [
+        {
+          label: 'fmdecay(time: number | Pattern)',
+          parameters: [
+            {
+              label: 'time: number | Pattern',
+              documentation: 'decay time',
+            },
+          ],
+          source: 'catalog',
+        },
+      ],
       description:
         'Decay time for the FM envelope: seconds until the sustain level is reached after the attack phase. A number may be added afterwards to control the decay of the envelope of any of the 8 individual FMs (e.g. fmdec6 )',
       sourceFile: 'controls.mjs',
@@ -6336,6 +8275,18 @@ export const generatedMetadata = {
       ],
       returns: [],
       synonyms: [],
+      signatures: [
+        {
+          label: 'fmenv(type: number | Pattern)',
+          parameters: [
+            {
+              label: 'type: number | Pattern',
+              documentation: 'lin | exp',
+            },
+          ],
+          source: 'catalog',
+        },
+      ],
       description:
         'Ramp type of fm envelope. Exp might be a bit broken.. A number may be added afterwards to control the envelope of any of the 8 individual FMs (e.g. fmenv4 )',
       sourceFile: 'controls.mjs',
@@ -6356,6 +8307,17 @@ export const generatedMetadata = {
       ],
       returns: [],
       synonyms: [],
+      signatures: [
+        {
+          label: 'fmh(harmonicity: number | Pattern)',
+          parameters: [
+            {
+              label: 'harmonicity: number | Pattern',
+            },
+          ],
+          source: 'catalog',
+        },
+      ],
       description:
         'Sets the Frequency Modulation Harmonicity Ratio. Controls the timbre of the sound. Whole numbers and simple ratios sound more natural, while decimal numbers and complex ratios sound metallic. A number may be added afterwards to control the harmonicity of any of the 8 individual FMs (e.g. fmh2 )',
       sourceFile: 'controls.mjs',
@@ -6380,6 +8342,18 @@ export const generatedMetadata = {
       ],
       returns: [],
       synonyms: ['fm'],
+      signatures: [
+        {
+          label: 'fmi(brightness: number | Pattern)',
+          parameters: [
+            {
+              label: 'brightness: number | Pattern',
+              documentation: 'modulation index',
+            },
+          ],
+          source: 'catalog',
+        },
+      ],
       description:
         'Sets the Frequency Modulation of the synth. Controls the modulation index, which defines the brightness of the sound. A number may be added afterwards to control the modulation index of any of the 8 individual FMs (e.g. fm3 ). Also, FMs may be routed into each other with matrix commands like fm13 , which would send fm1 back into fm3',
       sourceFile: 'controls.mjs',
@@ -6401,6 +8375,18 @@ export const generatedMetadata = {
       ],
       returns: [],
       synonyms: ['fmrel'],
+      signatures: [
+        {
+          label: 'fmrelease(time: number | Pattern)',
+          parameters: [
+            {
+              label: 'time: number | Pattern',
+              documentation: 'release time',
+            },
+          ],
+          source: 'catalog',
+        },
+      ],
       description:
         'Release time for the FM envelope: how much modulation is applied after the note is released A number may be added afterwards to control the release of the envelope of any of the 8 individual FMs (e.g. fmrel8 )',
       sourceFile: 'controls.mjs',
@@ -6424,6 +8410,18 @@ export const generatedMetadata = {
       ],
       returns: [],
       synonyms: ['fmsus'],
+      signatures: [
+        {
+          label: 'fmsustain(level: number | Pattern)',
+          parameters: [
+            {
+              label: 'level: number | Pattern',
+              documentation: 'sustain level',
+            },
+          ],
+          source: 'catalog',
+        },
+      ],
       description:
         'Sustain level for the FM envelope: how much modulation is applied after the decay phase A number may be added afterwards to control the sustain of the envelope of any of the 8 individual FMs (e.g. fmsus7 )',
       sourceFile: 'controls.mjs',
@@ -6448,6 +8446,18 @@ export const generatedMetadata = {
       ],
       returns: [],
       synonyms: [],
+      signatures: [
+        {
+          label: 'fmwave(wave: number | Pattern)',
+          parameters: [
+            {
+              label: 'wave: number | Pattern',
+              documentation: 'waveform',
+            },
+          ],
+          source: 'catalog',
+        },
+      ],
       description:
         'Waveform of the fm modulator A number may be added afterwards to control the waveform any of the 8 individual FMs (e.g. fmwave6 )',
       sourceFile: 'controls.mjs',
@@ -6489,6 +8499,22 @@ export const generatedMetadata = {
       ],
       returns: [],
       synonyms: [],
+      signatures: [
+        {
+          label: 'fold(distortion: number | Pattern, volume: number | Pattern)',
+          parameters: [
+            {
+              label: 'distortion: number | Pattern',
+              documentation: 'amount of distortion to apply',
+            },
+            {
+              label: 'volume: number | Pattern',
+              documentation: 'linear postgain of the distortion',
+            },
+          ],
+          source: 'catalog',
+        },
+      ],
       description: 'Wavefolding distortion',
       sourceFile: 'pattern.mjs',
       sourceLine: 3656,
@@ -6512,6 +8538,18 @@ export const generatedMetadata = {
       ],
       returns: [],
       synonyms: [],
+      signatures: [
+        {
+          label: 'freq(frequency: number | Pattern)',
+          parameters: [
+            {
+              label: 'frequency: number | Pattern',
+              documentation: 'in Hz. the audible range is between 20 and 20000 Hz',
+            },
+          ],
+          source: 'catalog',
+        },
+      ],
       description: 'Set frequency of sound.',
       sourceFile: 'controls.mjs',
       sourceLine: 1853,
@@ -6577,6 +8615,39 @@ export const generatedMetadata = {
       ],
       returns: [],
       synonyms: [],
+      signatures: [
+        {
+          label:
+            'fscope(color: string, scale: number, pos: number, lean: number, min: number, max: number)',
+          parameters: [
+            {
+              label: 'color: string',
+              documentation: 'line color as hex or color name. defaults to white.',
+            },
+            {
+              label: 'scale: number',
+              documentation: 'scales the y-axis. Defaults to 0.25',
+            },
+            {
+              label: 'pos: number',
+              documentation: 'y-position relative to screen height. 0 = top, 1 = bottom of screen',
+            },
+            {
+              label: 'lean: number',
+              documentation: 'y-axis alignment where 0 = top and 1 = bottom',
+            },
+            {
+              label: 'min: number',
+              documentation: 'min value',
+            },
+            {
+              label: 'max: number',
+              documentation: 'max value',
+            },
+          ],
+          source: 'catalog',
+        },
+      ],
       description: 'Renders an oscilloscope for the frequency domain of the audio signal.',
       sourceFile: 'scope.mjs',
       sourceLine: 98,
@@ -6600,6 +8671,18 @@ export const generatedMetadata = {
       ],
       returns: [],
       synonyms: [],
+      signatures: [
+        {
+          label: 'ftype(type: number | Pattern)',
+          parameters: [
+            {
+              label: 'type: number | Pattern',
+              documentation: '12db (0), ladder (1), or 24db (2)',
+            },
+          ],
+          source: 'catalog',
+        },
+      ],
       description:
         'Sets the filter type. The ladder filter is more aggressive. More types might be added in the future.',
       sourceFile: 'controls.mjs',
@@ -6621,6 +8704,18 @@ export const generatedMetadata = {
       ],
       returns: [],
       synonyms: [],
+      signatures: [
+        {
+          label: 'gain(amount: number | Pattern)',
+          parameters: [
+            {
+              label: 'amount: number | Pattern',
+              documentation: 'gain.',
+            },
+          ],
+          source: 'catalog',
+        },
+      ],
       description: 'Controls the gain by an exponential amount.',
       sourceFile: 'controls.mjs',
       sourceLine: 412,
@@ -6640,6 +8735,17 @@ export const generatedMetadata = {
       ],
       returns: [],
       synonyms: [],
+      signatures: [
+        {
+          label: 'gap(steps: number)',
+          parameters: [
+            {
+              label: 'steps: number',
+            },
+          ],
+          source: 'catalog',
+        },
+      ],
       description: "Does absolutely nothing, but with a given metrical 'steps'",
       sourceFile: 'pattern.mjs',
       sourceLine: 1232,
@@ -6664,6 +8770,17 @@ export const generatedMetadata = {
         },
       ],
       synonyms: [],
+      signatures: [
+        {
+          label: 'getAllChannelData(buffer: AudioBuffer)',
+          parameters: [
+            {
+              label: 'buffer: AudioBuffer',
+            },
+          ],
+          source: 'catalog',
+        },
+      ],
       sourceFile: 'reverbGen.mjs',
       sourceLine: 120,
     },
@@ -6779,6 +8896,22 @@ export const generatedMetadata = {
       ],
       returns: [],
       synonyms: [],
+      signatures: [
+        {
+          label: 'hard(distortion: number | Pattern, volume: number | Pattern)',
+          parameters: [
+            {
+              label: 'distortion: number | Pattern',
+              documentation: 'amount of distortion to apply',
+            },
+            {
+              label: 'volume: number | Pattern',
+              documentation: 'linear postgain of the distortion',
+            },
+          ],
+          source: 'catalog',
+        },
+      ],
       description: 'Hard-clipping distortion',
       sourceFile: 'pattern.mjs',
       sourceLine: 3616,
@@ -6801,6 +8934,18 @@ export const generatedMetadata = {
       ],
       returns: [],
       synonyms: ['hpa'],
+      signatures: [
+        {
+          label: 'hpattack(attack: number | Pattern)',
+          parameters: [
+            {
+              label: 'attack: number | Pattern',
+              documentation: 'time of the highpass filter envelope',
+            },
+          ],
+          source: 'catalog',
+        },
+      ],
       description: 'Sets the attack duration for the highpass filter envelope.',
       sourceFile: 'controls.mjs',
       sourceLine: 1258,
@@ -6821,6 +8966,18 @@ export const generatedMetadata = {
       ],
       returns: [],
       synonyms: [],
+      signatures: [
+        {
+          label: 'hpdc(dcoffset: number | Pattern)',
+          parameters: [
+            {
+              label: 'dcoffset: number | Pattern',
+              documentation: 'dc offset. set to 0 for unipolar',
+            },
+          ],
+          source: 'catalog',
+        },
+      ],
       description: 'DC offset of the LFO for the highpass filter',
       sourceFile: 'controls.mjs',
       sourceLine: 1623,
@@ -6843,6 +9000,18 @@ export const generatedMetadata = {
       ],
       returns: [],
       synonyms: ['hpd'],
+      signatures: [
+        {
+          label: 'hpdecay(decay: number | Pattern)',
+          parameters: [
+            {
+              label: 'decay: number | Pattern',
+              documentation: 'time of the highpass filter envelope',
+            },
+          ],
+          source: 'catalog',
+        },
+      ],
       description: 'Sets the decay duration for the highpass filter envelope.',
       sourceFile: 'controls.mjs',
       sourceLine: 1297,
@@ -6863,6 +9032,18 @@ export const generatedMetadata = {
       ],
       returns: [],
       synonyms: [],
+      signatures: [
+        {
+          label: 'hpdepth(depth: number | Pattern)',
+          parameters: [
+            {
+              label: 'depth: number | Pattern',
+              documentation: 'depth of modulation',
+            },
+          ],
+          source: 'catalog',
+        },
+      ],
       description: 'Depth of the LFO for the highpass filter',
       sourceFile: 'controls.mjs',
       sourceLine: 1595,
@@ -6885,6 +9066,18 @@ export const generatedMetadata = {
       ],
       returns: [],
       synonyms: ['hpdepthfreq'],
+      signatures: [
+        {
+          label: 'hpdepthfrequency(depth: number | Pattern)',
+          parameters: [
+            {
+              label: 'depth: number | Pattern',
+              documentation: 'depth of modulation',
+            },
+          ],
+          source: 'catalog',
+        },
+      ],
       description: 'Depth of the LFO for the hipass filter, in hz',
       sourceFile: 'controls.mjs',
       sourceLine: 1603,
@@ -6907,6 +9100,18 @@ export const generatedMetadata = {
       ],
       returns: [],
       synonyms: ['hpe'],
+      signatures: [
+        {
+          label: 'hpenv(modulation: number | Pattern)',
+          parameters: [
+            {
+              label: 'modulation: number | Pattern',
+              documentation: 'depth of the highpass filter envelope between 0 and n',
+            },
+          ],
+          source: 'catalog',
+        },
+      ],
       description: 'Sets the highpass filter envelope modulation depth.',
       sourceFile: 'controls.mjs',
       sourceLine: 1219,
@@ -6930,6 +9135,18 @@ export const generatedMetadata = {
       ],
       returns: [],
       synonyms: ['hp', 'hcutoff'],
+      signatures: [
+        {
+          label: 'hpf(frequency: number | Pattern)',
+          parameters: [
+            {
+              label: 'frequency: number | Pattern',
+              documentation: 'audible between 0 and 20000',
+            },
+          ],
+          source: 'catalog',
+        },
+      ],
       description:
         "Applies the cutoff frequency of the h igh- p ass f ilter. When using mininotation, you can also optionally add the 'hpq' parameter, separated by ':'.",
       sourceFile: 'controls.mjs',
@@ -6951,6 +9168,18 @@ export const generatedMetadata = {
       ],
       returns: [],
       synonyms: ['hresonance'],
+      signatures: [
+        {
+          label: 'hpq(q: number | Pattern)',
+          parameters: [
+            {
+              label: 'q: number | Pattern',
+              documentation: 'resonance factor between 0 and 50',
+            },
+          ],
+          source: 'catalog',
+        },
+      ],
       description: 'Controls the h igh- p ass q -value.',
       sourceFile: 'controls.mjs',
       sourceLine: 1683,
@@ -6971,6 +9200,18 @@ export const generatedMetadata = {
       ],
       returns: [],
       synonyms: [],
+      signatures: [
+        {
+          label: 'hprate(rate: number | Pattern)',
+          parameters: [
+            {
+              label: 'rate: number | Pattern',
+              documentation: 'rate in hertz',
+            },
+          ],
+          source: 'catalog',
+        },
+      ],
       description: 'Rate of the LFO for the highpass filter',
       sourceFile: 'controls.mjs',
       sourceLine: 1579,
@@ -6993,6 +9234,18 @@ export const generatedMetadata = {
       ],
       returns: [],
       synonyms: ['hpr'],
+      signatures: [
+        {
+          label: 'hprelease(release: number | Pattern)',
+          parameters: [
+            {
+              label: 'release: number | Pattern',
+              documentation: 'time of the highpass filter envelope',
+            },
+          ],
+          source: 'catalog',
+        },
+      ],
       description: 'Sets the release time for the highpass filter envelope.',
       sourceFile: 'controls.mjs',
       sourceLine: 1382,
@@ -7013,6 +9266,18 @@ export const generatedMetadata = {
       ],
       returns: [],
       synonyms: [],
+      signatures: [
+        {
+          label: 'hpshape(shape: number | Pattern)',
+          parameters: [
+            {
+              label: 'shape: number | Pattern',
+              documentation: 'Shape of the lfo (0, 1, 2, ..)',
+            },
+          ],
+          source: 'catalog',
+        },
+      ],
       description: 'Shape of the LFO for the highpass filter',
       sourceFile: 'controls.mjs',
       sourceLine: 1615,
@@ -7033,6 +9298,18 @@ export const generatedMetadata = {
       ],
       returns: [],
       synonyms: [],
+      signatures: [
+        {
+          label: 'hpskew(skew: number | Pattern)',
+          parameters: [
+            {
+              label: 'skew: number | Pattern',
+              documentation: 'How much to bend the LFO shape',
+            },
+          ],
+          source: 'catalog',
+        },
+      ],
       description: 'Skew of the LFO for the highpass filter',
       sourceFile: 'controls.mjs',
       sourceLine: 1631,
@@ -7055,6 +9332,18 @@ export const generatedMetadata = {
       ],
       returns: [],
       synonyms: ['hps'],
+      signatures: [
+        {
+          label: 'hpsustain(sustain: number | Pattern)',
+          parameters: [
+            {
+              label: 'sustain: number | Pattern',
+              documentation: 'amplitude of the highpass filter envelope',
+            },
+          ],
+          source: 'catalog',
+        },
+      ],
       description: 'Sets the sustain amplitude for the highpass filter envelope.',
       sourceFile: 'controls.mjs',
       sourceLine: 1339,
@@ -7075,6 +9364,18 @@ export const generatedMetadata = {
       ],
       returns: [],
       synonyms: [],
+      signatures: [
+        {
+          label: 'hpsync(rate: number | Pattern)',
+          parameters: [
+            {
+              label: 'rate: number | Pattern',
+              documentation: 'rate in cycles',
+            },
+          ],
+          source: 'catalog',
+        },
+      ],
       description: 'Cycle-synced rate of the LFO for the highpass filter',
       sourceFile: 'controls.mjs',
       sourceLine: 1587,
@@ -7120,6 +9421,20 @@ export const generatedMetadata = {
         },
       ],
       synonyms: ['pickSqueeze'],
+      signatures: [
+        {
+          label: 'inhabit(pat: Pattern, xs: *)',
+          parameters: [
+            {
+              label: 'pat: Pattern',
+            },
+            {
+              label: 'xs: *',
+            },
+          ],
+          source: 'catalog',
+        },
+      ],
       description:
         "Picks patterns (or plain values) either from a list (by index) or a lookup table (by name). Similar to pick , but cycles are squeezed into the target ('inhabited') pattern.",
       sourceFile: 'pick.mjs',
@@ -7148,6 +9463,20 @@ export const generatedMetadata = {
         },
       ],
       synonyms: ['pickmodSqueeze'],
+      signatures: [
+        {
+          label: 'inhabitmod(pat: Pattern, xs: *)',
+          parameters: [
+            {
+              label: 'pat: Pattern',
+            },
+            {
+              label: 'xs: *',
+            },
+          ],
+          source: 'catalog',
+        },
+      ],
       description:
         "The same as inhabit , but if you pick a number greater than the size of the list, it wraps around, rather than sticking at the maximum value. For example, if you pick the fifth pattern of a list of three, you'll get the second one.",
       sourceFile: 'pick.mjs',
@@ -7201,6 +9530,18 @@ export const generatedMetadata = {
       ],
       returns: [],
       synonyms: [],
+      signatures: [
+        {
+          label: 'irand(n: number)',
+          parameters: [
+            {
+              label: 'n: number',
+              documentation: 'max value (exclusive)',
+            },
+          ],
+          source: 'catalog',
+        },
+      ],
       description: 'A continuous pattern of random integers, between 0 and n-1.',
       sourceFile: 'signal.mjs',
       sourceLine: 478,
@@ -7223,6 +9564,18 @@ export const generatedMetadata = {
       ],
       returns: [],
       synonyms: ['ir'],
+      signatures: [
+        {
+          label: 'irbegin(begin: string | Pattern)',
+          parameters: [
+            {
+              label: 'begin: string | Pattern',
+              documentation: 'between 0 and 1',
+            },
+          ],
+          source: 'catalog',
+        },
+      ],
       description: 'Sets the beginning of the IR response sample',
       sourceFile: 'controls.mjs',
       sourceLine: 2260,
@@ -7243,6 +9596,18 @@ export const generatedMetadata = {
       ],
       returns: [],
       synonyms: ['ir'],
+      signatures: [
+        {
+          label: 'iresponse(sample: string | Pattern)',
+          parameters: [
+            {
+              label: 'sample: string | Pattern',
+              documentation: 'to use as an impulse response',
+            },
+          ],
+          source: 'catalog',
+        },
+      ],
       description: 'Sets the sample to use as an impulse response for the reverb.',
       sourceFile: 'controls.mjs',
       sourceLine: 2238,
@@ -7264,6 +9629,17 @@ export const generatedMetadata = {
       ],
       returns: [],
       synonyms: [],
+      signatures: [
+        {
+          label: 'irspeed(speed: string | Pattern)',
+          parameters: [
+            {
+              label: 'speed: string | Pattern',
+            },
+          ],
+          source: 'catalog',
+        },
+      ],
       description: 'Sets speed of the sample for the impulse response.',
       sourceFile: 'controls.mjs',
       sourceLine: 2249,
@@ -7392,6 +9768,18 @@ export const generatedMetadata = {
       ],
       returns: [],
       synonyms: [],
+      signatures: [
+        {
+          label: 'label(label: string)',
+          parameters: [
+            {
+              label: 'label: string',
+              documentation: 'text to display',
+            },
+          ],
+          source: 'catalog',
+        },
+      ],
       description: 'Sets the displayed text for an event on the pianoroll',
       sourceFile: 'controls.mjs',
       sourceLine: 1986,
@@ -7412,6 +9800,18 @@ export const generatedMetadata = {
       ],
       returns: [],
       synonyms: [],
+      signatures: [
+        {
+          label: 'leslie(wet: number | Pattern)',
+          parameters: [
+            {
+              label: 'wet: number | Pattern',
+              documentation: 'between 0 and 1',
+            },
+          ],
+          source: 'catalog',
+        },
+      ],
       description:
         'Emulation of a Leslie speaker: speakers rotating in a wooden amplified cabinet.',
       sourceFile: 'controls.mjs',
@@ -7440,56 +9840,67 @@ export const generatedMetadata = {
           types: ['string', 'Pattern'],
           name: 'config.control',
           description: 'Node to modulate. Aliases: c',
+          optional: true,
         },
         {
           types: ['string', 'Pattern'],
           name: 'config.subControl',
           description: 'Sub-control name to append to the control key. Aliases: sc',
+          optional: true,
         },
         {
           types: ['number', 'Pattern'],
           name: 'config.rate',
           description: 'Modulation rate. Aliases: r',
+          optional: true,
         },
         {
           types: ['number', 'Pattern'],
           name: 'config.depth',
           description: 'Relative modulation depth. Aliases: dep, dr',
+          optional: true,
         },
         {
           types: ['number', 'Pattern'],
           name: 'config.depthabs',
           description: 'Absolute modulation depth. Aliases: da',
+          optional: true,
         },
         {
           types: ['number', 'Pattern'],
           name: 'config.dcoffset',
           description: 'DC offset / bias for the waveform. Aliases: dc',
+          optional: true,
         },
         {
           types: ['number', 'Pattern'],
           name: 'config.shape',
           description: 'Shape index. Aliases: sh',
+          optional: true,
         },
         {
           types: ['number', 'Pattern'],
           name: 'config.skew',
           description: 'Skew amount. Aliases: sk',
+          optional: true,
         },
         {
           types: ['number', 'Pattern'],
           name: 'config.curve',
           description: 'Exponential curve amount. Aliases: cu',
+          optional: true,
         },
         {
           types: ['number', 'Pattern'],
           name: 'config.sync',
           description: 'Tempo-synced modulation rate. Aliases: s',
+          optional: true,
         },
         {
           types: ['number', 'Pattern'],
           name: 'config.fxi',
           description: 'FX index to target',
+          optional: true,
         },
         {
           types: ['string', 'Pattern'],
@@ -7504,6 +9915,78 @@ export const generatedMetadata = {
         },
       ],
       synonyms: [],
+      signatures: [
+        {
+          label:
+            'lfo(config: Object, config.control?: string | Pattern, config.subControl?: string | Pattern, config.rate?: number | Pattern, config.depth?: number | Pattern, config.depthabs?: number | Pattern, config.dcoffset?: number | Pattern, config.shape?: number | Pattern, config.skew?: number | Pattern, config.curve?: number | Pattern, config.sync?: number | Pattern, config.fxi?: number | Pattern, id: string | Pattern)',
+          parameters: [
+            {
+              label: 'config: Object',
+              documentation: 'LFO configuration.',
+            },
+            {
+              label: 'config.control?: string | Pattern',
+              documentation: 'Node to modulate. Aliases: c',
+              optional: true,
+            },
+            {
+              label: 'config.subControl?: string | Pattern',
+              documentation: 'Sub-control name to append to the control key. Aliases: sc',
+              optional: true,
+            },
+            {
+              label: 'config.rate?: number | Pattern',
+              documentation: 'Modulation rate. Aliases: r',
+              optional: true,
+            },
+            {
+              label: 'config.depth?: number | Pattern',
+              documentation: 'Relative modulation depth. Aliases: dep, dr',
+              optional: true,
+            },
+            {
+              label: 'config.depthabs?: number | Pattern',
+              documentation: 'Absolute modulation depth. Aliases: da',
+              optional: true,
+            },
+            {
+              label: 'config.dcoffset?: number | Pattern',
+              documentation: 'DC offset / bias for the waveform. Aliases: dc',
+              optional: true,
+            },
+            {
+              label: 'config.shape?: number | Pattern',
+              documentation: 'Shape index. Aliases: sh',
+              optional: true,
+            },
+            {
+              label: 'config.skew?: number | Pattern',
+              documentation: 'Skew amount. Aliases: sk',
+              optional: true,
+            },
+            {
+              label: 'config.curve?: number | Pattern',
+              documentation: 'Exponential curve amount. Aliases: cu',
+              optional: true,
+            },
+            {
+              label: 'config.sync?: number | Pattern',
+              documentation: 'Tempo-synced modulation rate. Aliases: s',
+              optional: true,
+            },
+            {
+              label: 'config.fxi?: number | Pattern',
+              documentation: 'FX index to target',
+              optional: true,
+            },
+            {
+              label: 'id: string | Pattern',
+              documentation: 'ID to use for this modulator',
+            },
+          ],
+          source: 'catalog',
+        },
+      ],
       description:
         'Configures an LFO. Can be called in sequence like pat.lfo(...).lfo(...) to set up multiple LFOs. There are two ways to declare which control will be modulated: Explicitly put control in the config (e.g. lfo({ c: "lpf" }) ) If the control parameter is absent, the control immediately before the lfo call will be used (e.g. s("saw").lpf(500).lfo() to modulate lpf ) Modulators can be referred to by id so that they can be updated later e.g. inside a sometimes . See example below.',
       sourceFile: 'controls.mjs',
@@ -7525,6 +10008,18 @@ export const generatedMetadata = {
       ],
       returns: [],
       synonyms: [],
+      signatures: [
+        {
+          label: 'linger(fraction: number)',
+          parameters: [
+            {
+              label: 'fraction: number',
+              documentation: 'fraction to select',
+            },
+          ],
+          source: 'catalog',
+        },
+      ],
       description:
         'Selects the given fraction of the pattern and repeats that part to fill the remainder of the cycle.',
       sourceFile: 'pattern.mjs',
@@ -7546,6 +10041,18 @@ export const generatedMetadata = {
       ],
       returns: [],
       synonyms: [],
+      signatures: [
+        {
+          label: 'lock(enable: number | Pattern)',
+          parameters: [
+            {
+              label: 'enable: number | Pattern',
+              documentation: 'When set to 1, delaytime is a direct multiple of a cycle.',
+            },
+          ],
+          source: 'catalog',
+        },
+      ],
       description: 'Specifies whether delaytime is calculated relative to cps.',
       sourceFile: 'controls.mjs',
       sourceLine: 1783,
@@ -7566,6 +10073,18 @@ export const generatedMetadata = {
       ],
       returns: [],
       synonyms: [],
+      signatures: [
+        {
+          label: 'loop(on: number | Pattern)',
+          parameters: [
+            {
+              label: 'on: number | Pattern',
+              documentation: 'If 1, the sample is looped',
+            },
+          ],
+          source: 'catalog',
+        },
+      ],
       description:
         'Loops the sample. Note that the tempo of the loop is not synced with the cycle tempo. To change the loop region, use loopBegin / loopEnd.',
       sourceFile: 'controls.mjs',
@@ -7587,6 +10106,18 @@ export const generatedMetadata = {
       ],
       returns: [],
       synonyms: ['loopb'],
+      signatures: [
+        {
+          label: 'loopBegin(time: number | Pattern)',
+          parameters: [
+            {
+              label: 'time: number | Pattern',
+              documentation: 'between 0 and 1, where 1 is the length of the sample',
+            },
+          ],
+          source: 'catalog',
+        },
+      ],
       description:
         'Begin to loop at a specific point in the sample (inbetween begin and end ). Note that the loop point must be inbetween begin and end , and before loopEnd ! Note: Samples starting with wt_ will automatically loop! (wt = wavetable)',
       sourceFile: 'controls.mjs',
@@ -7608,6 +10139,18 @@ export const generatedMetadata = {
       ],
       returns: [],
       synonyms: ['loope'],
+      signatures: [
+        {
+          label: 'loopEnd(time: number | Pattern)',
+          parameters: [
+            {
+              label: 'time: number | Pattern',
+              documentation: 'between 0 and 1, where 1 is the length of the sample',
+            },
+          ],
+          source: 'catalog',
+        },
+      ],
       description:
         'End the looping section at a specific point in the sample (inbetween begin and end ). Note that the loop point must be inbetween begin and end , and after loopBegin !',
       sourceFile: 'controls.mjs',
@@ -7631,6 +10174,18 @@ export const generatedMetadata = {
       ],
       returns: [],
       synonyms: ['lpa'],
+      signatures: [
+        {
+          label: 'lpattack(attack: number | Pattern)',
+          parameters: [
+            {
+              label: 'attack: number | Pattern',
+              documentation: 'time of the filter envelope',
+            },
+          ],
+          source: 'catalog',
+        },
+      ],
       description: 'Sets the attack duration for the lowpass filter envelope.',
       sourceFile: 'controls.mjs',
       sourceLine: 1245,
@@ -7651,6 +10206,18 @@ export const generatedMetadata = {
       ],
       returns: [],
       synonyms: [],
+      signatures: [
+        {
+          label: 'lpdc(dcoffset: number | Pattern)',
+          parameters: [
+            {
+              label: 'dcoffset: number | Pattern',
+              documentation: 'dc offset. set to 0 for unipolar',
+            },
+          ],
+          source: 'catalog',
+        },
+      ],
       description: 'DC offset of the LFO for the lowpass filter',
       sourceFile: 'controls.mjs',
       sourceLine: 1503,
@@ -7673,6 +10240,18 @@ export const generatedMetadata = {
       ],
       returns: [],
       synonyms: ['lpd'],
+      signatures: [
+        {
+          label: 'lpdecay(decay: number | Pattern)',
+          parameters: [
+            {
+              label: 'decay: number | Pattern',
+              documentation: 'time of the filter envelope',
+            },
+          ],
+          source: 'catalog',
+        },
+      ],
       description: 'Sets the decay duration for the lowpass filter envelope.',
       sourceFile: 'controls.mjs',
       sourceLine: 1284,
@@ -7693,6 +10272,18 @@ export const generatedMetadata = {
       ],
       returns: [],
       synonyms: [],
+      signatures: [
+        {
+          label: 'lpdepth(depth: number | Pattern)',
+          parameters: [
+            {
+              label: 'depth: number | Pattern',
+              documentation: 'depth of modulation',
+            },
+          ],
+          source: 'catalog',
+        },
+      ],
       description: 'Depth of the LFO for the lowpass filter',
       sourceFile: 'controls.mjs',
       sourceLine: 1473,
@@ -7715,6 +10306,18 @@ export const generatedMetadata = {
       ],
       returns: [],
       synonyms: ['lpdepthfreq'],
+      signatures: [
+        {
+          label: 'lpdepthfrequency(depth: number | Pattern)',
+          parameters: [
+            {
+              label: 'depth: number | Pattern',
+              documentation: 'depth of modulation',
+            },
+          ],
+          source: 'catalog',
+        },
+      ],
       description: 'Depth of the LFO for the lowpass filter, in HZ',
       sourceFile: 'controls.mjs',
       sourceLine: 1483,
@@ -7737,6 +10340,18 @@ export const generatedMetadata = {
       ],
       returns: [],
       synonyms: ['lpe'],
+      signatures: [
+        {
+          label: 'lpenv(modulation: number | Pattern)',
+          parameters: [
+            {
+              label: 'modulation: number | Pattern',
+              documentation: 'depth of the lowpass filter envelope between 0 and n',
+            },
+          ],
+          source: 'catalog',
+        },
+      ],
       description: 'Sets the lowpass filter envelope modulation depth.',
       sourceFile: 'controls.mjs',
       sourceLine: 1206,
@@ -7760,6 +10375,18 @@ export const generatedMetadata = {
       ],
       returns: [],
       synonyms: ['cutoff', 'ctf', 'lp'],
+      signatures: [
+        {
+          label: 'lpf(frequency: number | Pattern)',
+          parameters: [
+            {
+              label: 'frequency: number | Pattern',
+              documentation: 'audible between 0 and 20000',
+            },
+          ],
+          source: 'catalog',
+        },
+      ],
       description:
         "Applies the cutoff frequency of the l ow- p ass f ilter. When using mininotation, you can also optionally add the 'lpq' parameter, separated by ':'.",
       sourceFile: 'controls.mjs',
@@ -7781,6 +10408,18 @@ export const generatedMetadata = {
       ],
       returns: [],
       synonyms: ['resonance'],
+      signatures: [
+        {
+          label: 'lpq(q: number | Pattern)',
+          parameters: [
+            {
+              label: 'q: number | Pattern',
+              documentation: 'resonance factor between 0 and 50',
+            },
+          ],
+          source: 'catalog',
+        },
+      ],
       description: 'Controls the l ow- p ass q -value.',
       sourceFile: 'controls.mjs',
       sourceLine: 1694,
@@ -7801,6 +10440,18 @@ export const generatedMetadata = {
       ],
       returns: [],
       synonyms: [],
+      signatures: [
+        {
+          label: 'lprate(rate: number | Pattern)',
+          parameters: [
+            {
+              label: 'rate: number | Pattern',
+              documentation: 'rate in hertz',
+            },
+          ],
+          source: 'catalog',
+        },
+      ],
       description: 'Rate of the LFO for the lowpass filter',
       sourceFile: 'controls.mjs',
       sourceLine: 1453,
@@ -7823,6 +10474,18 @@ export const generatedMetadata = {
       ],
       returns: [],
       synonyms: ['lpr'],
+      signatures: [
+        {
+          label: 'lprelease(release: number | Pattern)',
+          parameters: [
+            {
+              label: 'release: number | Pattern',
+              documentation: 'time of the filter envelope',
+            },
+          ],
+          source: 'catalog',
+        },
+      ],
       description: 'Sets the release time for the lowpass filter envelope.',
       sourceFile: 'controls.mjs',
       sourceLine: 1367,
@@ -7843,6 +10506,18 @@ export const generatedMetadata = {
       ],
       returns: [],
       synonyms: [],
+      signatures: [
+        {
+          label: 'lpshape(shape: number | Pattern)',
+          parameters: [
+            {
+              label: 'shape: number | Pattern',
+              documentation: 'Shape of the lfo (0, 1, 2, ..)',
+            },
+          ],
+          source: 'catalog',
+        },
+      ],
       description: 'Shape of the LFO for the lowpass filter',
       sourceFile: 'controls.mjs',
       sourceLine: 1495,
@@ -7863,6 +10538,18 @@ export const generatedMetadata = {
       ],
       returns: [],
       synonyms: [],
+      signatures: [
+        {
+          label: 'lpskew(skew: number | Pattern)',
+          parameters: [
+            {
+              label: 'skew: number | Pattern',
+              documentation: 'How much to bend the LFO shape',
+            },
+          ],
+          source: 'catalog',
+        },
+      ],
       description: 'Skew of the LFO for the lowpass filter',
       sourceFile: 'controls.mjs',
       sourceLine: 1511,
@@ -7885,6 +10572,18 @@ export const generatedMetadata = {
       ],
       returns: [],
       synonyms: ['lps'],
+      signatures: [
+        {
+          label: 'lpsustain(sustain: number | Pattern)',
+          parameters: [
+            {
+              label: 'sustain: number | Pattern',
+              documentation: 'amplitude of the lowpass filter envelope',
+            },
+          ],
+          source: 'catalog',
+        },
+      ],
       description: 'Sets the sustain amplitude for the lowpass filter envelope.',
       sourceFile: 'controls.mjs',
       sourceLine: 1325,
@@ -7905,6 +10604,18 @@ export const generatedMetadata = {
       ],
       returns: [],
       synonyms: [],
+      signatures: [
+        {
+          label: 'lpsync(rate: number | Pattern)',
+          parameters: [
+            {
+              label: 'rate: number | Pattern',
+              documentation: 'rate in cycles',
+            },
+          ],
+          source: 'catalog',
+        },
+      ],
       description: 'Cycle-synced rate of the LFO for the lowpass filter',
       sourceFile: 'controls.mjs',
       sourceLine: 1463,
@@ -7925,6 +10636,18 @@ export const generatedMetadata = {
       ],
       returns: [],
       synonyms: [],
+      signatures: [
+        {
+          label: 'lrate(rate: number | Pattern)',
+          parameters: [
+            {
+              label: 'rate: number | Pattern',
+              documentation: '6.7 for fast, 0.7 for slow',
+            },
+          ],
+          source: 'catalog',
+        },
+      ],
       description: 'Rate of modulation / rotation for leslie effect',
       sourceFile: 'controls.mjs',
       sourceLine: 1963,
@@ -7945,6 +10668,18 @@ export const generatedMetadata = {
       ],
       returns: [],
       synonyms: [],
+      signatures: [
+        {
+          label: 'lsize(meters: number | Pattern)',
+          parameters: [
+            {
+              label: 'meters: number | Pattern',
+              documentation: 'somewhere between 0 and 1',
+            },
+          ],
+          source: 'catalog',
+        },
+      ],
       description:
         'Physical size of the cabinet in meters. Be careful, it might be slightly larger than your computer. Affects the Doppler amount (pitch warble)',
       sourceFile: 'controls.mjs',
@@ -7993,6 +10728,18 @@ export const generatedMetadata = {
       ],
       returns: [],
       synonyms: [],
+      signatures: [
+        {
+          label: 'midibend(midibend: number | Pattern)',
+          parameters: [
+            {
+              label: 'midibend: number | Pattern',
+              documentation: 'MIDI pitch bend (-1 - 1)',
+            },
+          ],
+          source: 'catalog',
+        },
+      ],
       description: 'MIDI pitch bend: Sends a MIDI pitch bend message.',
       sourceFile: 'controls.mjs',
       sourceLine: 2718,
@@ -8013,6 +10760,18 @@ export const generatedMetadata = {
       ],
       returns: [],
       synonyms: [],
+      signatures: [
+        {
+          label: 'midichan(channel: number | Pattern)',
+          parameters: [
+            {
+              label: 'channel: number | Pattern',
+              documentation: 'MIDI channel number (0-15)',
+            },
+          ],
+          source: 'catalog',
+        },
+      ],
       description: 'MIDI channel: Sets the MIDI channel for the event.',
       sourceFile: 'controls.mjs',
       sourceLine: 2595,
@@ -8033,6 +10792,18 @@ export const generatedMetadata = {
       ],
       returns: [],
       synonyms: [],
+      signatures: [
+        {
+          label: 'midicmd(command: number | Pattern)',
+          parameters: [
+            {
+              label: 'command: number | Pattern',
+              documentation: 'MIDI command',
+            },
+          ],
+          source: 'catalog',
+        },
+      ],
       description: 'MIDI command: Sends a MIDI command message.',
       sourceFile: 'controls.mjs',
       sourceLine: 2617,
@@ -8062,6 +10833,18 @@ export const generatedMetadata = {
         },
       ],
       synonyms: [],
+      signatures: [
+        {
+          label: 'midikeys(input: string | number)',
+          parameters: [
+            {
+              label: 'input: string | number',
+              documentation: 'MIDI device name or index defaulting to 0',
+            },
+          ],
+          source: 'catalog',
+        },
+      ],
       description:
         'MIDI keyboard: Opens a MIDI input port to receive MIDI keyboard messages. The note length is fixed as Superdough is not currently set up for undetermined note durations',
       sourceFile: 'midi.mjs',
@@ -8110,6 +10893,18 @@ export const generatedMetadata = {
         },
       ],
       synonyms: [],
+      signatures: [
+        {
+          label: 'midin(input: string | number)',
+          parameters: [
+            {
+              label: 'input: string | number',
+              documentation: 'MIDI device name or index defaulting to 0',
+            },
+          ],
+          source: 'catalog',
+        },
+      ],
       description:
         'MIDI input: Opens a MIDI input port to receive MIDI control change messages. The output is a function that accepts a midi cc value to query as well as (optionally) a midi channel',
       sourceFile: 'midi.mjs',
@@ -8131,6 +10926,18 @@ export const generatedMetadata = {
       ],
       returns: [],
       synonyms: [],
+      signatures: [
+        {
+          label: 'midiport(port: number | Pattern)',
+          parameters: [
+            {
+              label: 'port: number | Pattern',
+              documentation: 'MIDI port',
+            },
+          ],
+          source: 'catalog',
+        },
+      ],
       description: 'MIDI port: Sets the MIDI port for the event.',
       sourceFile: 'controls.mjs',
       sourceLine: 2607,
@@ -8151,6 +10958,18 @@ export const generatedMetadata = {
       ],
       returns: [],
       synonyms: [],
+      signatures: [
+        {
+          label: 'miditouch(miditouch: number | Pattern)',
+          parameters: [
+            {
+              label: 'miditouch: number | Pattern',
+              documentation: 'MIDI key after touch (0-1)',
+            },
+          ],
+          source: 'catalog',
+        },
+      ],
       description: 'MIDI key after touch: Sends a MIDI key after touch message.',
       sourceFile: 'controls.mjs',
       sourceLine: 2726,
@@ -8171,6 +10990,18 @@ export const generatedMetadata = {
       ],
       returns: [],
       synonyms: [],
+      signatures: [
+        {
+          label: 'mode(modeName: string | Pattern)',
+          parameters: [
+            {
+              label: 'modeName: string | Pattern',
+              documentation: 'one of {below | above | duck | root}',
+            },
+          ],
+          source: 'catalog',
+        },
+      ],
       description: 'Remove anchor note from the voicing. Useful for melody harmonization',
       sourceFile: 'controls.mjs',
       sourceLine: 2172,
@@ -8245,6 +11076,18 @@ export const generatedMetadata = {
       ],
       returns: [],
       synonyms: [],
+      signatures: [
+        {
+          label: 'n(value: number | Pattern)',
+          parameters: [
+            {
+              label: 'value: number | Pattern',
+              documentation: 'sample index starting from 0',
+            },
+          ],
+          source: 'catalog',
+        },
+      ],
       description:
         'Selects the given index from the sample map. Numbers too high will wrap around. n can also be used to play midi numbers, but it is recommended to use note instead.',
       sourceFile: 'controls.mjs',
@@ -8266,6 +11109,18 @@ export const generatedMetadata = {
       ],
       returns: [],
       synonyms: [],
+      signatures: [
+        {
+          label: 'noise(wet: number | Pattern)',
+          parameters: [
+            {
+              label: 'wet: number | Pattern',
+              documentation: 'wet amount',
+            },
+          ],
+          source: 'catalog',
+        },
+      ],
       description: 'Adds pink noise to the mix',
       sourceFile: 'controls.mjs',
       sourceLine: 1656,
@@ -8306,6 +11161,18 @@ export const generatedMetadata = {
       ],
       returns: [],
       synonyms: [],
+      signatures: [
+        {
+          label: 'nrpnn(nrpnn: number | Pattern)',
+          parameters: [
+            {
+              label: 'nrpnn: number | Pattern',
+              documentation: 'MIDI NRPN non-registered parameter number (0-127)',
+            },
+          ],
+          source: 'catalog',
+        },
+      ],
       description:
         'MIDI NRPN non-registered parameter number: Sends a MIDI NRPN non-registered parameter number message.',
       sourceFile: 'controls.mjs',
@@ -8327,6 +11194,18 @@ export const generatedMetadata = {
       ],
       returns: [],
       synonyms: [],
+      signatures: [
+        {
+          label: 'nrpv(nrpv: number | Pattern)',
+          parameters: [
+            {
+              label: 'nrpv: number | Pattern',
+              documentation: 'MIDI NRPN non-registered parameter value (0-127)',
+            },
+          ],
+          source: 'catalog',
+        },
+      ],
       description:
         'MIDI NRPN non-registered parameter value: Sends a MIDI NRPN non-registered parameter value message.',
       sourceFile: 'controls.mjs',
@@ -8348,6 +11227,18 @@ export const generatedMetadata = {
       ],
       returns: [],
       synonyms: ['oct'],
+      signatures: [
+        {
+          label: 'octave(octave: number | Pattern)',
+          parameters: [
+            {
+              label: 'octave: number | Pattern',
+              documentation: 'octave number',
+            },
+          ],
+          source: 'catalog',
+        },
+      ],
       description: 'Sets the default octave of a synth.',
       sourceFile: 'controls.mjs',
       sourceLine: 2022,
@@ -8368,6 +11259,18 @@ export const generatedMetadata = {
       ],
       returns: [],
       synonyms: [],
+      signatures: [
+        {
+          label: 'octaves(count: number | Pattern)',
+          parameters: [
+            {
+              label: 'count: number | Pattern',
+              documentation: 'the number of octaves',
+            },
+          ],
+          source: 'catalog',
+        },
+      ],
       description: 'How many octaves are voicing steps spread apart, defaults to 1',
       sourceFile: 'controls.mjs',
       sourceLine: 2163,
@@ -8390,6 +11293,18 @@ export const generatedMetadata = {
       ],
       returns: [],
       synonyms: [],
+      signatures: [
+        {
+          label: 'offset(shift: number | Pattern)',
+          parameters: [
+            {
+              label: 'shift: number | Pattern',
+              documentation: 'the amount to shift the voicing up or down',
+            },
+          ],
+          source: 'catalog',
+        },
+      ],
       description: 'Sets how the voicing is offset from the anchored position',
       sourceFile: 'controls.mjs',
       sourceLine: 2154,
@@ -8411,6 +11326,17 @@ export const generatedMetadata = {
       ],
       returns: [],
       synonyms: ['o'],
+      signatures: [
+        {
+          label: 'orbit(number: number | Pattern)',
+          parameters: [
+            {
+              label: 'number: number | Pattern',
+            },
+          ],
+          source: 'catalog',
+        },
+      ],
       description:
         'An orbit is a global parameter context for patterns. Patterns with the same orbit will share the same global effects.',
       sourceFile: 'controls.mjs',
@@ -8486,6 +11412,18 @@ export const generatedMetadata = {
       ],
       returns: [],
       synonyms: [],
+      signatures: [
+        {
+          label: 'oschost(oschost: string | Pattern)',
+          parameters: [
+            {
+              label: 'oschost: string | Pattern',
+              documentation: "e.g. 'localhost'",
+            },
+          ],
+          source: 'catalog',
+        },
+      ],
       description:
         'The host to send open sound control messages to. Requires running the OSC bridge.',
       sourceFile: 'controls.mjs',
@@ -8507,6 +11445,18 @@ export const generatedMetadata = {
       ],
       returns: [],
       synonyms: [],
+      signatures: [
+        {
+          label: 'oscport(oscport: number | Pattern)',
+          parameters: [
+            {
+              label: 'oscport: number | Pattern',
+              documentation: 'e.g. 57120',
+            },
+          ],
+          source: 'catalog',
+        },
+      ],
       description:
         'The port to send open sound control messages to. Requires running the OSC bridge.',
       sourceFile: 'controls.mjs',
@@ -8580,6 +11530,19 @@ export const generatedMetadata = {
       ],
       returns: [],
       synonyms: [],
+      signatures: [
+        {
+          label: 'pan(pan: number | Pattern)',
+          parameters: [
+            {
+              label: 'pan: number | Pattern',
+              documentation:
+                'between 0 and 1, from left to right (assuming stereo), once round a circle (assuming multichannel)',
+            },
+          ],
+          source: 'catalog',
+        },
+      ],
       description: 'Sets position in stereo.',
       sourceFile: 'controls.mjs',
       sourceLine: 2074,
@@ -8600,6 +11563,18 @@ export const generatedMetadata = {
       ],
       returns: [],
       synonyms: [],
+      signatures: [
+        {
+          label: 'panchor(anchor: number | Pattern)',
+          parameters: [
+            {
+              label: 'anchor: number | Pattern',
+              documentation: 'anchor offset',
+            },
+          ],
+          source: 'catalog',
+        },
+      ],
       description:
         "Sets the range anchor of the envelope: anchor 0: range = [note, note + penv] anchor 1: range = [note - penv, note] If you don't set an anchor, the value will default to the psustain value.",
       sourceFile: 'controls.mjs',
@@ -8644,6 +11619,19 @@ export const generatedMetadata = {
       ],
       returns: [],
       synonyms: [],
+      signatures: [
+        {
+          label: 'partials(magnitudes: Array.<number> | Pattern)',
+          parameters: [
+            {
+              label: 'magnitudes: Array.<number> | Pattern',
+              documentation:
+                'List of [0, 1] magnitudes for partials. 0th entry is the fundamental harmonic (i.e. DC offset is skipped)',
+            },
+          ],
+          source: 'catalog',
+        },
+      ],
       description:
         "Scale the magnitude of the harmonics of one of the core synths ('sine', 'tri', 'saw', ..) Can also be used to create a new synth via s('user').partials(...)",
       sourceFile: 'pattern.mjs',
@@ -8665,6 +11653,18 @@ export const generatedMetadata = {
       ],
       returns: [],
       synonyms: ['patt'],
+      signatures: [
+        {
+          label: 'pattack(time: number | Pattern)',
+          parameters: [
+            {
+              label: 'time: number | Pattern',
+              documentation: 'time in seconds',
+            },
+          ],
+          source: 'catalog',
+        },
+      ],
       description: 'Attack time of pitch envelope.',
       sourceFile: 'controls.mjs',
       sourceLine: 1866,
@@ -8685,6 +11685,18 @@ export const generatedMetadata = {
       ],
       returns: [],
       synonyms: [],
+      signatures: [
+        {
+          label: 'pcurve(type: number | Pattern)',
+          parameters: [
+            {
+              label: 'type: number | Pattern',
+              documentation: '0 = linear, 1 = exponential',
+            },
+          ],
+          source: 'catalog',
+        },
+      ],
       description: 'Curve of envelope. Defaults to linear. exponential is good for kicks',
       sourceFile: 'controls.mjs',
       sourceLine: 1915,
@@ -8705,6 +11717,18 @@ export const generatedMetadata = {
       ],
       returns: [],
       synonyms: ['pdec'],
+      signatures: [
+        {
+          label: 'pdecay(time: number | Pattern)',
+          parameters: [
+            {
+              label: 'time: number | Pattern',
+              documentation: 'time in seconds',
+            },
+          ],
+          source: 'catalog',
+        },
+      ],
       description: 'Decay time of pitch envelope.',
       sourceFile: 'controls.mjs',
       sourceLine: 1877,
@@ -8725,6 +11749,18 @@ export const generatedMetadata = {
       ],
       returns: [],
       synonyms: [],
+      signatures: [
+        {
+          label: 'penv(semitones: number | Pattern)',
+          parameters: [
+            {
+              label: 'semitones: number | Pattern',
+              documentation: 'change in semitones',
+            },
+          ],
+          source: 'catalog',
+        },
+      ],
       description:
         "Amount of pitch envelope. Negative values will flip the envelope. If you don't set other pitch envelope controls, pattack:.2 will be the default.",
       sourceFile: 'controls.mjs',
@@ -8794,6 +11830,18 @@ export const generatedMetadata = {
       ],
       returns: [],
       synonyms: ['ph'],
+      signatures: [
+        {
+          label: 'phaser(speed: number | Pattern)',
+          parameters: [
+            {
+              label: 'speed: number | Pattern',
+              documentation: 'speed of modulation',
+            },
+          ],
+          source: 'catalog',
+        },
+      ],
       description: 'Phaser audio effect that approximates popular guitar pedals.',
       sourceFile: 'controls.mjs',
       sourceLine: 1114,
@@ -8816,6 +11864,18 @@ export const generatedMetadata = {
       ],
       returns: [],
       synonyms: ['phc'],
+      signatures: [
+        {
+          label: 'phasercenter(centerfrequency: number | Pattern)',
+          parameters: [
+            {
+              label: 'centerfrequency: number | Pattern',
+              documentation: 'in HZ',
+            },
+          ],
+          source: 'catalog',
+        },
+      ],
       description: 'The center frequency of the phaser in HZ. Defaults to 1000',
       sourceFile: 'controls.mjs',
       sourceLine: 1144,
@@ -8838,6 +11898,18 @@ export const generatedMetadata = {
       ],
       returns: [],
       synonyms: ['phd', 'phasdp'],
+      signatures: [
+        {
+          label: 'phaserdepth(depth: number | Pattern)',
+          parameters: [
+            {
+              label: 'depth: number | Pattern',
+              documentation: 'number between 0 and 1',
+            },
+          ],
+          source: 'catalog',
+        },
+      ],
       description: 'The amount the signal is affected by the phaser effect. Defaults to 0.75',
       sourceFile: 'controls.mjs',
       sourceLine: 1158,
@@ -8860,6 +11932,18 @@ export const generatedMetadata = {
       ],
       returns: [],
       synonyms: ['phs'],
+      signatures: [
+        {
+          label: 'phasersweep(phasersweep: number | Pattern)',
+          parameters: [
+            {
+              label: 'phasersweep: number | Pattern',
+              documentation: 'most useful values are between 0 and 4000',
+            },
+          ],
+          source: 'catalog',
+        },
+      ],
       description: 'The frequency sweep range of the lfo for the phaser effect. Defaults to 2000',
       sourceFile: 'controls.mjs',
       sourceLine: 1131,
@@ -8883,6 +11967,19 @@ export const generatedMetadata = {
       ],
       returns: [],
       synonyms: [],
+      signatures: [
+        {
+          label: 'phases(phases: Array.<number> | Pattern)',
+          parameters: [
+            {
+              label: 'phases: Array.<number> | Pattern',
+              documentation:
+                'List of [0, 1) phases for partials. 0th entry is the fundamental phase (i.e. DC offset is skipped)',
+            },
+          ],
+          source: 'catalog',
+        },
+      ],
       description:
         "Rotates the harmonics of one of the core synths ('sine', 'tri', 'saw', 'user', ..) by a list of phases",
       sourceFile: 'pattern.mjs',
@@ -9032,6 +12129,124 @@ export const generatedMetadata = {
       ],
       returns: [],
       synonyms: ['punchcard'],
+      signatures: [
+        {
+          label:
+            'pianoroll(options: Object, cycles: integer, playhead: number, vertical: boolean, labels: boolean, flipTime: boolean, flipValues: boolean, overscan: number, hideNegative: boolean, smear: boolean, fold: boolean, active: string, inactive: string, background: string, playheadColor: string, fill: boolean, fillActive: boolean, stroke: boolean, strokeActive: boolean, hideInactive: boolean, colorizeInactive: boolean, fontFamily: string, minMidi: integer, maxMidi: integer, autorange: boolean)',
+          parameters: [
+            {
+              label: 'options: Object',
+              documentation:
+                'Object containing all the optional following parameters as key value pairs:',
+            },
+            {
+              label: 'cycles: integer',
+              documentation: 'number of cycles to be displayed at the same time - defaults to 4',
+            },
+            {
+              label: 'playhead: number',
+              documentation:
+                'location of the active notes on the time axis - 0 to 1, defaults to 0.5',
+            },
+            {
+              label: 'vertical: boolean',
+              documentation: 'displays the roll vertically - 0 by default',
+            },
+            {
+              label: 'labels: boolean',
+              documentation:
+                'displays labels on individual notes (see the label function) - 0 by default',
+            },
+            {
+              label: 'flipTime: boolean',
+              documentation: 'reverse the direction of the roll - 0 by default',
+            },
+            {
+              label: 'flipValues: boolean',
+              documentation:
+                'reverse the relative location of notes on the value axis - 0 by default',
+            },
+            {
+              label: 'overscan: number',
+              documentation:
+                'lookup X cycles outside of the cycles window to display notes in advance - 1 by default',
+            },
+            {
+              label: 'hideNegative: boolean',
+              documentation:
+                'hide notes with negative time (before starting playing the pattern) - 0 by default',
+            },
+            {
+              label: 'smear: boolean',
+              documentation: 'notes leave a solid trace - 0 by default',
+            },
+            {
+              label: 'fold: boolean',
+              documentation: 'notes takes the full value axis width - 0 by default',
+            },
+            {
+              label: 'active: string',
+              documentation: 'hexadecimal or CSS color of the active notes - defaults to #FFCA28',
+            },
+            {
+              label: 'inactive: string',
+              documentation: 'hexadecimal or CSS color of the inactive notes - defaults to #7491D2',
+            },
+            {
+              label: 'background: string',
+              documentation: 'hexadecimal or CSS color of the background - defaults to transparent',
+            },
+            {
+              label: 'playheadColor: string',
+              documentation:
+                'hexadecimal or CSS color of the line representing the play head - defaults to white',
+            },
+            {
+              label: 'fill: boolean',
+              documentation:
+                'notes are filled with color (otherwise only the label is displayed) - 0 by default',
+            },
+            {
+              label: 'fillActive: boolean',
+              documentation: 'active notes are filled with color - 0 by default',
+            },
+            {
+              label: 'stroke: boolean',
+              documentation: 'notes are shown with colored borders - 0 by default',
+            },
+            {
+              label: 'strokeActive: boolean',
+              documentation: 'active notes are shown with colored borders - 0 by default',
+            },
+            {
+              label: 'hideInactive: boolean',
+              documentation: 'only active notes are shown - 0 by default',
+            },
+            {
+              label: 'colorizeInactive: boolean',
+              documentation: 'use note color for inactive notes - 1 by default',
+            },
+            {
+              label: 'fontFamily: string',
+              documentation: "define the font used by notes labels - defaults to 'monospace'",
+            },
+            {
+              label: 'minMidi: integer',
+              documentation: 'minimum note value to display on the value axis - defaults to 10',
+            },
+            {
+              label: 'maxMidi: integer',
+              documentation: 'maximum note value to display on the value axis - defaults to 90',
+            },
+            {
+              label: 'autorange: boolean',
+              documentation:
+                'automatically calculate the minMidi and maxMidi parameters - 0 by default',
+            },
+          ],
+          source: 'catalog',
+        },
+      ],
       description:
         'Visualises a pattern as a scrolling \'pianoroll\', displayed in the background of the editor. To show a pianoroll for all running patterns, use all(pianoroll) . To have a pianoroll appear below a pattern instead, prefix with _ , e.g.: sound("bd sd")._pianoroll() .',
       sourceFile: 'pianoroll.mjs',
@@ -9065,6 +12280,20 @@ export const generatedMetadata = {
         },
       ],
       synonyms: [],
+      signatures: [
+        {
+          label: 'pick(pat: Pattern, xs: *)',
+          parameters: [
+            {
+              label: 'pat: Pattern',
+            },
+            {
+              label: 'xs: *',
+            },
+          ],
+          source: 'catalog',
+        },
+      ],
       description:
         'Picks patterns (or plain values) either from a list (by index) or a lookup table (by name). Similar to inhabit , but maintains the structure of the original patterns.',
       sourceFile: 'pick.mjs',
@@ -9116,6 +12345,25 @@ export const generatedMetadata = {
         },
       ],
       synonyms: [],
+      signatures: [
+        {
+          label: 'pickF(pat: Pattern, lookup: Pattern, funcs: Array.<function()>)',
+          parameters: [
+            {
+              label: 'pat: Pattern',
+            },
+            {
+              label: 'lookup: Pattern',
+              documentation: 'a pattern of indices',
+            },
+            {
+              label: 'funcs: Array.<function()>',
+              documentation: 'the array of functions from which to pull',
+            },
+          ],
+          source: 'catalog',
+        },
+      ],
       description:
         'pickF lets you use a pattern of numbers to pick which function to apply to another pattern.',
       sourceFile: 'pick.mjs',
@@ -9144,6 +12392,20 @@ export const generatedMetadata = {
         },
       ],
       synonyms: [],
+      signatures: [
+        {
+          label: 'pickOut(pat: Pattern, xs: *)',
+          parameters: [
+            {
+              label: 'pat: Pattern',
+            },
+            {
+              label: 'xs: *',
+            },
+          ],
+          source: 'catalog',
+        },
+      ],
       description: 'Similar to pick , but it applies an outerJoin instead of an innerJoin.',
       sourceFile: 'pick.mjs',
       sourceLine: 100,
@@ -9171,6 +12433,20 @@ export const generatedMetadata = {
         },
       ],
       synonyms: [],
+      signatures: [
+        {
+          label: 'pickReset(pat: Pattern, xs: *)',
+          parameters: [
+            {
+              label: 'pat: Pattern',
+            },
+            {
+              label: 'xs: *',
+            },
+          ],
+          source: 'catalog',
+        },
+      ],
       description:
         'Similar to pick , but the choosen pattern is reset when its index is triggered.',
       sourceFile: 'pick.mjs',
@@ -9199,6 +12475,20 @@ export const generatedMetadata = {
         },
       ],
       synonyms: [],
+      signatures: [
+        {
+          label: 'pickRestart(pat: Pattern, xs: *)',
+          parameters: [
+            {
+              label: 'pat: Pattern',
+            },
+            {
+              label: 'xs: *',
+            },
+          ],
+          source: 'catalog',
+        },
+      ],
       description:
         'Similar to pick , but the choosen pattern is restarted when its index is triggered.',
       sourceFile: 'pick.mjs',
@@ -9227,6 +12517,20 @@ export const generatedMetadata = {
         },
       ],
       synonyms: [],
+      signatures: [
+        {
+          label: 'pickmod(pat: Pattern, xs: *)',
+          parameters: [
+            {
+              label: 'pat: Pattern',
+            },
+            {
+              label: 'xs: *',
+            },
+          ],
+          source: 'catalog',
+        },
+      ],
       description:
         "The same as pick , but if you pick a number greater than the size of the list, it wraps around, rather than sticking at the maximum value. For example, if you pick the fifth pattern of a list of three, you'll get the second one.",
       sourceFile: 'pick.mjs',
@@ -9261,6 +12565,25 @@ export const generatedMetadata = {
         },
       ],
       synonyms: [],
+      signatures: [
+        {
+          label: 'pickmodF(pat: Pattern, lookup: Pattern, funcs: Array.<function()>)',
+          parameters: [
+            {
+              label: 'pat: Pattern',
+            },
+            {
+              label: 'lookup: Pattern',
+              documentation: 'a pattern of indices',
+            },
+            {
+              label: 'funcs: Array.<function()>',
+              documentation: 'the array of functions from which to pull',
+            },
+          ],
+          source: 'catalog',
+        },
+      ],
       description:
         'The same as pickF , but if you pick a number greater than the size of the functions list, it wraps around, rather than sticking at the maximum value.',
       sourceFile: 'pick.mjs',
@@ -9289,6 +12612,20 @@ export const generatedMetadata = {
         },
       ],
       synonyms: [],
+      signatures: [
+        {
+          label: 'pickmodOut(pat: Pattern, xs: *)',
+          parameters: [
+            {
+              label: 'pat: Pattern',
+            },
+            {
+              label: 'xs: *',
+            },
+          ],
+          source: 'catalog',
+        },
+      ],
       description:
         'The same as pickOut , but if you pick a number greater than the size of the list, it wraps around, rather than sticking at the maximum value.',
       sourceFile: 'pick.mjs',
@@ -9317,6 +12654,20 @@ export const generatedMetadata = {
         },
       ],
       synonyms: [],
+      signatures: [
+        {
+          label: 'pickmodReset(pat: Pattern, xs: *)',
+          parameters: [
+            {
+              label: 'pat: Pattern',
+            },
+            {
+              label: 'xs: *',
+            },
+          ],
+          source: 'catalog',
+        },
+      ],
       description:
         'The same as pickReset , but if you pick a number greater than the size of the list, it wraps around, rather than sticking at the maximum value.',
       sourceFile: 'pick.mjs',
@@ -9347,6 +12698,20 @@ export const generatedMetadata = {
         },
       ],
       synonyms: [],
+      signatures: [
+        {
+          label: 'pickmodRestart(pat: Pattern, xs: *)',
+          parameters: [
+            {
+              label: 'pat: Pattern',
+            },
+            {
+              label: 'xs: *',
+            },
+          ],
+          source: 'catalog',
+        },
+      ],
       description:
         'The same as pickRestart , but if you pick a number greater than the size of the list, it wraps around, rather than sticking at the maximum value.',
       sourceFile: 'pick.mjs',
@@ -9395,6 +12760,39 @@ export const generatedMetadata = {
       ],
       returns: [],
       synonyms: [],
+      signatures: [
+        {
+          label:
+            'pitchwheel(hapcircles: number, circle: number, edo: number, root: string, thickness: number, hapRadius: number, mode: string, margin: number)',
+          parameters: [
+            {
+              label: 'hapcircles: number',
+            },
+            {
+              label: 'circle: number',
+            },
+            {
+              label: 'edo: number',
+            },
+            {
+              label: 'root: string',
+            },
+            {
+              label: 'thickness: number',
+            },
+            {
+              label: 'hapRadius: number',
+            },
+            {
+              label: 'mode: string',
+            },
+            {
+              label: 'margin: number',
+            },
+          ],
+          source: 'catalog',
+        },
+      ],
       description: 'Renders a pitch circle to visualize frequencies within one octave',
       sourceFile: 'pitchwheel.mjs',
       sourceLine: 116,
@@ -9434,6 +12832,22 @@ export const generatedMetadata = {
       ],
       returns: [],
       synonyms: ['plyforeach'],
+      signatures: [
+        {
+          label: 'plyForEach(factor: number, func: function)',
+          parameters: [
+            {
+              label: 'factor: number',
+              documentation: 'how many times to repeat',
+            },
+            {
+              label: 'func: function',
+              documentation: 'function to apply, given the pattern and the iteration index',
+            },
+          ],
+          source: 'catalog',
+        },
+      ],
       description:
         'The plyForEach function repeats each event the given number of times, applying the given function to each event. This version of ply uses the iteration index as an argument to the function, similar to echoWith.',
       sourceFile: 'pattern.mjs',
@@ -9460,6 +12874,22 @@ export const generatedMetadata = {
       ],
       returns: [],
       synonyms: ['plywith'],
+      signatures: [
+        {
+          label: 'plyWith(factor: number, func: function)',
+          parameters: [
+            {
+              label: 'factor: number',
+              documentation: 'how many times to repeat',
+            },
+            {
+              label: 'func: function',
+              documentation: 'function to apply, given the pattern',
+            },
+          ],
+          source: 'catalog',
+        },
+      ],
       description:
         'The plyWith function repeats each event the given number of times, applying the given function to each event.\\n',
       sourceFile: 'pattern.mjs',
@@ -9512,6 +12942,18 @@ export const generatedMetadata = {
       ],
       returns: [],
       synonyms: ['prel'],
+      signatures: [
+        {
+          label: 'prelease(time: number | Pattern)',
+          parameters: [
+            {
+              label: 'time: number | Pattern',
+              documentation: 'time in seconds',
+            },
+          ],
+          source: 'catalog',
+        },
+      ],
       description: 'Release time of pitch envelope',
       sourceFile: 'controls.mjs',
       sourceLine: 1890,
@@ -9563,6 +13005,18 @@ export const generatedMetadata = {
       ],
       returns: [],
       synonyms: [],
+      signatures: [
+        {
+          label: 'progNum(program: number | Pattern)',
+          parameters: [
+            {
+              label: 'program: number | Pattern',
+              documentation: 'MIDI program number (0-127)',
+            },
+          ],
+          source: 'catalog',
+        },
+      ],
       description: 'MIDI program number: Sends a MIDI program change message.',
       sourceFile: 'controls.mjs',
       sourceLine: 2676,
@@ -9603,6 +13057,17 @@ export const generatedMetadata = {
       ],
       returns: [],
       synonyms: [],
+      signatures: [
+        {
+          label: 'pw(pulsewidth: number | Pattern)',
+          parameters: [
+            {
+              label: 'pulsewidth: number | Pattern',
+            },
+          ],
+          source: 'catalog',
+        },
+      ],
       description: 'Controls the pulsewidth of the pulse oscillator',
       sourceFile: 'controls.mjs',
       sourceLine: 1079,
@@ -9624,6 +13089,17 @@ export const generatedMetadata = {
       ],
       returns: [],
       synonyms: [],
+      signatures: [
+        {
+          label: 'pwrate(rate: number | Pattern)',
+          parameters: [
+            {
+              label: 'rate: number | Pattern',
+            },
+          ],
+          source: 'catalog',
+        },
+      ],
       description: 'Controls the lfo rate for the pulsewidth of the pulse oscillator',
       sourceFile: 'controls.mjs',
       sourceLine: 1091,
@@ -9645,6 +13121,17 @@ export const generatedMetadata = {
       ],
       returns: [],
       synonyms: [],
+      signatures: [
+        {
+          label: 'pwsweep(sweep: number | Pattern)',
+          parameters: [
+            {
+              label: 'sweep: number | Pattern',
+            },
+          ],
+          source: 'catalog',
+        },
+      ],
       description: 'Controls the lfo sweep for the pulsewidth of the pulse oscillator',
       sourceFile: 'controls.mjs',
       sourceLine: 1103,
@@ -9693,6 +13180,18 @@ export const generatedMetadata = {
       ],
       returns: [],
       synonyms: [],
+      signatures: [
+        {
+          label: 'randL(n: number)',
+          parameters: [
+            {
+              label: 'n: number',
+              documentation: 'Number of random numbers to sample',
+            },
+          ],
+          source: 'catalog',
+        },
+      ],
       description: 'Creates a list of random numbers of the given length',
       sourceFile: 'signal.mjs',
       sourceLine: 352,
@@ -9759,6 +13258,27 @@ export const generatedMetadata = {
       ],
       returns: [],
       synonyms: [],
+      signatures: [
+        {
+          label: 'register(name: string | Array.<string>, func: function, patternify: bool)',
+          parameters: [
+            {
+              label: 'name: string | Array.<string>',
+              documentation: 'name of the function, or an array of names to be used as synonyms',
+            },
+            {
+              label: 'func: function',
+              documentation: 'function with 1 or more params, where last is the current pattern',
+            },
+            {
+              label: 'patternify: bool',
+              documentation:
+                'defaults to true; if set to false, you will have more control over the arguments to func as they will be in their raw form and it will be up to you to patternify them and/or query them for values',
+            },
+          ],
+          source: 'catalog',
+        },
+      ],
       description:
         'Registers a new pattern method. The method is added to the Pattern class + the standalone function is returned from register.',
       sourceFile: 'pattern.mjs',
@@ -9780,6 +13300,18 @@ export const generatedMetadata = {
       ],
       returns: [],
       synonyms: ['rel'],
+      signatures: [
+        {
+          label: 'release(time: number | Pattern)',
+          parameters: [
+            {
+              label: 'time: number | Pattern',
+              documentation: 'release time in seconds',
+            },
+          ],
+          source: 'catalog',
+        },
+      ],
       description:
         'Amplitude envelope release time: The time it takes after the offset to go from sustain level to zero.',
       sourceFile: 'controls.mjs',
@@ -9873,6 +13405,35 @@ export const generatedMetadata = {
         },
       ],
       synonyms: [],
+      signatures: [
+        {
+          label:
+            'generateGraph(data: Float32Array, width: number, height: number, min: number, max: number)',
+          parameters: [
+            {
+              label: 'data: Float32Array',
+              documentation: 'An array of numbers, or a Float32Array.',
+            },
+            {
+              label: 'width: number',
+              documentation: 'Width in pixels of the canvas.',
+            },
+            {
+              label: 'height: number',
+              documentation: 'Height in pixels of the canvas.',
+            },
+            {
+              label: 'min: number',
+              documentation: 'Minimum value of data for the graph (lower edge).',
+            },
+            {
+              label: 'max: number',
+              documentation: 'Maximum value of data in the graph (upper edge).',
+            },
+          ],
+          source: 'catalog',
+        },
+      ],
       description: 'Creates a canvas element showing a graph of the given data.',
       memberOf: 'reverbGen',
       sourceFile: 'reverbGen.mjs',
@@ -9900,6 +13461,23 @@ export const generatedMetadata = {
       ],
       returns: [],
       synonyms: [],
+      signatures: [
+        {
+          label: 'generateReverb(params: Object, callback: function)',
+          parameters: [
+            {
+              label: 'params: Object',
+              documentation: 'TODO: Document the properties.',
+            },
+            {
+              label: 'callback: function',
+              documentation:
+                'Function to call when the impulse response has been generated. The impulse response is passed to this function as its parameter. May be called immediately within the current execution context, or later.',
+            },
+          ],
+          source: 'catalog',
+        },
+      ],
       description: 'Generates a reverb impulse response.',
       memberOf: 'reverbGen',
       sourceFile: 'reverbGen.mjs',
@@ -9930,6 +13508,22 @@ export const generatedMetadata = {
       ],
       returns: [],
       synonyms: ['rib'],
+      signatures: [
+        {
+          label: 'ribbon(offset: number, cycles: number)',
+          parameters: [
+            {
+              label: 'offset: number',
+              documentation: 'start point of loop in cycles',
+            },
+            {
+              label: 'cycles: number',
+              documentation: 'loop length in cycles',
+            },
+          ],
+          source: 'catalog',
+        },
+      ],
       description:
         'Loops the pattern inside an offset for cycles . If you think of the entire span of time in cycles as a ribbon, you can cut a single piece and loop it.',
       sourceFile: 'pattern.mjs',
@@ -9954,6 +13548,18 @@ export const generatedMetadata = {
       ],
       returns: [],
       synonyms: [],
+      signatures: [
+        {
+          label: 'room(level: number | Pattern)',
+          parameters: [
+            {
+              label: 'level: number | Pattern',
+              documentation: 'between 0 and 1',
+            },
+          ],
+          source: 'catalog',
+        },
+      ],
       description:
         "Sets the level of reverb. When using mininotation, you can also optionally add the 'size' parameter, separated by ':'.",
       sourceFile: 'controls.mjs',
@@ -9978,6 +13584,18 @@ export const generatedMetadata = {
       ],
       returns: [],
       synonyms: ['rdim'],
+      signatures: [
+        {
+          label: 'roomdim(frequency: number)',
+          parameters: [
+            {
+              label: 'frequency: number',
+              documentation: 'between 0 and 20000hz',
+            },
+          ],
+          source: 'catalog',
+        },
+      ],
       description:
         'Reverb lowpass frequency at -60dB (in hertz). When this property is changed, the reverb will be recaculated, so only change this sparsely..',
       sourceFile: 'controls.mjs',
@@ -10002,6 +13620,18 @@ export const generatedMetadata = {
       ],
       returns: [],
       synonyms: ['rfade'],
+      signatures: [
+        {
+          label: 'roomfade(seconds: number)',
+          parameters: [
+            {
+              label: 'seconds: number',
+              documentation: 'for the reverb to fade',
+            },
+          ],
+          source: 'catalog',
+        },
+      ],
       description:
         'Reverb fade time (in seconds). When this property is changed, the reverb will be recaculated, so only change this sparsely..',
       sourceFile: 'controls.mjs',
@@ -10026,6 +13656,18 @@ export const generatedMetadata = {
       ],
       returns: [],
       synonyms: ['rlp'],
+      signatures: [
+        {
+          label: 'roomlp(frequency: number)',
+          parameters: [
+            {
+              label: 'frequency: number',
+              documentation: 'between 0 and 20000hz',
+            },
+          ],
+          source: 'catalog',
+        },
+      ],
       description:
         'Reverb lowpass starting frequency (in hertz). When this property is changed, the reverb will be recaculated, so only change this sparsely..',
       sourceFile: 'controls.mjs',
@@ -10050,6 +13692,18 @@ export const generatedMetadata = {
       ],
       returns: [],
       synonyms: ['rsize', 'sz', 'size'],
+      signatures: [
+        {
+          label: 'roomsize(size: number | Pattern)',
+          parameters: [
+            {
+              label: 'size: number | Pattern',
+              documentation: 'between 0 and 10',
+            },
+          ],
+          source: 'catalog',
+        },
+      ],
       description:
         'Sets the room size of the reverb, see room . When this property is changed, the reverb will be recaculated, so only change this sparsely..',
       sourceFile: 'controls.mjs',
@@ -10139,6 +13793,18 @@ export const generatedMetadata = {
       ],
       returns: [],
       synonyms: ['sound'],
+      signatures: [
+        {
+          label: 's(sound: string | Pattern)',
+          parameters: [
+            {
+              label: 'sound: string | Pattern',
+              documentation: 'The sound / pattern of sounds to pick',
+            },
+          ],
+          source: 'catalog',
+        },
+      ],
       description:
         "Select a sound / sample by name. When using mininotation, you can also optionally supply 'n' and 'gain' parameters separated by ':'.",
       sourceFile: 'controls.mjs',
@@ -10228,6 +13894,18 @@ export const generatedMetadata = {
         },
       ],
       synonyms: [],
+      signatures: [
+        {
+          label: 'scale(scale: string)',
+          parameters: [
+            {
+              label: 'scale: string',
+              documentation: 'Name of scale',
+            },
+          ],
+          source: 'catalog',
+        },
+      ],
       description:
         "Turns numbers into notes in the scale (zero indexed) or quantizes notes to a scale. When describing notes via numbers, note that negative numbers can be used to wrap backwards in the scale as well as sharps or flats to produce notes outside of the scale. Also sets scale for other scale operations, like {@link Pattern#scaleTranspose}. A scale consists of a root note (e.g. c4 , c , f# , bb4 ) followed by semicolon (':') and then a scale type . The scale name must be written without spaces (because it would be interpreted as a multi-step pattern otherwise). If your scale name includes spaces, replace them with colons. The root note defaults to octave 3, if no octave number is given.",
       sourceFile: 'tonal.mjs',
@@ -10279,6 +13957,44 @@ export const generatedMetadata = {
       ],
       returns: [],
       synonyms: ['tscope'],
+      signatures: [
+        {
+          label:
+            'scope(config: object, align: boolean, color: string, thickness: number, scale: number, pos: number, trigger: number)',
+          parameters: [
+            {
+              label: 'config: object',
+              documentation: 'optional config with options:',
+            },
+            {
+              label: 'align: boolean',
+              documentation:
+                'if 1, the scope will be aligned to the first zero crossing. defaults to 1',
+            },
+            {
+              label: 'color: string',
+              documentation: 'line color as hex or color name. defaults to white.',
+            },
+            {
+              label: 'thickness: number',
+              documentation: 'line thickness. defaults to 3',
+            },
+            {
+              label: 'scale: number',
+              documentation: 'scales the y-axis. Defaults to 0.25',
+            },
+            {
+              label: 'pos: number',
+              documentation: 'y-position relative to screen height. 0 = top, 1 = bottom of screen',
+            },
+            {
+              label: 'trigger: number',
+              documentation: 'amplitude value that is used to align the scope. defaults to 0.',
+            },
+          ],
+          source: 'catalog',
+        },
+      ],
       description: 'Renders an oscilloscope for the time domain of the audio signal.',
       sourceFile: 'scope.mjs',
       sourceLine: 121,
@@ -10319,6 +14035,18 @@ export const generatedMetadata = {
       ],
       returns: [],
       synonyms: [],
+      signatures: [
+        {
+          label: 'seed(n: number)',
+          parameters: [
+            {
+              label: 'n: number',
+              documentation: 'A new seed. Can be any number.',
+            },
+          ],
+          source: 'catalog',
+        },
+      ],
       description:
         'Change the seed for random signals. Normally, random signals depend on time, so two patterns at the same time will have the same random values. Specifying a new seed changes the signal output by rand . This also affects other functions that use randomness, like shuffle and sometimes .',
       sourceFile: 'signal.mjs',
@@ -10340,6 +14068,18 @@ export const generatedMetadata = {
       ],
       returns: [],
       synonyms: ['seg'],
+      signatures: [
+        {
+          label: 'segment(segments: number)',
+          parameters: [
+            {
+              label: 'segments: number',
+              documentation: 'number of segments per cycle',
+            },
+          ],
+          source: 'catalog',
+        },
+      ],
       description:
         'Samples the pattern at a rate of n events per cycle. Useful for turning a continuous pattern into a discrete one.',
       sourceFile: 'pattern.mjs',
@@ -10427,6 +14167,18 @@ export const generatedMetadata = {
       ],
       returns: [],
       synonyms: [],
+      signatures: [
+        {
+          label: 'setGainCurve(function: function)',
+          parameters: [
+            {
+              label: 'function: function',
+              documentation: 'to apply to all gain values',
+            },
+          ],
+          source: 'catalog',
+        },
+      ],
       description:
         'Apply a function to all gains provided in patterns. Can be used to rescale gain to be quadratic, exponential, etc. rather than linear',
       sourceFile: 'superdough.mjs',
@@ -10450,6 +14202,18 @@ export const generatedMetadata = {
       ],
       returns: [],
       synonyms: [],
+      signatures: [
+        {
+          label: 'setMaxPolyphony(Max: number)',
+          parameters: [
+            {
+              label: 'Max: number',
+              documentation: 'polyphony. Defaults to 128',
+            },
+          ],
+          source: 'catalog',
+        },
+      ],
       description:
         'Set the max polyphony. If notes are ringing out via release then they will start to die out in first-in-first-out order once the max polyphony has been hit',
       sourceFile: 'superdough.mjs',
@@ -10471,6 +14235,18 @@ export const generatedMetadata = {
       ],
       returns: [],
       synonyms: [],
+      signatures: [
+        {
+          label: 'setcpm(cpm: number)',
+          parameters: [
+            {
+              label: 'cpm: number',
+              documentation: 'cycles per minute',
+            },
+          ],
+          source: 'catalog',
+        },
+      ],
       description: 'Changes the global tempo to the given cycles per minute',
       sourceFile: 'repl.mjs',
       sourceLine: 122,
@@ -10491,6 +14267,18 @@ export const generatedMetadata = {
       ],
       returns: [],
       synonyms: [],
+      signatures: [
+        {
+          label: 'shape(distortion: number | Pattern)',
+          parameters: [
+            {
+              label: 'distortion: number | Pattern',
+              documentation: 'between 0 and 1',
+            },
+          ],
+          source: 'catalog',
+        },
+      ],
       description:
         '(Deprecated) Wave shaping distortion. WARNING: can suddenly get unpredictably loud. Please use distort instead, which has a more predictable response curve second option in optional array syntax (ex: ".9:.5") applies a postgain to the output',
       sourceFile: 'controls.mjs',
@@ -10609,6 +14397,22 @@ export const generatedMetadata = {
       ],
       returns: [],
       synonyms: [],
+      signatures: [
+        {
+          label: 'sinefold(distortion: number | Pattern, volume: number | Pattern)',
+          parameters: [
+            {
+              label: 'distortion: number | Pattern',
+              documentation: 'amount of distortion to apply',
+            },
+            {
+              label: 'volume: number | Pattern',
+              documentation: 'linear postgain of the distortion',
+            },
+          ],
+          source: 'catalog',
+        },
+      ],
       description: 'Wavefolding distortion composed with sinusoid',
       sourceFile: 'pattern.mjs',
       sourceLine: 3666,
@@ -10644,6 +14448,30 @@ export const generatedMetadata = {
       ],
       returns: [],
       synonyms: [],
+      signatures: [
+        {
+          label: 'slider(value: number, min: number, max: number, step: number)',
+          parameters: [
+            {
+              label: 'value: number',
+              documentation: 'Initial value',
+            },
+            {
+              label: 'min: number',
+              documentation: 'Minimum value - optional, defaults to 0',
+            },
+            {
+              label: 'max: number',
+              documentation: 'Maximum value - optional, defaults to 1',
+            },
+            {
+              label: 'step: number',
+              documentation: 'Step size - optional',
+            },
+          ],
+          source: 'catalog',
+        },
+      ],
       description: 'Displays a slider widget to allow the user manipulate a value',
       sourceFile: 'slider.mjs',
       sourceLine: 116,
@@ -10679,6 +14507,7 @@ export const generatedMetadata = {
           types: ['any'],
           name: 'items',
           description: 'The items to concatenate',
+          rest: true,
         },
       ],
       returns: [
@@ -10687,6 +14516,19 @@ export const generatedMetadata = {
         },
       ],
       synonyms: [],
+      signatures: [
+        {
+          label: 'slowcatPrime(...items: any)',
+          parameters: [
+            {
+              label: '...items: any',
+              documentation: 'The items to concatenate',
+              rest: true,
+            },
+          ],
+          source: 'catalog',
+        },
+      ],
       description:
         'Concatenation: combines a list of patterns, switching between them successively, one per cycle. Unlike slowcat, this version will skip cycles.',
       sourceFile: 'pattern.mjs',
@@ -10713,6 +14555,22 @@ export const generatedMetadata = {
       ],
       returns: [],
       synonyms: [],
+      signatures: [
+        {
+          label: 'soft(distortion: number | Pattern, volume: number | Pattern)',
+          parameters: [
+            {
+              label: 'distortion: number | Pattern',
+              documentation: 'amount of distortion to apply',
+            },
+            {
+              label: 'volume: number | Pattern',
+              documentation: 'linear postgain of the distortion',
+            },
+          ],
+          source: 'catalog',
+        },
+      ],
       description: 'Soft-clipping distortion',
       sourceFile: 'pattern.mjs',
       sourceLine: 3606,
@@ -10738,6 +14596,22 @@ export const generatedMetadata = {
       ],
       returns: [],
       synonyms: [],
+      signatures: [
+        {
+          label: 'soundAlias(original: string, alias: string)',
+          parameters: [
+            {
+              label: 'original: string',
+              documentation: 'The original sound name',
+            },
+            {
+              label: 'alias: string',
+              documentation: 'The alias to use for the sound',
+            },
+          ],
+          source: 'catalog',
+        },
+      ],
       description: 'Register an alias for a sound.',
       sourceFile: 'superdough.mjs',
       sourceLine: 152,
@@ -10757,6 +14631,17 @@ export const generatedMetadata = {
       ],
       returns: [],
       synonyms: ['src'],
+      signatures: [
+        {
+          label: 'source(getSource: function)',
+          parameters: [
+            {
+              label: 'getSource: function',
+            },
+          ],
+          source: 'catalog',
+        },
+      ],
       description: 'Define a custom webaudio node to use as a sound source.',
       sourceFile: 'controls.mjs',
       sourceLine: 345,
@@ -10799,6 +14684,35 @@ export const generatedMetadata = {
       ],
       returns: [],
       synonyms: [],
+      signatures: [
+        {
+          label:
+            'spectrum(config: object, thickness: integer, speed: integer, min: integer, max: integer)',
+          parameters: [
+            {
+              label: 'config: object',
+              documentation: 'optional config with options:',
+            },
+            {
+              label: 'thickness: integer',
+              documentation: 'line thickness in px (default 3)',
+            },
+            {
+              label: 'speed: integer',
+              documentation: 'scroll speed (default 1)',
+            },
+            {
+              label: 'min: integer',
+              documentation: 'min db (default -80)',
+            },
+            {
+              label: 'max: integer',
+              documentation: 'max db (default 0)',
+            },
+          ],
+          source: 'catalog',
+        },
+      ],
       description: 'Renders a spectrum analyzer for the incoming audio signal.',
       sourceFile: 'spectrum.mjs',
       sourceLine: 5,
@@ -10819,6 +14733,18 @@ export const generatedMetadata = {
       ],
       returns: [],
       synonyms: [],
+      signatures: [
+        {
+          label: 'speed(speed: number | Pattern)',
+          parameters: [
+            {
+              label: 'speed: number | Pattern',
+              documentation: 'inf to inf, negative numbers play the sample backwards.',
+            },
+          ],
+          source: 'catalog',
+        },
+      ],
       description: 'Changes the speed of sample playback, i.e. a cheap way of changing pitch.',
       sourceFile: 'controls.mjs',
       sourceLine: 2374,
@@ -10917,6 +14843,82 @@ export const generatedMetadata = {
       ],
       returns: [],
       synonyms: [],
+      signatures: [
+        {
+          label:
+            'spiral(options: Object, stretch: number, size: number, thickness: number, cap: string, inset: string, playheadColor: string, playheadLength: number, playheadThickness: number, padding: number, steady: number, activeColor: number, inactiveColor: number, colorizeInactive: boolean, fade: boolean, logSpiral: boolean)',
+          parameters: [
+            {
+              label: 'options: Object',
+              documentation:
+                'Object containing all the optional following parameters as key value pairs:',
+            },
+            {
+              label: 'stretch: number',
+              documentation:
+                'controls the rotations per cycle ratio, where 1 = 1 cycle / 360 degrees',
+            },
+            {
+              label: 'size: number',
+              documentation: 'the diameter of the spiral',
+            },
+            {
+              label: 'thickness: number',
+              documentation: 'line thickness',
+            },
+            {
+              label: 'cap: string',
+              documentation: 'style of line ends: butt (default), round, square',
+            },
+            {
+              label: 'inset: string',
+              documentation: 'number of rotations before spiral starts (default 3)',
+            },
+            {
+              label: 'playheadColor: string',
+              documentation: 'color of playhead, defaults to white',
+            },
+            {
+              label: 'playheadLength: number',
+              documentation: 'length of playhead in rotations, defaults to 0.02',
+            },
+            {
+              label: 'playheadThickness: number',
+              documentation: 'thickness of playheadrotations, defaults to thickness',
+            },
+            {
+              label: 'padding: number',
+              documentation: 'space around spiral',
+            },
+            {
+              label: 'steady: number',
+              documentation:
+                "steadyness of spiral vs playhead. 1 = spiral doesn't move, playhead does.",
+            },
+            {
+              label: 'activeColor: number',
+              documentation: 'color of active segment. defaults to foreground of theme',
+            },
+            {
+              label: 'inactiveColor: number',
+              documentation: 'color of inactive segments. defaults to gutterForeground of theme',
+            },
+            {
+              label: 'colorizeInactive: boolean',
+              documentation: 'wether or not to colorize inactive segments, defaults to 0',
+            },
+            {
+              label: 'fade: boolean',
+              documentation: 'wether or not past and future should fade out. defaults to 1',
+            },
+            {
+              label: 'logSpiral: boolean',
+              documentation: 'wether or not the spiral should be logarithmic. defaults to 0',
+            },
+          ],
+          source: 'catalog',
+        },
+      ],
       description: 'Displays a spiral visual.',
       sourceFile: 'spiral.mjs',
       sourceLine: 128,
@@ -10954,6 +14956,18 @@ export const generatedMetadata = {
       ],
       returns: [],
       synonyms: [],
+      signatures: [
+        {
+          label: 'spread(spread: number | Pattern)',
+          parameters: [
+            {
+              label: 'spread: number | Pattern',
+              documentation: 'between 0 and 1',
+            },
+          ],
+          source: 'catalog',
+        },
+      ],
       description: 'Set the stereo pan spread for supported oscillators',
       sourceFile: 'controls.mjs',
       sourceLine: 1818,
@@ -11017,6 +15031,20 @@ export const generatedMetadata = {
         },
       ],
       synonyms: [],
+      signatures: [
+        {
+          label: 'squeeze(pat: Pattern, xs: *)',
+          parameters: [
+            {
+              label: 'pat: Pattern',
+            },
+            {
+              label: 'xs: *',
+            },
+          ],
+          source: 'catalog',
+        },
+      ],
       description:
         'Pick from the list of values (or patterns of values) via the index using the given pattern of integers. The selected pattern will be compressed to fit the duration of the selecting event',
       sourceFile: 'pick.mjs',
@@ -11038,6 +15066,18 @@ export const generatedMetadata = {
       ],
       returns: [],
       synonyms: [],
+      signatures: [
+        {
+          label: 'squiz(squiz: number | Pattern)',
+          parameters: [
+            {
+              label: 'squiz: number | Pattern',
+              documentation: 'Try passing multiples of 2 to it - 2, 4, 8 etc.',
+            },
+          ],
+          source: 'catalog',
+        },
+      ],
       description:
         'Made by Calum Gunn. Reminiscent of some weird mixture of filter, ring-modulator and pitch-shifter. The SuperCollider manual defines Squiz as: "A simplistic pitch-raising algorithm. It\'s not meant to sound natural; its sound is reminiscent of some weird mixture of filter, ring-modulator and pitch-shifter, depending on the input. The algorithm works by cutting the signal into fragments (delimited by upwards-going zero-crossings) and squeezing those fragments in the time domain (i.e. simply playing them back faster than they came in), leaving silences inbetween. All the parameters apart from memlen can be modulated."',
       sourceFile: 'controls.mjs',
@@ -11121,6 +15161,18 @@ export const generatedMetadata = {
       ],
       returns: [],
       synonyms: [],
+      signatures: [
+        {
+          label: 'stretch(factor: number | Pattern)',
+          parameters: [
+            {
+              label: 'factor: number | Pattern',
+              documentation: 'inf to inf, negative numbers play the sample backwards.',
+            },
+          ],
+          source: 'catalog',
+        },
+      ],
       description: 'Changes the speed of sample playback, i.e. a cheap way of changing pitch.',
       sourceFile: 'controls.mjs',
       sourceLine: 2387,
@@ -11151,6 +15203,26 @@ export const generatedMetadata = {
       ],
       returns: [],
       synonyms: [],
+      signatures: [
+        {
+          label: 'stut(times: number, feedback: number, time: number)',
+          parameters: [
+            {
+              label: 'times: number',
+              documentation: 'how many times to repeat',
+            },
+            {
+              label: 'feedback: number',
+              documentation: 'velocity multiplicator for each iteration',
+            },
+            {
+              label: 'time: number',
+              documentation: 'cycle offset between iterations',
+            },
+          ],
+          source: 'catalog',
+        },
+      ],
       description: 'Deprecated. Like echo, but the last 2 parameters are flipped.',
       sourceFile: 'pattern.mjs',
       sourceLine: 2417,
@@ -11171,6 +15243,18 @@ export const generatedMetadata = {
       ],
       returns: [],
       synonyms: ['sus'],
+      signatures: [
+        {
+          label: 'sustain(gain: number | Pattern)',
+          parameters: [
+            {
+              label: 'gain: number | Pattern',
+              documentation: 'sustain level between 0 and 1',
+            },
+          ],
+          source: 'catalog',
+        },
+      ],
       description:
         'Amplitude envelope sustain level: The level which is reached after attack / decay, being sustained until the offset.',
       sourceFile: 'controls.mjs',
@@ -11191,6 +15275,17 @@ export const generatedMetadata = {
       ],
       returns: [],
       synonyms: [],
+      signatures: [
+        {
+          label: 'swing(subdivision: number)',
+          parameters: [
+            {
+              label: 'subdivision: number',
+            },
+          ],
+          source: 'catalog',
+        },
+      ],
       description: 'Shorthand for swingBy with 1/3:',
       sourceFile: 'pattern.mjs',
       sourceLine: 2193,
@@ -11214,6 +15309,20 @@ export const generatedMetadata = {
       ],
       returns: [],
       synonyms: [],
+      signatures: [
+        {
+          label: 'swingBy(subdivision: number, offset: number)',
+          parameters: [
+            {
+              label: 'subdivision: number',
+            },
+            {
+              label: 'offset: number',
+            },
+          ],
+          source: 'catalog',
+        },
+      ],
       description:
         'The function swingBy x n breaks each cycle into n slices, and then delays events in the second half of each slice by the amount x , which is relative to the size of the (half) slice. So if x is 0 it does nothing, 0.5 delays for half the note duration, and 1 will wrap around to doing nothing again. The end result is a shuffle or swing-like rhythm',
       sourceFile: 'pattern.mjs',
@@ -11240,6 +15349,22 @@ export const generatedMetadata = {
       ],
       returns: [],
       synonyms: [],
+      signatures: [
+        {
+          label: 'sysex(id: number | Pattern, data: number | Pattern)',
+          parameters: [
+            {
+              label: 'id: number | Pattern',
+              documentation: 'Sysex ID',
+            },
+            {
+              label: 'data: number | Pattern',
+              documentation: 'Sysex data',
+            },
+          ],
+          source: 'catalog',
+        },
+      ],
       description: 'MIDI sysex: Sends a MIDI sysex message.',
       sourceFile: 'controls.mjs',
       sourceLine: 2686,
@@ -11260,6 +15385,18 @@ export const generatedMetadata = {
       ],
       returns: [],
       synonyms: [],
+      signatures: [
+        {
+          label: 'sysexdata(data: number | Pattern)',
+          parameters: [
+            {
+              label: 'data: number | Pattern',
+              documentation: 'Sysex data',
+            },
+          ],
+          source: 'catalog',
+        },
+      ],
       description: 'MIDI sysex data: Sends a MIDI sysex message.',
       sourceFile: 'controls.mjs',
       sourceLine: 2709,
@@ -11280,6 +15417,18 @@ export const generatedMetadata = {
       ],
       returns: [],
       synonyms: [],
+      signatures: [
+        {
+          label: 'sysexid(id: number | Pattern)',
+          parameters: [
+            {
+              label: 'id: number | Pattern',
+              documentation: 'Sysex ID',
+            },
+          ],
+          source: 'catalog',
+        },
+      ],
       description: 'MIDI sysex ID: Sends a MIDI sysex identifier message.',
       sourceFile: 'controls.mjs',
       sourceLine: 2701,
@@ -11316,6 +15465,18 @@ export const generatedMetadata = {
       ],
       returns: [],
       synonyms: [],
+      signatures: [
+        {
+          label: 'tag(tag: string)',
+          parameters: [
+            {
+              label: 'tag: string',
+              documentation: 'anything unique',
+            },
+          ],
+          source: 'catalog',
+        },
+      ],
       description:
         'Tags each Hap with an identifier. Good for filtering. The function populates Hap.context.tags (Array).',
       sourceFile: 'pattern.mjs',
@@ -11441,6 +15602,23 @@ export const generatedMetadata = {
       ],
       returns: [],
       synonyms: [],
+      signatures: [
+        {
+          label: 'transient(attack: number | Pattern, sustain: number | Pattern)',
+          parameters: [
+            {
+              label: 'attack: number | Pattern',
+              documentation: 'Emphasis on transients; between -1 (deaccentuate) and 1 (accentuate)',
+            },
+            {
+              label: 'sustain: number | Pattern',
+              documentation:
+                'Emphasis on the sustains; between -1 (deaccentuate) and 1 (accentuate)',
+            },
+          ],
+          source: 'catalog',
+        },
+      ],
       description:
         'Transient shaper. Gives independent control over the emphasis on transients and sustains',
       sourceFile: 'controls.mjs',
@@ -11464,6 +15642,18 @@ export const generatedMetadata = {
       ],
       returns: [],
       synonyms: ['trem'],
+      signatures: [
+        {
+          label: 'tremolo(speed: number | Pattern)',
+          parameters: [
+            {
+              label: 'speed: number | Pattern',
+              documentation: 'modulation speed in HZ',
+            },
+          ],
+          source: 'catalog',
+        },
+      ],
       description: 'Modulate the amplitude of a sound with a continuous waveform',
       sourceFile: 'controls.mjs',
       sourceLine: 870,
@@ -11483,6 +15673,17 @@ export const generatedMetadata = {
       ],
       returns: [],
       synonyms: ['tremdepth'],
+      signatures: [
+        {
+          label: 'tremolodepth(depth: number | Pattern)',
+          parameters: [
+            {
+              label: 'depth: number | Pattern',
+            },
+          ],
+          source: 'catalog',
+        },
+      ],
       description: 'Depth of amplitude modulation',
       sourceFile: 'controls.mjs',
       sourceLine: 897,
@@ -11503,6 +15704,18 @@ export const generatedMetadata = {
       ],
       returns: [],
       synonyms: ['tremphase'],
+      signatures: [
+        {
+          label: 'tremolophase(offset: number | Pattern)',
+          parameters: [
+            {
+              label: 'offset: number | Pattern',
+              documentation: 'the offset in cycles of the modulation',
+            },
+          ],
+          source: 'catalog',
+        },
+      ],
       description: 'Alter the phase of the modulation waveform',
       sourceFile: 'controls.mjs',
       sourceLine: 920,
@@ -11525,6 +15738,18 @@ export const generatedMetadata = {
       ],
       returns: [],
       synonyms: ['tremshape'],
+      signatures: [
+        {
+          label: 'tremoloshape(shape: number | Pattern)',
+          parameters: [
+            {
+              label: 'shape: number | Pattern',
+              documentation: 'tri | square | sine | saw | ramp',
+            },
+          ],
+          source: 'catalog',
+        },
+      ],
       description: 'Shape of amplitude modulation',
       sourceFile: 'controls.mjs',
       sourceLine: 932,
@@ -11545,6 +15770,18 @@ export const generatedMetadata = {
       ],
       returns: [],
       synonyms: ['tremskew'],
+      signatures: [
+        {
+          label: 'tremoloskew(amount: number | Pattern)',
+          parameters: [
+            {
+              label: 'amount: number | Pattern',
+              documentation: 'between 0 & 1, the shape of the waveform',
+            },
+          ],
+          source: 'catalog',
+        },
+      ],
       description: 'Alter the shape of the modulation waveform',
       sourceFile: 'controls.mjs',
       sourceLine: 908,
@@ -11565,6 +15802,18 @@ export const generatedMetadata = {
       ],
       returns: [],
       synonyms: ['tremsync'],
+      signatures: [
+        {
+          label: 'tremolosync(cycles: number | Pattern)',
+          parameters: [
+            {
+              label: 'cycles: number | Pattern',
+              documentation: 'modulation speed in cycles',
+            },
+          ],
+          source: 'catalog',
+        },
+      ],
       description: 'Modulate the amplitude of a sound with a continuous waveform',
       sourceFile: 'controls.mjs',
       sourceLine: 882,
@@ -11620,6 +15869,17 @@ export const generatedMetadata = {
       ],
       returns: [],
       synonyms: [],
+      signatures: [
+        {
+          label: 'unison(numvoices: number | Pattern)',
+          parameters: [
+            {
+              label: 'numvoices: number | Pattern',
+            },
+          ],
+          source: 'catalog',
+        },
+      ],
       description: 'Set number of stacked voices for supported oscillators',
       sourceFile: 'controls.mjs',
       sourceLine: 1807,
@@ -11640,6 +15900,18 @@ export const generatedMetadata = {
       ],
       returns: [],
       synonyms: [],
+      signatures: [
+        {
+          label: 'unit(unit: number | string | Pattern)',
+          parameters: [
+            {
+              label: 'unit: number | string | Pattern',
+              documentation: 'see description above',
+            },
+          ],
+          source: 'catalog',
+        },
+      ],
       description:
         'Used in conjunction with speed , accepts values of "r" (rate, default behavior), "c" (cycles), or "s" (seconds). Using unit "c" means speed will be interpreted in units of cycles, e.g. speed "1" means samples will be stretched to fill a cycle. Using unit "s" means the playback speed will be adjusted so that the duration is the number of seconds specified by speed .',
       sourceFile: 'controls.mjs',
@@ -11663,6 +15935,18 @@ export const generatedMetadata = {
       ],
       returns: [],
       synonyms: [],
+      signatures: [
+        {
+          label: 'useRNG(mod: string)',
+          parameters: [
+            {
+              label: 'mod: string',
+              documentation: "Mode. One of 'legacy', 'precise'",
+            },
+          ],
+          source: 'catalog',
+        },
+      ],
       description:
         "Sets which random number generator to use. Historically Strudel would use useRNG('legacy') , which remains the default. To use a new more statistically precise RNG, try useRNG('precise') .",
       sourceFile: 'signal.mjs',
@@ -11701,6 +15985,18 @@ export const generatedMetadata = {
       ],
       returns: [],
       synonyms: ['vibrato', 'v'],
+      signatures: [
+        {
+          label: 'vib(frequency: number | Pattern)',
+          parameters: [
+            {
+              label: 'frequency: number | Pattern',
+              documentation: 'of the vibrato in hertz',
+            },
+          ],
+          source: 'catalog',
+        },
+      ],
       description: 'Applies a vibrato to the frequency of the oscillator.',
       sourceFile: 'controls.mjs',
       sourceLine: 1639,
@@ -11724,6 +16020,18 @@ export const generatedMetadata = {
       ],
       returns: [],
       synonyms: ['vmod'],
+      signatures: [
+        {
+          label: 'vibmod(depth: number | Pattern)',
+          parameters: [
+            {
+              label: 'depth: number | Pattern',
+              documentation: 'of vibrato (in semitones)',
+            },
+          ],
+          source: 'catalog',
+        },
+      ],
       description:
         'Sets the vibrato depth in semitones. Only has an effect if vibrato | vib | v is is also set',
       sourceFile: 'controls.mjs',
@@ -11769,6 +16077,19 @@ export const generatedMetadata = {
       ],
       returns: [],
       synonyms: [],
+      signatures: [
+        {
+          label: 'vowel(vowel: string | Pattern)',
+          parameters: [
+            {
+              label: 'vowel: string | Pattern',
+              documentation:
+                'You can use a e i o u ae aa oe ue y uh un en an on, corresponding to [a] [e] [i] [o] [u] [æ] [ɑ] [ø] [y] [ɯ] [ʌ] [œ̃] [ɛ̃] [ɑ̃] [ɔ̃]. Aliases: aa = å = ɑ, oe = ø = ö, y = ı, ae = æ.',
+            },
+          ],
+          source: 'catalog',
+        },
+      ],
       description: 'Formant filter to make things sound like vowels.',
       sourceFile: 'controls.mjs',
       sourceLine: 2434,
@@ -11791,6 +16112,18 @@ export const generatedMetadata = {
       ],
       returns: [],
       synonyms: ['wavetableWarp'],
+      signatures: [
+        {
+          label: 'warp(amount: number | Pattern)',
+          parameters: [
+            {
+              label: 'amount: number | Pattern',
+              documentation: 'Warp of the wavetable from 0 to 1',
+            },
+          ],
+          source: 'catalog',
+        },
+      ],
       description:
         'Amount of warp (alteration of the waveform) to apply to the wavetable oscillator',
       sourceFile: 'controls.mjs',
@@ -11812,6 +16145,18 @@ export const generatedMetadata = {
       ],
       returns: [],
       synonyms: ['warpatt'],
+      signatures: [
+        {
+          label: 'warpattack(time: number | Pattern)',
+          parameters: [
+            {
+              label: 'time: number | Pattern',
+              documentation: 'attack time in seconds',
+            },
+          ],
+          source: 'catalog',
+        },
+      ],
       description: "Attack time of the wavetable oscillator's warp envelope",
       sourceFile: 'controls.mjs',
       sourceLine: 225,
@@ -11832,6 +16177,18 @@ export const generatedMetadata = {
       ],
       returns: [],
       synonyms: [],
+      signatures: [
+        {
+          label: 'warpdc(dcoffset: number | Pattern)',
+          parameters: [
+            {
+              label: 'dcoffset: number | Pattern',
+              documentation: 'dc offset. set to 0 for unipolar',
+            },
+          ],
+          source: 'catalog',
+        },
+      ],
       description: "DC offset of the LFO for the wavetable oscillator's warp",
       sourceFile: 'controls.mjs',
       sourceLine: 285,
@@ -11852,6 +16209,18 @@ export const generatedMetadata = {
       ],
       returns: [],
       synonyms: ['warpdec'],
+      signatures: [
+        {
+          label: 'warpdecay(time: number | Pattern)',
+          parameters: [
+            {
+              label: 'time: number | Pattern',
+              documentation: 'decay time in seconds',
+            },
+          ],
+          source: 'catalog',
+        },
+      ],
       description: "Decay time of the wavetable oscillator's warp envelope",
       sourceFile: 'controls.mjs',
       sourceLine: 234,
@@ -11872,6 +16241,18 @@ export const generatedMetadata = {
       ],
       returns: [],
       synonyms: [],
+      signatures: [
+        {
+          label: 'warpdepth(depth: number | Pattern)',
+          parameters: [
+            {
+              label: 'depth: number | Pattern',
+              documentation: 'depth of modulation',
+            },
+          ],
+          source: 'catalog',
+        },
+      ],
       description: "Depth of the LFO for the wavetable oscillator's warp",
       sourceFile: 'controls.mjs',
       sourceLine: 269,
@@ -11892,6 +16273,18 @@ export const generatedMetadata = {
       ],
       returns: [],
       synonyms: [],
+      signatures: [
+        {
+          label: 'warpenv(amount: number | Pattern)',
+          parameters: [
+            {
+              label: 'amount: number | Pattern',
+              documentation: 'between 0 and 1',
+            },
+          ],
+          source: 'catalog',
+        },
+      ],
       description: "Amount of envelope applied wavetable oscillator's position envelope",
       sourceFile: 'controls.mjs',
       sourceLine: 329,
@@ -11914,6 +16307,18 @@ export const generatedMetadata = {
       ],
       returns: [],
       synonyms: ['wavetableWarpMode'],
+      signatures: [
+        {
+          label: 'warpmode(mode: number | string | Pattern)',
+          parameters: [
+            {
+              label: 'mode: number | string | Pattern',
+              documentation: 'Warp mode',
+            },
+          ],
+          source: 'catalog',
+        },
+      ],
       description:
         'Type of warp (alteration of the waveform) to apply to the wavetable oscillator. The current options are: none, asym, bendp, bendm, bendmp, sync, quant, fold, pwm, orbit, spin, chaos, primes, binary, brownian, reciprocal, wormhole, logistic, sigmoid, fractal, flip',
       sourceFile: 'controls.mjs',
@@ -11935,6 +16340,18 @@ export const generatedMetadata = {
       ],
       returns: [],
       synonyms: [],
+      signatures: [
+        {
+          label: 'warprate(rate: number | Pattern)',
+          parameters: [
+            {
+              label: 'rate: number | Pattern',
+              documentation: 'rate in hertz',
+            },
+          ],
+          source: 'catalog',
+        },
+      ],
       description: "Rate of the LFO for the wavetable oscillator's warp",
       sourceFile: 'controls.mjs',
       sourceLine: 261,
@@ -11955,6 +16372,18 @@ export const generatedMetadata = {
       ],
       returns: [],
       synonyms: ['warprel'],
+      signatures: [
+        {
+          label: 'warprelease(time: number | Pattern)',
+          parameters: [
+            {
+              label: 'time: number | Pattern',
+              documentation: 'release time in seconds',
+            },
+          ],
+          source: 'catalog',
+        },
+      ],
       description: "Release time of the wavetable oscillator's warp envelope",
       sourceFile: 'controls.mjs',
       sourceLine: 252,
@@ -11975,6 +16404,18 @@ export const generatedMetadata = {
       ],
       returns: [],
       synonyms: [],
+      signatures: [
+        {
+          label: 'warpshape(shape: number | Pattern)',
+          parameters: [
+            {
+              label: 'shape: number | Pattern',
+              documentation: 'Shape of the lfo (0, 1, 2, ..)',
+            },
+          ],
+          source: 'catalog',
+        },
+      ],
       description: "Shape of the LFO for the wavetable oscillator's warp",
       sourceFile: 'controls.mjs',
       sourceLine: 277,
@@ -11995,6 +16436,18 @@ export const generatedMetadata = {
       ],
       returns: [],
       synonyms: [],
+      signatures: [
+        {
+          label: 'warpskew(skew: number | Pattern)',
+          parameters: [
+            {
+              label: 'skew: number | Pattern',
+              documentation: 'How much to bend the LFO shape',
+            },
+          ],
+          source: 'catalog',
+        },
+      ],
       description: "Skew of the LFO for the wavetable oscillator's warp",
       sourceFile: 'controls.mjs',
       sourceLine: 293,
@@ -12015,6 +16468,18 @@ export const generatedMetadata = {
       ],
       returns: [],
       synonyms: ['warpsus'],
+      signatures: [
+        {
+          label: 'warpsustain(gain: number | Pattern)',
+          parameters: [
+            {
+              label: 'gain: number | Pattern',
+              documentation: 'sustain level (0 to 1)',
+            },
+          ],
+          source: 'catalog',
+        },
+      ],
       description: "Sustain time of the wavetable oscillator's warp envelope",
       sourceFile: 'controls.mjs',
       sourceLine: 243,
@@ -12035,6 +16500,18 @@ export const generatedMetadata = {
       ],
       returns: [],
       synonyms: [],
+      signatures: [
+        {
+          label: 'warpsync(rate: number | Pattern)',
+          parameters: [
+            {
+              label: 'rate: number | Pattern',
+              documentation: 'rate in cycles',
+            },
+          ],
+          source: 'catalog',
+        },
+      ],
       description: 'cycle synced rate of the LFO for the wavetable warp position',
       sourceFile: 'controls.mjs',
       sourceLine: 337,
@@ -12051,6 +16528,7 @@ export const generatedMetadata = {
           types: ['any'],
           name: 'pairs',
           description: 'arrays of value and weight',
+          rest: true,
         },
       ],
       returns: [
@@ -12060,6 +16538,19 @@ export const generatedMetadata = {
         },
       ],
       synonyms: [],
+      signatures: [
+        {
+          label: 'wchoose(...pairs: any)',
+          parameters: [
+            {
+              label: '...pairs: any',
+              documentation: 'arrays of value and weight',
+              rest: true,
+            },
+          ],
+          source: 'catalog',
+        },
+      ],
       description:
         'Chooses randomly from the given list of elements by giving a probability to each element',
       sourceFile: 'signal.mjs',
@@ -12114,6 +16605,22 @@ export const generatedMetadata = {
         },
       ],
       synonyms: [],
+      signatures: [
+        {
+          label: 'withSeed(func: function, pat: Pattern)',
+          parameters: [
+            {
+              label: 'func: function',
+              documentation: 'Function from seed (or undefined) to seed (or undefined)',
+            },
+            {
+              label: 'pat: Pattern',
+              documentation: 'Pattern to update',
+            },
+          ],
+          source: 'catalog',
+        },
+      ],
       description: 'Modify a pattern by applying a function to the randomSeed control if present',
       sourceFile: 'signal.mjs',
       sourceLine: 416,
@@ -12144,6 +16651,26 @@ export const generatedMetadata = {
       ],
       returns: [],
       synonyms: [],
+      signatures: [
+        {
+          label: 'within(start: number, end: number, func: function)',
+          parameters: [
+            {
+              label: 'start: number',
+              documentation: 'start within cycle (0 - 1)',
+            },
+            {
+              label: 'end: number',
+              documentation: 'end within cycle (0 - 1). Must be > start',
+            },
+            {
+              label: 'func: function',
+              documentation: 'function to be applied to the sub-pattern',
+            },
+          ],
+          source: 'catalog',
+        },
+      ],
       description: 'Use within to apply a function to only a part of a pattern.',
       sourceFile: 'pattern.mjs',
       sourceLine: 2723,
@@ -12179,6 +16706,18 @@ export const generatedMetadata = {
       ],
       returns: [],
       synonyms: ['wavetablePosition'],
+      signatures: [
+        {
+          label: 'wt(position: number | Pattern)',
+          parameters: [
+            {
+              label: 'position: number | Pattern',
+              documentation: 'Position in the wavetable from 0 to 1',
+            },
+          ],
+          source: 'catalog',
+        },
+      ],
       description: 'Position in the wavetable of the wavetable oscillator',
       sourceFile: 'controls.mjs',
       sourceLine: 112,
@@ -12199,6 +16738,18 @@ export const generatedMetadata = {
       ],
       returns: [],
       synonyms: ['wtatt'],
+      signatures: [
+        {
+          label: 'wtattack(time: number | Pattern)',
+          parameters: [
+            {
+              label: 'time: number | Pattern',
+              documentation: 'attack time in seconds',
+            },
+          ],
+          source: 'catalog',
+        },
+      ],
       description: "Attack time of the wavetable oscillator's position envelope",
       sourceFile: 'controls.mjs',
       sourceLine: 130,
@@ -12219,6 +16770,18 @@ export const generatedMetadata = {
       ],
       returns: [],
       synonyms: [],
+      signatures: [
+        {
+          label: 'wtdc(dcoffset: number | Pattern)',
+          parameters: [
+            {
+              label: 'dcoffset: number | Pattern',
+              documentation: 'dc offset. set to 0 for unipolar',
+            },
+          ],
+          source: 'catalog',
+        },
+      ],
       description: "DC offset of the LFO for the wavetable oscillator's position",
       sourceFile: 'controls.mjs',
       sourceLine: 197,
@@ -12239,6 +16802,18 @@ export const generatedMetadata = {
       ],
       returns: [],
       synonyms: ['wtdec'],
+      signatures: [
+        {
+          label: 'wtdecay(time: number | Pattern)',
+          parameters: [
+            {
+              label: 'time: number | Pattern',
+              documentation: 'decay time in seconds',
+            },
+          ],
+          source: 'catalog',
+        },
+      ],
       description: "Decay time of the wavetable oscillator's position envelope",
       sourceFile: 'controls.mjs',
       sourceLine: 139,
@@ -12259,6 +16834,18 @@ export const generatedMetadata = {
       ],
       returns: [],
       synonyms: [],
+      signatures: [
+        {
+          label: 'wtdepth(depth: number | Pattern)',
+          parameters: [
+            {
+              label: 'depth: number | Pattern',
+              documentation: 'depth of modulation',
+            },
+          ],
+          source: 'catalog',
+        },
+      ],
       description: "Depth of the LFO for the wavetable oscillator's position",
       sourceFile: 'controls.mjs',
       sourceLine: 181,
@@ -12279,6 +16866,18 @@ export const generatedMetadata = {
       ],
       returns: [],
       synonyms: [],
+      signatures: [
+        {
+          label: 'wtenv(amount: number | Pattern)',
+          parameters: [
+            {
+              label: 'amount: number | Pattern',
+              documentation: 'between 0 and 1',
+            },
+          ],
+          source: 'catalog',
+        },
+      ],
       description: "Amount of envelope applied wavetable oscillator's position envelope",
       sourceFile: 'controls.mjs',
       sourceLine: 123,
@@ -12300,6 +16899,19 @@ export const generatedMetadata = {
       ],
       returns: [],
       synonyms: ['wavetablePhaseRand'],
+      signatures: [
+        {
+          label: 'wtphaserand(amount: number | Pattern)',
+          parameters: [
+            {
+              label: 'amount: number | Pattern',
+              documentation:
+                'Randomness of the initial phase. Between 0 (not random) and 1 (fully random)',
+            },
+          ],
+          source: 'catalog',
+        },
+      ],
       description: 'Amount of randomness of the initial phase of the wavetable oscillator.',
       sourceFile: 'controls.mjs',
       sourceLine: 317,
@@ -12320,6 +16932,18 @@ export const generatedMetadata = {
       ],
       returns: [],
       synonyms: [],
+      signatures: [
+        {
+          label: 'wtrate(rate: number | Pattern)',
+          parameters: [
+            {
+              label: 'rate: number | Pattern',
+              documentation: 'rate in hertz',
+            },
+          ],
+          source: 'catalog',
+        },
+      ],
       description: "Rate of the LFO for the wavetable oscillator's position",
       sourceFile: 'controls.mjs',
       sourceLine: 166,
@@ -12340,6 +16964,18 @@ export const generatedMetadata = {
       ],
       returns: [],
       synonyms: ['wtrel'],
+      signatures: [
+        {
+          label: 'wtrelease(time: number | Pattern)',
+          parameters: [
+            {
+              label: 'time: number | Pattern',
+              documentation: 'release time in seconds',
+            },
+          ],
+          source: 'catalog',
+        },
+      ],
       description: "Release time of the wavetable oscillator's position envelope",
       sourceFile: 'controls.mjs',
       sourceLine: 157,
@@ -12360,6 +16996,18 @@ export const generatedMetadata = {
       ],
       returns: [],
       synonyms: [],
+      signatures: [
+        {
+          label: 'wtshape(shape: number | Pattern)',
+          parameters: [
+            {
+              label: 'shape: number | Pattern',
+              documentation: 'Shape of the lfo (0, 1, 2, ..)',
+            },
+          ],
+          source: 'catalog',
+        },
+      ],
       description: "Shape of the LFO for the wavetable oscillator's position",
       sourceFile: 'controls.mjs',
       sourceLine: 189,
@@ -12380,6 +17028,18 @@ export const generatedMetadata = {
       ],
       returns: [],
       synonyms: [],
+      signatures: [
+        {
+          label: 'wtskew(skew: number | Pattern)',
+          parameters: [
+            {
+              label: 'skew: number | Pattern',
+              documentation: 'How much to bend the LFO shape',
+            },
+          ],
+          source: 'catalog',
+        },
+      ],
       description: "Skew of the LFO for the wavetable oscillator's position",
       sourceFile: 'controls.mjs',
       sourceLine: 205,
@@ -12400,6 +17060,18 @@ export const generatedMetadata = {
       ],
       returns: [],
       synonyms: ['wtsus'],
+      signatures: [
+        {
+          label: 'wtsustain(gain: number | Pattern)',
+          parameters: [
+            {
+              label: 'gain: number | Pattern',
+              documentation: 'sustain level (0 to 1)',
+            },
+          ],
+          source: 'catalog',
+        },
+      ],
       description: "Sustain time of the wavetable oscillator's position envelope",
       sourceFile: 'controls.mjs',
       sourceLine: 148,
@@ -12420,6 +17092,18 @@ export const generatedMetadata = {
       ],
       returns: [],
       synonyms: [],
+      signatures: [
+        {
+          label: 'wtsync(rate: number | Pattern)',
+          parameters: [
+            {
+              label: 'rate: number | Pattern',
+              documentation: 'rate in cycles',
+            },
+          ],
+          source: 'catalog',
+        },
+      ],
       description: "cycle synced rate of the LFO for the wavetable oscillator's position",
       sourceFile: 'controls.mjs',
       sourceLine: 173,

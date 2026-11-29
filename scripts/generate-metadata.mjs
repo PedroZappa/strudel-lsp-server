@@ -159,6 +159,27 @@ function normalizeScope(scope) {
   }
 }
 
+function formatSignatureParameter(parameter) {
+  const prefix = parameter.rest === true ? '...' : '';
+  const name = parameter.name ?? 'arg';
+  const suffix = parameter.optional === true && parameter.rest !== true ? '?' : '';
+  const types = parameter.types.join(' | ');
+  return types === '' ? `${prefix}${name}${suffix}` : `${prefix}${name}${suffix}: ${types}`;
+}
+
+function signatureFromParameters(name, parameters) {
+  return {
+    label: `${name}(${parameters.map(formatSignatureParameter).join(', ')})`,
+    parameters: parameters.map((parameter) => ({
+      label: formatSignatureParameter(parameter),
+      ...(parameter.description === undefined ? {} : { documentation: parameter.description }),
+      ...(parameter.optional === true ? { optional: true } : {}),
+      ...(parameter.rest === true ? { rest: true } : {}),
+    })),
+    source: 'catalog',
+  };
+}
+
 function inferReturnType(doc) {
   const tokens = [];
 
@@ -213,6 +234,12 @@ function toSymbol(doc) {
       if (description !== undefined) {
         entry.description = description;
       }
+      if (parameter.optional === true) {
+        entry.optional = true;
+      }
+      if (parameter.variable === true) {
+        entry.rest = true;
+      }
       return entry;
     }),
     returns: (doc.returns ?? []).map((value) => {
@@ -227,6 +254,10 @@ function toSymbol(doc) {
     }),
     synonyms: Array.isArray(doc.synonyms) ? [...doc.synonyms] : [],
   };
+
+  if (symbol.parameters.length > 0) {
+    symbol.signatures = [signatureFromParameters(symbol.name, symbol.parameters)];
+  }
 
   const description = stripHtml(doc.description);
   if (description !== undefined) {

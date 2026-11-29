@@ -74,6 +74,71 @@ void test('generated snapshot records authoritative provenance', () => {
   );
 });
 
+void test('generated snapshot preserves authoritative optional and rest parameters', () => {
+  const snapshot = createDefaultLanguageDatabase().getSnapshot();
+  const lfo = snapshot.generated.symbols.find((symbol) => symbol.longName === 'lfo');
+  const cat = snapshot.generated.symbols.find((symbol) => symbol.longName === 'cat');
+
+  assert.ok(lfo !== undefined);
+  assert.equal(
+    lfo.parameters.find((parameter) => parameter.name === 'config.rate')?.optional,
+    true,
+  );
+  assert.match(lfo.signatures?.[0]?.label ?? '', /config\.rate\?: number \| Pattern/);
+
+  assert.ok(cat !== undefined);
+  assert.equal(cat.parameters[0]?.rest, true);
+  assert.equal(cat.signatures?.[0]?.label, 'cat(...items: any)');
+});
+
+void test('generated signatures group overloads and deduplicate identical records', () => {
+  const first: GeneratedMetadataSnapshot['symbols'][number] = {
+    name: 'pick',
+    longName: 'pick',
+    kind: 'function',
+    scope: 'global',
+    returnType: 'Pattern',
+    examples: [],
+    parameters: [],
+    returns: [],
+    synonyms: [],
+    signatures: [
+      {
+        label: 'pick(value: number)',
+        parameters: [{ label: 'value: number' }],
+        source: 'catalog',
+      },
+    ],
+  };
+  const second: typeof first = {
+    ...first,
+    signatures: [
+      {
+        label: 'pick(value: string, mode?: string)',
+        parameters: [{ label: 'value: string' }, { label: 'mode?: string', optional: true }],
+        source: 'catalog',
+      },
+    ],
+  };
+  const generated: GeneratedMetadataSnapshot = {
+    schemaVersion: 1,
+    id: 'strudel-generated-overloads',
+    strudelVersion: 'test',
+    sources: [],
+    symbols: [first, second, first],
+  };
+  const database = createLanguageDatabase({
+    versions: [{ generated, manual: { schemaVersion: 1, entries: [] } }],
+  });
+  const record = database.getGlobalRecord('pick');
+
+  assert.equal(record?.signatures, undefined);
+  assert.deepEqual(
+    record?.generatedSignatures?.map((signature) => signature.label),
+    ['pick(value: number)', 'pick(value: string, mode?: string)'],
+  );
+});
+
 void test('language database serves offline global and pattern method metadata', () => {
   const database = createDefaultLanguageDatabase();
   const catalog = createCatalogFromLanguageDatabase(database);

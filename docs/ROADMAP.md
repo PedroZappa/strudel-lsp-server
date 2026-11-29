@@ -14,7 +14,7 @@ Authority: `AGENTS.md` sections 2–18 and the other documents in `docs/`.
 
 Expansion inputs: open questions in `docs/LANGUAGE_SPECIFICATION.md` and `docs/SEMANTIC_ENGINE.md`; deferred providers and conservative policies in `docs/LSP_FEATURES.md`; advisory performance notes in `docs/PERFORMANCE.md`; compatibility, packaging and tooling notes in `docs/PROJECT_SPEC.md`, `README.md` and `docs/DECISIONS.md`; and the current gap audit across the server, tests and validation harness.
 
-Labels: a **proposed** phase needs phase-specific authorization before implementation; a **research** task produces evidence and an ADR recommendation, not a capability; a **candidate** needs a concrete usefulness and safety case before it enters a phase; a **watch item** has no phase until its trigger occurs. Phase 28 is authorized by ADR-099 and accepted by ADR-100; Phase 29 is authorized by ADR-101; Phases 30–31 remain proposed and unauthorized until their own phase-specific authorization.
+Labels: a **proposed** phase needs phase-specific authorization before implementation; a **research** task produces evidence and an ADR recommendation, not a capability; a **candidate** needs a concrete usefulness and safety case before it enters a phase; a **watch item** has no phase until its trigger occurs. Phase 28 is authorized by ADR-099 and accepted by ADR-100; Phase 29 is authorized by ADR-101 and accepted by ADR-107; Phases 30–31 are authorized by ADR-108 for `v1.1.0` roadmap work but are not accepted, and no release is authorized.
 
 ## Planning gates
 
@@ -59,7 +59,7 @@ Exit criteria:
 
 Working-tree Phase 28 decisions: ADR-087 models `$:` markers, ADR-088 rejects unknown-sample diagnostics because the catalog gate fails, ADR-090 adds pinned scale-type completion without filtering note tokens, ADR-091 rejects additional malformed mini-notation diagnostics because no candidate passes the evidence, range and live-edit gates, and ADR-092 recommends a bounded extension for substitution-free backticks without implementing it or lexing `${...}` substitutions. ADR-093 implements that bounded extension for substitution-free backticks without lexing `${...}` substitutions, ADR-094 refreshes the corpus evidence after ADR-087's `activePattern` symbols so the blocking validation gate matches the current engine, and ADR-095 records that eval/hush code lenses fail the command-contract gate; no code lens, command or runtime execution is added. These are evidence-backed outcomes; ADR-100 accepts the phase under the SemVer rules in ADR-063, so the checkboxes above are complete without a version, tag or publication.
 
-### Phase 29 — v1.x protocol efficiency and workspace correctness (authorized, post-v1)
+### Phase 29 — v1.x protocol efficiency and workspace correctness (accepted, post-v1)
 
 Dependencies: the published `v1.0.0` baseline; Phase 28 only where its semantic additions are accepted before this phase.
 
@@ -67,37 +67,43 @@ Provisional release intent: additive MINOR for new providers or user-visible pro
 
 Authorization: ADR-101 records the user's phase-specific authorization for Phase 29 implementation, validation and release-preparation work. It does not accept the phase, authorize a version, tag or publication, alter the evidence gates below or authorize Phases 30–31.
 
+Acceptance: ADR-107 accepts Phase 29 as complete under ADR-063. Its protocol additions are additive MINOR candidates and its workspace, performance and documentation corrections are backward-compatible PATCH or documentation-only work for a future `v1.x` candidate; no version, tag, changelog release section, publication or registry mutation is authorized by this acceptance.
+
 Tasks:
 
-- [ ] Evaluate and implement pull diagnostics (`textDocument/diagnostic`) and diagnostic tags where a concrete client benefit is evidenced, preserving push diagnostics as the default fallback.
-- [ ] Evaluate semantic-token range and delta requests against real editor workloads while preserving full-document tokens as the fallback.
-- [ ] Review declaration/type-definition/implementation navigation, document links, color providers, linked editing, inline values, monikers, on-type formatting, expression reflow and new completion triggers; implement only with a concrete usefulness and safety case.
-- [ ] Propagate the provider-computed signature-help `range` through the stdio response and add a protocol regression test for nested calls.
-- [ ] Handle dynamic workspace-folder changes through `workspace/didChangeWorkspaceFolders` so workspace symbols, relative import-path completion and cross-file navigation observe added and removed roots without restart; keep the bounded on-demand scan and no watcher or persistent index.
-- [ ] Investigate parser-dominant incremental edits using the existing p50/p95/p99 evidence; implement optimization only where profiling shows a safe gain without vendoring, patching or replacing the grammar.
-- [ ] Add dedicated layer benchmarks for the shipped relative import-path completion and `documentHighlight` paths and report p50/p95/p99 alongside the existing suites; ADR-105 added the advisory workloads, and the item stays unchecked pending the Phase 29 release gate.
-- [ ] Refresh editor-client smoke evidence against the published v1 surface, including the four ADR-077 additions, while keeping client configuration outside the server package; ADR-106 completed the refresh, and the item stays unchecked pending the Phase 29 release gate.
-- [ ] Reconcile current-state documentation and stale code comments, including outdated test-count claims and the `documentHighlight` comment in `src/server.ts`, without changing historical release evidence.
+- [x] Evaluate and implement pull diagnostics (`textDocument/diagnostic`) and diagnostic tags where a concrete client benefit is evidenced, preserving push diagnostics as the default fallback.
+- [x] Evaluate semantic-token range and delta requests against real editor workloads while preserving full-document tokens as the fallback.
+- [x] Review declaration/type-definition/implementation navigation, document links, color providers, linked editing, inline values, monikers, on-type formatting, expression reflow and new completion triggers; implement only with a concrete usefulness and safety case.
+- [x] Propagate the provider-computed signature-help `range` through the stdio response and add a protocol regression test for nested calls.
+- [x] Handle dynamic workspace-folder changes through `workspace/didChangeWorkspaceFolders` so workspace symbols, relative import-path completion and cross-file navigation observe added and removed roots without restart; keep the bounded on-demand scan and no watcher or persistent index.
+- [x] Investigate parser-dominant incremental edits using the existing p50/p95/p99 evidence; implement optimization only where profiling shows a safe gain without vendoring, patching or replacing the grammar.
+- [x] Add dedicated layer benchmarks for the shipped relative import-path completion and `documentHighlight` paths and report p50/p95/p99 alongside the existing suites; ADR-105 added the advisory workloads, and ADR-107 accepts the recorded evidence.
+- [x] Refresh editor-client smoke evidence against the published v1 surface, including the four ADR-077 additions, while keeping client configuration outside the server package; ADR-106 completed the refresh, and ADR-107 accepts the recorded evidence.
+- [x] Reconcile current-state documentation and stale code comments, including outdated test-count claims and the `documentHighlight` comment in `src/server.ts`, without changing historical release evidence.
 
 Exit criteria:
 
-- [ ] Implemented changes are additive MINOR candidates under ADR-063, and negative capability tests are updated only when a provider is actually advertised.
-- [ ] Workspace-root changes are tested for initial-root, no-root, add and remove cases with unreadable-path and cancellation coverage preserved.
-- [ ] Protocol payload tests cover signature-help ranges and the actual advertised capability matrix.
-- [ ] No standing non-goal is reversed without an explicit ADR.
-- [ ] Performance evidence is recorded in `docs/PERFORMANCE.md` with p50/p95/p99 and no unmeasured editor-latency claim.
+- [x] Implemented changes are additive MINOR candidates under ADR-063, and negative capability tests are updated only when a provider is actually advertised.
+- [x] Workspace-root changes are tested for initial-root, no-root, add and remove cases with unreadable-path and cancellation coverage preserved.
+- [x] Protocol payload tests cover signature-help ranges and the actual advertised capability matrix.
+- [x] No standing non-goal is reversed without an explicit ADR.
+- [x] Performance evidence is recorded in `docs/PERFORMANCE.md` with p50/p95/p99 and no unmeasured editor-latency claim.
 
-Working-tree Phase 29 decisions: ADR-096 implements capability-negotiated document pull diagnostics with full reports, stable-version waits and `ServerCancelled` handling, while push diagnostics remain the unchanged fallback for clients that do not advertise `textDocument.diagnostic`. Diagnostic tags are evaluated but rejected for the current seven codes because none means unnecessary or deprecated code. ADR-097 evaluates VS Code and Neovim range/delta workloads and adds capability-negotiated semantic-token range and delta requests with a bounded result-id cache; full-document tokens and the exact `range: false, full: true` payload remain the fallback for clients that do not request the new modes. ADR-098 reviews the remaining deferred providers and records that none meets the usefulness-and-safety gate; the capability matrix, triggers, handlers and negative assertions are unchanged. ADR-102 propagates the provider-computed signature-help call range through the stdio response with a nested-call protocol regression and no capability or trigger change, as an additive MINOR candidate. ADR-103 updates workspace roots from `workspace/didChangeWorkspaceFolders` with initial-root, no-root, add, remove and unsupported-client coverage while preserving the bounded on-demand scan, with no watcher, index or static capability change, as a backward-compatible PATCH candidate. ADR-104 profiles incremental edits, identifies repeated offset-to-position scans rather than native reparsing as the bottleneck, and adds an ephemeral per-document line index with parser tests and advisory p50/p95/p99 evidence, as an internal PATCH candidate. ADR-105 adds advisory `completion-import-path` and `document-highlight-large` layer workloads with p50/p95/p99 evidence while leaving the committed 20-workload baseline unchanged. ADR-106 refreshes VS Code and Neovim smoke evidence against the installed public `1.0.0` package, exercises all four ADR-077 additions through real editor clients and keeps client configuration outside the published server. Current-state documentation and source comments are reconciled with the published v1 surface and the 229-test working tree without changing historical release records. ADR-101 authorizes the phase; every Phase 29 checkbox remains unchecked until a Phase 29 release gate accepts the work under the SemVer rules in ADR-063.
+Working-tree Phase 29 decisions: ADR-096 implements capability-negotiated document pull diagnostics with full reports, stable-version waits and `ServerCancelled` handling, while push diagnostics remain the unchanged fallback for clients that do not advertise `textDocument.diagnostic`. Diagnostic tags are evaluated but rejected for the current seven codes because none means unnecessary or deprecated code. ADR-097 evaluates VS Code and Neovim range/delta workloads and adds capability-negotiated semantic-token range and delta requests with a bounded result-id cache; full-document tokens and the exact `range: false, full: true` payload remain the fallback for clients that do not request the new modes. ADR-098 reviews the remaining deferred providers and records that none meets the usefulness-and-safety gate; the capability matrix, triggers, handlers and negative assertions are unchanged. ADR-102 propagates the provider-computed signature-help call range through the stdio response with a nested-call protocol regression and no capability or trigger change, as an additive MINOR candidate. ADR-103 updates workspace roots from `workspace/didChangeWorkspaceFolders` with initial-root, no-root, add, remove and unsupported-client coverage while preserving the bounded on-demand scan, with no watcher, index or static capability change, as a backward-compatible PATCH candidate. ADR-104 profiles incremental edits, identifies repeated offset-to-position scans rather than native reparsing as the bottleneck, and adds an ephemeral per-document line index with parser tests and advisory p50/p95/p99 evidence, as an internal PATCH candidate. ADR-105 adds advisory `completion-import-path` and `document-highlight-large` layer workloads with p50/p95/p99 evidence while leaving the committed 20-workload baseline unchanged. ADR-106 refreshes VS Code and Neovim smoke evidence against the installed public `1.0.0` package, exercises all four ADR-077 additions through real editor clients and keeps client configuration outside the published server. Current-state documentation and source comments were reconciled with the published v1 surface and the 229-test tree before ADR-107 without changing historical release records. ADR-101 authorized the phase and ADR-107 accepts it under the SemVer rules in ADR-063 without selecting a release.
 
-### Phase 30 — v1.x semantic depth and workspace navigation (proposed, post-v1)
+### Phase 30 — v1.x semantic depth and workspace navigation (authorized, post-v1)
 
 Dependencies: the Phase 29 correctness baseline. Work that depends on Phase 28 semantics waits for the Phase 28 gate; research into metadata and cross-file safety may begin independently after authorization.
 
-Provisional release intent: additive MINOR for new capabilities or richer verified information; research and documentation-only outcomes produce no release.
+Authorization: ADR-108 records the user's authorization for Phase 30 implementation, validation and `v1.1.0` roadmap-preparation work. It does not accept the phase, select a release, authorize a version bump, tag or publication, alter the evidence gates below or authorize Phase 31 release actions.
+
+Current state: ADR-109 completes the first task by ingesting authoritative optional/rest flags, adding generated signatures with structural overload grouping and deduplication, preserving curated precedence, and pinning `activeSignature`, `activeParameter` and completion/resolve detail with tests. The remaining ten tasks and all five exit criteria are unchecked; Phase 30 is not accepted.
+
+Provisional release intent: `v1.1.0` roadmap target for additive MINOR capabilities or richer verified information; research and documentation-only outcomes produce no release.
 
 Tasks:
 
-- [ ] Define a semantic representation for optional, rest and overloaded parameters if authoritative metadata gains them, with tests for `activeSignature`, `activeParameter`, completion/resolve detail and generated-versus-curated precedence.
+- [x] Define a semantic representation for optional, rest and overloaded parameters if authoritative metadata gains them, with tests for `activeSignature`, `activeParameter`, completion/resolve detail and generated-versus-curated precedence (ADR-109).
 - [ ] Expand curated signatures only from pinned official Strudel source or documentation, prioritising high-frequency methods and recording each signature's provenance.
 - [ ] Research bounded numeric constant folding and an evaluable mini-notation AST from the language-specification open questions; neither may become a JavaScript or TypeScript type checker.
 - [ ] Research a bounded local declaration mechanism that could make unresolved-value diagnostics sound; no new diagnostic is added without a closed-world contract and false-positive regression evidence.
@@ -117,11 +123,13 @@ Exit criteria:
 - [ ] Frozen capability, configuration and diagnostic-code contracts change only through an accepted ADR and corresponding tests.
 - [ ] Research tasks end with a written recommendation; they do not advertise capabilities by default.
 
-### Phase 31 — v1.x compatibility and release engineering (proposed, post-v1)
+### Phase 31 — v1.x compatibility and release engineering (authorized, post-v1)
 
 Dependencies: Phase 29 evidence and any Phase 30 additions that affect metadata, capabilities or packaging. No phase assumes an upstream release that has not occurred.
 
-Provisional release intent: usually no registry action; user-facing compatibility or version configuration changes are additive MINOR candidates under ADR-063.
+Authorization: ADR-108 records the user's authorization for Phase 31 investigation, validation and `v1.1.0` roadmap-preparation work. It does not accept the phase, select a release, authorize a version bump, tag or publication, alter the evidence gates below or approve a workflow, dependency or registry change.
+
+Provisional release intent: `v1.1.0` roadmap target for user-facing compatibility or version configuration changes as additive MINOR candidates under ADR-063; research, preflight and documentation-only outcomes produce no registry action.
 
 Tasks:
 
@@ -145,7 +153,7 @@ Exit criteria:
 
 ## Cross-cutting candidate backlog
 
-This section records suggestions that are not yet assigned to an authorized phase. They are planning only; no item below is authorized for implementation.
+This section records unassigned suggestions. Items assigned to Phases 30–31 are authorized only within those phases under ADR-108; all other items below are planning only and are not authorized for implementation.
 
 - Compatibility/version selection — Phase 31 design spike; blocked on multiple metadata snapshots and a settings contract.
 - Changelog packaging, SBOM and release attestations — Phase 31 research; no new dependency or workflow change without explicit approval.
@@ -158,7 +166,7 @@ This section records suggestions that are not yet assigned to an authorized phas
 
 ## Engineering improvement backlog
 
-This section records evidence-backed project improvements that are not capability commitments. Each item needs phase authorization and an ADR where it changes compatibility, support or release policy.
+This section records evidence-backed project improvements that are not capability commitments. Items assigned to Phases 30–31 are bounded by ADR-108; other items need phase authorization and an ADR where they change compatibility, support or release policy.
 
 - Multi-snapshot metadata design spike — define how a future Strudel version snapshot, its provenance and a compatibility setting would be represented before version selection is exposed; see `docs/PROJECT_SPEC.md` and ADR-065.
 - Upstream parser-gap closure — revisit `%` in JavaScript expressions and `//` in string literals only when an upstream `tree-sitter-strudel` release fixes them; validate through parser, corpus and compatibility gates without vendoring the grammar; see ADR-065.

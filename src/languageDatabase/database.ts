@@ -1,3 +1,5 @@
+import type { SemanticSignature } from '../semantic/index.js';
+
 import { generatedMetadata } from './generated.js';
 import { manualSemanticSnapshot } from './manual.js';
 import type {
@@ -34,9 +36,30 @@ function overrideFor(
   return entries.find((entry) => entry.longName === longName);
 }
 
+function signatureKey(signature: SemanticSignature): string {
+  return JSON.stringify(signature);
+}
+
+function generatedSignaturesFor(
+  symbols: readonly GeneratedSymbolMetadata[],
+): ReadonlyMap<string, readonly SemanticSignature[]> {
+  const grouped = new Map<string, SemanticSignature[]>();
+  for (const symbol of symbols) {
+    for (const signature of symbol.signatures ?? []) {
+      const signatures = grouped.get(symbol.longName) ?? [];
+      if (!signatures.some((existing) => signatureKey(existing) === signatureKey(signature))) {
+        signatures.push(signature);
+      }
+      grouped.set(symbol.longName, signatures);
+    }
+  }
+  return grouped;
+}
+
 function generatedRecord(
   symbol: GeneratedSymbolMetadata,
   override: ManualSemanticEntry | undefined,
+  generatedSignatures: readonly SemanticSignature[] | undefined,
 ): LanguageMetadataRecord {
   return {
     name: symbol.name,
@@ -48,6 +71,7 @@ function generatedRecord(
     returnType: override?.returnType ?? symbol.returnType,
     miniNotationArguments: override?.miniNotationArguments,
     signatures: override?.signatures,
+    generatedSignatures,
     description: symbol.description,
     examples: symbol.examples,
     parameters: symbol.parameters,
@@ -117,6 +141,8 @@ function buildIndex(data: LanguageVersionData): SnapshotIndex {
     scope: symbol.scope,
     memberOf: symbol.memberOf,
     synonyms: symbol.synonyms,
+    parameters: symbol.parameters,
+    signatures: symbol.signatures,
   }));
   const catalogVersion = `${version}:${hashText(
     JSON.stringify({ manual: data.manual, runtime, aliasInputs }),
@@ -133,9 +159,14 @@ function buildIndex(data: LanguageVersionData): SnapshotIndex {
   const methods = new Map<string, LanguageMetadataRecord>();
   const samples = new Map<string, LanguageMetadataRecord>();
 
+  const signaturesByLongName = generatedSignaturesFor(data.generated.symbols);
   const recordsByLongName = new Map<string, LanguageMetadataRecord>();
   for (const symbol of data.generated.symbols) {
-    const record = generatedRecord(symbol, overrideFor(data.manual.entries, symbol.longName));
+    const record = generatedRecord(
+      symbol,
+      overrideFor(data.manual.entries, symbol.longName),
+      signaturesByLongName.get(symbol.longName),
+    );
     recordsByLongName.set(symbol.longName, record);
     if (symbol.scope === 'global' && !globals.has(symbol.name)) {
       globals.set(symbol.name, record);

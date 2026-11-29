@@ -104,8 +104,12 @@ function userSignature(symbol: SemanticSymbol | undefined): SemanticSignature | 
 }
 
 function formatParameter(parameter: MetadataParameter): string {
+  const prefix = parameter.rest === true ? '...' : '';
   const name = parameter.name ?? 'arg';
-  return parameter.types.length === 0 ? name : `${name}: ${parameter.types.join(' | ')}`;
+  const suffix = parameter.optional === true && parameter.rest !== true ? '?' : '';
+  return parameter.types.length === 0
+    ? `${prefix}${name}${suffix}`
+    : `${prefix}${name}${suffix}: ${parameter.types.join(' | ')}`;
 }
 
 function toSignature(
@@ -156,12 +160,23 @@ function signatureFromRecord(name: string, record: LanguageMetadataRecord): Sign
   const parameters = record.parameters.map((parameter) => ({
     label: formatParameter(parameter),
     documentation: parameter.description,
+    ...(parameter.optional === true ? { optional: true } : {}),
+    ...(parameter.rest === true ? { rest: true } : {}),
   }));
   return toSignature(
     `${name}(${parameters.map((parameter) => parameter.label).join(', ')})`,
     recordDocumentation(record),
     parameters,
   );
+}
+
+function declaredSignatures(
+  record: LanguageMetadataRecord,
+): readonly SemanticSignature[] | undefined {
+  if (record.signatures !== undefined) {
+    return record.signatures.length === 0 ? undefined : record.signatures;
+  }
+  return record.generatedSignatures;
 }
 
 function acceptsArgumentCount(signature: SignatureHelpSignature, count: number): boolean {
@@ -260,10 +275,11 @@ export function provideSignatureHelp(
       continue;
     }
 
+    const declared = declaredSignatures(record);
     const signatures =
-      record.signatures === undefined || record.signatures.length === 0
+      declared === undefined || declared.length === 0
         ? [signatureFromRecord(name, record)]
-        : record.signatures.map((signature) => signatureFromCatalog(name, signature, record));
+        : declared.map((signature) => signatureFromCatalog(name, signature, record));
     if (
       signatures.length === 0 ||
       signatures.every((signature) => signature.parameters.length === 0)

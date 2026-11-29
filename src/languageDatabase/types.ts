@@ -20,6 +20,10 @@ export interface MetadataParameter {
   readonly name?: string;
   readonly types: readonly string[];
   readonly description?: string;
+  /** Authoritative JSDoc `@param` optional marker. */
+  readonly optional?: boolean;
+  /** Authoritative JSDoc `@param` variable-argument marker. */
+  readonly rest?: boolean;
 }
 
 export interface MetadataReturn {
@@ -38,6 +42,8 @@ export interface GeneratedSymbolMetadata {
   readonly examples: readonly string[];
   readonly parameters: readonly MetadataParameter[];
   readonly returns: readonly MetadataReturn[];
+  /** One authoritative signature per JSDoc record; duplicates may form overloads in the database. */
+  readonly signatures?: readonly SemanticSignature[];
   readonly synonyms: readonly string[];
   readonly deprecated?: boolean;
   readonly sourceFile?: string;
@@ -86,7 +92,10 @@ export interface LanguageMetadataRecord {
   readonly aliasOf?: string;
   /** True only when the pinned generated snapshot marks the symbol deprecated. */
   readonly deprecated?: true;
+  /** Curated signatures. Whole-field precedence over generated signatures. */
   readonly signatures?: readonly SemanticSignature[];
+  /** Signatures grouped from authoritative generated records; never curated. */
+  readonly generatedSignatures?: readonly SemanticSignature[];
   readonly examples: readonly string[];
   readonly parameters: readonly MetadataParameter[];
   readonly returns: readonly MetadataReturn[];
