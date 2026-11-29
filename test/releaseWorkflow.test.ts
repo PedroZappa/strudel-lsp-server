@@ -533,6 +533,47 @@ void test('ADR-105 pins advisory layer workloads and the frozen baseline', () =>
   assert.equal(baselineIds.has('document-highlight-large'), false);
 });
 
+void test('ADR-106 pins published-v1 editor-client smoke evidence', () => {
+  const smokeOrchestrator = readFileSync(
+    join(repositoryRoot, 'scripts', 'smoke-clients.mjs'),
+    'utf8',
+  );
+  const vsCodeRunner = readFileSync(
+    join(repositoryRoot, 'smoke', 'vscode', 'test', 'runner.js'),
+    'utf8',
+  );
+  const neovimConfig = readFileSync(join(repositoryRoot, 'smoke', 'nvim', 'init.lua'), 'utf8');
+  const smokeReport = JSON.parse(
+    readFileSync(join(repositoryRoot, 'validation', 'client-smoke.json'), 'utf8'),
+  ) as {
+    schemaVersion: number;
+    serverModule: string;
+    serverVersion: string;
+    clients: readonly { client: string; status: string; behaviours: readonly string[] }[];
+  };
+
+  assert.match(decisions, /^## ADR-106 — Phase 29 published-v1 editor-client smoke refresh$/m);
+  assert.match(decisions, /eleven behaviours each/);
+  assert.match(roadmap, /ADR-106 refreshes VS Code and Neovim smoke evidence/);
+  assert.match(testingStrategy, /^## Phase 29 editor-client smoke evidence \(ADR-106\)$/m);
+  assert.match(featuresDoc, /ADR-106 refreshes the report against the installed public/);
+  assert.match(changelog, /installed public `1\.0\.0` package/);
+  assert.match(architectureDoc, /ADR-106 keeps editor clients outside the package/);
+  assert.match(smokeOrchestrator, /STRUDEL_SMOKE_SERVER_MODULE/);
+  assert.match(smokeOrchestrator, /schemaVersion: 2/);
+  assert.match(vsCodeRunner, /ADR-077 relative import-path completion/);
+  assert.match(vsCodeRunner, /ADR-077 document highlights/);
+  assert.match(neovimConfig, /ADR-077 source-local mini-notation step hover/);
+  assert.equal(smokeReport.schemaVersion, 2);
+  assert.equal(smokeReport.serverModule, 'installed strudel-lsp-server@1.0.0');
+  assert.equal(smokeReport.serverVersion, '1.0.0');
+  assert.deepEqual(smokeReport.clients.map((client) => client.client).sort(), ['nvim', 'vscode']);
+  for (const client of smokeReport.clients) {
+    assert.equal(client.status, 'pass');
+    assert.equal(client.behaviours.length, 11);
+  }
+});
+
 void test('release workflow publishes only from a tagged commit after approval', () => {
   assert.match(workflow, /^[ ]{2}push:\n[ ]{4}tags:\n[ ]{6}- 'v\*'$/m);
   assert.doesNotMatch(workflow, /^[ ]{4}branches:/m);

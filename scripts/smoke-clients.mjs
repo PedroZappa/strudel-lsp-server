@@ -5,7 +5,13 @@ import { basename, dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
-const SERVER_MODULE = join(ROOT, 'dist', 'src', 'server.js');
+const DEFAULT_SERVER_MODULE = join(ROOT, 'dist', 'src', 'server.js');
+const SERVER_MODULE = resolve(process.env.STRUDEL_SMOKE_SERVER_MODULE || DEFAULT_SERVER_MODULE);
+const SERVER_LABEL =
+  process.env.STRUDEL_SMOKE_SERVER_LABEL ||
+  (SERVER_MODULE === DEFAULT_SERVER_MODULE
+    ? 'dist/src/server.js'
+    : 'installed-package/dist/src/server.js');
 const REPORT_PATH = join(ROOT, 'validation', 'client-smoke.json');
 const VSCODE_EXECUTABLE_PATH =
   process.env.VSCODE_EXECUTABLE_PATH ||
@@ -14,6 +20,26 @@ const VSCODE_EXECUTABLE_PATH =
     : undefined);
 const NVIM_BIN = process.env.NVIM_BIN || 'nvim';
 const TIMEOUT_MS = 180_000;
+
+function readServerVersion(modulePath) {
+  let directory = dirname(modulePath);
+  while (true) {
+    const packagePath = join(directory, 'package.json');
+    if (existsSync(packagePath)) {
+      const manifest = JSON.parse(readFileSync(packagePath, 'utf8'));
+      if (manifest.name === 'strudel-lsp-server' && typeof manifest.version === 'string') {
+        return manifest.version;
+      }
+    }
+    const parent = dirname(directory);
+    if (parent === directory) {
+      return null;
+    }
+    directory = parent;
+  }
+}
+
+const SERVER_VERSION = readServerVersion(SERVER_MODULE);
 
 function parseArguments(argv) {
   const options = { client: 'all', writeReport: false };
@@ -131,6 +157,7 @@ async function runVsCode(temporaryDirectory) {
       ...process.env,
       STRUDEL_SMOKE_ROOT: ROOT,
       STRUDEL_SERVER_MODULE: SERVER_MODULE,
+      STRUDEL_SERVER_LABEL: SERVER_LABEL,
       STRUDEL_SMOKE_RESULT_PATH: resultPath,
     },
   );
@@ -147,6 +174,7 @@ async function runNeovim(temporaryDirectory) {
       ...process.env,
       STRUDEL_SMOKE_ROOT: ROOT,
       STRUDEL_SERVER_MODULE: SERVER_MODULE,
+      STRUDEL_SERVER_LABEL: SERVER_LABEL,
       STRUDEL_NODE_BIN: process.execPath,
       STRUDEL_SMOKE_RESULT_PATH: resultPath,
     },
@@ -157,7 +185,7 @@ async function runNeovim(temporaryDirectory) {
 async function main() {
   const options = parseArguments(process.argv.slice(2));
   if (!existsSync(SERVER_MODULE)) {
-    throw new Error('dist/src/server.js is missing; run npm run build first');
+    throw new Error(`server module is missing: ${SERVER_MODULE}`);
   }
 
   const temporaryDirectory = mkdtempSync(join(tmpdir(), 'strudel-client-smoke-'));
@@ -211,8 +239,9 @@ async function main() {
 
   if (options.writeReport) {
     const report = {
-      schemaVersion: 1,
-      serverModule: 'dist/src/server.js',
+      schemaVersion: 2,
+      serverModule: SERVER_LABEL,
+      serverVersion: SERVER_VERSION,
       transport: 'stdio',
       environment: {
         platform: process.platform,

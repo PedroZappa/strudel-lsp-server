@@ -190,6 +190,7 @@ void test('editor-client smoke evidence is separate from the published package',
   ) as {
     schemaVersion: number;
     serverModule: string;
+    serverVersion: string;
     transport: string;
     clients: {
       client: string;
@@ -199,8 +200,9 @@ void test('editor-client smoke evidence is separate from the published package',
     }[];
   };
 
-  assert.equal(report.schemaVersion, 1);
-  assert.equal(report.serverModule, 'dist/src/server.js');
+  assert.equal(report.schemaVersion, 2);
+  assert.equal(report.serverModule, 'installed strudel-lsp-server@1.0.0');
+  assert.equal(report.serverVersion, '1.0.0');
   assert.equal(report.transport, 'stdio');
   assert.deepEqual(report.clients.map((client) => client.client).sort(), ['nvim', 'vscode']);
 
@@ -211,6 +213,11 @@ void test('editor-client smoke evidence is separate from the published package',
     'document symbols',
     'didChange',
     'shutdown',
+    'ADR-077 relative import-path completion',
+    'ADR-077 source-local mini-notation step completion',
+    'ADR-077 source-local mini-notation step hover',
+    'ADR-077 deprecation metadata in completion, resolve and hover',
+    'ADR-077 document highlights',
   ];
   for (const client of report.clients) {
     assert.equal(client.status, 'pass');
