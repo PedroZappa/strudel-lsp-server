@@ -3050,3 +3050,39 @@ Consequences:
 Recommendation: use this path only as a build-time research design if future metadata work needs runtime corroboration. Do not import Strudel modules in the LSP process, do not treat runtime fact absence as invalid syntax or an unknown symbol, and do not expose compatibility or sample-completeness claims from runtime introspection without a separate evidence-backed ADR.
 
 Implementation note: `npm run check` passed strict TypeScript, ESLint, Prettier, TypeDoc and 258/258 tests on darwin-arm64 with Node `v26.8.2`; `git diff --check` was clean. The runtime import experiments used the already installed pinned packages through temporary files outside the repository; no corpus, benchmark, package or registry validation was rerun because this decision changes only research records and contract tests. No metadata source version, dependency, package version, tag, changelog release section, publication or registry mutation was performed.
+
+## ADR-125 — npm-release tag-policy preflight
+
+Status: accepted on 2026-11-29 as the fifth Phase 31 investigation task. It is release-preflight evidence only. It does not accept Phase 31, select `v1.1.0` as a release, bump the package version, create a tag, publish, mutate a registry, change `.github/workflows/release.yml`, change the `npm-release` environment configuration or authorize another phase.
+
+Problem: the controlled publish job runs only from a pushed `v*` tag and requires approval through the protected `npm-release` environment. ADR-085 records that the first `v1.0.0` publish job was blocked before npm mutation because the environment had no exact `v1.0.0` tag policy; the operator added policy id `68615060` and reran the failed job. A future release should verify the exact tag policy before pushing a tag so that a predictable blocked job and rerun are avoided.
+
+Evidence:
+
+- `.github/workflows/release.yml` triggers publication on pushed `v*` tags. The `publish` job depends on `validate`, requires `github.event_name == 'push'` and a `refs/tags/v` ref, excludes only `v0.1.0`, references `environment: npm-release`, requests `id-token: write` and contains one `npm publish --access public` command. `workflow_dispatch` performs validation only and cannot publish.
+- A read-only `gh api repos/PedroZappa/strudel-lsp-server/environments/npm-release` response recorded environment id `28766282183`, `custom_branch_policies: true`, `protected_branches: false`, `can_admins_bypass: false`, a `branch_policy` protection rule and a `required_reviewers` rule naming `PedroZappa` with `prevent_self_review: false`.
+- A read-only `gh api repos/PedroZappa/strudel-lsp-server/environments/npm-release/deployment-branch-policies` response returned six policies: tags `v0.2.0` (id `68534334`), `v0.3.0` (`68542906`), `v0.4.0` (`68553457`), `v0.5.0` (`68561691`) and `v1.0.0` (`68615060`), plus branch pattern `v*` (id `68513894`). The `v1.0.0` id matches ADR-085's historical policy evidence. No `v1.1.0` tag policy exists.
+- GitHub's [deployment protection documentation](https://docs.github.com/en/actions/reference/workflows-and-actions/deployments-and-environments) states that deployment branch and tag rules are matched against the workflow run's `GITHUB_REF` and that name patterns must be configured for branches or tags individually. The existing `v*` policy has `type: "branch"`; it cannot satisfy a tag-triggered publish whose ref is `refs/tags/vN.N.N`.
+- `git ls-remote --tags origin refs/tags/v1.1.0 refs/tags/v1.0.0` returned only the existing `v1.0.0` tag object; no remote `v1.1.0` tag exists. ADR-084 and ADR-085 still require a separate explicit authorization naming the exact future version, immutable tag and operator before any publication.
+- No workflow file, environment policy, Git tag, package version, manifest, lockfile, metadata, registry state or published artifact was changed by this investigation.
+
+Decision:
+
+- **Record exact tag policy as a blocking preflight item.** Before any future controlled publish of `vN.N.N`, verify that `npm-release` contains a deployment policy with `type: "tag"` and the exact name `vN.N.N`, in addition to the existing required-reviewer approval. The wildcard branch policy `v*` is not sufficient.
+- **Record the current gap.** For the roadmap target `v1.1.0`, the preflight currently fails: no exact `v1.1.0` tag policy exists and no remote `v1.1.0` tag exists. An operator must add the exact policy before pushing the release tag; doing so is a separate environment-administration action that requires explicit approval and must be recorded as release evidence.
+- **Change no release machinery.** This decision does not add or broaden a wildcard tag rule, edit the release workflow, push a tag, run the publish workflow, approve a deployment, publish a package, create a GitHub release or mutate npm. ADR-085's historical block and rerun evidence remains immutable.
+- **Keep the protected boundary intact.** Custom branch and tag policies, the required `PedroZappa` review and disabled administrator bypass remain in force. No bypass, reviewer removal or policy relaxation is recommended.
+- Record the fifth Phase 31 task complete with written preflight evidence. Phase 31 remains authorized but unaccepted; its other tasks and all Phase 31 exit criteria stay unchecked.
+
+Rationale: the exact-policy check is cheap, read-only and prevents a full validation run from being followed by a blocked publish job and rerun. An exact policy preserves least privilege for each immutable release ref; a wildcard tag policy would broaden deployment authority without evidence or approval. Keeping the check outside the workflow avoids an unauthorized workflow change while still giving the operator a deterministic preflight.
+
+Consequences:
+
+- `docs/ROADMAP.md`, `docs/LSP_FEATURES.md`, `docs/TESTING_STRATEGY.md`, `CHANGELOG.md` and `test/releaseWorkflow.test.ts` distinguish recorded preflight evidence from an implemented workflow check or an authorized release.
+- Any future release authorization under ADR-084 and ADR-085 must include verification of the exact tag policy and record the policy id in its publication evidence.
+- The published `1.0.0` release, its tag, tarball, provenance and registry state are unchanged. No capability, configuration key, diagnostic code, metadata snapshot, dependency or parser change is made.
+- The contract test asserts the recorded ADR and policy evidence offline; it does not query GitHub during test runs.
+
+Recommendation: for a future exact `vN.N.N` release, run the read-only policy check before pushing the immutable tag. If the exact tag policy is absent, stop and obtain explicit operator approval to add it; then proceed only under a separate exact-version, tag and operator authorization. Do not automate this check in `.github/workflows/release.yml` until a workflow change is explicitly authorized.
+
+Implementation note: `npm run check` passed strict TypeScript, ESLint, Prettier, TypeDoc and 259/259 tests on darwin-arm64 with Node `v26.8.2`; `git diff --check` was clean. The GitHub API and remote-tag inspections were read-only research actions; corpus, benchmark, package and registry validation were not rerun because this decision changes only preflight records and contract tests. No environment policy, tag, package version, changelog release section, publication or registry mutation was performed.
