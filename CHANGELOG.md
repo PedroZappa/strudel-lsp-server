@@ -46,6 +46,7 @@ Version `0.3.0` was published on 2026-11-27 from tag `v0.3.0` at commit `b3451e2
 - Rechecked the ADR-089 TypeDoc backport removal gate: PR #3151 remains open, npm `latest` remains `0.28.20`, and the local patch and scoped override stay with no dependency or toolchain change. A read-only daily watch now reports when the upstream release gate is met (ADR-127).
 - Recorded the Phase 31 legacy-prototype disposition: quarantined `client/` and `server/` in place to preserve smoke-harness dependency, audit evidence and historical reference, with no file deletion, move or workflow change (ADR-128).
 - Verified the Phase 31 dependency-audit policy: runtime audit blocking, full audit advisory and prototype client audit blocking in both workflows, with zero findings and no policy change (ADR-129).
+- Reconfirmed the ADR-089 TypeDoc backport removal gate: PR #3151 remains open, npm `latest` remains `0.28.20`, and the local patch, scoped override and daily watch stay unchanged (ADR-130).
 
 ### Fixed
 

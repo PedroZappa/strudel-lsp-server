@@ -574,14 +574,14 @@ void test('ADR-106 pins published-v1 editor-client smoke evidence and current-st
   assert.match(featuresDoc, /26 isolated tests/);
   assert.match(featuresDoc, /ten parser-integration tests/);
   assert.match(featuresDoc, /ten isolated tests/);
-  assert.match(featuresDoc, /263 tests in the current working tree/);
+  assert.match(featuresDoc, /264 tests in the current working tree/);
   assert.doesNotMatch(featuresDoc, /175\/175/);
   assert.doesNotMatch(featuresDoc, /174 tests/);
-  assert.match(testingStrategy, /current working-tree gate is 263\/263/);
+  assert.match(testingStrategy, /current working-tree gate is 264\/264/);
   assert.doesNotMatch(testingStrategy, /current working-tree gate is 179\/179/);
   assert.match(testingStrategy, /`documentHighlightProvider` is advertised/);
   assert.doesNotMatch(testingStrategy, /documentHighlightProvider.*remain absent/);
-  assert.match(testingStrategy, /post-audit working-tree gate is 263\/263/);
+  assert.match(testingStrategy, /post-audit working-tree gate is 264\/264/);
   assert.doesNotMatch(roadmap, /currently have no dedicated workloads/);
   assert.match(roadmap, /ADR-105 added the advisory workloads/);
   assert.match(roadmap, /ADR-106 completed the refresh/);
@@ -1375,6 +1375,47 @@ void test('ADR-129 keeps runtime audit blocking and full audit advisory in both 
   assert.equal(phase31Section.match(/^- \[ \] /gm)?.length ?? 0, 6);
 });
 
+void test('ADR-130 reconfirms the TypeDoc removal gate stays closed', () => {
+  assert.match(decisions, /^## ADR-130 — Second TypeDoc backport removal gate recheck$/m);
+  assert.match(decisions, /research-only Phase 31 toolchain recheck/);
+  assert.match(decisions, /`state: open`, `merged: false` and `merged_at: null`/);
+  assert.match(decisions, /`latest: 0\.28\.20`/);
+  assert.match(decisions, /`beta: 0\.28\.0-beta\.2`/);
+  assert.match(decisions, /`minimatch: \^10\.2\.5`/);
+  assert.match(decisions, /`aut_22897c6eb001u2Lv08xLRlA6ya`/);
+  assert.match(decisions, /Retain the ADR-089 backport, scoped override and TypeDoc pin/);
+  assert.match(decisions, /Keep the roadmap task unchecked/);
+  assert.match(decisions, /264\/264 tests/);
+
+  assert.match(roadmap, /ADR-130 repeats the TypeDoc removal-gate recheck/);
+  assert.match(
+    roadmap,
+    /^- \[ \] Remove the ADR-089 local minimatch backport.*ADR-130 reconfirms it.*stays unchecked\.$/m,
+  );
+  assert.match(testingStrategy, /^## Phase 31 second TypeDoc removal-gate recheck \(ADR-130\)$/m);
+  assert.match(featuresDoc, /ADR-130 reconfirms that the TypeDoc backport removal gate/);
+  assert.match(changelog, /Reconfirmed the ADR-089 TypeDoc backport removal gate/);
+  assert.doesNotMatch(changelog, /^## \[1\.1\.0\]/m);
+
+  assert.equal(packageJson.version, '1.0.0');
+  assert.equal(packageJson.devDependencies.typedoc, '0.28.20');
+  assert.deepEqual(packageJson.overrides, { typedoc: { minimatch: '^11.0.1' } });
+  assert.equal(packageJson.scripts['predocs:api'], 'node scripts/patch-typedoc.mjs');
+  assert.equal(packageJson.scripts['predocs:api:check'], 'node scripts/patch-typedoc.mjs');
+  assert.equal(
+    packageLock.packages['node_modules/typedoc/node_modules/minimatch']?.version,
+    '11.0.9',
+  );
+  const patchScript = readFileSync(join(repositoryRoot, 'scripts', 'patch-typedoc.mjs'), 'utf8');
+  assert.match(patchScript, /flipNegate: true/);
+  assert.match(patchScript, /recurseMini\.match\(/);
+  assert.doesNotMatch(workflow, /1\.1\.0/);
+
+  const phase31Section = roadmap.slice(roadmap.indexOf('### Phase 31 —'));
+  assert.equal(phase31Section.match(/^- \[x\]/gm)?.length ?? 0, 8);
+  assert.equal(phase31Section.match(/^- \[ \] /gm)?.length ?? 0, 6);
+});
+
 void test('release workflow publishes only from a tagged commit after approval', () => {
   assert.match(workflow, /^[ ]{2}push:\n[ ]{4}tags:\n[ ]{6}- 'v\*'$/m);
   assert.doesNotMatch(workflow, /^[ ]{4}branches:/m);
@@ -1622,7 +1663,7 @@ void test('Phase 26 exact v1 candidate audit records the local tag identity and 
     /^- \[x\] Repeat dependency, licence, provenance and secret audits on the exact v1 candidate\. ADR-083/m,
   );
   assert.match(testingStrategy, /^## Phase 26 exact local `v1\.0\.0` candidate audit$/m);
-  assert.match(testingStrategy, /post-audit working-tree gate is 263\/263/);
+  assert.match(testingStrategy, /post-audit working-tree gate is 264\/264/);
   assert.match(performanceDoc, /ADR-083 records the exact tagged gate/);
   assert.match(changelog, /ADR-083 records the exact local `v1\.0\.0` tag audit/);
   assert.match(currentReleaseNotes, /ADR-083 records the exact local-tag audit/);
