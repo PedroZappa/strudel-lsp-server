@@ -3123,3 +3123,36 @@ Consequences:
 Recommendation: keep the current minimal tarball and provenance-only evidence surface. If a consumer or compliance requirement appears, first use the built-in `npm sbom` command in a separately authorized release change, define the inventory scope and non-deterministic fields, then decide whether a signed SBOM attestation adds verification value. Do not include the changelog or add attestations merely to increase the evidence count.
 
 Implementation note: `npm run check` passed strict TypeScript, ESLint, Prettier, TypeDoc and 260/260 tests on darwin-arm64 with Node `v26.8.2`; `git diff --check` was clean. `npm run verify:contents` passed on the current tree and reported 174 files; registry, release-asset, npm-help and SBOM inspections were read-only. Corpus, benchmark, package-install and registry-mutation suites were not rerun because this decision changes only review records and contract tests. No dependency, workflow, version, tag, changelog release section, environment policy or publication was performed.
+
+## ADR-127 — TypeDoc backport removal gate recheck
+
+Status: accepted on 2026-11-29 as a research-only Phase 31 toolchain recheck. It does not accept Phase 31, remove the ADR-089 backport, change a dependency pin or override, add a dependency, change a workflow, bump the package version, create a tag, publish or mutate a registry. The Phase 31 task remains unchecked because its removal precondition is not met.
+
+Problem: ADR-089 pinned TypeDoc `0.28.20`, added a scoped npm override and backported TypeDoc PR #3151 locally because no released TypeDoc included the upstream fix. The roadmap permits removing that backport only after a released TypeDoc includes the fix. Removing it earlier would either reintroduce the transitive `minimatch` advisory or restore the removed `matchOne` call that crashes TypeDoc with `minimatch` 11.
+
+Evidence:
+
+- Read-only GitHub API inspection of <https://github.com/TypeStrong/typedoc/pull/3151> on 2026-11-29 returned `state: open`, `merged: false` and `merged_at: null`, with base branch `master` and head branch `fix/minimatch`. Its current `src/lib/utils/fs.ts` diff still replaces `mini.matchOne(childPath, row, /* partial */ true)` with `recurseMini.match(childPath.join("/"), /* partial */ true)` and changes `minimatch` to `^11.0.1`. The PR is not merged into any release.
+- Read-only npm registry inspection returned `latest: 0.28.20` and no stable release newer than `0.28.20`; only the older `1.0.0-dev.1` through `1.0.0-dev.4` prereleases follow it. `npm view typedoc@latest dependencies peerDependencies --json` reported `minimatch: ^10.2.5` and TypeScript `6.0.x` peer support, so the latest release still has the unpatched dependency and compatible TypeScript range. ADR-089 already rejected the dev prereleases as old versions using `minimatch` 3.
+- The working tree still pins `typedoc@0.28.20`, overrides `typedoc > minimatch` to `^11.0.1`, invokes `scripts/patch-typedoc.mjs` from `predocs:api` and `predocs:api:check`, and locks the nested `minimatch` to `11.0.9`. `npm ls typedoc minimatch --depth=1` confirmed that shape.
+- A read-only `npm audit --json` reported zero vulnerabilities across all severities. No manifest, lockfile, dependency, script, workflow, version, tag, changelog release section, environment policy, registry state or published artifact was changed.
+
+Decision:
+
+- **Retain the ADR-089 backport and scoped override.** Do not remove `scripts/patch-typedoc.mjs`, the `predocs:api`/`predocs:api:check` pre-scripts or the override while the latest released TypeDoc remains unpatched.
+- **Keep the roadmap task unchecked.** The recheck is evidence only; it does not mark the removal complete.
+- Require a future removal to be a separate dependency change with explicit approval. It must verify a released TypeDoc that includes PR #3151, review compatibility with TypeScript 6 under ADR-086 and ADR-089, remove the local patch and override deliberately, update the lockfile, documentation and contracts, and pass the full gate.
+- Recheck the upstream pull request and npm `latest` immediately before any such upgrade. A different upstream fix would require explicitly reopening the roadmap gate rather than assuming this ADR authorizes removal.
+
+Rationale: upstream has not published the fix. Keeping the existing development-only patch avoids an unnecessary dependency change and preserves the zero-vulnerability full audit and working TypeDoc gate. The patch is outside the published package allowlist, so it does not affect consumers or the immutable `1.0.0` artifact.
+
+Consequences:
+
+- `package.json`, `package-lock.json`, `scripts/patch-typedoc.mjs`, `typedoc.json`, CI and the release workflow remain unchanged.
+- The ADR-089 contract tests remain authoritative; the new offline contract pins this recheck without querying GitHub or npm during tests.
+- No runtime code, capability, configuration key, diagnostic code, metadata snapshot, parser pin, package version, tag, changelog release section, registry state or publication changes.
+- Documentation distinguishes a failed removal precondition from an implemented toolchain upgrade.
+
+Recommendation: keep the local backport until a stable TypeDoc release includes PR #3151. At that point, obtain explicit dependency approval and perform the reviewed removal as one deliberate change; do not upgrade to a prerelease or apply a new override that hides a TypeDoc incompatibility.
+
+Implementation note: `npm run check` passed strict TypeScript, ESLint, Prettier, TypeDoc and 261/261 tests on darwin-arm64 with Node `v26.8.2`; `git diff --check` was clean. `npm audit --json` reported zero findings and `npm ls typedoc minimatch --depth=1` confirmed the retained toolchain shape. GitHub PR and npm registry inspections were read-only; corpus, benchmark, package-install and registry-mutation suites were not rerun because this decision changes only review records and contract tests. No dependency installation or upgrade was performed.
