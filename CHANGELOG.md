@@ -50,6 +50,9 @@ Version `0.3.0` was published on 2026-11-27 from tag `v0.3.0` at commit `b3451e2
 - Replaced the TypeDoc API generator with typeref@0.2.0, removing the local minimatch backport, scoped override, patch script and obsolete watch without changing capabilities or published artifacts (ADR-131).
 - Verified all five Phase 31 exit criteria under ADR-132 without accepting Phase 31, selecting `v1.1.0` as a release, bumping the version, tagging or publishing.
 - Synced the lockfile with the already-declared Oxc parser `riscv64` GNU optional binding and added a regression test; no dependency version or manifest changed (ADR-132).
+- Accepted Phase 30 under ADR-133 without accepting Phase 31, selecting `v1.1.0` as a release, bumping the version, tagging or publishing.
+- Accepted Phase 31 under ADR-134 without selecting `v1.1.0` as a release, bumping the version, tagging, publishing, exposing a compatibility setting or expanding the support matrix.
+- Added provenance-backed documented sound examples after local keys and injected catalog records for mini-notation completion and hover, with no diagnostics, capabilities, metadata, grammar or release change (ADR-135).
 
 ### Fixed
 

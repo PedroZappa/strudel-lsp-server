@@ -76,10 +76,15 @@ void test('import-path completion is scoped to relative import strings', () => {
   const stringHarness = createFeatureHarness(stringText, stringOffset, {
     uri: fileUri('main.strudel'),
   });
-  assert.deepEqual(
-    provideCompletion(stringHarness.context, stringOffset, { workspaceFileUris: relativeUris }),
-    [],
+  const stringCandidates = provideCompletion(stringHarness.context, stringOffset, {
+    workspaceFileUris: relativeUris,
+  });
+  assert.equal(
+    stringCandidates.some((candidate) => candidate.label.includes('.strudel')),
+    false,
+    'import-path candidates must not leak into mini notation',
   );
+  assert.ok(stringCandidates.every((candidate) => candidate.detail === 'documented sound example'));
 
   const localText = 'const kick = 1\nki';
   const localHarness = createFeatureHarness(localText, localText.length, {

@@ -15,17 +15,56 @@ import { provideCompletion, provideDiagnostics, provideHover } from '../../src/f
 
 import { createFeatureHarness } from './helpers.js';
 
+function documentedExampleDatabase(): ReturnType<typeof createLanguageDatabase> {
+  const generated: GeneratedMetadataSnapshot = {
+    ...generatedMetadata,
+    symbols: generatedMetadata.symbols.map((symbol) =>
+      symbol.name === 's'
+        ? {
+            ...symbol,
+            sourceFile: 'docs.mjs',
+            sourceLine: 42,
+            examples: [
+              's("alpha amber")',
+              'sound("amber aqua")',
+              's("arg")',
+              's("alpha")',
+              'n("c3")',
+            ],
+          }
+        : { ...symbol, examples: [] },
+    ),
+  };
+  return createLanguageDatabase({
+    versions: [
+      {
+        generated,
+        manual: manualSemanticSnapshot,
+        runtime: [
+          {
+            name: 'amber',
+            kind: 'sample',
+            returnType: 'SampleName',
+            description: 'Pinned catalog amber.',
+          },
+        ],
+      },
+    ],
+  });
+}
+
 void test('step completion and hover use literal samples keys before catalog samples', () => {
   const text = 'const bank = samples({ bd: "bd.wav", hh: "hh.wav", alt: "alt.wav" })\ns("b")';
   const offset = text.lastIndexOf('b') + 1;
   const harness = createFeatureHarness(text, offset);
   const candidates = provideCompletion(harness.context, offset);
 
-  assert.deepEqual(
-    candidates.map((candidate) => candidate.label),
-    ['bd'],
-  );
+  assert.equal(candidates[0]?.label, 'bd');
   assert.equal(candidates[0]?.detail, 'sample key');
+  assert.equal(candidates.filter((candidate) => candidate.label === 'bd').length, 1);
+  assert.ok(
+    candidates.slice(1).every((candidate) => candidate.detail === 'documented sound example'),
+  );
   assert.match(candidates[0]?.documentation ?? '', /literal .*samples\(\{\.\.\.\}\)/);
   assert.deepEqual(
     [candidates[0]?.replacementRange.startOffset, candidates[0]?.replacementRange.endOffset],
@@ -67,22 +106,22 @@ void test('catalog samples are appended with pinned provenance and local keys wi
   const harness = createFeatureHarness(text, offset, { database });
   const candidates = provideCompletion(harness.context, offset);
 
-  assert.deepEqual(
-    candidates.map((candidate) => candidate.label),
-    ['bd'],
-  );
+  assert.equal(candidates[0]?.label, 'bd');
   assert.match(candidates[0]?.detail ?? '', /strudel-1\.2\.6:/);
   assert.match(candidates[0]?.documentation ?? '', /Pinned catalog kick sample\./);
+  assert.ok(
+    candidates.slice(1).every((candidate) => candidate.detail === 'documented sound example'),
+  );
 
   const localText = 'samples({ bd: "local.wav" })\ns("b")';
   const localOffset = localText.length - 2;
   const local = createFeatureHarness(localText, localOffset, { database });
   const localCandidates = provideCompletion(local.context, localOffset);
-  assert.deepEqual(
-    localCandidates.map((candidate) => candidate.label),
-    ['bd'],
-  );
+  assert.equal(localCandidates[0]?.label, 'bd');
   assert.equal(localCandidates[0]?.detail, 'sample key');
+  assert.ok(
+    localCandidates.slice(1).every((candidate) => candidate.detail === 'documented sound example'),
+  );
 });
 
 void test('note-name completion and hover are gated on pinned note metadata', () => {
@@ -235,9 +274,10 @@ void test('literal sample completion stays safe during an incomplete live-coding
   const harness = createFeatureHarness(text, offset);
   const candidates = provideCompletion(harness.context, offset);
 
-  assert.deepEqual(
-    candidates.map((candidate) => candidate.label),
-    ['bd'],
+  assert.equal(candidates[0]?.label, 'bd');
+  assert.equal(candidates[0]?.detail, 'sample key');
+  assert.ok(
+    candidates.slice(1).every((candidate) => candidate.detail === 'documented sound example'),
   );
   assert.equal(
     provideDiagnostics(harness.context).some((diagnostic) => diagnostic.severity === 'error'),
@@ -253,7 +293,12 @@ void test('dynamic sample keys produce no candidates or unknown-sample diagnosti
   });
   const harness = createFeatureHarness(text, stepOffset + 1, { database });
 
-  assert.deepEqual(provideCompletion(harness.context, stepOffset + 1), []);
+  const candidates = provideCompletion(harness.context, stepOffset + 1);
+  assert.equal(
+    candidates.some((candidate) => candidate.detail === 'sample key'),
+    false,
+  );
+  assert.ok(candidates.every((candidate) => candidate.detail === 'documented sound example'));
   const diagnostics = provideDiagnostics(harness.context);
   assert.equal(
     diagnostics.some(
@@ -265,6 +310,65 @@ void test('dynamic sample keys produce no candidates or unknown-sample diagnosti
     diagnostics.some(
       (diagnostic) =>
         diagnostic.range.startOffset <= stepOffset && stepOffset < diagnostic.range.endOffset,
+    ),
+    false,
+  );
+});
+
+void test('documented sound examples follow local keys and catalog samples with provenance', () => {
+  const database = documentedExampleDatabase();
+  const text = 'samples({ alpha: "alpha.wav" })\ns("a")';
+  const offset = text.lastIndexOf('a') + 1;
+  const candidates = provideCompletion(
+    createFeatureHarness(text, offset, { database }).context,
+    offset,
+  );
+
+  assert.deepEqual(
+    candidates.map((candidate) => candidate.label),
+    ['alpha', 'amber', 'aqua', 'arg'],
+  );
+  assert.equal(candidates[0]?.detail, 'sample key');
+  assert.match(candidates[1]?.detail ?? '', /strudel-1\.2\.6:/);
+  assert.ok(
+    candidates.slice(2).every((candidate) => candidate.detail === 'documented sound example'),
+  );
+
+  const documented = candidates[2];
+  assert.ok(documented !== undefined);
+  assert.match(documented.documentation ?? '', /pinned official example for `s`/);
+  assert.match(documented.documentation ?? '', /docs\.mjs:42/);
+  assert.match(documented.documentation ?? '', /Catalog version: `strudel-1\.2\.6:/);
+  assert.match(documented.documentation ?? '', /not a complete catalog/);
+});
+
+void test('documented sound hover stays completion-only and scoped to sound owners', () => {
+  const database = documentedExampleDatabase();
+  const text = 's("aqua")\nnote("aqu")';
+  const soundOffset = text.indexOf('aqua');
+  const soundHarness = createFeatureHarness(text, soundOffset, { database });
+  const hover = provideHover(soundHarness.context, soundOffset);
+
+  assert.ok(hover !== undefined);
+  assert.match(hover.contents, /\*\*aqua\*\* — documented sound example/);
+  assert.match(hover.contents, /pinned official example for `s`/);
+  assert.match(hover.contents, /docs\.mjs:42/);
+  assert.match(hover.contents, /_Owner: s_/);
+  assert.match(hover.contents, /not a complete catalog/);
+
+  const noteOffset = text.lastIndexOf('aqu') + 3;
+  const noteHarness = createFeatureHarness(text, noteOffset, { database });
+  assert.deepEqual(provideCompletion(noteHarness.context, noteOffset), []);
+  assert.equal(provideHover(noteHarness.context, noteOffset), undefined);
+
+  const diagnostics = provideDiagnostics(soundHarness.context);
+  assert.equal(
+    diagnostics.some((diagnostic) => diagnostic.severity === 'error'),
+    false,
+  );
+  assert.equal(
+    diagnostics.some(
+      (diagnostic) => !(DIAGNOSTIC_CODES as readonly string[]).includes(diagnostic.code ?? ''),
     ),
     false,
   );

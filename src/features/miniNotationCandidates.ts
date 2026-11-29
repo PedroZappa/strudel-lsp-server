@@ -13,6 +13,7 @@ import {
 import type { SyntaxNode } from '../syntax/index.js';
 import { offsetsToRange } from '../syntax/textCoordinates.js';
 
+import { listDocumentedSounds, type DocumentedSound } from './documentedSounds.js';
 import { listSampleRecords, recordDocumentation } from './metadata.js';
 import type { CompletionCandidate, FeatureContext, HoverResult } from './types.js';
 
@@ -220,6 +221,18 @@ export function scaleMethodArguments(context: FeatureContext): readonly MiniNota
   return argumentsFound;
 }
 
+function documentedSoundDocumentation(sound: DocumentedSound, catalogVersion: string): string {
+  const location =
+    sound.sourceFile === undefined
+      ? sound.recordName
+      : `${sound.sourceFile}${sound.sourceLine === undefined ? '' : `:${sound.sourceLine}`}`;
+  return [
+    `Shown in a pinned official example for \`${sound.recordName}\` (${location}).`,
+    `Catalog version: \`${catalogVersion}\`.`,
+    'This is an example, not a complete catalog; local maps and runtime registration may add other names.',
+  ].join('\n\n');
+}
+
 export function provideMiniNotationStepCompletion(
   context: FeatureContext,
   argument: MiniNotationArgument,
@@ -260,6 +273,16 @@ export function provideMiniNotationStepCompletion(
         ]
           .filter((section): section is string => section !== undefined)
           .join('\n\n'),
+        replacementRange,
+      });
+    }
+
+    for (const sound of listDocumentedSounds(context.database)) {
+      add({
+        label: sound.name,
+        kind: 'value',
+        detail: 'documented sound example',
+        documentation: documentedSoundDocumentation(sound, snapshot.catalogVersion),
         replacementRange,
       });
     }
@@ -334,6 +357,19 @@ export function provideMiniNotationStepHover(
         contents: sections
           .filter((section): section is string => section !== undefined)
           .join('\n\n'),
+      };
+    }
+
+    const documented = listDocumentedSounds(context.database).find((sound) => sound.name === text);
+    if (documented !== undefined) {
+      const catalogVersion = context.database.getSnapshot().catalogVersion;
+      return {
+        range: step.token.range,
+        contents: [
+          `**${text}** — documented sound example`,
+          documentedSoundDocumentation(documented, catalogVersion),
+          `_Owner: ${argument.ownerName}_`,
+        ].join('\n\n'),
       };
     }
   }

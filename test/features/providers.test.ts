@@ -111,7 +111,15 @@ void test('completion is position-aware for globals, locals and pattern methods'
 
   const stringText = 's("bd").fa';
   const insideString = createFeatureHarness(stringText, 4);
-  assert.deepEqual(provideCompletion(insideString.context, 4), []);
+  const stringCandidates = provideCompletion(insideString.context, 4);
+  assert.equal(
+    stringCandidates.some((candidate) => candidate.label === 'fast'),
+    false,
+  );
+  assert.equal(
+    stringCandidates.every((candidate) => candidate.detail === 'documented sound example'),
+    true,
+  );
 });
 
 void test('hover uses database documentation for globals and semantic types for locals', () => {
@@ -635,7 +643,15 @@ void test('ADR-093 attaches substitution-free templates and keeps substitutions 
   );
   const stepOffset = operatorText.indexOf('hh');
   const step = createFeatureHarness(operatorText, stepOffset);
-  assert.deepEqual(provideCompletion(step.context, stepOffset), []);
+  const stepCandidates = provideCompletion(step.context, stepOffset);
+  assert.equal(
+    stepCandidates.some((candidate) => candidate.label === '*'),
+    false,
+  );
+  assert.equal(
+    stepCandidates.every((candidate) => candidate.detail === 'documented sound example'),
+    true,
+  );
 
   const substituted = createFeatureHarness('const seed = 2\ns(`bd ${seed} sd`)');
   const substitutedArguments = substituted.context.semantic.miniNotationArguments;
@@ -696,7 +712,15 @@ void test('completion suggests pinned mini operators without entering JavaScript
   );
 
   const onStep = createFeatureHarness(text, text.indexOf('bd'));
-  assert.deepEqual(provideCompletion(onStep.context, text.indexOf('bd')), []);
+  const stepCandidates = provideCompletion(onStep.context, text.indexOf('bd'));
+  assert.equal(
+    stepCandidates.some((candidate) => candidate.detail === 'mini notation operator'),
+    false,
+  );
+  assert.equal(
+    stepCandidates.every((candidate) => candidate.detail === 'documented sound example'),
+    true,
+  );
 });
 
 void test('signature help stays scoped to the host call inside mini notation', () => {

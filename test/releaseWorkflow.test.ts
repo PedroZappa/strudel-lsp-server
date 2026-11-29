@@ -17,6 +17,7 @@ const testingStrategy = readFileSync(join(repositoryRoot, 'docs', 'TESTING_STRAT
 const performanceDoc = readFileSync(join(repositoryRoot, 'docs', 'PERFORMANCE.md'), 'utf8');
 const featuresDoc = readFileSync(join(repositoryRoot, 'docs', 'LSP_FEATURES.md'), 'utf8');
 const architectureDoc = readFileSync(join(repositoryRoot, 'docs', 'ARCHITECTURE.md'), 'utf8');
+const semanticEngineDoc = readFileSync(join(repositoryRoot, 'docs', 'SEMANTIC_ENGINE.md'), 'utf8');
 const serverSource = readFileSync(join(repositoryRoot, 'src', 'server.ts'), 'utf8');
 const capabilityContract = readFileSync(
   join(repositoryRoot, 'test', 'lsp', 'frozenBaselineContract.test.ts'),
@@ -574,14 +575,14 @@ void test('ADR-106 pins published-v1 editor-client smoke evidence and current-st
   assert.match(featuresDoc, /26 isolated tests/);
   assert.match(featuresDoc, /ten parser-integration tests/);
   assert.match(featuresDoc, /ten isolated tests/);
-  assert.match(featuresDoc, /267 tests in the current working tree/);
+  assert.match(featuresDoc, /272 tests in the current working tree/);
   assert.doesNotMatch(featuresDoc, /175\/175/);
   assert.doesNotMatch(featuresDoc, /174 tests/);
-  assert.match(testingStrategy, /current working-tree gate is 267\/267/);
+  assert.match(testingStrategy, /current working-tree gate is 272\/272/);
   assert.doesNotMatch(testingStrategy, /current working-tree gate is 179\/179/);
   assert.match(testingStrategy, /`documentHighlightProvider` is advertised/);
   assert.doesNotMatch(testingStrategy, /documentHighlightProvider.*remain absent/);
-  assert.match(testingStrategy, /post-audit working-tree gate is 267\/267/);
+  assert.match(testingStrategy, /post-audit working-tree gate is 272\/272/);
   assert.doesNotMatch(roadmap, /currently have no dedicated workloads/);
   assert.match(roadmap, /ADR-105 added the advisory workloads/);
   assert.match(roadmap, /ADR-106 completed the refresh/);
@@ -618,14 +619,20 @@ void test('ADR-108 authorizes Phases 30 and 31 without acceptance or release', (
   assert.match(decisions, /no release is authorized/);
   assert.match(
     roadmap,
-    /^### Phase 30 — v1\.x semantic depth and workspace navigation \(authorized, post-v1\)$/m,
+    /^### Phase 30 — v1\.x semantic depth and workspace navigation \(accepted, post-v1\)$/m,
   );
   assert.match(
     roadmap,
-    /^### Phase 31 — v1\.x compatibility and release engineering \(authorized, post-v1\)$/m,
+    /^### Phase 31 — v1\.x compatibility and release engineering \(accepted, post-v1\)$/m,
   );
-  assert.match(roadmap, /Phases 30–31 are authorized by ADR-108 for `v1\.1\.0` roadmap work/);
-  assert.match(featuresDoc, /Phases 30–31 are authorized by ADR-108 for `v1\.1\.0` roadmap work/);
+  assert.match(
+    roadmap,
+    /Phase 30 is authorized by ADR-108 and accepted by ADR-133; Phase 31 is authorized by ADR-108 and accepted by ADR-134/,
+  );
+  assert.match(
+    featuresDoc,
+    /Phase 30 is accepted by ADR-133 as an additive MINOR and PATCH candidate scope without a release; Phase 31 is accepted by ADR-134 as research, advisory, preflight and toolchain work without a release/,
+  );
   assert.match(testingStrategy, /^## Phase 30 and 31 authorization evidence \(ADR-108\)$/m);
   assert.match(changelog, /Authorized Phases 30 and 31 for `v1\.1\.0` roadmap work/);
   const phase30And31 = roadmap.slice(roadmap.indexOf('### Phase 30 —'));
@@ -938,14 +945,11 @@ void test('ADR-120 verifies Phase 30 exit criteria without accepting Phase 30 or
 
   assert.match(
     roadmap,
-    /^### Phase 30 — v1\.x semantic depth and workspace navigation \(authorized, post-v1\)$/m,
-  );
-  assert.doesNotMatch(
-    roadmap,
-    /^### Phase 30 — v1\.x semantic depth and workspace navigation \(accepted/m,
+    /^### Phase 30 — v1\.x semantic depth and workspace navigation \(accepted, post-v1\)$/m,
   );
   assert.match(roadmap, /ADR-120 verifies all five Phase 30 exit criteria/);
-  assert.match(roadmap, /Phase 30 remains unaccepted/);
+  assert.match(roadmap, /ADR-133 accepts Phase 30/);
+  assert.doesNotMatch(roadmap, /Phase 30 remains unaccepted/);
   assert.match(
     roadmap,
     /^- \[x\] Every new semantic claim has pinned evidence and a documented conservative fallback on malformed or incomplete input \(ADR-120\)\.$/m,
@@ -1004,11 +1008,7 @@ void test('ADR-121 records the multi-snapshot design without exposing a setting'
 
   assert.match(
     roadmap,
-    /^### Phase 31 — v1\.x compatibility and release engineering \(authorized, post-v1\)$/m,
-  );
-  assert.doesNotMatch(
-    roadmap,
-    /^### Phase 31 — v1\.x compatibility and release engineering \(accepted/m,
+    /^### Phase 31 — v1\.x compatibility and release engineering \(accepted, post-v1\)$/m,
   );
   assert.match(
     roadmap,
@@ -1063,7 +1063,7 @@ void test('ADR-122 completes the upstream parser-gap revisit without release aut
 
   assert.match(
     roadmap,
-    /^### Phase 31 — v1\.x compatibility and release engineering \(authorized, post-v1\)$/m,
+    /^### Phase 31 — v1\.x compatibility and release engineering \(accepted, post-v1\)$/m,
   );
   assert.match(roadmap, /^- \[x\] Revisit upstream parser gaps for .*\(ADR-122\)\.$/m);
   assert.match(roadmap, /ADR-122 records the upstream parser revisit/);
@@ -1103,7 +1103,7 @@ void test('ADR-123 records advisory platform evidence without release authorizat
 
   assert.match(
     roadmap,
-    /^### Phase 31 — v1\.x compatibility and release engineering \(authorized, post-v1\)$/m,
+    /^### Phase 31 — v1\.x compatibility and release engineering \(accepted, post-v1\)$/m,
   );
   assert.match(roadmap, /ADR-123 records passing advisory clean-install evidence/);
   assert.match(roadmap, /^- \[x\] Gather best-effort platform evidence.*\(ADR-123\)\.$/m);
@@ -1445,14 +1445,10 @@ void test('ADR-132 verifies Phase 31 exit criteria without accepting Phase 31 or
 
   assert.match(
     roadmap,
-    /^### Phase 31 — v1\.x compatibility and release engineering \(authorized, post-v1\)$/m,
-  );
-  assert.doesNotMatch(
-    roadmap,
-    /^### Phase 31 — v1\.x compatibility and release engineering \(accepted/m,
+    /^### Phase 31 — v1\.x compatibility and release engineering \(accepted, post-v1\)$/m,
   );
   assert.match(roadmap, /ADR-132 verifies all five Phase 31 exit criteria/);
-  assert.match(roadmap, /Phase 31 remains unaccepted/);
+  assert.match(roadmap, /ADR-134 accepts Phase 31/);
   assert.match(
     roadmap,
     /^- \[x\] Support-matrix and compatibility claims match observed validation evidence \(ADR-132\)\.$/m,
@@ -1487,6 +1483,102 @@ void test('ADR-132 verifies Phase 31 exit criteria without accepting Phase 31 or
   const phase31Section = roadmap.slice(roadmap.indexOf('### Phase 31 —'));
   assert.equal(phase31Section.match(/^- \[x\]/gm)?.length ?? 0, 14);
   assert.equal(phase31Section.match(/^- \[ \] /gm)?.length ?? 0, 0);
+});
+
+void test('ADR-133 accepts Phase 30 without accepting Phase 31 or a release', () => {
+  assert.match(decisions, /^## ADR-133 — Phase 30 acceptance$/m);
+  assert.match(decisions, /Accept Phase 30 as complete under ADR-063/);
+  assert.match(decisions, /additive MINOR candidates for richer verified information/);
+  assert.match(decisions, /bounded PATCH candidate/);
+  assert.match(decisions, /does not accept Phase 31/);
+  assert.match(decisions, /does not select `v1\.1\.0` as a released version/);
+  assert.match(decisions, /does not authorize a version bump, tag or publication/);
+
+  assert.match(
+    roadmap,
+    /^### Phase 30 — v1\.x semantic depth and workspace navigation \(accepted, post-v1\)$/m,
+  );
+  assert.match(
+    roadmap,
+    /^### Phase 31 — v1\.x compatibility and release engineering \(accepted, post-v1\)$/m,
+  );
+  assert.match(roadmap, /ADR-133 accepts Phase 30/);
+  assert.match(roadmap, /ADR-134 accepts Phase 31/);
+  assert.doesNotMatch(roadmap, /Phase 30 remains unaccepted/);
+  assert.doesNotMatch(roadmap, /Phase 31 remains unaccepted/);
+  assert.match(testingStrategy, /^## Phase 30 acceptance evidence \(ADR-133\)$/m);
+  assert.match(featuresDoc, /ADR-133 accepts Phase 30/);
+  assert.match(changelog, /Accepted Phase 30 under ADR-133/);
+  assert.doesNotMatch(changelog, /^## \[1\.1\.0\]/m);
+  assert.equal(packageJson.version, '1.0.0');
+  assert.doesNotMatch(workflow, /1\.1\.0/);
+
+  const phase30Section = roadmap.slice(
+    roadmap.indexOf('### Phase 30 —'),
+    roadmap.indexOf('### Phase 31 —'),
+  );
+  const phase31Section = roadmap.slice(roadmap.indexOf('### Phase 31 —'));
+  assert.equal(phase30Section.match(/^- \[x\]/gm)?.length ?? 0, 16);
+  assert.equal(phase30Section.match(/^- \[ \] /gm)?.length ?? 0, 0);
+  assert.equal(phase31Section.match(/^- \[x\]/gm)?.length ?? 0, 14);
+  assert.equal(phase31Section.match(/^- \[ \] /gm)?.length ?? 0, 0);
+});
+
+void test('ADR-134 accepts Phase 31 without a release', () => {
+  assert.match(decisions, /^## ADR-134 — Phase 31 acceptance$/m);
+  assert.match(decisions, /Accept Phase 31 as complete under ADR-063/);
+  assert.match(
+    decisions,
+    /research, advisory, preflight and development-toolchain outcomes with no release/,
+  );
+  assert.match(decisions, /does not expose a compatibility setting/);
+  assert.match(decisions, /does not select `v1\.1\.0` as a released version/);
+  assert.match(decisions, /authorize any release action/);
+
+  assert.match(
+    roadmap,
+    /^### Phase 30 — v1\.x semantic depth and workspace navigation \(accepted, post-v1\)$/m,
+  );
+  assert.match(
+    roadmap,
+    /^### Phase 31 — v1\.x compatibility and release engineering \(accepted, post-v1\)$/m,
+  );
+  assert.match(roadmap, /ADR-134 accepts Phase 31/);
+  assert.match(roadmap, /accepted under ADR-134/);
+  assert.doesNotMatch(roadmap, /Phase 31 remains unaccepted/);
+  assert.match(testingStrategy, /^## Phase 31 acceptance evidence \(ADR-134\)$/m);
+  assert.match(featuresDoc, /ADR-134 accepts Phase 31/);
+  assert.match(changelog, /Accepted Phase 31 under ADR-134/);
+  assert.doesNotMatch(changelog, /^## \[1\.1\.0\]/m);
+  assert.equal(packageJson.version, '1.0.0');
+  assert.doesNotMatch(workflow, /1\.1\.0/);
+
+  const phase30Section = roadmap.slice(
+    roadmap.indexOf('### Phase 30 —'),
+    roadmap.indexOf('### Phase 31 —'),
+  );
+  const phase31Section = roadmap.slice(roadmap.indexOf('### Phase 31 —'));
+  assert.equal(phase30Section.match(/^- \[x\]/gm)?.length ?? 0, 16);
+  assert.equal(phase30Section.match(/^- \[ \] /gm)?.length ?? 0, 0);
+  assert.equal(phase31Section.match(/^- \[x\]/gm)?.length ?? 0, 14);
+  assert.equal(phase31Section.match(/^- \[ \] /gm)?.length ?? 0, 0);
+});
+
+void test('ADR-135 adds documented sound candidates without new contracts', () => {
+  assert.match(decisions, /^## ADR-135 — Documented sound example candidates$/m);
+  assert.match(decisions, /Treat every extracted name as a presentation fact/);
+  assert.match(decisions, /Do not change `grammar\.js`/);
+  assert.match(roadmap, /ADR-135 records provenance-backed documented sound examples/);
+  assert.match(featuresDoc, /ADR-135 appends non-authoritative names/);
+  assert.match(testingStrategy, /^## Documented sound example candidates \(ADR-135\)$/m);
+  assert.match(
+    semanticEngineDoc,
+    /ADR-135 extracts names from pinned official examples for completion and hover presentation only/,
+  );
+  assert.match(changelog, /Added provenance-backed documented sound examples/);
+  assert.equal(packageJson.version, '1.0.0');
+  assert.doesNotMatch(changelog, /^## \[1\.1\.0\]/m);
+  assert.doesNotMatch(workflow, /1\.1\.0/);
 });
 
 void test('release workflow publishes only from a tagged commit after approval', () => {
@@ -1736,7 +1828,7 @@ void test('Phase 26 exact v1 candidate audit records the local tag identity and 
     /^- \[x\] Repeat dependency, licence, provenance and secret audits on the exact v1 candidate\. ADR-083/m,
   );
   assert.match(testingStrategy, /^## Phase 26 exact local `v1\.0\.0` candidate audit$/m);
-  assert.match(testingStrategy, /post-audit working-tree gate is 267\/267/);
+  assert.match(testingStrategy, /post-audit working-tree gate is 272\/272/);
   assert.match(performanceDoc, /ADR-083 records the exact tagged gate/);
   assert.match(changelog, /ADR-083 records the exact local `v1\.0\.0` tag audit/);
   assert.match(currentReleaseNotes, /ADR-083 records the exact local-tag audit/);
