@@ -22,13 +22,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        include:
-          - os: ubuntu-24.04-arm
-            platform: linux-arm64
-          - os: macos-15-intel
-            platform: darwin-x64
-          - os: windows-11-arm
-            platform: win32-arm64
+        os: ['ubuntu-24.04-arm', 'macos-15-intel', 'windows-11-arm']
         node-version: ['24', '26']
     steps:
       - name: Check out repository
@@ -42,7 +36,7 @@ jobs:
           cache-dependency-path: package-lock.json
 
       - name: Record advisory scope
-        run: echo "Advisory target ${{ matrix.platform }}; support matrix is unchanged."
+        run: echo "Advisory target ${{ matrix.os }}; support matrix is unchanged."
 
       - name: Install build dependencies
         run: npm ci --ignore-scripts
