@@ -292,16 +292,16 @@ docs:	## List the project documentation in docs/
 	@echo "$(YEL)Documentation in $(DOCS_DIR):$(D)"
 	@cd "$(DOCS_DIR)" && ls -1 *.md
 
-docs-open: docs-api	## Generate and open the TypeDoc API reference in a browser (BROWSER overrides the viewer; falls back to Google Chrome on macOS)
+docs-open: docs-api	## Generate and open the typeref API reference in a browser (BROWSER overrides the viewer; falls back to Google Chrome on macOS)
 	@$(DOCS_OPEN)
 	@echo "$(YEL)* $(_SUCCESS) API documentation opened in browser$(D)"
 
-docs-api:	## Generate TypeDoc API reference into docs/api
+docs-api:	## Generate typeref API reference into docs/api
 	@echo "$(YEL)Generating API documentation...$(D)"
 	@$(NPM) run docs:api
 	@echo "$(YEL)* $(_SUCCESS) API documentation generated$(D)"
 
-docs-api-check:	## Validate TypeDoc comments and links without emitting files
+docs-api-check:	## Validate typeref API documentation without emitting files
 	@echo "$(YEL)Checking API documentation...$(D)"
 	@$(NPM) run docs:api:check
 	@echo "$(YEL)* $(_SUCCESS) API documentation is valid$(D)"

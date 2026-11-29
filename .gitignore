@@ -2,7 +2,7 @@
 node_modules/
 dist/
 
-# Generated TypeDoc API reference
+# Generated typeref API reference
 /docs/api/
 
 # Local smoke harness link to the existing prototype client dependencies

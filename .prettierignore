@@ -9,5 +9,5 @@ vsc-extension-quickstart.md
 package-lock.json
 *.tsbuildinfo
 
-# Generated TypeDoc API reference
+# Generated typeref API reference
 /docs/api/

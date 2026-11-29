@@ -1,7 +1,5 @@
 import assert from 'node:assert/strict';
-import { execFileSync, spawnSync } from 'node:child_process';
-import { existsSync, globSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
-import { tmpdir } from 'node:os';
+import { existsSync, globSync, readFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { test } from 'node:test';
 import { fileURLToPath } from 'node:url';
@@ -20,7 +18,7 @@ const packageJson = JSON.parse(readFileSync(join(repositoryRoot, 'package.json')
   scripts: Record<string, string>;
   dependencies: Record<string, string>;
   devDependencies: Record<string, string>;
-  overrides: Record<string, Record<string, string>>;
+  overrides?: Record<string, Record<string, string>>;
   optionalDependencies?: Record<string, string>;
   peerDependencies?: Record<string, string>;
 };
@@ -269,7 +267,7 @@ void test('dependency audits separate the blocking runtime gate from the advisor
   }
 });
 
-void test('docs-open generates and opens the TypeDoc API reference with a browser fallback', () => {
+void test('docs-open generates and opens the typeref API reference with a browser fallback', () => {
   const makefile = readFileSync(join(repositoryRoot, 'Makefile'), 'utf8');
 
   assert.match(makefile, /^DOCS_INDEX := \$\(DOCS_DIR\)\/api\/index\.html$/m);
@@ -288,40 +286,39 @@ void test('docs-open generates and opens the TypeDoc API reference with a browse
   assert.match(makefile, /^\t@\$\(DOCS_OPEN\)$/m);
 });
 
-void test('TypeDoc API documentation is wired as a local generated artifact', () => {
-  assert.equal(packageJson.devDependencies.typedoc, '0.28.20');
-  assert.equal(packageJson.scripts['docs:api'], 'typedoc');
-  assert.equal(packageJson.scripts['docs:api:check'], 'typedoc --emit none');
+void test('typeref API documentation is wired as a local generated artifact', () => {
+  assert.equal(packageJson.devDependencies.typeref, '0.2.0');
+  assert.equal(packageJson.devDependencies.typedoc, undefined);
+  assert.equal(packageJson.scripts['docs:api'], 'npm run build && typeref');
+  assert.equal(
+    packageJson.scripts['docs:api:check'],
+    'npm run build && node scripts/check-api-docs.mjs',
+  );
+  assert.equal(packageJson.scripts['predocs:api'], undefined);
+  assert.equal(packageJson.scripts['predocs:api:check'], undefined);
   assert.match(packageJson.scripts.check, /npm run docs:api:check/);
 
-  const typedocConfig = JSON.parse(readFileSync(join(repositoryRoot, 'typedoc.json'), 'utf8')) as {
-    entryPointStrategy: string;
-    entryPoints: string[];
-    exclude: string[];
-    excludeExternals: boolean;
-    excludeInternal: boolean;
-    excludePrivate: boolean;
-    highlightLanguages: string[];
-    out: string;
-    tsconfig: string;
-    treatWarningsAsErrors: boolean;
+  const typerefConfig = readFileSync(join(repositoryRoot, 'typeref.config.mjs'), 'utf8');
+  assert.match(typerefConfig, /globSync\('dist\/src\/\*\*\/\*\.d\.ts'/);
+  assert.match(typerefConfig, /exclude: \['dist\/src\/languageDatabase\/generated\.d\.ts'\]/);
+  assert.match(typerefConfig, /out: 'docs\/api'/);
+
+  const checkScript = readFileSync(join(repositoryRoot, 'scripts', 'check-api-docs.mjs'), 'utf8');
+  assert.match(checkScript, /loadProject/);
+  assert.match(checkScript, /renderHtml/);
+  assert.match(checkScript, /files\.has\('index\.html'\)/);
+
+  const lockfile = JSON.parse(readFileSync(join(repositoryRoot, 'package-lock.json'), 'utf8')) as {
+    packages: Record<string, { version: string }>;
   };
-  assert.equal(typedocConfig.entryPointStrategy, 'expand');
-  assert.deepEqual(typedocConfig.entryPoints, ['src']);
-  assert.deepEqual(typedocConfig.exclude, ['**/generated.ts']);
-  assert.equal(typedocConfig.excludeExternals, true);
-  assert.equal(typedocConfig.excludeInternal, true);
-  assert.equal(typedocConfig.excludePrivate, true);
-  assert.deepEqual(typedocConfig.highlightLanguages, ['bash', 'js', 'json', 'vim']);
-  assert.equal(typedocConfig.out, 'docs/api');
-  assert.equal(typedocConfig.tsconfig, 'tsconfig.json');
-  assert.equal(typedocConfig.treatWarningsAsErrors, true);
+  assert.equal(lockfile.packages['node_modules/typeref']?.version, '0.2.0');
+  assert.equal(lockfile.packages['node_modules/typedoc'], undefined);
 
   const makefile = readFileSync(join(repositoryRoot, 'Makefile'), 'utf8');
-  assert.match(makefile, /^docs-api:\t## Generate TypeDoc API reference into docs\/api$/m);
+  assert.match(makefile, /^docs-api:\t## Generate typeref API reference into docs\/api$/m);
   assert.match(
     makefile,
-    /^docs-api-check:\t## Validate TypeDoc comments and links without emitting files$/m,
+    /^docs-api-check:\t## Validate typeref API documentation without emitting files$/m,
   );
   assert.match(makefile, /docs docs-open docs-api docs-api-check$/m);
 
@@ -344,51 +341,16 @@ void test('TypeDoc API documentation is wired as a local generated artifact', ()
   assert.match(releaseWorkflow, /npm run docs:api:check/);
 });
 
-void test('TypeDoc minimatch override and compatibility patch are pinned', () => {
-  const patchScript = join(repositoryRoot, 'scripts', 'patch-typedoc.mjs');
+void test('ADR-131 removes the TypeDoc minimatch backport', () => {
   const lockfile = JSON.parse(readFileSync(join(repositoryRoot, 'package-lock.json'), 'utf8')) as {
     packages: Record<string, { version: string }>;
   };
 
-  assert.deepEqual(packageJson.overrides, { typedoc: { minimatch: '^11.0.1' } });
-  assert.equal(packageJson.scripts['predocs:api'], 'node scripts/patch-typedoc.mjs');
-  assert.equal(packageJson.scripts['predocs:api:check'], 'node scripts/patch-typedoc.mjs');
-  assert.equal(lockfile.packages['node_modules/typedoc/node_modules/minimatch']?.version, '11.0.9');
-
-  const fixture = `function glob(pattern, childPath) {
-  const mini = new Minimatch2(pattern);
-  const shouldIncludeNodeModules = pattern.includes("node_modules");
-  if (childPath) {
-    if (shouldIncludeNodeModules) {
-      return mini.set.some((row) => mini.matchOne(
-        childPath,
-        row,
-        /* partial */
-        true
-      ));
-    }
-  }
-}
-`;
-  const directory = mkdtempSync(join(tmpdir(), 'strudel-typedoc-patch-'));
-  try {
-    const target = join(directory, 'node-utils.js');
-    writeFileSync(target, fixture);
-
-    execFileSync(process.execPath, [patchScript, target]);
-    const patched = readFileSync(target, 'utf8');
-    assert.match(patched, /const recurseMini = new Minimatch2\(pattern, \{ flipNegate: true \}\);/);
-    assert.match(patched, /recurseMini\.match\(childPath\.join\("\/"\), \/\* partial \*\/ true\)/);
-    assert.doesNotMatch(patched, /matchOne/);
-
-    execFileSync(process.execPath, [patchScript, target]);
-    assert.equal(readFileSync(target, 'utf8'), patched);
-
-    writeFileSync(target, 'export function glob() {}\n');
-    const rejected = spawnSync(process.execPath, [patchScript, target], { encoding: 'utf8' });
-    assert.notEqual(rejected.status, 0);
-    assert.match(rejected.stderr, /Unsupported TypeDoc node-utils\.js shape/);
-  } finally {
-    rmSync(directory, { recursive: true, force: true });
-  }
+  assert.equal(packageJson.overrides, undefined);
+  assert.equal(packageJson.scripts['predocs:api'], undefined);
+  assert.equal(packageJson.scripts['predocs:api:check'], undefined);
+  assert.equal(existsSync(join(repositoryRoot, 'typedoc.json')), false);
+  assert.equal(existsSync(join(repositoryRoot, 'scripts', 'patch-typedoc.mjs')), false);
+  assert.equal(lockfile.packages['node_modules/typedoc'], undefined);
+  assert.equal(lockfile.packages['node_modules/typedoc/node_modules/minimatch'], undefined);
 });
