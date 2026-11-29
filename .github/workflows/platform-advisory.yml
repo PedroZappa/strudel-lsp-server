@@ -1,0 +1,54 @@
+# Advisory-only evidence for platforms outside the supported matrix.
+# Manual dispatch only: this workflow never runs on push or pull_request and
+# does not expand the support claims recorded in ADR-035 or ADR-065.
+name: Platform advisory
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: platform-advisory-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  clean-install:
+    name: Advisory clean install (${{ matrix.os }}, Node ${{ matrix.node-version }})
+    runs-on: ${{ matrix.os }}
+    continue-on-error: true
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-24.04-arm
+            platform: linux-arm64
+          - os: macos-15-intel
+            platform: darwin-x64
+          - os: windows-11-arm
+            platform: win32-arm64
+        node-version: ['24', '26']
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Set up Node.js
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: ${{ matrix.node-version }}
+          cache: npm
+          cache-dependency-path: package-lock.json
+
+      - name: Record advisory scope
+        run: echo "Advisory target ${{ matrix.platform }}; support matrix is unchanged."
+
+      - name: Install build dependencies
+        run: npm ci --ignore-scripts
+
+      - name: Build package
+        run: npm run build
+
+      - name: Verify clean installs, parser prebuild and stdio handshake
+        run: npm run verify:package
