@@ -3086,3 +3086,40 @@ Consequences:
 Recommendation: for a future exact `vN.N.N` release, run the read-only policy check before pushing the immutable tag. If the exact tag policy is absent, stop and obtain explicit operator approval to add it; then proceed only under a separate exact-version, tag and operator authorization. Do not automate this check in `.github/workflows/release.yml` until a workflow change is explicitly authorized.
 
 Implementation note: `npm run check` passed strict TypeScript, ESLint, Prettier, TypeDoc and 259/259 tests on darwin-arm64 with Node `v26.8.2`; `git diff --check` was clean. The GitHub API and remote-tag inspections were read-only research actions; corpus, benchmark, package and registry validation were not rerun because this decision changes only preflight records and contract tests. No environment policy, tag, package version, changelog release section, publication or registry mutation was performed.
+
+## ADR-126 — Published-package evidence surface review
+
+Status: accepted on 2026-11-29 as the sixth Phase 31 investigation task. It is research-only release-preflight evidence. It does not accept Phase 31, change the npm file allowlist, add a script or dependency, edit the release workflow, bump the package version, create a tag, publish, mutate a registry or authorize another release.
+
+Problem: ADR-064 deferred SBOM generation until a later review, and ADR-080 kept the deferral for the `v1.0.0` candidate. ADR-085 records the published `1.0.0` evidence surface. Phase 31 asks whether the changelog allowlist, SBOM generation and additional attestations should now change. Any package or workflow change would alter future release validation and would not change the immutable `1.0.0` artifact.
+
+Evidence:
+
+- The manifest retains `files` as exactly `['dist/src', 'LICENSE']`; npm always adds `package.json` and `README.md`. `npm run verify:contents` passed on the current working tree and produced a 174-file, 216,225-byte tarball containing only `LICENSE`, `README.md`, `package.json` and `dist/src/**`. `CHANGELOG.md` is not packed. The immutable published `1.0.0` tarball had 171 files under the same policy (ADR-085), and the `v1.0.0` GitHub release has no assets; its notes link to the repository changelog.
+- The installed npm `11.19.1` already provides `npm sbom` with SPDX and CycloneDX output. A read-only `npm sbom --sbom-format spdx --package-lock-only` run described 152 packages; adding `--omit=dev` described the root package plus nine runtime packages and 13 relationships. CycloneDX 1.5 output described nine components and ten dependencies. Repeated SPDX runs had different `creationInfo.created` values and `documentNamespace` values; CycloneDX output had a generated `serialNumber` and timestamp. The command needs no new dependency, but its output is not byte-reproducible and a dependency inventory is not proof of packed file contents.
+- npm's trusted-publishing documentation states that OIDC publishing from GitHub Actions automatically creates provenance attestations without `--provenance`. A read-only `npm view strudel-lsp-server@1.0.0 --json` result showed two registry signatures and an `attestations` endpoint with a SLSA v1 provenance predicate; ADR-085 records the verified subject, workflow and commit.
+- GitHub's artifact-attestation documentation requires `actions/attest@v4`, `id-token: write`, `contents: read` and `attestations: write` to generate build or SBOM attestations, with optional `sbom-path` and verification through `gh attestation verify --predicate-type`. The current `.github/workflows/release.yml` has no `actions/attest` step, no `attestations: write` permission and no SBOM generation. `npm audit signatures --json --include-attestations` already verifies npm signatures and provenance in the published job.
+- No manifest, lockfile, script, workflow, environment policy, Git tag, package version, changelog release section, registry state or published artifact was changed.
+
+Sources consulted on 2026-11-29: npm [`npm sbom`](https://docs.npmjs.com/cli/v11/commands/npm-sbom/), npm [provenance generation](https://docs.npmjs.com/generating-provenance-statements/) and GitHub [artifact attestations](https://docs.github.com/en/actions/how-tos/secure-your-work/use-artifact-attestations/use-artifact-attestations).
+
+Decision:
+
+- **Retain the package allowlist.** Do not add `CHANGELOG.md` to `package.json` `files`. Changelog history remains in the repository and release notes link to it. Adding it would alter future tarballs and both package verifiers without a demonstrated consumer requirement.
+- **Retain the SBOM deferral.** Do not add an SBOM script, generated artifact, CycloneDX or SPDX dependency, release asset or dependency-submission action. Record the built-in `npm sbom` command as a future option only. If an SBOM is later required, a separate ADR must define whether it describes the runtime tree or the complete source tree, how its non-deterministic timestamp and identifier fields are recorded, and where the file is published.
+- **Retain the current attestation set.** npm signatures plus trusted-publishing SLSA provenance remain the release evidence. Do not add GitHub build or SBOM attestations without an explicit workflow authorization and evidence that consumers will verify them.
+- **Keep release machinery unchanged.** No workflow permission, action, npm script, manifest field, lockfile entry, tag, registry mutation or immutable release is changed by this review.
+- Record the sixth Phase 31 task complete with written evidence. Phase 31 remains authorized but unaccepted; three tasks and all five exit criteria stay unchecked.
+
+Rationale: the existing public release already provides verifiable tarball identity, registry signatures and SLSA provenance. A changelog inside the tarball and an SBOM attachment would each broaden the published surface and validation contract without evidence of a user or compliance need. Built-in `npm sbom` lowers the future tooling cost but does not by itself justify adoption, and its non-deterministic metadata requires explicit handling if it is ever published. Avoiding a workflow change now preserves the controlled release boundary and tarball comparability.
+
+Consequences:
+
+- `docs/ROADMAP.md`, `docs/LSP_FEATURES.md`, `docs/TESTING_STRATEGY.md`, `CHANGELOG.md` and `test/releaseWorkflow.test.ts` distinguish this review from an implemented SBOM or attestation feature.
+- Future SBOM or GitHub-attestation adoption requires a separate ADR; a new external tool also requires explicit dependency approval. An SBOM generated solely for local research does not change the published artifact.
+- The published `1.0.0` release, its tag, tarball, provenance and registry state remain unchanged. No capability, configuration key, diagnostic code, metadata snapshot, parser pin or dependency changes.
+- The contract test asserts the retained allowlist, absence of SBOM scripts and absence of GitHub attestation workflow changes offline; it does not query npm, GitHub or the registry during tests.
+
+Recommendation: keep the current minimal tarball and provenance-only evidence surface. If a consumer or compliance requirement appears, first use the built-in `npm sbom` command in a separately authorized release change, define the inventory scope and non-deterministic fields, then decide whether a signed SBOM attestation adds verification value. Do not include the changelog or add attestations merely to increase the evidence count.
+
+Implementation note: `npm run check` passed strict TypeScript, ESLint, Prettier, TypeDoc and 260/260 tests on darwin-arm64 with Node `v26.8.2`; `git diff --check` was clean. `npm run verify:contents` passed on the current tree and reported 174 files; registry, release-asset, npm-help and SBOM inspections were read-only. Corpus, benchmark, package-install and registry-mutation suites were not rerun because this decision changes only review records and contract tests. No dependency, workflow, version, tag, changelog release section, environment policy or publication was performed.

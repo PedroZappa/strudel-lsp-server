@@ -42,6 +42,7 @@ Version `0.3.0` was published on 2026-11-27 from tag `v0.3.0` at commit `b3451e2
 - Recorded advisory platform evidence under ADR-123: manual-dispatch clean-install, parser-prebuild and stdio checks passed on Linux arm64, macOS x64 and Windows arm64 with Node 24 and 26 without expanding the supported matrix or authorizing a release.
 - Recorded Node-compatible runtime-extraction research under ADR-124: a narrow build-time ESM resolution path can read pinned Strudel runtime facts without the browser IIFE, but no extractor, runtime import, metadata change or capability is added (ADR-124).
 - Recorded `npm-release` tag-policy preflight under ADR-125: no exact `v1.1.0` tag policy exists, so operator action is required before any future controlled publish; no workflow, environment, tag or registry change was made (ADR-125).
+- Recorded the published-package evidence review under ADR-126: retained the minimal allowlist and npm provenance, recorded built-in SBOM and GitHub attestation options, and made no package, workflow, dependency or release change (ADR-126).
 
 ### Fixed
 

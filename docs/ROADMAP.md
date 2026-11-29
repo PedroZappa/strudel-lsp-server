@@ -133,7 +133,7 @@ Authorization: ADR-108 records the user's authorization for Phase 31 investigati
 
 Provisional release intent: `v1.1.0` roadmap target for user-facing compatibility or version configuration changes as additive MINOR candidates under ADR-063; research, preflight and documentation-only outcomes produce no registry action.
 
-Design status: ADR-121 records the first task as an unexposed multi-snapshot metadata design covering snapshot identity, provenance, setting shape, selection scope and fallbacks. ADR-122 records the upstream parser revisit: `tree-sitter-strudel@2.0.3` closes the `//`-inside-strings gap and five corpus examples, while `%` modulo and `??` nullish coalescing remain upstream gaps. ADR-123 records passing advisory clean-install evidence on Linux arm64, macOS x64 and Windows arm64 with Node 24 and 26 without changing the supported matrix. ADR-124 records a build-time-only Node resolution path for authoritative runtime facts without an implemented extractor or exposed capability. ADR-125 records the `npm-release` tag-policy preflight: no exact `v1.1.0` tag policy exists, and operator action is required before any future controlled publish. No compatibility setting is present, and the remaining Phase 31 tasks and all Phase 31 exit criteria remain unchecked.
+Design status: ADR-121 records the first task as an unexposed multi-snapshot metadata design covering snapshot identity, provenance, setting shape, selection scope and fallbacks. ADR-122 records the upstream parser revisit: `tree-sitter-strudel@2.0.3` closes the `//`-inside-strings gap and five corpus examples, while `%` modulo and `??` nullish coalescing remain upstream gaps. ADR-123 records passing advisory clean-install evidence on Linux arm64, macOS x64 and Windows arm64 with Node 24 and 26 without changing the supported matrix. ADR-124 records a build-time-only Node resolution path for authoritative runtime facts without an implemented extractor or exposed capability. ADR-125 records the `npm-release` tag-policy preflight: no exact `v1.1.0` tag policy exists, and operator action is required before any future controlled publish. ADR-126 retains the minimal package allowlist and provenance-only evidence surface while recording built-in `npm sbom` and GitHub attestation options for a separately authorized future change. No compatibility setting is present, and the remaining Phase 31 tasks and all Phase 31 exit criteria remain unchecked.
 
 Tasks:
 
@@ -142,7 +142,7 @@ Tasks:
 - [x] Gather best-effort platform evidence for Linux arm64, macOS x64 and Windows arm64 before expanding the supported matrix; advisory evidence does not itself expand support claims (ADR-123).
 - [x] Research a Node-compatible runtime extraction path that reads authoritative Strudel facts without duplicating definitions or relying on browser-IIFE packaging (ADR-124).
 - [x] Verify the exact `vN.N.N` tag policy in the `npm-release` environment before a controlled publish, avoiding a predictable blocked job and rerun; treat this as release preflight evidence, not a workflow change until authorized (ADR-125).
-- [ ] Reevaluate the published-package evidence surface, including changelog allowlist, SBOM and attestation options; adding a tool requires explicit dependency approval and an ADR.
+- [x] Reevaluate the published-package evidence surface, including changelog allowlist, SBOM and attestation options; adding a tool requires explicit dependency approval and an ADR (ADR-126).
 - [ ] Remove the ADR-089 local minimatch backport only when a released TypeDoc includes PR #3151; any upgrade requires deliberate compatibility review under ADR-086 and ADR-089 rather than an override that breaks TypeDoc.
 - [ ] Decide whether to retire or quarantine legacy prototype directories that remain outside lint, format and build scopes, preserving repository history and any still-useful evidence.
 - [ ] Keep the runtime dependency audit blocking and the full audit advisory under ADR-086; revisit that split only with explicit evidence and approval.
@@ -160,7 +160,7 @@ Exit criteria:
 This section records unassigned suggestions. Items assigned to Phases 30–31 are authorized only within those phases under ADR-108; all other items below are planning only and are not authorized for implementation.
 
 - Compatibility/version selection — Phase 31 design spike; blocked on multiple metadata snapshots and a settings contract.
-- Changelog packaging, SBOM and release attestations — Phase 31 research; no new dependency or workflow change without explicit approval.
+- Changelog packaging, SBOM and release attestations — ADR-126 retains the current surface; no new dependency or workflow change without explicit approval.
 - Legacy prototype retirement — Phase 31 decision; repository history and published evidence remain immutable.
 - Test framework alternatives such as Vitest — watch item under ADR-013 unless current tooling proves inadequate.
 - Watch-mode execution helper such as `tsx` — watch item under `docs/TESTING_STRATEGY.md`; no adoption without an ergonomics case.
