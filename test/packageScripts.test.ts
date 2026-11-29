@@ -354,3 +354,23 @@ void test('ADR-131 removes the TypeDoc minimatch backport', () => {
   assert.equal(lockfile.packages['node_modules/typedoc'], undefined);
   assert.equal(lockfile.packages['node_modules/typedoc/node_modules/minimatch'], undefined);
 });
+
+void test('lockfile records every declared Oxc parser optional binding', () => {
+  const lockfile = JSON.parse(readFileSync(join(repositoryRoot, 'package-lock.json'), 'utf8')) as {
+    packages: Record<
+      string,
+      { version?: string; integrity?: string; optionalDependencies?: Record<string, string> }
+    >;
+  };
+  const oxcParser = lockfile.packages['node_modules/oxc-parser'];
+  assert.ok(oxcParser);
+
+  const optionalDependencies = oxcParser.optionalDependencies ?? {};
+  assert.equal(Object.keys(optionalDependencies).length, 19);
+  for (const [name, version] of Object.entries(optionalDependencies)) {
+    const binding = lockfile.packages[`node_modules/${name}`];
+    assert.ok(binding, `missing lockfile entry for ${name}`);
+    assert.equal(binding.version, version);
+    assert.match(binding.integrity ?? '', /^sha512-/);
+  }
+});
