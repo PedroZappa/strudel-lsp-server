@@ -2548,3 +2548,39 @@ Consequences:
 - `docs/SEMANTIC_ENGINE.md`, `docs/LANGUAGE_SPECIFICATION.md`, `docs/LSP_FEATURES.md`, `docs/TESTING_STRATEGY.md`, `CHANGELOG.md`, `docs/ROADMAP.md` and the metadata, feature and release-workflow tests record this decision and its limits.
 
 Implementation note: final validation ran `npm run check` with strict TypeScript, ESLint, Prettier, TypeDoc and 236/236 tests passing on darwin-arm64 with Node `v26.8.2`; `git diff --check` was clean. The reproducibility test regenerated the snapshot from the pinned installed sources; corpus and benchmark suites were not rerun because no parser, corpus fixture or performance-sensitive source path changed. No version bump, tag, changelog release section, publication or registry mutation was performed.
+
+## ADR-110 — Provenance-backed curated signature expansion
+
+Status: accepted on 2026-11-29 for the second Phase 30 task. This is an additive metadata and presentation decision under ADR-063 and ADR-108. It does not accept Phase 30, select `v1.1.0` as a released version, authorize a tag or publication, or change the frozen capability, configuration or diagnostic-code contracts.
+
+Problem: ADR-068 curated only `s`, `cat`, `stack` and `Pattern.euclid`, while ADR-109 added generated signatures and authoritative optional/rest markers. Several high-frequency official examples still showed only flat JSDoc parameter lists or a bare return type in completion and signature help, and provenance for curated signatures was mixed with free-form `evidence` strings rather than attached to each signature. A declared zero-argument signature such as `Pattern.rev` was also suppressed by the signature-help fallback filter.
+
+Evidence:
+
+- `@strudel/core@1.2.6` is an installed, pinned integrity-checked source. Its JSDoc authorises `Pattern.fast` and `Pattern.slow` (`pattern.mjs:1913-1963`), `Pattern.echo` (`pattern.mjs:2402-2415`), `Pattern.sometimes` (`signal.mjs:789-802`) and `Pattern.rev` (`pattern.mjs:2250-2261`); the registered functions confirm that `pat` is the injected method receiver.
+- The same pinned core source authorises one-argument controls `speed` (`controls.mjs:2374-2385`), `gain` (`controls.mjs:412-421`), `lpf` (`controls.mjs:1190-1204`), `hpf` (`controls.mjs:1436-1449`), `bpf` (`controls.mjs:761-772`), `pan` (`controls.mjs:2074-2085`), `delay` (`controls.mjs:1718-1733`) and `room` (`controls.mjs:2183-2196`). Mini-notation modifiers such as `lpq`, `hpq`, `bpq`, `delaytime`, `delayfeedback` and `size` are control names, not extra positional arguments.
+- `scale` is documented in the pinned `@strudel/reference@1.2.2` doclet with source `tonal.mjs:231`, parameter `scale: string` and an explicit `Pattern` return. The source package is not installed, so the recorded doclet location is the authority.
+- Call-frequency ranking used the 484 examples in `validation/real-corpus.json`, all drawn from pinned official documentation. `note`, `range` and arithmetic methods occur frequently but lack a documented parameter contract; their parameter names, types or rest behaviour are implementation-inferred, so they are deliberately not curated.
+- ADR-068 keeps curated signatures authoritative and generated JSDoc lists as fallback; ADR-109 keeps whole-field curated precedence and enumerates curated signatures in completion resolve. ADR-082 froze the v1 capability and configuration surface; ADR-108 authorized Phase 30 work but withheld phase acceptance and release authority.
+
+Decision:
+
+- Extend `SemanticSignature` additively with optional `provenance` strings. Every curated signature now names at least one pinned source reference or documented example. Generated signatures keep package-level provenance through the existing generated source records and need no per-signature duplication.
+- Add curated signatures for 14 previously uncurated longnames: globals `scale`, `speed`, `gain`, `lpf`, `hpf`, `bpf`, `pan`, `delay` and `room`; Pattern methods `fast`, `slow`, `echo`, `sometimes` and `rev`. Re-record provenance on the existing four curated signatures, making 18 curated signatures in total.
+- Derive each label, parameter name, type and documentation only from the pinned source evidence above. Do not curate `note`, `range`, `add`, `sub`, `mul` or `div`, because their user-facing arity, types or rest shape are not fully documented; generated or flat fallback remains available for them.
+- Preserve curated whole-field precedence, alias inheritance and the explicit empty-curated-array fallback from ADR-109. Completion detail now shows the first curated label for the expanded set, and completion documentation includes their curated parameter documentation. Provenance is recorded in metadata and tests, not injected into LSP presentation by default.
+- Present declared zero-argument signatures in signature help; retain suppression only for a flat JSDoc fallback with no parameters, where there is no useful signature to show.
+- Regenerate the corpus evidence catalog hash deliberately from `strudel-1.2.6:0243e023` to `strudel-1.2.6:a296462c`. Parser, corpus-selection and semantic totals remain unchanged; compatibility tests pin the new hash.
+- Record the second Phase 30 task as complete. The remaining nine Phase 30 tasks, all Phase 31 tasks and every exit criterion remain unchecked. Phase 30 is not accepted.
+
+Rationale: the pinned sources already contain exact user-facing contracts for the selected high-frequency calls, so leaving them at a bare return type or flat fallback discarded authoritative information. Per-signature provenance makes future review possible without mixing evidence into rendered documentation. Conservative rejection of implementation-inferred contracts avoids turning runtime details into language claims. Showing declared no-argument signatures makes `Pattern.rev` useful during live coding without adding a capability or changing any trigger.
+
+Consequences:
+
+- Signature help and completion resolution expose richer, evidence-backed labels and parameter documentation for the curated set. The completion item shape, capability matrix, triggers, configuration keys and diagnostic codes are unchanged.
+- The catalog version changes because manual metadata participates in its hash; versioned completion tokens from an older catalog are rejected under the existing validation path. Corpus totals are unchanged and the report records the new catalog hash.
+- Records without curated or generated signatures still fall back to flat JSDoc parameters; arity-based overload selection and conservative unresolved-reference handling remain unchanged.
+- No metadata source version, parser, dependency, package version, tag, registry state or published release changes. Phase 30 remains unaccepted.
+- `docs/ROADMAP.md`, `docs/SEMANTIC_ENGINE.md`, `docs/LANGUAGE_SPECIFICATION.md`, `docs/LSP_FEATURES.md`, `docs/ARCHITECTURE.md`, `docs/TESTING_STRATEGY.md`, `CHANGELOG.md`, `validation/real-corpus.json` and the metadata, feature, compatibility and release-workflow tests record this decision and its limits.
+
+Implementation note: final validation ran `npm run check` with strict TypeScript, ESLint, Prettier, TypeDoc and 239/239 tests passing on darwin-arm64 with Node `v26.8.2`; `npm run validate:corpus` passed all 484 official examples with 477 clean parses, seven parser gaps and zero invariant failures; `git diff --check` was clean. No version bump, tag, changelog release section, publication or registry mutation was performed.

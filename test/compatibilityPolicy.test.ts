@@ -94,7 +94,7 @@ void test('Phase 18 records the accepted pins and dependency-update policy', () 
 void test('Phase 18 pins and Phase 28 records the current corpus baseline', () => {
   assert.equal(corpusReport.source.version, '1.2.2');
   assert.equal(corpusReport.layers.parser, '2.0.2');
-  assert.match(corpusReport.layers.catalog, /^strudel-1\.2\.6:0243e023$/);
+  assert.match(corpusReport.layers.catalog, /^strudel-1\.2\.6:a296462c$/);
   assert.ok(Object.values(corpusReport.checks).every(Boolean));
   assert.equal(corpusReport.corpus.examples, 484);
   assert.equal(corpusReport.totals.cleanParses, 477);

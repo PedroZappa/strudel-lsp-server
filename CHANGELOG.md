@@ -15,6 +15,7 @@ Version `0.3.0` was published on 2026-11-27 from tag `v0.3.0` at commit `b3451e2
 - Capability-negotiated semantic-token range and delta requests backed by the existing token provider and a bounded, document-scoped result-id cache; unchanged full-document tokens remain the fallback (ADR-097).
 - The provider-computed innermost call range in signature-help responses as an additive JSON-RPC property, with a nested-call stdio regression and no capability, trigger or setting change (ADR-102).
 - Authoritative optional/rest markers and generated signatures in the pinned metadata snapshot, with structural overload grouping, curated precedence and all-curated-overload resolve documentation (ADR-109).
+- Provenance-backed curated signatures for high-frequency globals and Pattern methods from pinned official Strudel source and documentation, with declared zero-argument signature support and deliberately uncurated implementation-inferred contracts (ADR-110).
 
 ### Changed
 
@@ -23,7 +24,7 @@ Version `0.3.0` was published on 2026-11-27 from tag `v0.3.0` at commit `b3451e2
 - Profiled parser-dominant incremental edits and replaced repeated per-node text scans with an ephemeral per-document line index, preserving UTF-16 ranges without changing the parser, capabilities or benchmarks (ADR-104).
 - Added advisory layer workloads for relative import-path completion and document highlights, reporting p50/p95/p99 without changing the committed 20-workload baseline (ADR-105).
 - Refreshed VS Code and Neovim smoke evidence against the installed public `1.0.0` package, exercising all four ADR-077 additions while keeping client configuration outside the published server (ADR-106).
-- Reconciled current-state documentation and the `documentHighlight` source comment with the published v1 surface and current 236-test suite while preserving historical release evidence.
+- Reconciled current-state documentation and the `documentHighlight` source comment with the published v1 surface and current 239-test suite while preserving historical release evidence.
 - Accepted Phase 29 under ADR-107, marking all nine tasks and five exit criteria complete without selecting a version, tag, release section or publication.
 - Authorized Phases 30 and 31 for `v1.1.0` roadmap work under ADR-108 without accepting either phase or authorizing a release.
 

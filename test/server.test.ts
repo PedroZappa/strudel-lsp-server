@@ -676,7 +676,7 @@ void test('stdio server advertises and serves implemented language capabilities'
     label: fastCandidate.label,
     data: fastCandidate.data,
   })) as { detail?: string; documentation?: { value: string } };
-  assert.equal(resolvedCompletion.detail, 'Pattern');
+  assert.equal(resolvedCompletion.detail, 'fast(factor: number | Pattern)');
   assert.match(resolvedCompletion.documentation?.value ?? '', /Speed up a pattern/);
   const invalidResolve = (await client.request('completionItem/resolve', {
     label: 'fast',

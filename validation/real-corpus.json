@@ -19,7 +19,7 @@
   "layers": {
     "parser": "2.0.2",
     "parserIntegrity": "sha512-5pCUygbKamQoRh+d/gqaVsTi4/bJp2ErZw+cdvuHx49J77tAI19VK0DS7V/7geVTa79u9MTDPGOOxNMksv6FmQ==",
-    "catalog": "strudel-1.2.6:0243e023"
+    "catalog": "strudel-1.2.6:a296462c"
   },
   "checks": {
     "pinnedSource": true,

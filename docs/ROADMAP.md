@@ -97,14 +97,14 @@ Dependencies: the Phase 29 correctness baseline. Work that depends on Phase 28 s
 
 Authorization: ADR-108 records the user's authorization for Phase 30 implementation, validation and `v1.1.0` roadmap-preparation work. It does not accept the phase, select a release, authorize a version bump, tag or publication, alter the evidence gates below or authorize Phase 31 release actions.
 
-Current state: ADR-109 completes the first task by ingesting authoritative optional/rest flags, adding generated signatures with structural overload grouping and deduplication, preserving curated precedence, and pinning `activeSignature`, `activeParameter` and completion/resolve detail with tests. The remaining ten tasks and all five exit criteria are unchecked; Phase 30 is not accepted.
+Current state: ADR-109 completes the first task by ingesting authoritative optional/rest flags, adding generated signatures with structural overload grouping and deduplication, preserving curated precedence, and pinning `activeSignature`, `activeParameter` and completion/resolve detail with tests. ADR-110 completes the second task by expanding curated signatures from pinned official Strudel source and documentation, prioritising high-frequency calls and recording provenance on every curated signature. The remaining nine tasks and all five exit criteria are unchecked; Phase 30 is not accepted.
 
 Provisional release intent: `v1.1.0` roadmap target for additive MINOR capabilities or richer verified information; research and documentation-only outcomes produce no release.
 
 Tasks:
 
 - [x] Define a semantic representation for optional, rest and overloaded parameters if authoritative metadata gains them, with tests for `activeSignature`, `activeParameter`, completion/resolve detail and generated-versus-curated precedence (ADR-109).
-- [ ] Expand curated signatures only from pinned official Strudel source or documentation, prioritising high-frequency methods and recording each signature's provenance.
+- [x] Expand curated signatures only from pinned official Strudel source or documentation, prioritising high-frequency methods and recording each signature's provenance (ADR-110).
 - [ ] Research bounded numeric constant folding and an evaluable mini-notation AST from the language-specification open questions; neither may become a JavaScript or TypeScript type checker.
 - [ ] Research a bounded local declaration mechanism that could make unresolved-value diagnostics sound; no new diagnostic is added without a closed-world contract and false-positive regression evidence.
 - [ ] Research dynamic and spread sample-key inference; unresolved, computed and incomplete keys remain silent unless a sound versioned catalog and local inference rule exist.

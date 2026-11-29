@@ -42,6 +42,8 @@ export interface SemanticSignature {
   readonly documentation?: string;
   readonly parameters: readonly SemanticSignatureParameter[];
   readonly source: 'catalog' | 'user';
+  /** Pinned source references or examples supporting a curated signature. */
+  readonly provenance?: readonly string[];
 }
 
 export type SemanticSymbolKind =

@@ -482,6 +482,63 @@ void test('generated overloads use optional/rest markers and yield to curated si
   assert.equal(flatResult?.activeParameter, 2);
 });
 
+void test('curated high-frequency signatures provide authoritative arity and documentation', () => {
+  const echoText = 's("bd").echo(3, 1/6, .8)';
+  const echoOffset = echoText.lastIndexOf('8');
+  const echo = createFeatureHarness(echoText, echoOffset);
+  const echoResult = provideSignatureHelp(echo.context, echoOffset);
+  assert.ok(echoResult !== undefined);
+  assert.equal(
+    echoResult.signatures[0]?.label,
+    'echo(times: number, time: number, feedback: number)',
+  );
+  assert.equal(echoResult.activeParameter, 2);
+  assert.equal(
+    echoResult.signatures[0]?.parameters[2]?.documentation,
+    'velocity multiplicator for each iteration',
+  );
+
+  const scaleText = 'scale("C:major")';
+  const scaleOffset = scaleText.lastIndexOf('C:major') + 1;
+  const scale = createFeatureHarness(scaleText, scaleOffset);
+  const scaleResult = provideSignatureHelp(scale.context, scaleOffset);
+  assert.ok(scaleResult !== undefined);
+  assert.equal(scaleResult.signatures[0]?.label, 'scale(scale: string)');
+  assert.equal(scaleResult.activeParameter, 0);
+  assert.equal(scaleResult.signatures[0]?.parameters[0]?.documentation, 'Name of scale');
+
+  const lpfText = 'lpf("<4000 2000>")';
+  const lpfOffset = lpfText.lastIndexOf('4000') + 1;
+  const lpf = createFeatureHarness(lpfText, lpfOffset);
+  const lpfResult = provideSignatureHelp(lpf.context, lpfOffset);
+  assert.ok(lpfResult !== undefined);
+  assert.equal(lpfResult.signatures[0]?.label, 'lpf(frequency: number | Pattern)');
+  assert.equal(
+    lpfResult.signatures[0]?.parameters[0]?.documentation,
+    'audible between 0 and 20000',
+  );
+
+  const panText = 'pan(0.5)';
+  const panOffset = panText.lastIndexOf('0.5') + 1;
+  const pan = createFeatureHarness(panText, panOffset);
+  const panResult = provideSignatureHelp(pan.context, panOffset);
+  assert.ok(panResult !== undefined);
+  assert.equal(panResult.signatures[0]?.label, 'pan(pan: number | Pattern)');
+  assert.equal(
+    panResult.signatures[0]?.parameters[0]?.documentation,
+    'between 0 and 1, from left to right (assuming stereo), once round a circle (assuming multichannel)',
+  );
+
+  const revText = 'note("c d e g").rev(';
+  const revOffset = revText.length;
+  const rev = createFeatureHarness(revText, revOffset);
+  const revResult = provideSignatureHelp(rev.context, revOffset);
+  assert.ok(revResult !== undefined);
+  assert.equal(revResult.signatures[0]?.label, 'rev()');
+  assert.deepEqual(revResult.signatures[0]?.parameters, []);
+  assert.equal(revResult.activeParameter, 0);
+});
+
 void test('mini-notation diagnostics report structural faults but not incomplete input', () => {
   const invalid = createFeatureHarness('s("[]")');
   const diagnostics = provideDiagnostics(invalid.context);

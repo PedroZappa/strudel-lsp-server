@@ -283,6 +283,48 @@ void test('indexes unambiguous generated synonyms and curated signatures', () =>
   assert.equal(database.getGlobalRecord('stack')?.signatures?.[0]?.parameters[0]?.rest, true);
 });
 
+void test('curated signatures record pinned source provenance', () => {
+  const curated = manualSemanticSnapshot.entries.filter((entry) => entry.signatures !== undefined);
+  assert.equal(curated.length, 18);
+  assert.equal(
+    curated.reduce((count, entry) => count + (entry.signatures?.length ?? 0), 0),
+    18,
+  );
+
+  for (const entry of curated) {
+    for (const signature of entry.signatures ?? []) {
+      assert.ok(signature.provenance !== undefined, `${entry.longName} lacks provenance`);
+      assert.ok(signature.provenance.length > 0, `${entry.longName} has empty provenance`);
+      assert.equal(
+        signature.provenance.some(
+          (record) =>
+            record.startsWith('@strudel/core@1.2.6 ') ||
+            record.startsWith('@strudel/reference@1.2.2 '),
+        ),
+        true,
+        `${entry.longName} lacks a pinned source reference`,
+      );
+    }
+  }
+
+  const database = createDefaultLanguageDatabase();
+  assert.equal(database.getGlobalRecord('scale')?.signatures?.[0]?.label, 'scale(scale: string)');
+  assert.equal(
+    database.getGlobalRecord('lpf')?.signatures?.[0]?.provenance?.[0],
+    '@strudel/core@1.2.6 controls.mjs:1190-1204 JSDoc @param frequency; lpq is a mini-notation control, not a positional argument',
+  );
+  assert.equal(database.getMethodRecord('echo')?.signatures?.[0]?.parameters.length, 3);
+  assert.equal(database.getMethodRecord('rev')?.signatures?.[0]?.label, 'rev()');
+  assert.equal(
+    database.getMethodRecord('density')?.signatures?.[0]?.label,
+    'fast(factor: number | Pattern)',
+  );
+  assert.equal(
+    manualSemanticSnapshot.entries.find((entry) => entry.longName === 'note')?.signatures,
+    undefined,
+  );
+});
+
 void test('generated deprecation metadata reaches language records', () => {
   const database = createDefaultLanguageDatabase();
   const snapshot = database.getSnapshot();

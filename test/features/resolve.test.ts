@@ -23,8 +23,9 @@ void test('completion resolve enriches items from a valid metadata token', () =>
   assert.ok(candidate?.data !== undefined);
 
   const resolved = resolveCompletion({ label: 'speed', data: candidate.data }, context.database);
-  assert.equal(resolved.detail, 'Pattern');
+  assert.equal(resolved.detail, 'speed(speed: number | Pattern)');
   assert.match(resolved.documentation ?? '', /speed of sample playback/);
+  assert.match(resolved.documentation ?? '', /negative numbers play the sample backwards/);
 });
 
 void test('completion resolve details curated overloads without promoting generated signatures', () => {

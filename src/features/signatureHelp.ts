@@ -280,9 +280,11 @@ export function provideSignatureHelp(
       declared === undefined || declared.length === 0
         ? [signatureFromRecord(name, record)]
         : declared.map((signature) => signatureFromCatalog(name, signature, record));
+    // A declared zero-argument signature is useful documentation; only suppress
+    // the flat JSDoc fallback when it has no parameters to describe.
     if (
       signatures.length === 0 ||
-      signatures.every((signature) => signature.parameters.length === 0)
+      (declared === undefined && signatures.every((signature) => signature.parameters.length === 0))
     ) {
       continue;
     }

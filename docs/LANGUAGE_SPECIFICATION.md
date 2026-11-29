@@ -85,7 +85,7 @@ The language server's submodel is lexical plus a Strudel-owned recovery AST. The
 
 ## Open questions
 
-- Optional, rest and overloaded parameters are represented by `SemanticSignature` and authoritative generated signatures under ADR-109; no current authoritative source supplies distinct overloads for one longname, so generated signatures are grouped only when such evidence exists and identical records are deduplicated.
+- Optional, rest and overloaded parameters are represented by `SemanticSignature` and authoritative generated signatures under ADR-109; no current authoritative source supplies distinct overloads for one longname, so generated signatures are grouped only when such evidence exists and identical records are deduplicated. ADR-110 records pinned source provenance on curated signatures and expands them only where official source or documentation supplies the full user-facing contract.
 - Whether the additive recovery AST should later become an evaluable mini-notation syntax tree with new, evidence-backed language facts.
 - Exact diagnostic rules for malformed mini-notation beyond verified structural faults; ADR-091 found no additional form that passes the pinned-evidence, exact-range and live-edit-suppression gate, so misplaced `%` and adjacent operators stay silent until cursor-aware parser location mapping exists. Global unknown-sample diagnostics are blocked by ADR-088 unless a complete, versioned and authoritative catalog becomes available.
 - Exact semantics for `${...}` substitutions inside mini-notation templates; ADR-092 found no authoritative pinned contract and recommends leaving substitutions and later quasis outside the lexical seam. ADR-093 implements only the evidenced substitution-free subset and leaves this question open.

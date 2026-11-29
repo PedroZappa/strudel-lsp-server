@@ -165,7 +165,7 @@ Implemented language database contracts (exported from `src/languageDatabase/ind
 
 - `LanguageDatabase` — versioned lookup of global, pattern-method and sample metadata.
 - `GeneratedMetadataSnapshot` — deterministic JSDoc-derived records with source provenance.
-- `ManualSemanticEntry` — curated return types and mini-notation argument positions.
+- `ManualSemanticEntry` — curated return types, mini-notation argument positions, curated signatures and per-signature provenance from pinned official sources.
 - `RuntimeSymbolMetadata` — optional runtime-derived extension point; no runtime import is used by default.
 - `createCatalogFromLanguageDatabase` — adapter from the database to `SemanticCatalog`.
 
