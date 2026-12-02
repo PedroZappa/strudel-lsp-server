@@ -65,7 +65,9 @@ All items below require a new ADR, phase-specific authorization, tests and docum
 
 ### Cross-file and semantic depth
 
-- [ ] Revisit bounded cross-file rename and call hierarchy only with a multi-file safety contract, stale-document validation and cancellation evidence (ADR-114, ADR-115).
+- [x] Research project-scoped rename gates and publish a safety contract; ADR-149 records the outcome without implementing or authorizing the capability.
+- [ ] Implement project-scoped rename only after a separate ADR satisfies ADR-149 and ADR-114, with versioned `documentChanges`, closed-world refusal, verified alias ranges, stale validation, cancellation and deterministic tests.
+- [ ] Revisit bounded cross-file call hierarchy only with an equivalent multi-file safety contract and cancellation evidence (ADR-115).
 - [ ] Revisit unresolved-value diagnostics only with a complete, versioned catalog and closed-world declaration rules (ADR-112, ADR-113).
 - [ ] Revisit bounded numeric constant folding only with a pinned folding contract that does not become a JavaScript type checker (ADR-111).
 

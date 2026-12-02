@@ -586,7 +586,7 @@ void test('ADR-106 pins published-v1 editor-client smoke evidence and current-st
   assert.match(featuresDoc, /26 isolated tests/);
   assert.match(featuresDoc, /ten parser-integration tests/);
   assert.match(featuresDoc, /ten isolated tests/);
-  assert.match(featuresDoc, /301 tests in the current working tree/);
+  assert.match(featuresDoc, /302 tests in the current working tree/);
   assert.doesNotMatch(featuresDoc, /175\/175/);
   assert.doesNotMatch(featuresDoc, /174 tests/);
   assert.match(testingStrategy, /current working-tree gate is 275\/275/);
@@ -1621,7 +1621,7 @@ void test('ADR-137 records the exact v1.1.0 candidate audit and tag policy', () 
   assert.match(testingStrategy, /68777376/);
   assert.match(testingStrategy, /e612bbf8722923fbefca5c398cb7b40280705f09/);
   assert.match(testingStrategy, /current working-tree gate is 275\/275/);
-  assert.match(featuresDoc, /301 tests in the current working tree/);
+  assert.match(featuresDoc, /302 tests in the current working tree/);
   assert.match(featuresDoc, /ADR-137 exact local-tag audit contract/);
   assert.match(
     changelog,
@@ -1660,7 +1660,7 @@ void test('ADR-138 records the exact v1.1.0 publication evidence', () => {
   );
   assert.match(testingStrategy, /^## v1\.1\.0 publication evidence \(ADR-138\)$/m);
   assert.match(testingStrategy, /current working-tree gate is 275\/275/);
-  assert.match(featuresDoc, /301 tests in the current working tree/);
+  assert.match(featuresDoc, /302 tests in the current working tree/);
   assert.match(featuresDoc, /ADR-138 publication-evidence contract/);
   assert.match(roadmap, /ADR-138 records the subsequent controlled publication/);
   assert.match(changelog, /Published the audited tag through unchanged workflow run `46305978190`/);
@@ -1831,6 +1831,19 @@ void test('ADR-148 records the completed v1.2.1 publication', () => {
   assert.match(testingStrategy, /^## `v1\.2\.1` publication evidence \(ADR-148\)$/m);
   assert.match(changelog, /^## \[1\.2\.1\] - 2026-12-02$/m);
   assert.match(readme, /`1\.2\.1` is the latest published release/);
+  assert.equal(packageJson.version, '1.2.1');
+});
+
+void test('ADR-149 records project-scoped rename research without implementation', () => {
+  assert.match(decisions, /^## ADR-149 — Project-scoped rename research$/m);
+  assert.match(decisions, /research-only outcome/);
+  assert.match(decisions, /closed-world rule/);
+  assert.match(decisions, /versioned `documentChanges`/);
+  assert.match(decisions, /return no edit at all rather than a partial multi-file edit/);
+  assert.match(
+    currentRoadmap,
+    /ADR-149 records the outcome without implementing or authorizing the capability/,
+  );
   assert.equal(packageJson.version, '1.2.1');
 });
 
