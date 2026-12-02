@@ -71,6 +71,8 @@ void test('verification scripts and clean npm configuration are preserved', () =
   assert.match(packageJson.scripts['verify:contents'], /--contents-only$/);
   assert.match(packageJson.scripts['verify:consumer'], /verify-consumer\.mjs$/);
   assert.match(packageJson.scripts['verify:release'], /verify-release\.mjs$/);
+  assert.equal(packageJson.scripts.release, 'node scripts/publish-release.mjs');
+  assert.equal(existsSync(join(repositoryRoot, 'scripts', 'publish-release.mjs')), true);
   assert.equal(
     existsSync(join(repositoryRoot, '.npmrc')),
     false,

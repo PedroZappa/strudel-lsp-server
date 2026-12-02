@@ -60,7 +60,7 @@ _INFO    = [$(BLU)INFO$(D)]
 
 .DEFAULT_GOAL := help
 
-.PHONY: help install install-dev build typecheck lint format format-check test test-parser test-semantic test-metadata test-configuration test-lsp test-features test-mini test-protocol test-formatting test-soak smoke-clients smoke-clients-write smoke-vscode smoke-nvim validate-corpus validate-corpus-write generate-metadata benchmark benchmark-check benchmark-baseline benchmark-e2e benchmark-e2e-write benchmark-semantic-tokens benchmark-timing pack-check verify-package verify-consumer verify-release check verify verify-all ci check-static audit audit-client clean docs docs-open docs-api docs-api-check
+.PHONY: help install install-dev build typecheck lint format format-check test test-parser test-semantic test-metadata test-configuration test-lsp test-features test-mini test-protocol test-formatting test-soak smoke-clients smoke-clients-write smoke-vscode smoke-nvim validate-corpus validate-corpus-write generate-metadata benchmark benchmark-check benchmark-baseline benchmark-e2e benchmark-e2e-write benchmark-semantic-tokens benchmark-timing pack-check verify-package verify-consumer verify-release release check verify verify-all ci check-static audit audit-client clean docs docs-open docs-api docs-api-check
 
 #==============================================================================#
 #                                  RULES                                       #
@@ -249,6 +249,10 @@ verify-release:	## Verify release identity, immutable tag and matching publish/p
 	@echo "$(YEL)Verifying release candidate...$(D)"
 	@$(NPM) run verify:release
 	@echo "$(YEL)* $(_SUCCESS) Release candidate verification passed$(D)"
+
+release:	## Run the generic release driver (dry-run unless RELEASE_ARGS includes --apply)
+	@echo "$(YEL)Running release driver...$(D)"
+	@$(NPM) run release -- $(RELEASE_ARGS)
 
 ##@ Verification ✅
 

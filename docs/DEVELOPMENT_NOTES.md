@@ -106,3 +106,31 @@ server/       Legacy TypeScript prototype, quarantined, excluded from the packag
 - Every dependency pin, capability change or release mutation needs its own explicit authorization and, where required, an ADR.
 - Documentation tests pin user-facing guarantees; when moving a statement between documents, move the corresponding assertion with it rather than deleting it.
 - Use an HTML `prettier-ignore` comment before Strudel JS examples so double-quoted mini notation is not rewritten into single-quoted ordinary strings by formatting.
+
+## Generic release driver
+
+`scripts/publish-release.mjs` (also `npm run release` and `make release RELEASE_ARGS="..."`) drives the local and remote release steps for any npm/GitHub project. It is dry-run by default: `--apply` allows local mutations, and `--publish` additionally pushes the immutable tag and creates the GitHub release. npm and `gh` must already be authenticated; the driver reads no credentials. Stage any changelog, release-note or documentation changes before `--apply`: by default the driver commits only the manifest and lockfile, and `--commit-all` includes the already staged candidate files.
+
+Typical use:
+
+```bash
+# Plan and validate without changing anything
+npm run release -- --version 1.3.0 --skip-changelog-check
+
+# Prepare a candidate: bump, commit, tag and ensure the exact tag policy
+npm run release -- --version 1.3.0 --apply
+
+# Publish from the existing local tag after authorization
+npm run release -- --version 1.3.0 --operator pedrozappa --apply --publish \
+  --report validation/release-1.3.0.json
+```
+
+Useful options:
+
+- `--tag`, `--package`, `--repo`, `--environment`, `--branch`, `--notes-file`, `--changelog`, `--package-json` and `--lockfile` override the defaults derived from the manifest and git origin.
+- `--check "<command>"` is repeatable and replaces the default `npm run check` / `npm test`; `--require-doc <path>` is repeatable and asserts that a file mentions the target version.
+- `--commit <sha>` pins the exact commit to publish; `--commit-all` includes already staged candidate files in the commit.
+- `--no-tag-policy`, `--no-release`, `--no-provenance`, `--skip-install-check`, `--no-push-branch`, `--push-all` and `--skip-prepare` adjust individual gates. Disabling gates changes the evidence recorded; keep them enabled unless there is a documented reason.
+- `--visibility-attempts` and `--visibility-delay-ms` control the npm propagation wait after the tag push.
+
+The driver verifies the published tarball shasum and integrity against the registry, checks the SLSA subject digest, optionally installs the published package with `npm audit signatures --include-attestations`, and writes a JSON evidence report when `--report` is supplied. It never executes `npm publish` locally: publication happens only through the controlled tag workflow.
