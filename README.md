@@ -77,7 +77,7 @@ npm run verify:package
 npm run verify:consumer
 ```
 
-The Makefile exposes the same workflows through `make check`, `make test-lsp`, `make test-protocol`, `make benchmark-check`, `make verify-package`, `make verify-consumer` and `make verify-all`. See [DEVELOPMENT_NOTES.md](docs/DEVELOPMENT_NOTES.md) for contributor and release-process details.
+The Makefile exposes the same workflows through `make check`, `make test-lsp`, `make test-protocol`, `make benchmark-check`, `make verify-package`, `make verify-consumer` and `make verify-all`. See the [contributing guide](docs/CONTRIBUTING.md) for onboarding and [DEVELOPMENT_NOTES.md](docs/DEVELOPMENT_NOTES.md) for release-process details.
 
 ## Repository layout
 

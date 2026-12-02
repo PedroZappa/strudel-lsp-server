@@ -228,6 +228,10 @@ Redact tokens, passwords, OTP or recovery codes, private keys, internal URLs, pr
 - [Release and migration index](RELEASES.md) — version history and upgrade notes.
 - [Generated API reference](api/index.html) — typeref HTML generated from the built declarations; run `npm run docs:api` to create it and `npm run docs:api:check` to validate it without writing. The directory is gitignored, so the hand-authored documents remain the source of truth.
 - [EXAMPLES.md](EXAMPLES.md) — worked examples of diagnostics, formatting and multi-file navigation.
+- [Formatting guide](FORMATTING.md) — exactly what the formatter changes and preserves.
+- [Protocol reference](LSP_PROTOCOL.md) — stdio framing, capabilities and request behaviour for client authors.
+- [Known issues](KNOWN_ISSUES.md) — consolidated current limitations and workarounds.
+- [CONTRIBUTING.md](CONTRIBUTING.md) — contributor onboarding and pull-request checklist.
 - [LSP_FEATURES.md](LSP_FEATURES.md) — exact capabilities, contract boundaries and known limitations.
 - [LANGUAGE_SPECIFICATION.md](LANGUAGE_SPECIFICATION.md) — Strudel constructs and evidence.
 - [PROJECT_SPEC.md](PROJECT_SPEC.md) — goals, scope and non-functional requirements.

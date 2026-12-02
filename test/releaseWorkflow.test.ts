@@ -1796,6 +1796,10 @@ void test('user manual and development notes split user guidance from process de
   const docsIndex = readFileSync(join(repositoryRoot, 'docs', 'README.md'), 'utf8');
   const neovimManual = readFileSync(join(repositoryRoot, 'docs', 'NEOVIM.md'), 'utf8');
   const releasesIndex = readFileSync(join(repositoryRoot, 'docs', 'RELEASES.md'), 'utf8');
+  const formattingGuide = readFileSync(join(repositoryRoot, 'docs', 'FORMATTING.md'), 'utf8');
+  const protocolDoc = readFileSync(join(repositoryRoot, 'docs', 'LSP_PROTOCOL.md'), 'utf8');
+  const knownIssues = readFileSync(join(repositoryRoot, 'docs', 'KNOWN_ISSUES.md'), 'utf8');
+  const contributing = readFileSync(join(repositoryRoot, 'docs', 'CONTRIBUTING.md'), 'utf8');
   for (const heading of [
     '## 3. Installation',
     '## 4. Editor setup',
@@ -1836,6 +1840,24 @@ void test('user manual and development notes split user guidance from process de
   assert.match(releasesIndex, /RELEASE_NOTES_v1\.2\.0\.md/);
   assert.match(userManual, /\[Generated API reference\]\(api\/index\.html\)/);
   assert.match(readme, /\[Neovim manual\]\(docs\/NEOVIM\.md\)/);
+  assert.match(readme, /\[contributing guide\]\(docs\/CONTRIBUTING\.md\)/);
+
+  assert.match(formattingGuide, /^# Formatting Guide$/m);
+  assert.match(formattingGuide, /strudel-formatter@0\.1\.0/);
+  assert.match(protocolDoc, /^# LSP Protocol Reference$/m);
+  assert.match(protocolDoc, /Content-Length: <byte length>/);
+  assert.match(protocolDoc, /diagnosticProvider/);
+  assert.match(knownIssues, /^# Known Issues and Boundaries$/m);
+  assert.match(knownIssues, /GHSA-ghv9-86vm-4v8m/);
+  assert.match(contributing, /^# Contributing Guide$/m);
+  assert.match(contributing, /npm run validate:corpus/);
+  assert.match(docsIndex, /FORMATTING\.md/);
+  assert.match(docsIndex, /LSP_PROTOCOL\.md/);
+  assert.match(docsIndex, /KNOWN_ISSUES\.md/);
+  assert.match(docsIndex, /CONTRIBUTING\.md/);
+  assert.match(userManual, /\[Formatting guide\]\(FORMATTING\.md\)/);
+  assert.match(userManual, /\[Protocol reference\]\(LSP_PROTOCOL\.md\)/);
+  assert.match(userManual, /\[Known issues\]\(KNOWN_ISSUES\.md\)/);
 
   assert.match(developmentNotes, /^# Development and Release Notes$/m);
   assert.match(developmentNotes, /neovim-test\.lua/);
