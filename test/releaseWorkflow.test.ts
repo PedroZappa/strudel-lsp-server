@@ -10,6 +10,7 @@ const verifier = readFileSync(join(repositoryRoot, 'scripts', 'verify-release.mj
 const makefile = readFileSync(join(repositoryRoot, 'Makefile'), 'utf8');
 const changelog = readFileSync(join(repositoryRoot, 'CHANGELOG.md'), 'utf8');
 const readme = readFileSync(join(repositoryRoot, 'README.md'), 'utf8');
+const developmentNotes = readFileSync(join(repositoryRoot, 'docs', 'DEVELOPMENT_NOTES.md'), 'utf8');
 const roadmap = readFileSync(join(repositoryRoot, 'docs', 'ROADMAP.md'), 'utf8');
 const roadmapArchive = readFileSync(join(repositoryRoot, 'docs', 'ROADMAP_ARCHIVE.md'), 'utf8');
 const decisions = readFileSync(join(repositoryRoot, 'docs', 'DECISIONS.md'), 'utf8');
@@ -583,7 +584,7 @@ void test('ADR-106 pins published-v1 editor-client smoke evidence and current-st
   assert.match(featuresDoc, /26 isolated tests/);
   assert.match(featuresDoc, /ten parser-integration tests/);
   assert.match(featuresDoc, /ten isolated tests/);
-  assert.match(featuresDoc, /297 tests in the current working tree/);
+  assert.match(featuresDoc, /298 tests in the current working tree/);
   assert.doesNotMatch(featuresDoc, /175\/175/);
   assert.doesNotMatch(featuresDoc, /174 tests/);
   assert.match(testingStrategy, /current working-tree gate is 275\/275/);
@@ -1280,7 +1281,7 @@ void test('ADR-128 quarantines legacy prototype directories without deletion', (
   );
   assert.match(testingStrategy, /^## Phase 31 legacy prototype quarantine decision \(ADR-128\)$/m);
   assert.match(featuresDoc, /ADR-128 records the prototype quarantine decision/);
-  assert.match(readme, /quarantined in place by ADR-128/);
+  assert.match(developmentNotes, /quarantined in place by ADR-128/);
   assert.match(changelog, /quarantined `client\/` and `server\/` in place/);
   assert.match(changelog, /^## \[1\.1\.0\]/m);
 
@@ -1618,7 +1619,7 @@ void test('ADR-137 records the exact v1.1.0 candidate audit and tag policy', () 
   assert.match(testingStrategy, /68777376/);
   assert.match(testingStrategy, /e612bbf8722923fbefca5c398cb7b40280705f09/);
   assert.match(testingStrategy, /current working-tree gate is 275\/275/);
-  assert.match(featuresDoc, /297 tests in the current working tree/);
+  assert.match(featuresDoc, /298 tests in the current working tree/);
   assert.match(featuresDoc, /ADR-137 exact local-tag audit contract/);
   assert.match(
     changelog,
@@ -1657,7 +1658,7 @@ void test('ADR-138 records the exact v1.1.0 publication evidence', () => {
   );
   assert.match(testingStrategy, /^## v1\.1\.0 publication evidence \(ADR-138\)$/m);
   assert.match(testingStrategy, /current working-tree gate is 275\/275/);
-  assert.match(featuresDoc, /297 tests in the current working tree/);
+  assert.match(featuresDoc, /298 tests in the current working tree/);
   assert.match(featuresDoc, /ADR-138 publication-evidence contract/);
   assert.match(roadmap, /ADR-138 records the subsequent controlled publication/);
   assert.match(changelog, /Published the audited tag through unchanged workflow run `46305978190`/);
@@ -1787,6 +1788,30 @@ void test('ADR-145 pins the remediated cross-spawn lockfile entry without manife
   assert.equal(packageJson.overrides, undefined);
   assert.equal(packageJson.dependencies['cross-spawn'], undefined);
   assert.equal(packageJson.version, '1.2.0');
+});
+
+void test('user manual and development notes split user guidance from process detail', () => {
+  const userManual = readFileSync(join(repositoryRoot, 'docs', 'USER_MANUAL.md'), 'utf8');
+  for (const heading of [
+    '## 3. Installation',
+    '## 4. Editor setup',
+    '## 5. Features in everyday use',
+    '## 7. Formatting',
+    '## 8. Configuration',
+    '## 11. Troubleshooting',
+    '## 12. Reporting problems',
+  ]) {
+    assert.ok(userManual.includes(heading), `user manual omits: ${heading}`);
+  }
+  assert.match(userManual, /vim\.lsp\.start/);
+  assert.match(userManual, /strudelLsp/);
+  assert.match(userManual, /Strudel LSP Server User Manual/);
+
+  assert.match(developmentNotes, /^# Development and Release Notes$/m);
+  assert.match(developmentNotes, /neovim-test\.lua/);
+  assert.match(developmentNotes, /GHSA-ghv9-86vm-4v8m/);
+  assert.match(readme, /\[user manual\]\(docs\/USER_MANUAL\.md\)/);
+  assert.doesNotMatch(readme, /neovim-test\.lua|--tcp|ADR-128/);
 });
 
 void test('release workflow publishes only from a tagged commit after approval', () => {

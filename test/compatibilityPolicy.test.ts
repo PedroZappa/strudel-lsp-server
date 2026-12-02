@@ -41,6 +41,7 @@ const packageJson = JSON.parse(readProjectFile('package.json')) as PackageManife
 const decisions = readProjectFile('docs', 'DECISIONS.md');
 const roadmapArchive = readProjectFile('docs', 'ROADMAP_ARCHIVE.md');
 const readme = readProjectFile('README.md');
+const developmentNotes = readProjectFile('docs', 'DEVELOPMENT_NOTES.md');
 const languageSpecification = readProjectFile('docs', 'LANGUAGE_SPECIFICATION.md');
 const parserIntegration = readProjectFile('docs', 'PARSER_INTEGRATION.md');
 const semanticEngine = readProjectFile('docs', 'SEMANTIC_ENGINE.md');
@@ -117,7 +118,7 @@ void test('Phase 18 pins and Phase 28 records the current corpus baseline', () =
   const phase18Adr = adrSection(65).split('## ADR-066')[0] ?? '';
   assert.match(phase18Adr, /1,308 unresolved references are an accepted conservative baseline/);
   assert.match(parserIntegration, /Phase 18 and ADR-065 formally accept both gaps/);
-  assert.match(readme, /ADR-065 records the historical 2\.0\.2 acceptance/);
+  assert.match(developmentNotes, /ADR-065 records the historical 2\.0\.2 acceptance/);
   assert.match(semanticEngine, /Phase 20 baseline of 1,277 unresolved references/);
   assert.match(validationReadme, /Phase 20 then reduced the unresolved baseline to 1,277/);
   assert.match(lspFeatures, /formally accepted for the pinned parser under ADR-065/);
@@ -132,7 +133,7 @@ void test('ADR-122 records the 2.0.3 parser revisit and remaining upstream gaps'
   assert.match(adr, /482 clean parses/);
   assert.match(adr, /Five of the seven 2\.0\.2 corpus gaps/);
   assert.match(parserIntegration, /ADR-122/);
-  assert.match(readme, /ADR-122/);
+  assert.match(developmentNotes, /ADR-122/);
   assert.match(validationReadme, /ADR-122/);
   assert.match(lspFeatures, /ADR-122/);
   assert.equal(packageJson.dependencies['tree-sitter-strudel'], '2.1.0');
@@ -290,5 +291,5 @@ void test('Phase 31 advisory platform evidence keeps the supported matrix unchan
   assert.match(roadmap, /^- \[x\] Gather best-effort platform evidence.*\(ADR-123\)\.$/m);
   assert.match(testingStrategy, /^## Phase 31 advisory platform evidence \(ADR-123\)$/m);
   assert.match(testingStrategy, /46291240907/);
-  assert.match(readme, /ADR-123 records passing advisory install evidence/);
+  assert.match(developmentNotes, /ADR-123 records passing advisory install evidence/);
 });
