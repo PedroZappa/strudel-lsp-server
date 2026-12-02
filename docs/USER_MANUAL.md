@@ -93,7 +93,7 @@ vim.api.nvim_create_autocmd('FileType', {
 })
 ```
 
-Useful commands once attached: `vim.lsp.buf.hover()`, `vim.lsp.buf.definition()`, `vim.lsp.buf.references()`, `vim.lsp.buf.format()`, `vim.lsp.buf.code_action()` and `:LspInfo`. The `smoke/nvim/init.lua` file is a local test configuration, not a required client plugin. The [Neovim manual](NEOVIM.md) lists every server setting with a complete ready-to-paste configuration.
+Useful commands once attached: `vim.lsp.buf.hover()`, `vim.lsp.buf.definition()`, `vim.lsp.buf.references()`, `vim.lsp.buf.format()`, `vim.lsp.buf.code_action()` and `:LspInfo`. The `smoke/nvim/init.lua` file is a local test configuration, not a required client plugin. The [Neovim manual](NEOVIM.md) is the primary recommended setup and lists every server setting with a complete ready-to-paste configuration. For VS Code, Emacs, Helix and Sublime, see the [other editors cookbook](EDITOR_SETUP.md).
 
 ### Verifying the connection
 
@@ -224,7 +224,8 @@ Redact tokens, passwords, OTP or recovery codes, private keys, internal URLs, pr
 
 - [Repository README](../README.md) — quick start and repository overview.
 - [Documentation index](README.md) — map of all documents.
-- [Neovim manual](NEOVIM.md) — complete Neovim LSP configuration and keymaps.
+- [Neovim manual](NEOVIM.md) — primary recommended editor with complete LSP configuration and keymaps.
+- [Other editors cookbook](EDITOR_SETUP.md) — VS Code, Emacs, Helix and Sublime starting points.
 - [Release and migration index](RELEASES.md) — version history and upgrade notes.
 - [Generated API reference](api/index.html) — typeref HTML generated from the built declarations; run `npm run docs:api` to create it and `npm run docs:api:check` to validate it without writing. The directory is gitignored, so the hand-authored documents remain the source of truth.
 - [EXAMPLES.md](EXAMPLES.md) — worked examples of diagnostics, formatting and multi-file navigation.

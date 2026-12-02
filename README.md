@@ -37,7 +37,7 @@ npm run build
 node dist/src/server.js
 ```
 
-The [user manual](docs/USER_MANUAL.md#4-editor-setup) includes VS Code, Neovim and generic LSP client examples; the [Neovim manual](docs/NEOVIM.md) lists every server setting with a ready-to-paste configuration.
+The [user manual](docs/USER_MANUAL.md#4-editor-setup) includes generic LSP client examples; the [Neovim manual](docs/NEOVIM.md) is the primary recommended setup with every server setting, and the [other editors cookbook](docs/EDITOR_SETUP.md) covers VS Code, Emacs, Helix and Sublime.
 
 ## Configuration
 

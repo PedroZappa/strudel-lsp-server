@@ -1800,6 +1800,7 @@ void test('user manual and development notes split user guidance from process de
   const protocolDoc = readFileSync(join(repositoryRoot, 'docs', 'LSP_PROTOCOL.md'), 'utf8');
   const knownIssues = readFileSync(join(repositoryRoot, 'docs', 'KNOWN_ISSUES.md'), 'utf8');
   const contributing = readFileSync(join(repositoryRoot, 'docs', 'CONTRIBUTING.md'), 'utf8');
+  const editorCookbook = readFileSync(join(repositoryRoot, 'docs', 'EDITOR_SETUP.md'), 'utf8');
   for (const heading of [
     '## 3. Installation',
     '## 4. Editor setup',
@@ -1841,6 +1842,7 @@ void test('user manual and development notes split user guidance from process de
   assert.match(userManual, /\[Generated API reference\]\(api\/index\.html\)/);
   assert.match(readme, /\[Neovim manual\]\(docs\/NEOVIM\.md\)/);
   assert.match(readme, /\[contributing guide\]\(docs\/CONTRIBUTING\.md\)/);
+  assert.match(readme, /\[other editors cookbook\]\(docs\/EDITOR_SETUP\.md\)/);
 
   assert.match(formattingGuide, /^# Formatting Guide$/m);
   assert.match(formattingGuide, /strudel-formatter@0\.1\.0/);
@@ -1851,6 +1853,13 @@ void test('user manual and development notes split user guidance from process de
   assert.match(knownIssues, /GHSA-ghv9-86vm-4v8m/);
   assert.match(contributing, /^# Contributing Guide$/m);
   assert.match(contributing, /npm run validate:corpus/);
+  assert.match(editorCookbook, /^# Other Editors Cookbook$/m);
+  assert.match(editorCookbook, /Neovim is the primary recommended editor/);
+  assert.match(editorCookbook, /eglot-server-programs/);
+  assert.match(editorCookbook, /language-server\.strudel-lsp/);
+  assert.match(editorCookbook, /selector.*source\.strudel/);
+  assert.match(docsIndex, /EDITOR_SETUP\.md/);
+  assert.match(userManual, /\[Other editors cookbook\]\(EDITOR_SETUP\.md\)/);
   assert.match(docsIndex, /FORMATTING\.md/);
   assert.match(docsIndex, /LSP_PROTOCOL\.md/);
   assert.match(docsIndex, /KNOWN_ISSUES\.md/);

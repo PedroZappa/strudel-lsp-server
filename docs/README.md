@@ -7,7 +7,8 @@ Start here depending on what you want to do. The [repository README](../README.m
 | Document | Use it for |
 | --- | --- |
 | [USER_MANUAL.md](USER_MANUAL.md) | Installation, editor setup, features, configuration, workspace behaviour, limitations and troubleshooting |
-| [NEOVIM.md](NEOVIM.md) | Complete Neovim LSP configuration, every server setting and keymaps |
+| [NEOVIM.md](NEOVIM.md) | Primary recommended editor: complete Neovim LSP configuration, every server setting and keymaps |
+| [EDITOR_SETUP.md](EDITOR_SETUP.md) | VS Code, Emacs, Helix and Sublime starting points |
 | [EXAMPLES.md](EXAMPLES.md) | Worked examples of diagnostics, quick fixes, formatting, multi-file navigation and configuration |
 | [FORMATTING.md](FORMATTING.md) | Formatter behaviour, option mapping and no-op cases |
 | [LSP_PROTOCOL.md](LSP_PROTOCOL.md) | stdio framing, initialize result, negotiated capabilities and request behaviour for client authors |
