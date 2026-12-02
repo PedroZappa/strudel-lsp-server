@@ -1741,6 +1741,18 @@ void test('ADR-142 authorizes the exact v1.2.0 candidate release', () => {
   assert.equal(packageLock.packages['']?.version, '1.2.0');
 });
 
+void test('ADR-143 records the exact v1.2.0 local tag audit without publishing', () => {
+  assert.match(decisions, /^## ADR-143 — Exact `v1\.2\.0` candidate audit$/m);
+  assert.match(decisions, /tag object `a8035648a6ba637afad6a759fcaf6ad2aba7fed2`/);
+  assert.match(decisions, /commit `9b04d49b406c14153ec4325be59086b6d5ea6e2d`/);
+  assert.match(decisions, /shasum `32788d1165ef498dbc2a354c827c9c6d380253af`/);
+  assert.match(decisions, /There is \*\*no\*\* exact `v1\.2\.0` policy/);
+  assert.match(decisions, /The tag was not pushed, no workflow ran/);
+  assert.match(testingStrategy, /^## Exact `v1\.2\.0` candidate audit \(ADR-143\)$/m);
+  assert.equal(packageJson.version, '1.2.0');
+  assert.doesNotMatch(changelog, /Published the audited tag through.*v1\.2\.0/);
+});
+
 void test('release workflow publishes only from a tagged commit after approval', () => {
   assert.match(workflow, /^[ ]{2}push:\n[ ]{4}tags:\n[ ]{6}- 'v\*'$/m);
   assert.doesNotMatch(workflow, /^[ ]{4}branches:/m);
