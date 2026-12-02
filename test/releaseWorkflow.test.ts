@@ -1792,6 +1792,8 @@ void test('ADR-145 pins the remediated cross-spawn lockfile entry without manife
 
 void test('user manual and development notes split user guidance from process detail', () => {
   const userManual = readFileSync(join(repositoryRoot, 'docs', 'USER_MANUAL.md'), 'utf8');
+  const examples = readFileSync(join(repositoryRoot, 'docs', 'EXAMPLES.md'), 'utf8');
+  const docsIndex = readFileSync(join(repositoryRoot, 'docs', 'README.md'), 'utf8');
   for (const heading of [
     '## 3. Installation',
     '## 4. Editor setup',
@@ -1800,17 +1802,32 @@ void test('user manual and development notes split user guidance from process de
     '## 8. Configuration',
     '## 11. Troubleshooting',
     '## 12. Reporting problems',
+    '## 14. Diagnostic code reference',
+    '## 16. Privacy and safety',
+    '## 17. Compatibility matrix',
+    '## 18. Frequently asked questions',
   ]) {
     assert.ok(userManual.includes(heading), `user manual omits: ${heading}`);
   }
   assert.match(userManual, /vim\.lsp\.start/);
   assert.match(userManual, /strudelLsp/);
   assert.match(userManual, /Strudel LSP Server User Manual/);
+  assert.match(userManual, /`unknown-pattern-method`/);
+  assert.match(userManual, /no telemetry and no production network access/);
+
+  assert.match(examples, /^# Worked Examples$/m);
+  assert.match(examples, /s\("\[\]"\)/);
+  assert.match(examples, /\.\/drums\.strudel/);
+  assert.match(docsIndex, /^# Documentation Index$/m);
+  assert.match(docsIndex, /USER_MANUAL\.md/);
+  assert.match(docsIndex, /DEVELOPMENT_NOTES\.md/);
 
   assert.match(developmentNotes, /^# Development and Release Notes$/m);
   assert.match(developmentNotes, /neovim-test\.lua/);
   assert.match(developmentNotes, /GHSA-ghv9-86vm-4v8m/);
   assert.match(readme, /\[user manual\]\(docs\/USER_MANUAL\.md\)/);
+  assert.match(readme, /\[worked examples\]\(docs\/EXAMPLES\.md\)/);
+  assert.match(readme, /\[documentation index\]\(docs\/README\.md\)/);
   assert.doesNotMatch(readme, /neovim-test\.lua|--tcp|ADR-128/);
 });
 

@@ -13,7 +13,7 @@ An editor-agnostic Language Server Protocol implementation for [Strudel](https:/
 - Relative `.strudel` import-path completion, deprecation metadata and document highlights.
 - Semantic tokens, folding, selection ranges, opt-in inlay hints and call hierarchy.
 
-See the [user manual](docs/USER_MANUAL.md) for editor setup, everyday use and troubleshooting, and [LSP_FEATURES.md](docs/LSP_FEATURES.md) for the exact capability contract.
+See the [user manual](docs/USER_MANUAL.md) for editor setup, everyday use and troubleshooting, [worked examples](docs/EXAMPLES.md) for concrete walks through common tasks, and the [documentation index](docs/README.md) for the full document map. The exact capability contract is in [LSP_FEATURES.md](docs/LSP_FEATURES.md).
 
 ## Requirements
 

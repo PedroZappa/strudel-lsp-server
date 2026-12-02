@@ -105,3 +105,4 @@ server/       Legacy TypeScript prototype, quarantined, excluded from the packag
 - Do not rewrite published release evidence or historical ADRs. Record corrections in a new ADR.
 - Every dependency pin, capability change or release mutation needs its own explicit authorization and, where required, an ADR.
 - Documentation tests pin user-facing guarantees; when moving a statement between documents, move the corresponding assertion with it rather than deleting it.
+- Use an HTML `prettier-ignore` comment before Strudel JS examples so double-quoted mini notation is not rewritten into single-quoted ordinary strings by formatting.

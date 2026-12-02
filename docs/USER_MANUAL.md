@@ -223,8 +223,70 @@ Redact tokens, passwords, OTP or recovery codes, private keys, internal URLs, pr
 ## 13. Where to go next
 
 - [Repository README](../README.md) — quick start and repository overview.
+- [Documentation index](README.md) — map of all documents.
+- [EXAMPLES.md](EXAMPLES.md) — worked examples of diagnostics, formatting and multi-file navigation.
 - [LSP_FEATURES.md](LSP_FEATURES.md) — exact capabilities, contract boundaries and known limitations.
 - [LANGUAGE_SPECIFICATION.md](LANGUAGE_SPECIFICATION.md) — Strudel constructs and evidence.
 - [PROJECT_SPEC.md](PROJECT_SPEC.md) — goals, scope and non-functional requirements.
 - [DEVELOPMENT_NOTES.md](DEVELOPMENT_NOTES.md) — contributor and release-process notes.
 - [Issues](https://github.com/PedroZappa/strudel-lsp-server/issues).
+
+## 14. Diagnostic code reference
+
+| Code                     | Default severity | Meaning                                                                                                                      | Quick fix                             |
+| ------------------------ | ---------------- | ---------------------------------------------------------------------------------------------------------------------------- | ------------------------------------- |
+| `syntax-error`           | warning          | Unexpected syntax near the reported text. Semantic and mini-notation findings are suppressed until the syntax tree is clean. | No                                    |
+| `unknown-global`         | information      | An unresolved call name. Strudel may inject globals at runtime, so this is not an error.                                     | No                                    |
+| `unknown-pattern-method` | information      | An unresolved method on a value the server recognises as a Pattern.                                                          | No                                    |
+| `empty-group`            | warning          | An empty `[]`, `<>` or `{}` mini-notation group.                                                                             | Remove empty mini-notation group      |
+| `unmatched-close`        | warning          | A mini-notation closer without a matching opener.                                                                            | Remove unmatched mini-notation closer |
+| `mismatched-close`       | warning          | A mini-notation closer of the wrong kind.                                                                                    | Replace with the expected closer      |
+| `empty-step`             | warning          | A redundant `,` or `                                                                                                         | ` separator with no step around it.   | Remove redundant mini-notation separator |
+
+Unclosed groups, trailing operators and unsupported characters are intentionally silent while you type. Only these four structural mini-notation issues carry fixes. All severities can be remapped or suppressed with `strudelLsp.diagnostics.severity`.
+
+## 15. Code actions
+
+- **Quick fixes** are derived from the four actionable mini-notation diagnostics listed above. They are recomputed from current diagnostics, so suppressing a diagnostic also removes its fix.
+- **`refactor.inline`** replaces a single-use literal constant with its value.
+- **`refactor.extract`** extracts a verified numeric literal into a `const` declaration with an unused generated name.
+- Rename is available as a separate LSP request, not as a code action, and is document-scoped.
+
+## 16. Privacy and safety
+
+- The server analyses source text. It does **not** evaluate Strudel patterns, execute code, play audio, connect to a REPL or start a browser.
+- There is no telemetry and no production network access. Metadata and language facts are pinned in the installed package.
+- Workspace scanning is bounded and on demand: no persistent index, no file watcher, and no filesystem access outside the explicit scan rules.
+- The server never writes to your composition files; only the LSP client applies edits you accept.
+- Server stdout is the LSP protocol stream. Capture stderr or the client's LSP trace for diagnostics; never paste raw stdout into an issue.
+
+## 17. Compatibility matrix
+
+| Component                    | Version or target                                     |
+| ---------------------------- | ----------------------------------------------------- |
+| Package                      | `strudel-lsp-server@1.2.0`                            |
+| Node.js                      | `^24.0.0 \|\| ^26.0.0`                                |
+| npm                          | `>=11 <12`                                            |
+| Validated platforms          | Linux x64 (glibc), macOS arm64, Windows x64           |
+| Best-effort parser prebuilds | Linux arm64, macOS x64, Windows arm64                 |
+| Strudel snapshot             | `1.2.6`                                               |
+| JSDoc metadata source        | `@strudel/reference@1.2.2`                            |
+| Parser                       | `tree-sitter-strudel@2.1.0` with `tree-sitter@0.25.1` |
+| Formatter                    | `strudel-formatter@0.1.0`                             |
+| Licence                      | AGPL-3.0-only                                         |
+
+## 18. Frequently asked questions
+
+**Why are unknown names only informational?** Strudel globals, samples and methods can be registered at runtime. Reporting them as errors would be false in many live-coding setups.
+
+**Why does rename only work in one file?** Cross-file rename needs a closed-world contract over exports, imports and aliases. The server does not claim that guarantee; definition and references are the supported cross-file navigation features.
+
+**Why does range formatting return a whole-document edit?** The formatter preserves everything outside its safe region, and a whole-document `TextEdit` is valid LSP. Narrowing it requires a verified diff and is not claimed yet.
+
+**Can I choose a different Strudel version?** No. The server uses one pinned snapshot. Version selection is deferred until multiple metadata snapshots are supported.
+
+**Is a TCP mode available?** No. The published server only speaks LSP over stdio; TCP was a legacy prototype debugging feature.
+
+**Does performance have an SLA?** No. Benchmarks report p50/p95/p99 as advisory measurements, not editor-latency guarantees.
+
+See [EXAMPLES.md](EXAMPLES.md) for concrete walks through these behaviours, and the [documentation index](README.md) for the full document map.
