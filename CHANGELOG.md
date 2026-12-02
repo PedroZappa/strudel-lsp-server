@@ -6,7 +6,16 @@ Version `0.3.0` was published on 2026-11-27 from tag `v0.3.0` at commit `b3451e2
 
 ## [Unreleased]
 
-No unreleased user-facing changes. Research and planning records remain in `docs/DECISIONS.md` and `docs/ROADMAP.md`.
+Working-tree changes; no version, tag or publication is authorized by this section.
+
+### Added
+
+- Adopted `strudel-formatter@0.1.0` as an exact local file dependency for whole-document and range formatting, with capability advertisement gated on the formatter loading, formatter error handling through the LSP console and protocol tests for option propagation, Unicode/CRLF positions, stale versions, cancellation and concurrency (ADR-139).
+
+### Changed
+
+- Formatting output now matches `createFormatter` for the supplied source and options; range requests return whole-document edits from `formatter.formatRange` until a verified diff allows narrowing. Published `1.1.0` behaviour is unchanged.
+- CI and isolated install verification check out and build the pinned formatter dependency; the `formatting-medium` benchmark baseline was deliberately regenerated for the new workload under ADR-139.
 
 ## [1.1.0] - 2026-11-29
 

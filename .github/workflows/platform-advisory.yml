@@ -28,6 +28,20 @@ jobs:
       - name: Check out repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
+      - name: Check out strudel-formatter dependency
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: PedroZappa/strudel-formatter
+          ref: e8deeac7bc43270da44823d96bb845eedcfe0f62
+          path: strudel-formatter-source
+          persist-credentials: false
+
+      - name: Build and link local strudel-formatter dependency
+        run: |
+          npm ci --ignore-scripts --prefix strudel-formatter-source
+          npm run build --prefix strudel-formatter-source
+          node -e "require('node:fs').symlinkSync(process.cwd() + '/strudel-formatter-source', '../strudel-formatter', 'junction')"
+
       - name: Set up Node.js
         uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:

@@ -422,7 +422,7 @@ const workloads = [
   },
   {
     id: 'formatting-medium',
-    description: 'Indentation-only formatting of an unformatted medium composition',
+    description: 'Formatter-delegated formatting of an unformatted medium composition',
     fixture: 'medium-composition.strudel',
     run: () => provideFormatting(formattingContext, { tabSize: 2, insertSpaces: true }),
   },

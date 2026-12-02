@@ -633,17 +633,10 @@ void test('stdio server advertises and serves implemented language capabilities'
   assert.deepEqual(formatting, [
     {
       range: {
-        start: { line: 1, character: 0 },
-        end: { line: 1, character: 4 },
+        start: { line: 0, character: 0 },
+        end: { line: 2, character: 3 },
       },
-      newText: '  ',
-    },
-    {
-      range: {
-        start: { line: 2, character: 0 },
-        end: { line: 2, character: 2 },
-      },
-      newText: '',
+      newText: 'function f() {\n  return s("bd")\n}',
     },
   ]);
 
@@ -652,10 +645,7 @@ void test('stdio server advertises and serves implemented language capabilities'
     range: { start: { line: 1, character: 0 }, end: { line: 2, character: 0 } },
     options: { tabSize: 2, insertSpaces: true },
   })) as { range: { start: { line: number } }; newText: string }[];
-  assert.deepEqual(
-    rangeFormatting.map((edit) => [edit.range.start.line, edit.newText]),
-    [[1, '  ']],
-  );
+  assert.deepEqual(rangeFormatting, formatting);
 
   const completionResolveUri = 'file:///test/completionResolve.strudel';
   client.notify('textDocument/didOpen', {

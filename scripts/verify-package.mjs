@@ -9,6 +9,7 @@ import {
   createIsolatedNpmEnv,
   packTarball,
   runNpm,
+  stageFormatterCheckout,
 } from './lib/installVerification.mjs';
 
 const TEMP_ROOT = await mkdtemp(join(tmpdir(), 'strudel-lsp-package-'));
@@ -99,6 +100,10 @@ try {
   const packEnv = await createIsolatedNpmEnv(join(TEMP_ROOT, 'pack-cache'));
   const packageInfo = packTarball(TEMP_ROOT, packEnv);
   assertPackageContents(packageInfo);
+
+  if (!CONTENTS_ONLY) {
+    await stageFormatterCheckout(TEMP_ROOT);
+  }
 
   if (CONTENTS_ONLY) {
     printPackageContents(packageInfo);

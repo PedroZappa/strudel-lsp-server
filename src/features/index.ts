@@ -3,7 +3,13 @@ export { provideCompletion } from './completion.js';
 export { prepareCallHierarchy, provideCallHierarchyCalls } from './callHierarchy.js';
 export { provideDiagnostics } from './diagnostics.js';
 export { provideDocumentSymbols } from './documentSymbols.js';
-export { provideFormatting, provideRangeFormatting } from './formatting.js';
+export {
+  formatterLoadError,
+  isFormatterAvailable,
+  provideFormatting,
+  provideRangeFormatting,
+  setFormatterErrorLogger,
+} from './formatting.js';
 export { provideHover } from './hover.js';
 export { findImportPathCompletion } from './importPathCompletion.js';
 export type { ImportPathCompletionTarget } from './importPathCompletion.js';

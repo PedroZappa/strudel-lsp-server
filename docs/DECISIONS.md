@@ -3531,3 +3531,26 @@ Consequences:
 - Any future release requires its own exact authorization, candidate gate, immutable tag and controlled publication.
 
 Recommendation: treat `1.1.0` as the current published release. Record defects through a separately authorized new version and do not change the immutable tag, registry metadata or dist-tags without explicit operator approval.
+
+## ADR-139 — Working-tree adoption of `strudel-formatter`
+
+Status: accepted on 2026-12-02 as a working-tree implementation decision. It does not authorize a version bump, tag, publication, deprecation or any registry mutation, and it does not alter the immutable `1.1.0` artifact.
+
+Context: published `1.1.0` implements conservative indentation-only formatting. The independent `strudel-formatter@0.1.0` package provides syntax-aware formatting and a dependency-free LSP adapter, but its `SPEC.md` §22 integration row cannot be closed until an external LSP server adopts it. Formatter `0.1.0` is packaged but not published to npm, and its `exports` map exposes CommonJS `require` entry points only.
+
+Decision:
+
+- Declare `strudel-formatter` as an exact `file:../strudel-formatter` dependency until the registry version is available. The installed checkout must be version `0.1.0` and built. Load both entry points through `createRequire` with typed local interfaces; no formatter source, grammar or formatting rule is copied into this repository and no LSP dependency is added to the formatter.
+- `textDocument/formatting` calls `createFormatter(config).format(source, config)` and returns `fullDocumentEdit(source, result)`. `textDocument/rangeFormatting` converts LSP positions with `rangeToSourceRange`, calls `formatter.formatRange(source, range, config)` and returns a whole-document edit for now; a narrower edit requires a verified diff. Unchanged results (`changed: false`) return no edits.
+- Map `tabSize` and `insertSpaces` to `tabWidth` and `useTabs`, keeping the existing 1–8 bound and two-space fallback. Workspace/document configuration precedence, version checks, cancellation and concurrent requests stay in the server.
+- Advertise the two formatting capabilities only when the dependency loads at startup. `FormatterConfigError`, `FormatterParserError` and `FormatterInternalError` are logged through `connection.console` and produce no edits. Formatter diagnostics remain informational and never replace server diagnostics.
+- CI checks out and builds formatter commit `e8deeac7bc43270da44823d96bb845eedcfe0f62` beside the server checkout; isolated package and consumer verification stage a built copy relative to their temporary installs. The `formatting-medium` benchmark now measures formatter delegation, so its baseline and thresholds were regenerated deliberately for the changed workload.
+
+Rationale: this closes the formatter's external-adoption gap without duplicating formatting rules or adding an editor dependency. Whole-document edits are valid because the formatter preserves regions outside its safe range; narrowing them without a diff would risk unverified edits. Graceful capability gating keeps the server usable when the interim local dependency is absent.
+
+Consequences:
+
+- The working tree has formatter-backed formatting; published `1.1.0` keeps indentation-only behaviour and its published dependency set.
+- A real consumer install of a tarball built from this tree requires the local dependency path to exist. Publication and clean consumer installs from npm remain blocked until `strudel-formatter@0.1.0` is published and the dependency is deliberately changed to the exact registry version.
+- The frozen capability matrix is unchanged when the formatter loads; when it does not, the two formatting capabilities are omitted instead of returning empty edits from unimplemented handlers.
+- Protocol tests cover whole-document and range output equality with `createFormatter`, option propagation, Unicode/CRLF offsets, empty and invalid documents, stale versions, cancellation, concurrent requests and document sync. The adoption commit and passing CI run are the external evidence required by the formatter's M6 matrix.

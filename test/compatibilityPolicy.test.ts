@@ -61,6 +61,7 @@ function adrSection(number: number): string {
 
 void test('Phase 18 records the accepted pins and dependency-update policy', () => {
   assert.deepEqual(packageJson.dependencies, {
+    'strudel-formatter': 'file:../strudel-formatter',
     'tree-sitter': '0.25.1',
     'tree-sitter-strudel': '2.0.3',
     'vscode-languageserver': '11.0.1',

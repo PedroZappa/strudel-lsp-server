@@ -1,5 +1,9 @@
+import { createRequire } from 'node:module';
+
+import type { FormatResult, Formatter, PartialFormatConfig, SourceRange } from 'strudel-formatter';
+import type { LspPosition, LspRange, LspTextEdit } from 'strudel-formatter/lsp';
+
 import type { SemanticRange } from '../semantic/index.js';
-import type { SyntaxKind, SyntaxNode } from '../syntax/index.js';
 
 import type {
   FeatureContext,
@@ -8,203 +12,160 @@ import type {
   TextEditResult,
 } from './types.js';
 
-const STATEMENT_KINDS: ReadonlySet<SyntaxKind> = new Set<SyntaxKind>([
-  'expressionStatement',
-  'variableDeclaration',
-  'functionDeclaration',
-  'returnStatement',
-  'importDeclaration',
-  'exportDeclaration',
-  'labeledStatement',
-  'tryStatement',
-]);
-
-const PROTECTED_KINDS: ReadonlySet<SyntaxKind> = new Set<SyntaxKind>([
-  'string',
-  'templateString',
-  'comment',
-]);
-
-interface IndentCandidate {
-  readonly depth: number;
-  readonly character: number;
+interface FormatterCoreModule {
+  readonly createFormatter: (options: PartialFormatConfig) => Formatter;
+  readonly FormatterConfigError: ErrorConstructor;
+  readonly FormatterInternalError: ErrorConstructor;
+  readonly FormatterParserError: ErrorConstructor;
 }
 
-function countBlocks(nodes: readonly SyntaxNode[]): number {
-  let count = 0;
-  for (const node of nodes) {
-    if (node.kind === 'block') {
-      count += 1;
-    }
+interface FormatterLspModule {
+  readonly fullDocumentEdit: (source: string, result: FormatResult) => LspTextEdit;
+  readonly positionToOffset: (source: string, position: LspPosition) => number;
+  readonly rangeToSourceRange: (source: string, range: LspRange) => SourceRange;
+}
+
+interface FormatterRuntime {
+  readonly core: FormatterCoreModule;
+  readonly lsp: FormatterLspModule;
+}
+
+function loadFormatterRuntime(): {
+  readonly runtime?: FormatterRuntime;
+  readonly error?: string;
+} {
+  // The formatter publishes CommonJS entry points with a `require` export
+  // condition. createRequire keeps the server ESM without duplicating the
+  // formatter's API or reaching into its internal paths.
+  const requireModule = createRequire(import.meta.url);
+  try {
+    return {
+      runtime: {
+        core: requireModule('strudel-formatter') as FormatterCoreModule,
+        lsp: requireModule('strudel-formatter/lsp') as FormatterLspModule,
+      },
+    };
+  } catch (error) {
+    const message = error instanceof Error ? error.message : String(error);
+    return { error: `Strudel formatter is unavailable: ${message}` };
   }
-  return count;
 }
 
-function collectCandidates(root: SyntaxNode): Map<number, IndentCandidate[]> {
-  const byLine = new Map<number, IndentCandidate[]>();
-  const visit = (node: SyntaxNode, ancestors: readonly SyntaxNode[]): void => {
-    const parent = ancestors[ancestors.length - 1];
-    let depth: number | undefined;
+const loaded = loadFormatterRuntime();
+const runtime = loaded.runtime;
+let errorLogger: (message: string) => void = () => undefined;
 
-    if (STATEMENT_KINDS.has(node.kind)) {
-      depth = countBlocks(ancestors);
-    } else if (
-      node.kind === 'comment' &&
-      (parent?.kind === 'sourceFile' || parent?.kind === 'block')
-    ) {
-      depth = countBlocks(ancestors);
-    } else if (
-      node.kind === 'token' &&
-      parent?.kind === 'block' &&
-      (node.text === '{' || node.text === '}')
-    ) {
-      // The brace itself belongs to this block; its indentation is determined
-      // by the blocks that contain it.
-      depth = countBlocks(ancestors.slice(0, -1));
-    }
-
-    if (depth !== undefined) {
-      const line = node.range.start.line;
-      const candidates = byLine.get(line) ?? [];
-      candidates.push({ depth, character: node.range.start.character });
-      byLine.set(line, candidates);
-    }
-
-    for (const child of node.children) {
-      visit(child, [...ancestors, node]);
-    }
-  };
-
-  visit(root, []);
-  return byLine;
+function logFormatterError(message: string): void {
+  errorLogger(message);
 }
 
-function collectProtectedNodes(root: SyntaxNode): SyntaxNode[] {
-  const nodes: SyntaxNode[] = [];
-  const visit = (node: SyntaxNode): void => {
-    if (PROTECTED_KINDS.has(node.kind)) {
-      nodes.push(node);
-    }
-    for (const child of node.children) {
-      visit(child);
-    }
-  };
-  visit(root);
-  return nodes;
+/** Set by the server so formatter failures use the LSP log channel. */
+export function setFormatterErrorLogger(logger: (message: string) => void): void {
+  errorLogger = logger;
 }
 
-function lineStartOffsets(text: string): number[] {
-  const starts = [0];
-  for (let index = 0; index < text.length; index += 1) {
-    if (text[index] === '\n') {
-      starts.push(index + 1);
-    }
-  }
-  return starts;
+/** Formatting capabilities are advertised only when this is true. */
+export function isFormatterAvailable(): boolean {
+  return runtime !== undefined;
 }
 
-function normalizeOptions(options: FormattingOptions): FormattingOptions {
-  const tabSize =
+/** Startup load failure, if any, for the server to log. */
+export function formatterLoadError(): string | undefined {
+  return loaded.error;
+}
+
+function toFormatterConfig(options: FormattingOptions): PartialFormatConfig {
+  const tabWidth =
     Number.isInteger(options.tabSize) && options.tabSize >= 1 && options.tabSize <= 8
       ? options.tabSize
       : 2;
-  return { tabSize, insertSpaces: options.insertSpaces !== false };
+  return { tabWidth, useTabs: options.insertSpaces === false };
+}
+
+function toTextEditResult(source: string, edit: LspTextEdit): TextEditResult {
+  if (runtime === undefined) {
+    throw new Error('Strudel formatter adapter is unavailable');
+  }
+  return {
+    range: {
+      start: {
+        line: edit.range.start.line,
+        character: edit.range.start.character,
+      },
+      end: {
+        line: edit.range.end.line,
+        character: edit.range.end.character,
+      },
+      startOffset: runtime.lsp.positionToOffset(source, edit.range.start),
+      endOffset: runtime.lsp.positionToOffset(source, edit.range.end),
+    },
+    newText: edit.newText,
+  };
+}
+
+function formatWith(
+  source: string,
+  options: FormattingOptions,
+  format: (formatter: Formatter, config: PartialFormatConfig) => FormatResult,
+): FormattingResult {
+  if (runtime === undefined) {
+    return { edits: [] };
+  }
+  const config = toFormatterConfig(options);
+  try {
+    // A fresh instance per request keeps concurrent formatting independent.
+    const formatter = runtime.core.createFormatter(config);
+    const result = format(formatter, config);
+    if (!result.changed) {
+      return { edits: [] };
+    }
+    return { edits: [toTextEditResult(source, runtime.lsp.fullDocumentEdit(source, result))] };
+  } catch (error) {
+    if (
+      error instanceof runtime.core.FormatterConfigError ||
+      error instanceof runtime.core.FormatterParserError ||
+      error instanceof runtime.core.FormatterInternalError
+    ) {
+      logFormatterError(`Strudel formatting failed: ${error.message}`);
+      return { edits: [] };
+    }
+    throw error;
+  }
 }
 
 /**
- * Only leading indentation of syntax-verified statements and block braces is
- * rewritten. Code text, line breaks, trailing whitespace and the contents of
- * strings, templates and comments are never touched. Documents with syntax
- * errors are left alone so live coding is not disrupted by partial input.
+ * Whole-document formatting delegates entirely to `strudel-formatter`. The
+ * server contributes only LSP option mapping and the full-document edit
+ * adapter; it has no formatting or parser rules of its own.
  */
 export function provideFormatting(
   context: FeatureContext,
   options: FormattingOptions,
 ): FormattingResult {
-  if (context.syntax.hasErrors) {
-    return { edits: [] };
-  }
-
-  const { insertSpaces, tabSize } = normalizeOptions(options);
-  const unit = insertSpaces ? ' '.repeat(tabSize) : '\t';
-  const starts = lineStartOffsets(context.text);
-  const candidates = collectCandidates(context.syntax.root);
-  const protectedNodes = collectProtectedNodes(context.syntax.root);
-  const edits: TextEditResult[] = [];
-
-  for (const [line, lineCandidates] of candidates) {
-    const lineStart = starts[line];
-    if (lineStart === undefined) {
-      continue;
-    }
-    const lineEnd =
-      starts[line + 1] === undefined ? context.text.length : (starts[line + 1] ?? 0) - 1;
-
-    if (
-      protectedNodes.some(
-        (node) => node.range.startOffset < lineStart && lineStart < node.range.endOffset,
-      )
-    ) {
-      continue;
-    }
-
-    let index = lineStart;
-    while (index < lineEnd && (context.text[index] === ' ' || context.text[index] === '\t')) {
-      index += 1;
-    }
-    if (index === lineEnd) {
-      continue;
-    }
-
-    const character = index - lineStart;
-    const depths = new Set(
-      lineCandidates
-        .filter((candidate) => candidate.character === character)
-        .map((candidate) => candidate.depth),
-    );
-    if (depths.size !== 1) {
-      continue;
-    }
-
-    const desired = unit.repeat(depths.values().next().value ?? 0);
-    const current = context.text.slice(lineStart, index);
-    if (current === desired) {
-      continue;
-    }
-
-    edits.push({
-      range: {
-        start: { line, character: 0 },
-        end: { line, character },
-        startOffset: lineStart,
-        endOffset: index,
-      },
-      newText: desired,
-    });
-  }
-
-  return { edits: edits.sort((left, right) => left.range.startOffset - right.range.startOffset) };
+  return formatWith(context.text, options, (formatter, config) =>
+    formatter.format(context.text, config),
+  );
 }
 
 /**
- * Range formatting reuses the full-document indentation analysis and returns
- * only edits whose target line lies inside the requested range. It never
- * introduces edits that the full-document provider would not produce.
+ * Range formatting converts the LSP range with the formatter's UTF-16 helper
+ * and delegates to `formatRange`. The returned whole-document edit is safe
+ * because the formatter preserves every region outside its safe range; it can
+ * be narrowed later only with a verified diff.
  */
 export function provideRangeFormatting(
   context: FeatureContext,
   options: FormattingOptions,
   range: SemanticRange,
 ): FormattingResult {
-  const startLine = Math.max(0, range.start.line);
-  const endLine =
-    range.end.character === 0
-      ? Math.max(startLine, range.end.line - 1)
-      : Math.max(startLine, range.end.line);
-
-  return {
-    edits: provideFormatting(context, options).edits.filter(
-      (edit) => edit.range.start.line >= startLine && edit.range.start.line <= endLine,
-    ),
-  };
+  if (runtime === undefined) {
+    return { edits: [] };
+  }
+  const sourceRange = runtime.lsp.rangeToSourceRange(context.text, {
+    start: { line: range.start.line, character: range.start.character },
+    end: { line: range.end.line, character: range.end.character },
+  });
+  return formatWith(context.text, options, (formatter, config) =>
+    formatter.formatRange(context.text, sourceRange, config),
+  );
 }

@@ -84,12 +84,14 @@ import {
   provideDocumentHighlights,
   provideDocumentSymbols,
   findImportPathCompletion,
+  formatterLoadError,
   provideFoldingRanges,
   provideFormatting,
   provideInlayHints,
   prepareRename,
   provideHover,
   provideQuickFixes,
+  isFormatterAvailable,
   provideRangeFormatting,
   provideReferences,
   provideRefactorings,
@@ -98,6 +100,7 @@ import {
   provideSelectionRanges,
   provideSignatureHelp,
   resolveCompletion,
+  setFormatterErrorLogger,
   resolveWorkspaceSymbol,
   provideWorkspaceSymbols,
   type CallHierarchyData,
@@ -160,6 +163,7 @@ const catalog = createCatalogFromLanguageDatabase(database);
 const adapter = createSyntaxAdapter();
 const engine = createSemanticEngine(catalog);
 const documents = new DocumentAnalysisService(adapter, engine);
+setFormatterErrorLogger((message) => connection.console.error(message));
 const pendingAnalyses = new Map<string, Promise<void>>();
 const latestVersions = new Map<string, number>();
 let workspaceRootUris: readonly string[] = [];
@@ -775,6 +779,11 @@ connection.onInitialize((params: InitializeParams): InitializeResult => {
     params?.capabilities?.workspace?.symbol?.resolveSupport?.properties?.includes(
       'location.range',
     ) === true;
+  const formattingAvailable = isFormatterAvailable();
+  const loadError = formatterLoadError();
+  if (loadError !== undefined) {
+    connection.console.error(loadError);
+  }
   return {
     capabilities: {
       textDocumentSync: TextDocumentSyncKind.Incremental,
@@ -803,8 +812,12 @@ connection.onInitialize((params: InitializeParams): InitializeResult => {
       callHierarchyProvider: true,
       documentSymbolProvider: true,
       workspaceSymbolProvider: { resolveProvider: true },
-      documentFormattingProvider: true,
-      documentRangeFormattingProvider: true,
+      ...(formattingAvailable
+        ? {
+            documentFormattingProvider: true,
+            documentRangeFormattingProvider: true,
+          }
+        : {}),
       foldingRangeProvider: true,
       selectionRangeProvider: true,
       inlayHintProvider: true,
@@ -1122,41 +1135,63 @@ connection.onWorkspaceSymbolResolve((item: WorkspaceSymbol): WorkspaceSymbol =>
   }),
 );
 
-connection.onDocumentFormatting((params: DocumentFormattingParams): Promise<TextEdit[]> =>
-  guardAsync([], async () => {
-    await awaitDocumentAnalysis(params.textDocument.uri);
-    const analyzed = documents.get(params.textDocument.uri);
-    if (analyzed === undefined) {
-      return [];
-    }
-    const result = provideFormatting(contextFor(analyzed, 0), {
-      tabSize: params.options.tabSize,
-      insertSpaces: params.options.insertSpaces,
-    });
-    return result.edits.map((edit): TextEdit => ({
-      range: toLspRange(edit.range),
-      newText: edit.newText,
-    }));
-  }),
+connection.onDocumentFormatting(
+  (params: DocumentFormattingParams, token: CancellationToken): Promise<TextEdit[]> =>
+    guardAsync([], async () => {
+      if (!isFormatterAvailable() || token.isCancellationRequested) {
+        return [];
+      }
+      const version = latestVersions.get(params.textDocument.uri);
+      await awaitDocumentAnalysis(params.textDocument.uri);
+      if (
+        token.isCancellationRequested ||
+        latestVersions.get(params.textDocument.uri) !== version
+      ) {
+        return [];
+      }
+      const analyzed = documents.get(params.textDocument.uri);
+      if (analyzed === undefined) {
+        return [];
+      }
+      const result = provideFormatting(contextFor(analyzed, 0), {
+        tabSize: params.options.tabSize,
+        insertSpaces: params.options.insertSpaces,
+      });
+      return result.edits.map((edit): TextEdit => ({
+        range: toLspRange(edit.range),
+        newText: edit.newText,
+      }));
+    }),
 );
 
-connection.onDocumentRangeFormatting((params: DocumentRangeFormattingParams): Promise<TextEdit[]> =>
-  guardAsync([], async () => {
-    await awaitDocumentAnalysis(params.textDocument.uri);
-    const analyzed = documents.get(params.textDocument.uri);
-    if (analyzed === undefined) {
-      return [];
-    }
-    const result = provideRangeFormatting(
-      contextFor(analyzed, 0),
-      { tabSize: params.options.tabSize, insertSpaces: params.options.insertSpaces },
-      semanticRangeFromLsp(analyzed.document, params.range),
-    );
-    return result.edits.map((edit): TextEdit => ({
-      range: toLspRange(edit.range),
-      newText: edit.newText,
-    }));
-  }),
+connection.onDocumentRangeFormatting(
+  (params: DocumentRangeFormattingParams, token: CancellationToken): Promise<TextEdit[]> =>
+    guardAsync([], async () => {
+      if (!isFormatterAvailable() || token.isCancellationRequested) {
+        return [];
+      }
+      const version = latestVersions.get(params.textDocument.uri);
+      await awaitDocumentAnalysis(params.textDocument.uri);
+      if (
+        token.isCancellationRequested ||
+        latestVersions.get(params.textDocument.uri) !== version
+      ) {
+        return [];
+      }
+      const analyzed = documents.get(params.textDocument.uri);
+      if (analyzed === undefined) {
+        return [];
+      }
+      const result = provideRangeFormatting(
+        contextFor(analyzed, 0),
+        { tabSize: params.options.tabSize, insertSpaces: params.options.insertSpaces },
+        semanticRangeFromLsp(analyzed.document, params.range),
+      );
+      return result.edits.map((edit): TextEdit => ({
+        range: toLspRange(edit.range),
+        newText: edit.newText,
+      }));
+    }),
 );
 
 connection.onFoldingRanges((params): Promise<FoldingRange[]> =>

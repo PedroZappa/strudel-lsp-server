@@ -1,6 +1,7 @@
 # Folders
 node_modules/
 dist/
+/strudel-formatter-source/
 
 # Generated typeref API reference
 /docs/api/

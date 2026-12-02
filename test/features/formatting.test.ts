@@ -1,8 +1,16 @@
 import assert from 'node:assert/strict';
+import type { PartialFormatConfig } from 'strudel-formatter';
 
 import { test } from 'node:test';
 
 import {
+  createFormatter,
+  fullDocumentEdit,
+  rangeToSourceRange,
+} from '../helpers/formatterModule.js';
+
+import {
+  isFormatterAvailable,
   provideFormatting,
   provideRangeFormatting,
   type FormattingOptions,
@@ -11,74 +19,87 @@ import {
 import { createFeatureHarness } from './helpers.js';
 
 const SPACES: FormattingOptions = { tabSize: 2, insertSpaces: true };
+const SPACE_CONFIG: PartialFormatConfig = { tabWidth: 2, useTabs: false };
 
-function editSummary(text: string, options: FormattingOptions = SPACES): (number | string)[][] {
-  const { context } = createFeatureHarness(text);
-  return provideFormatting(context, options).edits.map((edit) => [
-    edit.range.start.line,
-    edit.range.end.character,
-    edit.newText,
-  ]);
+interface LspEdit {
+  readonly range: {
+    readonly start: { readonly line: number; readonly character: number };
+    readonly end: { readonly line: number; readonly character: number };
+  };
+  readonly newText: string;
 }
 
-void test('formatting normalizes statement and block indentation', () => {
-  const text = 'function f(n) {\n    return s("bd").gain(n)\n  }\nf(1)';
-  assert.deepEqual(editSummary(text), [
-    [1, 4, '  '],
-    [2, 2, ''],
+function asLspEdit(edit: {
+  readonly range: {
+    readonly start: { readonly line: number; readonly character: number };
+    readonly end: { readonly line: number; readonly character: number };
+  };
+  readonly newText: string;
+}): LspEdit {
+  return {
+    range: {
+      start: { line: edit.range.start.line, character: edit.range.start.character },
+      end: { line: edit.range.end.line, character: edit.range.end.character },
+    },
+    newText: edit.newText,
+  };
+}
+
+void test('formatting delegates to createFormatter and returns its full-document edit', () => {
+  assert.equal(isFormatterAvailable(), true);
+  const text = 'function f() {\n    return s("bd")\n  }';
+  const { context } = createFeatureHarness(text);
+  const expected = fullDocumentEdit(text, createFormatter(SPACE_CONFIG).format(text, SPACE_CONFIG));
+
+  const edits = provideFormatting(context, SPACES).edits.map(asLspEdit);
+  assert.deepEqual(edits, [expected]);
+});
+
+void test('formatter options come from standard LSP tab preferences', () => {
+  const text = 'function f() {\n    return s("bd")\n  }';
+  const { context } = createFeatureHarness(text);
+  const tabs = { tabWidth: 4, useTabs: true };
+  const edits = provideFormatting(context, { tabSize: 4, insertSpaces: false }).edits.map(
+    asLspEdit,
+  );
+  assert.deepEqual(edits, [fullDocumentEdit(text, createFormatter(tabs).format(text, tabs))]);
+  assert.match(edits[0]?.newText ?? '', /\treturn/);
+
+  const fallback = { tabWidth: 2, useTabs: false };
+  const invalid = provideFormatting(context, { tabSize: 0, insertSpaces: true }).edits.map(
+    asLspEdit,
+  );
+  assert.deepEqual(invalid, [
+    fullDocumentEdit(text, createFormatter(fallback).format(text, fallback)),
   ]);
-
-  const nested = 'function f() {\nreturn function g() {\n      return 1\n  }\n}';
-  assert.deepEqual(editSummary(nested), [
-    [1, 0, '  '],
-    [2, 6, '    '],
-  ]);
 });
 
-void test('formatting uses client tab preferences', () => {
-  const text = 'function f() {\nreturn 1\n}';
-  assert.deepEqual(editSummary(text, { tabSize: 4, insertSpaces: false }), [[1, 0, '\t']]);
-  assert.deepEqual(editSummary(text, { tabSize: 4, insertSpaces: true }), [[1, 0, '    ']]);
+void test('empty and invalid documents produce no edits', () => {
+  for (const text of ['', 'const pat = s("bd").fast(']) {
+    const { context } = createFeatureHarness(text);
+    assert.deepEqual(provideFormatting(context, SPACES).edits, []);
+  }
 });
 
-void test('formatting preserves strings, templates, comments and blank lines', () => {
-  const text = '// note\nconst t = `bd\n   sd`\n\nfoo()';
-  assert.deepEqual(editSummary(text), []);
-
-  const indentedComment = '// top\nfunction f() {\n // inner\nreturn 1\n}';
-  assert.deepEqual(editSummary(indentedComment), [
-    [2, 1, '  '],
-    [3, 0, '  '],
-  ]);
-});
-
-void test('formatting leaves errors and already formatted documents unchanged', () => {
-  assert.deepEqual(editSummary('const pat = s("bd").fast('), []);
-  assert.deepEqual(editSummary('function f() {\n  return 1\n}\nf()'), []);
-});
-
-void test('range formatting returns only full-document edits inside the requested lines', () => {
-  const text = 'function f() {\n    return 1\n  }\nf()';
-  const { context, document } = createFeatureHarness(text);
-  const start = { line: 1, character: 0 };
-  const end = { line: 2, character: 0 };
-  const result = provideRangeFormatting(context, SPACES, {
-    start,
-    end,
-    startOffset: document.offsetAt(start),
-    endOffset: document.offsetAt(end),
-  });
-
-  assert.deepEqual(
-    result.edits.map((edit) => [edit.range.start.line, edit.range.end.character, edit.newText]),
-    [[1, 4, '  ']],
+void test('range formatting converts LSP positions with the formatter adapter', () => {
+  const text = 'const a=1;\nfunction f() {\n    return s("😀")\n}\nconst b=2;';
+  const { context } = createFeatureHarness(text);
+  const range = {
+    start: { line: 1, character: 0 },
+    end: { line: 3, character: 1 },
+    startOffset: text.indexOf('function'),
+    endOffset: text.indexOf('const b'),
+  };
+  const expected = createFormatter(SPACE_CONFIG).formatRange(
+    text,
+    rangeToSourceRange(text, {
+      start: { line: range.start.line, character: range.start.character },
+      end: { line: range.end.line, character: range.end.character },
+    }),
+    SPACE_CONFIG,
   );
 
-  const outside = provideRangeFormatting(context, SPACES, {
-    start: { line: 3, character: 0 },
-    end: { line: 3, character: 1 },
-    startOffset: text.indexOf('f()', text.lastIndexOf('\n')),
-    endOffset: text.length,
-  });
-  assert.deepEqual(outside.edits, []);
+  const edits = provideRangeFormatting(context, SPACES, range).edits.map(asLspEdit);
+  assert.deepEqual(edits, [fullDocumentEdit(text, expected)]);
+  assert.equal(edits[0]?.newText.includes('const a=1;'), true);
 });

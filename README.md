@@ -8,7 +8,7 @@ An editor-agnostic Language Server Protocol implementation for [Strudel](https:/
 - Completion, hover documentation and signature help backed by pinned Strudel metadata.
 - Definition, references, document symbols and bounded workspace symbols.
 - Rename, quick fixes and a conservative inline-constant refactoring.
-- Semantic tokens and indentation-only formatting.
+- Semantic tokens and formatter-backed whole-document and range formatting in the working tree (pending release; published `1.1.0` remains indentation-only).
 - Mini-notation-aware diagnostics, hover and tokens, including source-local step completion and hover.
 - Bounded relative `.strudel` import-path completion, pinned deprecation metadata and document highlights.
 
@@ -42,6 +42,8 @@ npm run build
 node dist/src/server.js
 ```
 
+The working tree consumes `strudel-formatter@0.1.0` as an exact local file dependency (`file:../strudel-formatter`), because that version is not yet published to npm. A built sibling checkout is therefore required for local builds and tests; CI checks out and builds the formatter at pinned commit `e8deeac7bc43270da44823d96bb845eedcfe0f62` and stages a copy for isolated installation verification. Formatting capabilities are advertised only when that dependency loads. Published releases keep their original dependency set until the formatter is published and the dependency is deliberately switched to the registry version.
+
 The core server does not provide a TCP mode. Editor-specific clients and configuration remain outside this package.
 
 ## Capabilities
@@ -56,7 +58,7 @@ The published `0.1.0` through `0.4.0` releases deliberately limit scope; the pub
 
 - Published `0.1.0` has no custom configuration channel. `0.2.0` adds the focused diagnostics configuration described below and in ADR-052; Strudel version selection and internal engine settings remain deferred.
 - Diagnostics stay conservative on incomplete live-coding input rather than reporting unreliable cascading errors.
-- Formatting through `0.4.0` was indentation-only. `0.5.0` adds range formatting, but still reuses the same conservative edits and does not reformat expressions.
+- Formatting through `0.4.0` was indentation-only. `0.5.0` adds range formatting, but still reuses the same conservative edits and does not reformat expressions; published `1.1.0` retains that behaviour. The working tree delegates formatting to `strudel-formatter@0.1.0` and returns whole-document edits for both formatting requests, with no narrowing diff yet.
 - Workspace symbols use a bounded on-demand scan of `.strudel` files rather than a persistent workspace index or cross-file module graph; symlink entries and paths outside the workspace root are skipped. The cross-file definition/reference path added in `0.5.0` is bounded by that same scan and requires explicit relative imports and verified exported declarations.
 - In `0.5.0`, inlay hints default to off, `workspaceSymbol/resolve` only restores a withheld exact range for clients that advertise partial-result support, and stale or malformed resolve tokens provide no enrichment.
 - Only stdio transport is provided; the package has no TCP mode.

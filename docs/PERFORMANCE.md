@@ -40,7 +40,7 @@ The committed layer harness is `scripts/benchmark.mjs`. It imports the compiled 
 | `signature-help-medium`        | `medium-composition.strudel`      | Signature help inside a pattern-method call.                                   |
 | `document-symbols-large`       | `large-pattern-set.strudel`       | Outline traversal.                                                             |
 | `workspace-symbols-scan`       | `workspace/`                      | Bounded file discovery, parsing, analysis and workspace-symbol query.          |
-| `formatting-medium`            | `medium-composition.strudel`      | Indentation-only formatting of an unformatted copy.                            |
+| `formatting-medium`            | `medium-composition.strudel`      | Formatter-delegated formatting of an unformatted copy (working tree; ADR-139). |
 | `semantic-tokens-large`        | `large-pattern-set.strudel`       | Full-document semantic-token classification.                                   |
 | `quick-fixes-small`            | `small-live-edit.strudel`         | Quick-fix derivation from fresh configured diagnostics.                        |
 | `refactor-inline-small`        | `small-live-edit.strudel`         | Inline-constant eligibility scan.                                              |
@@ -91,7 +91,7 @@ ADR-122 upgraded the pinned parser to 2.0.3 and reran `npm run benchmark:check` 
 
 ## Results and targets
 
-The following values are the committed Phase 24 baseline in milliseconds. Targets are warning thresholds, not correctness assertions.
+The following values are the committed Phase 24 baseline in milliseconds, except for `formatting-medium`, whose baseline and warning thresholds were regenerated under ADR-139 after the working tree switched from indentation-only edits to delegation to `strudel-formatter@0.1.0`. Targets are warning thresholds, not correctness assertions; the standard 2/2.5/3 regression factors were kept, so the higher numbers describe the new workload rather than a relaxed policy. The advisory benchmark job remains `continue-on-error` in CI because of hardware variability.
 
 | Workload                       | Baseline p50 | Baseline p95 | Baseline p99 | Target p50 | Target p95 | Target p99 |
 | ------------------------------ | -----------: | -----------: | -----------: | ---------: | ---------: | ---------: |
@@ -108,7 +108,7 @@ The following values are the committed Phase 24 baseline in milliseconds. Target
 | `signature-help-medium`        |        0.004 |        0.012 |        0.023 |      0.050 |      0.050 |      0.069 |
 | `document-symbols-large`       |        0.009 |        0.011 |        0.026 |      0.050 |      0.050 |      0.078 |
 | `workspace-symbols-scan`       |        1.001 |        1.089 |        1.195 |      2.002 |      2.723 |      3.585 |
-| `formatting-medium`            |        0.022 |        0.028 |        0.032 |      0.050 |      0.070 |      0.096 |
+| `formatting-medium`            |        0.644 |        0.687 |        0.735 |      1.288 |      1.718 |      2.205 |
 | `semantic-tokens-large`        |        0.022 |        0.023 |        0.042 |      0.050 |      0.057 |      0.126 |
 | `quick-fixes-small`            |        0.002 |        0.004 |        0.005 |      0.050 |      0.050 |      0.050 |
 | `refactor-inline-small`        |        0.005 |        0.008 |        0.012 |      0.050 |      0.050 |      0.050 |

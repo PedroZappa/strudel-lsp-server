@@ -277,21 +277,21 @@
     },
     {
       "id": "formatting-medium",
-      "description": "Indentation-only formatting of an unformatted medium composition",
+      "description": "Formatter-delegated formatting of an unformatted medium composition",
       "fixture": "medium-composition.strudel",
       "unit": "ms",
       "samples": 100,
       "batches": 5,
       "batchSize": 20,
-      "min": 0.017,
-      "max": 0.091,
-      "p50": 0.022,
-      "p95": 0.028,
-      "p99": 0.032,
+      "min": 0.598,
+      "max": 3.963,
+      "p50": 0.644,
+      "p95": 0.687,
+      "p99": 0.735,
       "thresholds": {
-        "p50": 0.05,
-        "p95": 0.07,
-        "p99": 0.096
+        "p50": 1.288,
+        "p95": 1.718,
+        "p99": 2.205
       }
     },
     {

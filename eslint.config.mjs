@@ -17,6 +17,7 @@ export default tseslint.config(
       'docs/api/**',
       'server/**',
       'smoke/**',
+      'strudel-formatter-source/**',
       'scripts/e2e.sh',
       '*.tsbuildinfo',
     ],

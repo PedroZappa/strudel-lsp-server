@@ -3,6 +3,7 @@
 client/
 dist/
 server/
+strudel-formatter-source/
 CHANGELOG.md
 README.md
 vsc-extension-quickstart.md
