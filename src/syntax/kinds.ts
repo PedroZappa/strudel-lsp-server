@@ -1,10 +1,41 @@
 import type { SyntaxKind } from './types.js';
 
 /**
- * Parser node names observed from `tree-sitter-strudel@2.0.3` node type
+ * Parser node names observed from `tree-sitter-strudel@2.1.0` node type
  * metadata. These names stay inside this file; other layers receive only the
  * stable `SyntaxKind` values.
  */
+
+/**
+ * `tree-sitter-strudel@2.1.0` adds a mini-notation CST inside string and
+ * template arguments. Those nodes and the raw template chunks are structural
+ * detail of the newer grammar: the server owns its own lexer-based mini
+ * notation analysis under ADR-069, so projecting them out here keeps the
+ * parser-independent `SyntaxDocument` contract unchanged. Tokens and template
+ * substitutions remain visible because they are separate children.
+ */
+export const OMITTED_PARSER_TYPES: ReadonlySet<string> = new Set([
+  'mini_choice',
+  'mini_degrade',
+  'mini_euclidean',
+  'mini_fast',
+  'mini_feet',
+  'mini_number',
+  'mini_pattern',
+  'mini_polymeter',
+  'mini_range',
+  'mini_replicate',
+  'mini_rest',
+  'mini_sequence',
+  'mini_slow',
+  'mini_slow_sequence',
+  'mini_stack',
+  'mini_step',
+  'mini_subsequence',
+  'mini_tail',
+  'mini_weight',
+  'template_chars',
+]);
 const PARSER_KINDS: Readonly<Record<string, SyntaxKind>> = {
   arguments: 'arguments',
   array: 'array',

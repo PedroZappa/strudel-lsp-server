@@ -61,9 +61,9 @@ function adrSection(number: number): string {
 
 void test('Phase 18 records the accepted pins and dependency-update policy', () => {
   assert.deepEqual(packageJson.dependencies, {
-    'strudel-formatter': 'file:../strudel-formatter',
+    'strudel-formatter': '0.1.0',
     'tree-sitter': '0.25.1',
-    'tree-sitter-strudel': '2.0.3',
+    'tree-sitter-strudel': '2.1.0',
     'vscode-languageserver': '11.0.1',
     'vscode-languageserver-textdocument': '1.0.16',
   });
@@ -96,13 +96,13 @@ void test('Phase 18 records the accepted pins and dependency-update policy', () 
 
 void test('Phase 18 pins and Phase 28 records the current corpus baseline', () => {
   assert.equal(corpusReport.source.version, '1.2.2');
-  assert.equal(corpusReport.layers.parser, '2.0.3');
+  assert.equal(corpusReport.layers.parser, '2.1.0');
   assert.match(corpusReport.layers.catalog, /^strudel-1\.2\.6:a296462c$/);
   assert.ok(Object.values(corpusReport.checks).every(Boolean));
   assert.equal(corpusReport.corpus.examples, 484);
   assert.equal(corpusReport.totals.cleanParses, 482);
   assert.equal(corpusReport.totals.parsesWithErrors, 2);
-  assert.equal(corpusReport.totals.errorNodes, 3);
+  assert.equal(corpusReport.totals.errorNodes, 2);
   assert.equal(corpusReport.totals.missingNodes, 0);
   assert.equal(corpusReport.totals.symbols, 757);
   assert.equal(corpusReport.totals.references, 2031);
@@ -135,8 +135,8 @@ void test('ADR-122 records the 2.0.3 parser revisit and remaining upstream gaps'
   assert.match(readme, /ADR-122/);
   assert.match(validationReadme, /ADR-122/);
   assert.match(lspFeatures, /ADR-122/);
-  assert.equal(packageJson.dependencies['tree-sitter-strudel'], '2.0.3');
-  assert.equal(packageJson.version, '1.1.0');
+  assert.equal(packageJson.dependencies['tree-sitter-strudel'], '2.1.0');
+  assert.equal(packageJson.version, '1.2.0');
   assert.deepEqual(corpusReport.parserGaps.map((gap) => gap.name).sort(), [
     'filterHaps',
     'register',

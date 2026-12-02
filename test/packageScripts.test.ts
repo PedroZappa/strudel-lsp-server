@@ -46,6 +46,7 @@ void test('test scripts use glob patterns supported by Node 24 and 26', () => {
     'test:features',
     'test:mini',
     'test:protocol',
+    'test:formatting',
     'test:soak',
   ];
   const suiteFiles = suiteNames

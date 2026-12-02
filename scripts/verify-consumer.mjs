@@ -11,7 +11,6 @@ import {
   npmConfigValue,
   packTarball,
   runNpm,
-  stageFormatterCheckout,
 } from './lib/installVerification.mjs';
 
 const TEMP_ROOT = await mkdtemp(join(tmpdir(), 'strudel-lsp-consumer-'));
@@ -98,7 +97,6 @@ try {
     );
   }
 
-  await stageFormatterCheckout(TEMP_ROOT);
   const tarball = join(TEMP_ROOT, packageInfo.filename);
   await verifyConsumerMode('ignore-scripts', tarball, env, rootManifest.version);
   await verifyConsumerMode('scripts', tarball, env, rootManifest.version);

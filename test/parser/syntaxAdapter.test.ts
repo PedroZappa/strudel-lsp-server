@@ -219,3 +219,29 @@ void test('keeps unsupported host operators as upstream parser gaps', () => {
     assert.ok(findNodes(document.root, 'error').length > 0, text);
   }
 });
+
+void test('projects 2.1.0 mini-notation nodes out of the stable syntax tree', () => {
+  const adapter = createSyntaxAdapter();
+
+  for (const text of [
+    's("bd sd")',
+    's("[bd>")',
+    's("a%4")',
+    's("bd sd [")',
+    'import { kick } from "./',
+  ]) {
+    const document = adapter.parse(snapshot(text));
+    assert.equal(document.hasErrors, false, text);
+    assert.equal(findNodes(document.root, 'string').length > 0, true, text);
+    assert.equal(
+      findNodes(document.root, 'unknown').length,
+      0,
+      `${text}: mini nodes must not leak into SyntaxKind`,
+    );
+  }
+
+  const template = adapter.parse(snapshot('s(`bd ${sound} sd`)'));
+  assert.equal(template.hasErrors, false);
+  assert.equal(findNodes(template.root, 'templateString').length, 1);
+  assert.equal(findNodes(template.root, 'templateSubstitution').length, 1);
+});

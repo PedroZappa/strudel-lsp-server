@@ -10,6 +10,9 @@ Current baseline:
 - ADR-063 defines SemVer impact and additive changes. Performance targets remain advisory under ADR-080 unless a blocking threshold is accepted in a new ADR.
 - Dependency-update triggers and metadata-regeneration policy are recorded in ADR-065. Strudel compatibility/version selection stays unexposed until multiple metadata snapshots are supported.
 - ADR-086 adds local API-reference generation as a development-only toolchain change; ADR-131 replaces TypeDoc with exact-pinned typeref and removes the ADR-089 backport. Neither alters the published package, runtime behaviour or capability surface.
+- ADR-140 completes the formatter adoption by replacing ADR-139's interim local dependency with exact `strudel-formatter@0.1.0` and removing the CI/local-path staging steps. The advertised capability surface, configuration contract, version, tag and release state are unchanged; no release is authorized.
+- ADR-141 pins the parser to exact `tree-sitter-strudel@2.1.0` and projects its new mini-notation CST nodes out of the stable syntax contract. Corpus evidence was deliberately regenerated; no capability, diagnostic-code or configuration change and no release is authorized.
+- ADR-142 authorizes the exact `1.2.0` controlled release candidate from tag `v1.2.0` with operator `pedrozappa`. The candidate is unprepared for publication until the full gate is repeated on the exact tagged commit and the exact tag policy exists.
 
 Authority: `AGENTS.md` sections 2–18 and the other documents in `docs/`.
 

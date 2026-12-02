@@ -1,6 +1,6 @@
 import { createRequire } from 'node:module';
 
-import { normalizeKind } from './kinds.js';
+import { normalizeKind, OMITTED_PARSER_TYPES } from './kinds.js';
 import {
   createTextLineIndex,
   offsetToPositionWithIndex,
@@ -40,6 +40,40 @@ interface NativeEdit {
   startPosition: NativePoint;
   oldEndPosition: NativePoint;
   newEndPosition: NativePoint;
+}
+
+interface LiteralSpan {
+  readonly start: number;
+  readonly end: number;
+  readonly quote: '"' | "'";
+}
+
+/** Finds opaque single- or double-quoted literal spans, including unfinished input. */
+function findLiteralSpans(text: string, baseOffset: number): LiteralSpan[] {
+  const spans: LiteralSpan[] = [];
+  for (let index = 0; index < text.length; index += 1) {
+    const quote = text[index];
+    if (quote !== '"' && quote !== "'") {
+      continue;
+    }
+    let cursor = index + 1;
+    let escaped = false;
+    while (cursor < text.length) {
+      const character = text[cursor];
+      if (escaped) {
+        escaped = false;
+      } else if (character === '\\') {
+        escaped = true;
+      } else if (character === quote) {
+        cursor += 1;
+        break;
+      }
+      cursor += 1;
+    }
+    spans.push({ start: baseOffset + index, end: baseOffset + cursor, quote });
+    index = cursor - 1;
+  }
+  return spans;
 }
 
 interface NativeTree {
@@ -115,11 +149,12 @@ class TreeSitterSyntaxAdapter implements SyntaxAdapter {
     tree: NativeTree,
     lineIndex = createTextLineIndex(snapshot.text),
   ): SyntaxDocument {
+    const root = this.toSyntaxNode(tree.rootNode, lineIndex);
     const document: SyntaxDocument = {
       uri: snapshot.uri,
       version: snapshot.version,
-      hasErrors: tree.rootNode.hasError,
-      root: this.toSyntaxNode(tree.rootNode, lineIndex),
+      hasErrors: root.hasError,
+      root,
       text: snapshot.text,
     };
     this.trees.set(document, tree);
@@ -127,17 +162,65 @@ class TreeSitterSyntaxAdapter implements SyntaxAdapter {
     return document;
   }
 
+  private projectChildren(node: NativeNode, lineIndex: TextLineIndex): SyntaxNode[] {
+    const miniContentHost = node.type === 'string' || node.type === 'template_string';
+
+    // 2.1.0 can split an opaque string literal into host-operator and ERROR
+    // children. Restore one opaque string node wherever a fragmented literal
+    // overlaps direct error children, preserving the v1 syntax contract.
+    const fragments = findLiteralSpans(node.text, node.startIndex).filter((span) =>
+      node.children.some(
+        (child) => child.isError && child.startIndex < span.end && child.endIndex > span.start,
+      ),
+    );
+
+    const projected = node.children
+      .filter(
+        (child) =>
+          !fragments.some((span) => child.startIndex < span.end && child.endIndex > span.start) &&
+          !OMITTED_PARSER_TYPES.has(child.type) &&
+          !(miniContentHost && (child.isError || child.isMissing)),
+      )
+      .map((child) => this.toSyntaxNode(child, lineIndex));
+
+    const restored = fragments.map((span, index): SyntaxNode => {
+      const start = span.start - node.startIndex;
+      const end = span.end - node.startIndex;
+      return {
+        id: -(node.id * 100 + index + 1),
+        kind: 'string',
+        named: true,
+        hasError: false,
+        isError: false,
+        isMissing: false,
+        text: node.text.slice(start, end),
+        range: offsetsToRangeWithIndex(lineIndex, span.start, span.end),
+        children: [],
+      };
+    });
+
+    return [...projected, ...restored].sort(
+      (left, right) =>
+        left.range.startOffset - right.range.startOffset ||
+        left.range.endOffset - right.range.endOffset,
+    );
+  }
+
   private toSyntaxNode(node: NativeNode, lineIndex: TextLineIndex): SyntaxNode {
+    const children = this.projectChildren(node, lineIndex);
+
     return {
       id: node.id,
       kind: normalizeKind(node.type, node.isNamed, node.isError),
       named: node.isNamed,
-      hasError: node.hasError,
+      // Recomputed from the projected tree: errors confined to omitted mini
+      // nodes or restored string literals must not become v1 syntax errors.
+      hasError: node.isError || node.isMissing || children.some((child) => child.hasError),
       isError: node.isError,
       isMissing: node.isMissing,
       text: node.text,
       range: offsetsToRangeWithIndex(lineIndex, node.startIndex, node.endIndex),
-      children: node.children.map((child) => this.toSyntaxNode(child, lineIndex)),
+      children,
     };
   }
 

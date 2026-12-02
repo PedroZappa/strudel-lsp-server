@@ -1,11 +1,10 @@
 import assert from 'node:assert/strict';
 import { spawn, spawnSync } from 'node:child_process';
-import { access, cp, mkdir, realpath, writeFile } from 'node:fs/promises';
-import { dirname, join, resolve } from 'node:path';
+import { access, mkdir, writeFile } from 'node:fs/promises';
+import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 export const ROOT = dirname(dirname(dirname(fileURLToPath(import.meta.url))));
-export const FORMATTER_CHECKOUT = resolve(ROOT, '..', 'strudel-formatter');
 export const NODE = process.execPath;
 export const NPM = process.platform === 'win32' ? 'npm.cmd' : 'npm';
 
@@ -77,35 +76,6 @@ export async function createIsolatedNpmEnv(root) {
 
 export function npmConfigValue(name, cwd, env) {
   return runNpm(['config', 'get', name], cwd, env).trim();
-}
-
-/**
- * Isolated installs resolve `file:../strudel-formatter` relative to their own
- * directory. Stage a built copy beside them until the formatter is published
- * to npm; this keeps the local file dependency testable without network access.
- */
-export async function stageFormatterCheckout(destination) {
-  const source = await realpath(FORMATTER_CHECKOUT);
-  if (!(await exists(join(source, '.build', 'src', 'index.js')))) {
-    throw new Error(`strudel-formatter checkout is not built: ${source}`);
-  }
-  const target = join(destination, 'strudel-formatter');
-  await mkdir(target, { recursive: true });
-  const entries = [
-    'LICENSE',
-    'README.md',
-    'package.json',
-    'package-lock.json',
-    '.build',
-    'node_modules',
-  ];
-  for (const entry of entries) {
-    const entryPath = join(source, entry);
-    if (await exists(entryPath)) {
-      await cp(entryPath, join(target, entry), { recursive: true });
-    }
-  }
-  return target;
 }
 
 export function packTarball(destination, env = process.env) {

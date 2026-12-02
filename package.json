@@ -3,7 +3,7 @@
   "description": "Editor-agnostic Language Server Protocol implementation for Strudel",
   "author": "Zedro",
   "license": "AGPL-3.0-only",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "type": "module",
   "engines": {
     "node": "^24.0.0 || ^26.0.0",
@@ -46,6 +46,7 @@
     "test:features": "npm run build && node --test \"dist/test/features/**/*.test.js\"",
     "test:mini": "npm run build && node --test \"dist/test/miniNotation/**/*.test.js\"",
     "test:protocol": "npm run build && node --test \"dist/test/protocolRobustness.test.js\"",
+    "test:formatting": "npm run build && node --test \"dist/test/formattingProtocol.test.js\"",
     "test:soak": "npm run build && node --test \"dist/test/soakLifecycle.test.js\"",
     "validate:corpus": "npm run build && node scripts/validate-corpus.mjs",
     "validate:corpus:write": "npm run build && node scripts/validate-corpus.mjs --write-report",
@@ -68,9 +69,9 @@
     "check": "npm run typecheck && npm run lint && npm run format:check && npm run docs:api:check && npm test"
   },
   "dependencies": {
-    "strudel-formatter": "file:../strudel-formatter",
+    "strudel-formatter": "0.1.0",
     "tree-sitter": "0.25.1",
-    "tree-sitter-strudel": "2.0.3",
+    "tree-sitter-strudel": "2.1.0",
     "vscode-languageserver": "11.0.1",
     "vscode-languageserver-textdocument": "1.0.16"
   },

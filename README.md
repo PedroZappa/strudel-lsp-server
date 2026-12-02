@@ -12,6 +12,8 @@ An editor-agnostic Language Server Protocol implementation for [Strudel](https:/
 - Mini-notation-aware diagnostics, hover and tokens, including source-local step completion and hover.
 - Bounded relative `.strudel` import-path completion, pinned deprecation metadata and document highlights.
 
+Working-tree changes (ADR-140/ADR-141): formatting consumes exact `strudel-formatter@0.1.0` from npm, and the parser pin is `tree-sitter-strudel@2.1.0` with its new mini-notation CST projected out of the stable syntax contract. Published `1.1.0` retains its own pins; neither change is released.
+
 ## Requirements
 
 The package supports Node.js 24 and 26 with npm 11.x. The validated matrix is Linux x64 with glibc, macOS arm64 and Windows x64; the parser also ships prebuilds for Linux arm64, macOS x64 and Windows arm64. ADR-123 records passing advisory install evidence on those three targets, but they remain best-effort until the supported matrix is explicitly expanded. See [ADR-035](https://github.com/PedroZappa/strudel-lsp-server/blob/main/docs/DECISIONS.md).
@@ -63,7 +65,7 @@ The published `0.1.0` through `0.4.0` releases deliberately limit scope; the pub
 - In `0.5.0`, inlay hints default to off, `workspaceSymbol/resolve` only restores a withheld exact range for clients that advertise partial-result support, and stale or malformed resolve tokens provide no enrichment.
 - Only stdio transport is provided; the package has no TCP mode.
 - Platforms other than the required Linux x64, macOS arm64 and Windows x64 matrix remain best-effort; ADR-123 records advisory evidence for Linux arm64, macOS x64 and Windows arm64 without making them supported targets.
-- The pinned `tree-sitter-strudel@2.0.3` grammar closes the historical `//`-inside-strings gap. `%` modulo in JavaScript expressions and `??` nullish coalescing remain upstream gaps; semantic analysis still completes for affected examples. ADR-065 records the historical 2.0.2 acceptance and ADR-122 records the upstream parser revisit.
+- The working tree pins `tree-sitter-strudel@2.1.0`; ADR-141 projects its new mini-notation CST nodes out of the stable syntax contract. `%` modulo in JavaScript expressions and `??` nullish coalescing remain upstream gaps; semantic analysis still completes for affected examples. ADR-065 records the historical 2.0.2 acceptance and ADR-122 records the earlier 2.0.3 parser revisit.
 
 ## Configuration
 
@@ -182,4 +184,4 @@ Redact tokens, passwords, OTP or recovery codes, private keys, internal URLs, pr
 
 ## License
 
-AGPL-3.0-only. See `LICENSE`. The pinned `tree-sitter-strudel@2.0.3` parser is also AGPL-3.0-only, Strudel packages are AGPL-3.0-or-later, and the Tree-sitter runtime is MIT. Dependency provenance and licensing decisions are documented in `docs/PARSER_INTEGRATION.md` and `docs/DECISIONS.md`.
+AGPL-3.0-only. See `LICENSE`. The working-tree `tree-sitter-strudel@2.1.0` parser is also AGPL-3.0-only, Strudel packages are AGPL-3.0-or-later, and the Tree-sitter runtime is MIT. Dependency provenance and licensing decisions are documented in `docs/PARSER_INTEGRATION.md` and `docs/DECISIONS.md`.

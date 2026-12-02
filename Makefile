@@ -60,7 +60,7 @@ _INFO    = [$(BLU)INFO$(D)]
 
 .DEFAULT_GOAL := help
 
-.PHONY: help install install-dev build typecheck lint format format-check test test-parser test-semantic test-metadata test-configuration test-lsp test-features test-mini test-protocol test-soak smoke-clients smoke-clients-write smoke-vscode smoke-nvim validate-corpus validate-corpus-write generate-metadata benchmark benchmark-check benchmark-baseline benchmark-e2e benchmark-e2e-write benchmark-semantic-tokens benchmark-timing pack-check verify-package verify-consumer verify-release check verify verify-all ci check-static audit audit-client clean docs docs-open docs-api docs-api-check
+.PHONY: help install install-dev build typecheck lint format format-check test test-parser test-semantic test-metadata test-configuration test-lsp test-features test-mini test-protocol test-formatting test-soak smoke-clients smoke-clients-write smoke-vscode smoke-nvim validate-corpus validate-corpus-write generate-metadata benchmark benchmark-check benchmark-baseline benchmark-e2e benchmark-e2e-write benchmark-semantic-tokens benchmark-timing pack-check verify-package verify-consumer verify-release check verify verify-all ci check-static audit audit-client clean docs docs-open docs-api docs-api-check
 
 #==============================================================================#
 #                                  RULES                                       #
@@ -149,6 +149,11 @@ test-protocol:	## Build and run raw stdio protocol robustness tests only
 	@echo "$(YEL)Running protocol robustness tests...$(D)"
 	@$(NPM) run test:protocol
 	@echo "$(YEL)* $(_SUCCESS) Protocol robustness tests completed$(D)"
+
+test-formatting:	## Build and run external-formatter protocol tests only
+	@echo "$(YEL)Running formatting protocol tests...$(D)"
+	@$(NPM) run test:formatting
+	@echo "$(YEL)* $(_SUCCESS) Formatting protocol tests completed$(D)"
 
 test-soak:	## Build and run the bounded soak/lifecycle suite only
 	@echo "$(YEL)Running soak/lifecycle tests...$(D)"

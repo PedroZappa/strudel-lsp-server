@@ -6,16 +6,22 @@ Version `0.3.0` was published on 2026-11-27 from tag `v0.3.0` at commit `b3451e2
 
 ## [Unreleased]
 
-Working-tree changes; no version, tag or publication is authorized by this section.
+No changes are recorded here yet.
+
+## [1.2.0] - 2026-12-02
+
+Prepared as the exact `1.2.0` release candidate for tag `v1.2.0` under ADR-142. It is not tagged or published at the time this section is written; `1.1.0` remains the latest published release. The candidate is an additive MINOR: the advertised capability matrix, configuration keys and defaults, diagnostic codes and supported platform floor are unchanged. Full user-facing notes are in `.github/RELEASE_NOTES_v1.2.0.md`.
 
 ### Added
 
-- Adopted `strudel-formatter@0.1.0` as an exact local file dependency for whole-document and range formatting, with capability advertisement gated on the formatter loading, formatter error handling through the LSP console and protocol tests for option propagation, Unicode/CRLF positions, stale versions, cancellation and concurrency (ADR-139).
+- Selected `strudel-lsp-server@1.2.0`, tag `v1.2.0` and operator `pedrozappa` for a controlled OIDC release (ADR-142).
+- Adopted `strudel-formatter@0.1.0` as an exact registry dependency for whole-document and range formatting, with capability advertisement gated on the formatter loading, formatter error handling through the LSP console and protocol tests for option propagation, Unicode/CRLF positions, stale versions, cancellation and concurrency (ADR-139, ADR-140).
 
 ### Changed
 
 - Formatting output now matches `createFormatter` for the supplied source and options; range requests return whole-document edits from `formatter.formatRange` until a verified diff allows narrowing. Published `1.1.0` behaviour is unchanged.
-- CI and isolated install verification check out and build the pinned formatter dependency; the `formatting-medium` benchmark baseline was deliberately regenerated for the new workload under ADR-139.
+- The interim CI checkout and local-path staging for the formatter were removed; installs now use the exact npm release (ADR-140). The `formatting-medium` benchmark baseline remains deliberately regenerated for the formatter workload under ADR-139.
+- Upgraded the parser pin to exact `tree-sitter-strudel@2.1.0` and projected its new mini-notation CST nodes out of the stable syntax contract; regenerated corpus evidence and reran parser, compatibility, package and benchmark gates without vendoring the grammar (ADR-141).
 
 ## [1.1.0] - 2026-11-29
 
