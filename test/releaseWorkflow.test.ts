@@ -583,7 +583,7 @@ void test('ADR-106 pins published-v1 editor-client smoke evidence and current-st
   assert.match(featuresDoc, /26 isolated tests/);
   assert.match(featuresDoc, /ten parser-integration tests/);
   assert.match(featuresDoc, /ten isolated tests/);
-  assert.match(featuresDoc, /296 tests in the current working tree/);
+  assert.match(featuresDoc, /297 tests in the current working tree/);
   assert.doesNotMatch(featuresDoc, /175\/175/);
   assert.doesNotMatch(featuresDoc, /174 tests/);
   assert.match(testingStrategy, /current working-tree gate is 275\/275/);
@@ -1618,7 +1618,7 @@ void test('ADR-137 records the exact v1.1.0 candidate audit and tag policy', () 
   assert.match(testingStrategy, /68777376/);
   assert.match(testingStrategy, /e612bbf8722923fbefca5c398cb7b40280705f09/);
   assert.match(testingStrategy, /current working-tree gate is 275\/275/);
-  assert.match(featuresDoc, /296 tests in the current working tree/);
+  assert.match(featuresDoc, /297 tests in the current working tree/);
   assert.match(featuresDoc, /ADR-137 exact local-tag audit contract/);
   assert.match(
     changelog,
@@ -1657,7 +1657,7 @@ void test('ADR-138 records the exact v1.1.0 publication evidence', () => {
   );
   assert.match(testingStrategy, /^## v1\.1\.0 publication evidence \(ADR-138\)$/m);
   assert.match(testingStrategy, /current working-tree gate is 275\/275/);
-  assert.match(featuresDoc, /296 tests in the current working tree/);
+  assert.match(featuresDoc, /297 tests in the current working tree/);
   assert.match(featuresDoc, /ADR-138 publication-evidence contract/);
   assert.match(roadmap, /ADR-138 records the subsequent controlled publication/);
   assert.match(changelog, /Published the audited tag through unchanged workflow run `46305978190`/);
@@ -1775,6 +1775,17 @@ void test('ADR-144 records the completed v1.2.0 publication and visibility race'
   assert.match(readme, /`1\.2\.0` is the latest published release/);
   assert.match(publishedNotes, /Published by operator `pedrozappa`/);
   assert.match(publishedNotes, /visibility wait exhausted its 12 attempts/);
+  assert.equal(packageJson.version, '1.2.0');
+});
+
+void test('ADR-145 pins the remediated cross-spawn lockfile entry without manifest changes', () => {
+  assert.match(decisions, /^## ADR-145 — Remediate Dependabot alert 73 \(`cross-spawn`\)$/m);
+  assert.match(decisions, /cross-spawn@7\.1\.2/);
+  assert.match(decisions, /Do not add an `overrides` entry/);
+  assert.match(testingStrategy, /^## Dependabot alert 73 remediation \(ADR-145\)$/m);
+  assert.equal(packageLock.packages['node_modules/cross-spawn']?.version, '7.1.2');
+  assert.equal(packageJson.overrides, undefined);
+  assert.equal(packageJson.dependencies['cross-spawn'], undefined);
   assert.equal(packageJson.version, '1.2.0');
 });
 
