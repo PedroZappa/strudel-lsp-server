@@ -1794,6 +1794,8 @@ void test('user manual and development notes split user guidance from process de
   const userManual = readFileSync(join(repositoryRoot, 'docs', 'USER_MANUAL.md'), 'utf8');
   const examples = readFileSync(join(repositoryRoot, 'docs', 'EXAMPLES.md'), 'utf8');
   const docsIndex = readFileSync(join(repositoryRoot, 'docs', 'README.md'), 'utf8');
+  const neovimManual = readFileSync(join(repositoryRoot, 'docs', 'NEOVIM.md'), 'utf8');
+  const releasesIndex = readFileSync(join(repositoryRoot, 'docs', 'RELEASES.md'), 'utf8');
   for (const heading of [
     '## 3. Installation',
     '## 4. Editor setup',
@@ -1821,6 +1823,19 @@ void test('user manual and development notes split user guidance from process de
   assert.match(docsIndex, /^# Documentation Index$/m);
   assert.match(docsIndex, /USER_MANUAL\.md/);
   assert.match(docsIndex, /DEVELOPMENT_NOTES\.md/);
+
+  assert.match(neovimManual, /^# Neovim Manual$/m);
+  assert.match(neovimManual, /strudelLsp\.diagnostics\.enabled/);
+  assert.match(neovimManual, /strudelLsp\.inlayHints\.enabled/);
+  assert.match(neovimManual, /\['empty-step'\] = 'warning'/);
+  assert.match(neovimManual, /vim\.lsp\.buf_notify/);
+  assert.match(neovimManual, /\[Generated API reference\]\(api\/index\.html\)/);
+
+  assert.match(releasesIndex, /^# Release and Migration Index$/m);
+  assert.match(releasesIndex, /To `1\.2\.0` from `1\.1\.x`/);
+  assert.match(releasesIndex, /RELEASE_NOTES_v1\.2\.0\.md/);
+  assert.match(userManual, /\[Generated API reference\]\(api\/index\.html\)/);
+  assert.match(readme, /\[Neovim manual\]\(docs\/NEOVIM\.md\)/);
 
   assert.match(developmentNotes, /^# Development and Release Notes$/m);
   assert.match(developmentNotes, /neovim-test\.lua/);

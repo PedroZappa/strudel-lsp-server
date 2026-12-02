@@ -7,6 +7,7 @@ Start here depending on what you want to do. The [repository README](../README.m
 | Document | Use it for |
 | --- | --- |
 | [USER_MANUAL.md](USER_MANUAL.md) | Installation, editor setup, features, configuration, workspace behaviour, limitations and troubleshooting |
+| [NEOVIM.md](NEOVIM.md) | Complete Neovim LSP configuration, every server setting and keymaps |
 | [EXAMPLES.md](EXAMPLES.md) | Worked examples of diagnostics, quick fixes, formatting, multi-file navigation and configuration |
 | [LSP_FEATURES.md](LSP_FEATURES.md) | Exact capability matrix, configuration contract and deliberately unsupported surface |
 | [LANGUAGE_SPECIFICATION.md](LANGUAGE_SPECIFICATION.md) | Evidence-backed Strudel host-language and mini-notation constructs |
@@ -29,5 +30,6 @@ Start here depending on what you want to do. The [repository README](../README.m
 | Document | Use it for |
 | --- | --- |
 | [DECISIONS.md](DECISIONS.md) | Numbered authoritative architecture and release decisions |
+| [RELEASES.md](RELEASES.md) | Short release-notes and migration index |
 | [DEVELOPMENT_NOTES.md](DEVELOPMENT_NOTES.md) | Contributor workflows, release evidence, prototype quarantine and agent/maintainer notes |
 | `api/` | Generated typeref HTML reference; run `npm run docs:api` to regenerate, `npm run docs:api:check` to validate without writing |

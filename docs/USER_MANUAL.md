@@ -93,7 +93,7 @@ vim.api.nvim_create_autocmd('FileType', {
 })
 ```
 
-Useful commands once attached: `vim.lsp.buf.hover()`, `vim.lsp.buf.definition()`, `vim.lsp.buf.references()`, `vim.lsp.buf.format()`, `vim.lsp.buf.code_action()` and `:LspInfo`. The `smoke/nvim/init.lua` file is a local test configuration, not a required client plugin.
+Useful commands once attached: `vim.lsp.buf.hover()`, `vim.lsp.buf.definition()`, `vim.lsp.buf.references()`, `vim.lsp.buf.format()`, `vim.lsp.buf.code_action()` and `:LspInfo`. The `smoke/nvim/init.lua` file is a local test configuration, not a required client plugin. The [Neovim manual](NEOVIM.md) lists every server setting with a complete ready-to-paste configuration.
 
 ### Verifying the connection
 
@@ -224,6 +224,9 @@ Redact tokens, passwords, OTP or recovery codes, private keys, internal URLs, pr
 
 - [Repository README](../README.md) — quick start and repository overview.
 - [Documentation index](README.md) — map of all documents.
+- [Neovim manual](NEOVIM.md) — complete Neovim LSP configuration and keymaps.
+- [Release and migration index](RELEASES.md) — version history and upgrade notes.
+- [Generated API reference](api/index.html) — typeref HTML generated from the built declarations; run `npm run docs:api` to create it and `npm run docs:api:check` to validate it without writing. The directory is gitignored, so the hand-authored documents remain the source of truth.
 - [EXAMPLES.md](EXAMPLES.md) — worked examples of diagnostics, formatting and multi-file navigation.
 - [LSP_FEATURES.md](LSP_FEATURES.md) — exact capabilities, contract boundaries and known limitations.
 - [LANGUAGE_SPECIFICATION.md](LANGUAGE_SPECIFICATION.md) — Strudel constructs and evidence.

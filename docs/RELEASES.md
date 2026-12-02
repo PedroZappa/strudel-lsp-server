@@ -1,0 +1,55 @@
+# Release and Migration Index
+
+A short map of published versions, their notes and the upgrade points that matter to users. Full detail is in [CHANGELOG.md](../CHANGELOG.md) and the versioned release notes.
+
+Published versions are immutable. Corrections use a new version through the same tag-gated workflow; no published artifact is replaced. `dist-tags.latest` follows the controlled publish itself, not a manual retag.
+
+## Published versions
+
+| Version | Published  | Notes                                                                                          | Summary                                                                                                                                                      |
+| ------- | ---------- | ---------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `0.1.0` | 2026-11-27 | [Changelog](../CHANGELOG.md#010---2026-11-27)                                                  | First public release: core language server and stdio transport.                                                                                              |
+| `0.2.0` | 2026-11-27 | [Release body](../.github/RELEASE_TEMPLATE.md) · [Changelog](../CHANGELOG.md#020---2026-11-27) | Focused `strudelLsp.diagnostics` configuration and hardened workspace-symbol discovery.                                                                      |
+| `0.3.0` | 2026-11-27 | [Release notes](../.github/RELEASE_NOTES_v0.3.0.md)                                            | Semantic depth, signature metadata and aliasing.                                                                                                             |
+| `0.4.0` | 2026-11-27 | [Release notes](../.github/RELEASE_NOTES_v0.4.0.md)                                            | Additional signatures and conservative completion/hover improvements.                                                                                        |
+| `0.5.0` | 2026-11-27 | [Release notes](../.github/RELEASE_NOTES_v0.5.0.md)                                            | Folding, selection ranges, inlay hints, completion resolution, range formatting, call hierarchy, workspace-symbol resolve and bounded cross-file navigation. |
+| `1.0.0` | 2026-11-28 | [Release notes](../.github/RELEASE_NOTES_v1.0.0.md)                                            | First stable v1 contract; source-local mini-notation steps, relative import-path completion, deprecation metadata and document highlights advertised.        |
+| `1.1.0` | 2026-11-29 | [Release notes](../.github/RELEASE_NOTES_v1.1.0.md)                                            | Additive negotiated pull diagnostics, semantic-token range/delta and signature-help response range.                                                          |
+| `1.2.0` | 2026-12-02 | [Release notes](../.github/RELEASE_NOTES_v1.2.0.md)                                            | Formatter-backed whole-document and range formatting; parser pin `2.1.0`.                                                                                    |
+
+The latest published release is `1.2.0`. Pin an exact version for reproducible installs.
+
+## Migration notes
+
+### To `1.2.0` from `1.1.x`
+
+- **Formatting output changes.** `textDocument/formatting` now delegates to `strudel-formatter@0.1.0` instead of applying indentation-only edits. If you use format-on-save, review the first diff before enabling it on existing patterns.
+- Range formatting returns a whole-document edit that preserves everything outside the formatter's safe region; it does not yet narrow to the selected lines.
+- `tabSize` and `insertSpaces` continue to control indentation. No new configuration key was added.
+- The parser pin is now `tree-sitter-strudel@2.1.0`. Its mini-notation CST nodes are projected out of the stable syntax contract, so diagnostics, hover, completion and navigation behaviour are preserved.
+- No capability, trigger character, diagnostic code, severity, configuration key, supported platform or Strudel snapshot was removed or renamed.
+
+### To `1.1.0` from `1.0.0`
+
+- Pull diagnostics and semantic-token range/delta are used only when your client advertises the corresponding capabilities. Push diagnostics and full-document tokens remain the fallback.
+- Signature help may include an additive `range` property. Existing client fields are unchanged.
+- No configuration or diagnostic-code change.
+
+### To `1.0.0` from `0.5.0`
+
+- The published v1 capability and configuration contracts are frozen. The four pre-v1 additions advertised in `1.0.0` are source-local mini-notation step completion and hover, relative `.strudel` import-path completion, pinned deprecation metadata and document highlights.
+- Supported settings are `strudelLsp.diagnostics.enabled`, `strudelLsp.diagnostics.severity` and `strudelLsp.inlayHints.enabled`. There is no Strudel version selector and no editor-specific config file.
+- No v1 contract element was removed or renamed by the stability release.
+
+### Earlier `0.x` releases
+
+- `0.2.0` introduced the focused diagnostics configuration; `0.1.0` had no custom settings.
+- `0.5.0` added inlay hints, completion resolution, range formatting, call hierarchy, folding, selection ranges, `workspaceSymbol/resolve` and bounded cross-file navigation.
+- Pre-`1.0.0` versions followed the pre-1.0 SemVer policy, so consult the linked notes for exact scope before jumping between them.
+
+## Operational notes
+
+- Install with `npm install --global strudel-lsp-server@<version>` or pin it as a project dependency. See [USER_MANUAL.md](USER_MANUAL.md#3-installation).
+- The server requires Node 24 or 26 and npm 11.x; the supported platform matrix and pinned components are in [USER_MANUAL.md](USER_MANUAL.md#17-compatibility-matrix).
+- A critical dependency advisory fixed in `cross-spawn@7.1.2` was remediated in the lockfile after `1.2.0`; the published artifact was not changed. See [DEVELOPMENT_NOTES.md](DEVELOPMENT_NOTES.md).
+- For the numbered decisions behind each release, see [DECISIONS.md](DECISIONS.md).
