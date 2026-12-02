@@ -1,0 +1,21 @@
+{
+  "package": "strudel-lsp-server",
+  "version": "1.2.1",
+  "tag": "v1.2.1",
+  "commit": "28ee90d6e9ebf772dcbf0d08fc88ada655ec6072",
+  "operator": "pedrozappa",
+  "workflowRun": "see GitHub Actions for the tag push",
+  "registry": {
+    "latest": "1.2.1",
+    "gitHead": "28ee90d6e9ebf772dcbf0d08fc88ada655ec6072",
+    "shasum": "3fe95f335c57ecc58afbfc868c78b07a1dd6f342",
+    "integrity": "sha512-WStyKhom41p3llSncgfKJRzEFCHX2XPj3zaDnXU6prvaCKFqVC6C/qQ5f5QKGeB/mjMIMBNb1AT4g/v4fZr15w==",
+    "fileCount": 177
+  },
+  "provenance": {
+    "checked": true,
+    "ref": "refs/tags/v1.2.1",
+    "repository": "https://github.com/PedroZappa/strudel-lsp-server",
+    "path": ".github/workflows/release.yml"
+  }
+}

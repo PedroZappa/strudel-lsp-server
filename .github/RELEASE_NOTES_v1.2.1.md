@@ -1,4 +1,4 @@
-Release notes for `strudel-lsp-server@1.2.1` (candidate). This note is prepared for exact tag `v1.2.1` under ADR-146. The version is not published and the tag is not created at the time this note was written; `1.2.0` remains the latest published release. Publication, registry, provenance and smoke evidence will be recorded separately after the controlled workflow completes.
+Release notes for `strudel-lsp-server@1.2.1`. Published from exact tag `v1.2.1` under ADR-146 through the generic release driver; ADR-148 records the registry, provenance and smoke evidence. `1.2.0` and earlier releases remain available.
 
 ## Scope
 
@@ -35,7 +35,7 @@ Configure the LSP client to launch `strudel-lsp-server` over stdio with language
 
 ## Verification
 
-The candidate gate is recorded in `docs/TESTING_STRATEGY.md`: strict TypeScript, ESLint, Prettier, API-documentation check, full tests, corpus validation, advisory benchmarks and package verification. ADR-146 records the authorization; the exact tag audit and controlled workflow results will be recorded after the immutable tag is created and pushed.
+The full candidate and publication gates are recorded in `docs/TESTING_STRATEGY.md`: strict TypeScript, ESLint, Prettier, API-documentation check, 300/300 tests, corpus validation, advisory benchmarks, package verification and published-tarball checks. ADR-146 records the authorization, ADR-147 the exact tag audit and ADR-148 the completed publication evidence.
 
 ## Corrections and rollback
 
@@ -43,7 +43,7 @@ npm versions are immutable. If a defect is found after publication, the fix will
 
 ## Publication record
 
-To be recorded after the controlled workflow completes and post-publication smoke checks pass, in a separate publication-evidence ADR.
+Published by operator `pedrozappa` from tag `v1.2.1` at commit `28ee90d6e9ebf772dcbf0d08fc88ada655ec6072` through controlled workflow run `46961920472`, using the generic driver `scripts/publish-release.mjs` with OIDC trusted publishing in the protected `npm-release` environment. Validation job `143752050211` and publish job `143753282352` both completed successfully. Registry `dist-tags.latest` is `1.2.1`, `gitHead` matches the release commit, `fileCount` is 177, shasum is `3fe95f335c57ecc58afbfc868c78b07a1dd6f342` and integrity is `sha512-WStyKhom41p3llSncgfKJRzEFCHX2XPj3zaDnXU6prvaCKFqVC6C/qQ5f5QKGeB/mjMIMBNb1AT4g/v4fZr15w==`. Two attestations were present, including SLSA v1 with subject digest matching the published integrity, workflow ref `refs/tags/v1.2.1`, repository `PedroZappa/strudel-lsp-server` and path `.github/workflows/release.yml`. An independently downloaded tarball reproduced both digests; a clean install reported 12 verified signatures and 3 verified attestations. The GitHub release was created from the exact tag. No local publish, republish, deprecation, unpublish, retag or manual dist-tag change was performed. ADR-148 records the full evidence.
 
 ## Links
 

@@ -1,6 +1,6 @@
 # Roadmap
 
-Status: `v1.2.0` is the latest published release. `v1.2.1` is a planned documentation-only PATCH that we are preparing; it is not yet authorized, tagged or published. All earlier phases and their evidence are archived in [ROADMAP_ARCHIVE.md](ROADMAP_ARCHIVE.md), including accepted Phases 28–31 and the full live roadmap as of 2026-12-02. This document contains only future planning after `v1.2.1`. No future phase, version, tag or publication is authorized here.
+Status: `v1.2.1` is the latest published release, a documentation-only PATCH recorded in ADR-148; `v1.2.0` introduced formatter-backed formatting and the `2.1.0` parser pin. All earlier phases and their evidence are archived in [ROADMAP_ARCHIVE.md](ROADMAP_ARCHIVE.md), including accepted Phases 28–31 and the full live roadmap as of 2026-12-02. This document contains only future planning after `v1.2.1`. No future phase, version, tag or publication is authorized here.
 
 Authority: `AGENTS.md` sections 2–18, the specifications under `docs/`, and the decisions in [DECISIONS.md](DECISIONS.md).
 
@@ -11,8 +11,9 @@ Authority: `AGENTS.md` sections 2–18, the specifications under `docs/`, and th
 | `1.0.0` | 2026-11-28 | Frozen v1 capability and configuration contract (ADR-082, ADR-085).                                                                                                     |
 | `1.1.0` | 2026-11-29 | Additive negotiated pull diagnostics, semantic-token range/delta and signature-help response range (ADR-138).                                                           |
 | `1.2.0` | 2026-12-02 | Formatter-backed whole-document and range formatting; parser pin `2.1.0`; no capability, configuration, diagnostic-code, platform or Strudel-snapshot change (ADR-144). |
+| `1.2.1` | 2026-12-02 | Documentation-only PATCH; no contract or runtime-dependency change (ADR-148).                                                                                           |
 
-The source tree after `1.2.0` also carries documentation expansions and a lockfile-only `cross-spawn` remediation (ADR-145). Neither changes the published runtime artifact. `1.2.0` remains immutable; corrections require a new version through the same tag-gated workflow.
+Published versions remain immutable; corrections require a new version through the same tag-gated workflow.
 
 ## Planning gates
 
@@ -32,7 +33,7 @@ Before treating any item below as new work, check what the pinned dependencies a
 - `strudel-formatter@0.1.0` already implements whole-document formatting, `formatRange` with `smallestSafeEnclosingRegion` selection, unsafe-region preservation and a wide configuration surface (`printWidth`, `quoteStyle`, `semi`, `trailingComma`, `bracketSpacing`, `bracketSameLine`, `arrowParens`, `endOfLine`, `chainStyle`, `multilineCalls`, `blankLines`, `errorPolicy`, `profile`). It preserves mini-notation content, strings and comments. It emits formatter diagnostics (`SYNTAX_ERROR`, `UNSAFE_REGION_PRESERVED`, `RANGE_NOT_SAFE`, and so on) but no language-server diagnostics, navigation or LSP transport.
 - The server currently exposes only `tabWidth` and `useTabs`, and converts a safe formatter result into a whole-document `TextEdit`. The useful future work is therefore at the server boundary, not reimplementing syntax, formatting rules or mini-notation recognition already present in these dependencies.
 
-## `v1.2.1` — documentation patch (candidate, not authorized)
+## `v1.2.1` — documentation patch (published)
 
 Scope proposed for the next PATCH:
 
@@ -44,14 +45,14 @@ Scope proposed for the next PATCH:
 
 Classification under ADR-063: **PATCH** — documentation and development-tooling changes only. No advertised capability, trigger character, configuration key, diagnostic code, severity vocabulary, supported platform, Strudel snapshot or runtime dependency changes. The published `1.2.0` artifact is unchanged.
 
-Release gates before publication:
+Publication gates completed:
 
-- [ ] Full candidate gate on the exact commit: `npm run check`, corpus validation, benchmark check and package verification where relevant.
-- [ ] Exact candidate commit, local annotated tag audit and exact `v1.2.1` deployment tag policy.
-- [ ] Separate explicit authorization for version, tag and operator; no local publish or registry mutation.
-- [ ] Controlled OIDC workflow, post-publication smoke checks and a publication-evidence ADR.
+- [x] Full candidate gate on the exact commit: `npm run check`, corpus validation, benchmark check and package verification where relevant.
+- [x] Exact candidate commit, local annotated tag audit and exact `v1.2.1` deployment tag policy.
+- [x] Separate explicit authorization for version, tag and operator; no local publish or registry mutation.
+- [x] Controlled OIDC workflow, post-publication smoke checks and a publication-evidence ADR (ADR-148).
 
-Constraints: the immutable `1.2.1` tarball will contain the documentation as of its candidate commit. Repository documentation may be corrected afterward without changing the published artifact.
+The immutable `1.2.1` tarball contains the documentation as of its candidate commit. Repository documentation may be corrected afterward without changing the published artifact.
 
 ## Future MINOR candidates (proposals, not committed)
 

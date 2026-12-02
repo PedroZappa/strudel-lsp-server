@@ -16,8 +16,9 @@ Published versions are immutable. Corrections use a new version through the same
 | `1.0.0` | 2026-11-28 | [Release notes](../.github/RELEASE_NOTES_v1.0.0.md)                                            | First stable v1 contract; source-local mini-notation steps, relative import-path completion, deprecation metadata and document highlights advertised.        |
 | `1.1.0` | 2026-11-29 | [Release notes](../.github/RELEASE_NOTES_v1.1.0.md)                                            | Additive negotiated pull diagnostics, semantic-token range/delta and signature-help response range.                                                          |
 | `1.2.0` | 2026-12-02 | [Release notes](../.github/RELEASE_NOTES_v1.2.0.md)                                            | Formatter-backed whole-document and range formatting; parser pin `2.1.0`.                                                                                    |
+| `1.2.1` | 2026-12-02 | [Release notes](../.github/RELEASE_NOTES_v1.2.1.md)                                            | Documentation-only PATCH; no contract or runtime-dependency change.                                                                                          |
 
-The latest published release is `1.2.0`. Pin an exact version for reproducible installs.
+The latest published release is `1.2.1`. Pin an exact version for reproducible installs.
 
 ## Migration notes
 

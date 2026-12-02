@@ -25,13 +25,13 @@ Analysis is conservative by design. During live coding, incomplete expressions a
 npm install --global strudel-lsp-server
 ```
 
-The latest published version is `1.2.0`. Pin a version for reproducible setups:
+The latest published version is `1.2.1`. Pin a version for reproducible setups:
 
 ```bash
-npm install --global strudel-lsp-server@1.2.0
+npm install --global strudel-lsp-server@1.2.1
 ```
 
-This release was published from tag `v1.2.0` through the controlled OIDC workflow and verified against the public registry. No `legacy-peer-deps=true` setting is needed.
+This release was published from tag `v1.2.1` through the controlled OIDC workflow and verified against the public registry under ADR-148. No `legacy-peer-deps=true` setting is needed.
 
 ### Install into a project
 
