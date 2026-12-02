@@ -1,6 +1,6 @@
 # Strudel LSP Server
 
-An editor-agnostic Language Server Protocol implementation for [Strudel](https://strudel.cc/). The npm package is named `strudel-lsp-server`; `1.1.0` is the latest published release and earlier releases remain available. The server core speaks LSP over stdio and does not depend on any editor client.
+An editor-agnostic Language Server Protocol implementation for [Strudel](https://strudel.cc/). The npm package is named `strudel-lsp-server`; `1.2.0` is the latest published release and earlier releases remain available. The server core speaks LSP over stdio and does not depend on any editor client.
 
 ## Features
 
@@ -8,11 +8,11 @@ An editor-agnostic Language Server Protocol implementation for [Strudel](https:/
 - Completion, hover documentation and signature help backed by pinned Strudel metadata.
 - Definition, references, document symbols and bounded workspace symbols.
 - Rename, quick fixes and a conservative inline-constant refactoring.
-- Semantic tokens and formatter-backed whole-document and range formatting in the working tree (pending release; published `1.1.0` remains indentation-only).
+- Semantic tokens and formatter-backed whole-document and range formatting (published in `1.2.0`).
 - Mini-notation-aware diagnostics, hover and tokens, including source-local step completion and hover.
 - Bounded relative `.strudel` import-path completion, pinned deprecation metadata and document highlights.
 
-Working-tree changes (ADR-140/ADR-141): formatting consumes exact `strudel-formatter@0.1.0` from npm, and the parser pin is `tree-sitter-strudel@2.1.0` with its new mini-notation CST projected out of the stable syntax contract. Published `1.1.0` retains its own pins; neither change is released.
+Release `1.2.0` (ADR-140/ADR-141/ADR-144): formatting consumes exact `strudel-formatter@0.1.0` from npm, and the parser pin is `tree-sitter-strudel@2.1.0` with its new mini-notation CST projected out of the stable syntax contract. Earlier releases retain their own dependencies.
 
 ## Requirements
 
@@ -28,7 +28,7 @@ Install the package and configure an LSP client to launch `strudel-lsp-server` o
 npm install --global strudel-lsp-server
 ```
 
-The latest published version is `1.1.0`; pin `@1.1.0` for a reproducible install. The release was published from tag `v1.1.0` through the controlled OIDC workflow and verified under ADR-138. Installation uses default npm peer resolution; `legacy-peer-deps=true` is not required.
+The latest published version is `1.2.0`; pin `@1.2.0` for a reproducible install. The release was published from tag `v1.2.0` through the controlled OIDC workflow and verified under ADR-144. Installation uses default npm peer resolution; `legacy-peer-deps=true` is not required.
 
 ```json
 {
@@ -44,28 +44,28 @@ npm run build
 node dist/src/server.js
 ```
 
-The working tree consumes `strudel-formatter@0.1.0` as an exact local file dependency (`file:../strudel-formatter`), because that version is not yet published to npm. A built sibling checkout is therefore required for local builds and tests; CI checks out and builds the formatter at pinned commit `e8deeac7bc43270da44823d96bb845eedcfe0f62` and stages a copy for isolated installation verification. Formatting capabilities are advertised only when that dependency loads. Published releases keep their original dependency set until the formatter is published and the dependency is deliberately switched to the registry version.
+The package consumes `strudel-formatter@0.1.0` as an exact runtime dependency from npm. No sibling checkout or local-path staging is required for builds, tests or isolated install verification. Formatting capabilities are advertised only when the formatter module loads.
 
 The core server does not provide a TCP mode. Editor-specific clients and configuration remain outside this package.
 
 ## Capabilities
 
-The published `1.0.0` artifact advertises the `0.5.0` surface plus the final v1 additions: source-local mini-notation step completion and hover, bounded relative `.strudel` import-path completion, pinned deprecation metadata in completion and hover, and document highlights. The full surface includes incremental text document sync, diagnostics, completion, hover, signature help, definition, references, document symbols, workspace symbols, rename, whole-document formatting, semantic tokens, and `quickfix` and `refactor.inline` code actions. It also includes completion resolution, `refactor.extract`, call hierarchy, `workspaceSymbol/resolve`, range formatting, folding ranges, selection ranges and opt-in inlay hints. Definition and references can also resolve bounded cross-file targets from explicit relative `.strudel` imports in files supplied by the on-demand workspace scan. Workspace symbols still use a bounded `.strudel` scan with symlink, path-traversal and unreadable-file guards; no persistent workspace index or file watcher is created. Phase 24 added internal real-corpus benchmarks, incremental semantic reuse and opt-in local timing; it adds no new LSP capability and produces no production telemetry. The published `1.1.0` artifact retains that surface and adds negotiated pull diagnostics, semantic-token range and delta responses, and an additive signature-help range, without changing advertised capabilities, triggers, configuration keys or diagnostic codes (ADR-096, ADR-097, ADR-102, ADR-136 and ADR-138).
+The published `1.0.0` artifact advertises the `0.5.0` surface plus the final v1 additions: source-local mini-notation step completion and hover, bounded relative `.strudel` import-path completion, pinned deprecation metadata in completion and hover, and document highlights. The full surface includes incremental text document sync, diagnostics, completion, hover, signature help, definition, references, document symbols, workspace symbols, rename, whole-document formatting, semantic tokens, and `quickfix` and `refactor.inline` code actions. It also includes completion resolution, `refactor.extract`, call hierarchy, `workspaceSymbol/resolve`, range formatting, folding ranges, selection ranges and opt-in inlay hints. Definition and references can also resolve bounded cross-file targets from explicit relative `.strudel` imports in files supplied by the on-demand workspace scan. Workspace symbols still use a bounded `.strudel` scan with symlink, path-traversal and unreadable-file guards; no persistent workspace index or file watcher is created. Phase 24 added internal real-corpus benchmarks, incremental semantic reuse and opt-in local timing; it adds no new LSP capability and produces no production telemetry. The published `1.1.0` artifact retains that surface and adds negotiated pull diagnostics, semantic-token range and delta responses, and an additive signature-help range, without changing advertised capabilities, triggers, configuration keys or diagnostic codes (ADR-096, ADR-097, ADR-102, ADR-136 and ADR-138). Published `1.2.0` keeps that capability matrix and replaces the indentation-only formatter with formatter-backed whole-document and range formatting (ADR-139, ADR-140 and ADR-144).
 
 See [LSP_FEATURES.md](https://github.com/PedroZappa/strudel-lsp-server/blob/main/docs/LSP_FEATURES.md) for exact capability details, [PERFORMANCE.md](https://github.com/PedroZappa/strudel-lsp-server/blob/main/docs/PERFORMANCE.md) for measured latency baselines and [ROADMAP.md](https://github.com/PedroZappa/strudel-lsp-server/blob/main/docs/ROADMAP.md) for proposal-only future candidates.
 
 ## Known limitations
 
-The published `0.1.0` through `0.4.0` releases deliberately limit scope; the published `1.0.0` and `1.1.0` capabilities retain the following boundaries:
+The published `0.1.0` through `0.4.0` releases deliberately limit scope; the published `1.0.0`, `1.1.0` and `1.2.0` capabilities retain the following boundaries:
 
 - Published `0.1.0` has no custom configuration channel. `0.2.0` adds the focused diagnostics configuration described below and in ADR-052; Strudel version selection and internal engine settings remain deferred.
 - Diagnostics stay conservative on incomplete live-coding input rather than reporting unreliable cascading errors.
-- Formatting through `0.4.0` was indentation-only. `0.5.0` adds range formatting, but still reuses the same conservative edits and does not reformat expressions; published `1.1.0` retains that behaviour. The working tree delegates formatting to `strudel-formatter@0.1.0` and returns whole-document edits for both formatting requests, with no narrowing diff yet.
+- Formatting through `0.4.0` was indentation-only. `0.5.0` adds range formatting, but reuses the same conservative edits; published `1.1.0` retains that behaviour. `1.2.0` delegates formatting to `strudel-formatter@0.1.0` and returns whole-document edits for both formatting requests, with no narrowing diff yet.
 - Workspace symbols use a bounded on-demand scan of `.strudel` files rather than a persistent workspace index or cross-file module graph; symlink entries and paths outside the workspace root are skipped. The cross-file definition/reference path added in `0.5.0` is bounded by that same scan and requires explicit relative imports and verified exported declarations.
 - In `0.5.0`, inlay hints default to off, `workspaceSymbol/resolve` only restores a withheld exact range for clients that advertise partial-result support, and stale or malformed resolve tokens provide no enrichment.
 - Only stdio transport is provided; the package has no TCP mode.
 - Platforms other than the required Linux x64, macOS arm64 and Windows x64 matrix remain best-effort; ADR-123 records advisory evidence for Linux arm64, macOS x64 and Windows arm64 without making them supported targets.
-- The working tree pins `tree-sitter-strudel@2.1.0`; ADR-141 projects its new mini-notation CST nodes out of the stable syntax contract. `%` modulo in JavaScript expressions and `??` nullish coalescing remain upstream gaps; semantic analysis still completes for affected examples. ADR-065 records the historical 2.0.2 acceptance and ADR-122 records the earlier 2.0.3 parser revisit.
+- Published `1.2.0` pins `tree-sitter-strudel@2.1.0`; ADR-141 projects its new mini-notation CST nodes out of the stable syntax contract. `%` modulo in JavaScript expressions and `??` nullish coalescing remain upstream gaps; semantic analysis still completes for affected examples. ADR-065 records the historical 2.0.2 acceptance and ADR-122 records the earlier 2.0.3 parser revisit.
 
 ## Configuration
 
@@ -111,7 +111,7 @@ server/       Legacy TypeScript prototype, excluded from the package build
 
 ## Legacy prototype reference (not part of the published npm package)
 
-The original `client/` and `server/` prototype directories are quarantined in place by ADR-128: retained, unchanged and non-authoritative historical reference only. They remain outside the package build, lint, format and test scopes and receive no maintenance; do not delete or move them without a separate explicit decision. `smoke/` is active local evidence rather than prototype source and keeps its documented dependency on the prototype client's local `node_modules`. The commands below are historical reference only; use the installation and launch instructions above for the latest published release, `strudel-lsp-server@1.1.0`.
+The original `client/` and `server/` prototype directories are quarantined in place by ADR-128: retained, unchanged and non-authoritative historical reference only. They remain outside the package build, lint, format and test scopes and receive no maintenance; do not delete or move them without a separate explicit decision. `smoke/` is active local evidence rather than prototype source and keeps its documented dependency on the prototype client's local `node_modules`. The commands below are historical reference only; use the installation and launch instructions above for the latest published release, `strudel-lsp-server@1.2.0`.
 
 ### Historical Neovim prototype test
 

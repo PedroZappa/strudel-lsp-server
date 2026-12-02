@@ -1,6 +1,6 @@
 # Roadmap
 
-Status: `v1.0.0` is published as the historical v1 baseline; `v1.1.0` is now the latest published release, with its additive behaviour recorded in ADR-138. The v1 stability contract remains in effect. This roadmap contains post-`1.1.0` planning and the accepted post-v1 phase records. Completed Phases 0–27 and their evidence are preserved in the [roadmap archive](ROADMAP_ARCHIVE.md); accepted Phases 28–31 remain here as historical active-phase records.
+Status: `v1.0.0` is published as the historical v1 baseline; `v1.1.0` is published with its additive behaviour recorded in ADR-138, and `v1.2.0` is the latest published release with formatter-backed formatting and the `2.1.0` parser pin recorded in ADR-144. The v1 stability contract remains in effect. This roadmap contains post-`1.2.0` planning and the accepted post-v1 phase records. Completed Phases 0–27 and their evidence are preserved in the [roadmap archive](ROADMAP_ARCHIVE.md); accepted Phases 28–31 remain here as historical active-phase records.
 
 Current baseline:
 
@@ -10,9 +10,9 @@ Current baseline:
 - ADR-063 defines SemVer impact and additive changes. Performance targets remain advisory under ADR-080 unless a blocking threshold is accepted in a new ADR.
 - Dependency-update triggers and metadata-regeneration policy are recorded in ADR-065. Strudel compatibility/version selection stays unexposed until multiple metadata snapshots are supported.
 - ADR-086 adds local API-reference generation as a development-only toolchain change; ADR-131 replaces TypeDoc with exact-pinned typeref and removes the ADR-089 backport. Neither alters the published package, runtime behaviour or capability surface.
-- ADR-140 completes the formatter adoption by replacing ADR-139's interim local dependency with exact `strudel-formatter@0.1.0` and removing the CI/local-path staging steps. The advertised capability surface, configuration contract, version, tag and release state are unchanged; no release is authorized.
-- ADR-141 pins the parser to exact `tree-sitter-strudel@2.1.0` and projects its new mini-notation CST nodes out of the stable syntax contract. Corpus evidence was deliberately regenerated; no capability, diagnostic-code or configuration change and no release is authorized.
-- ADR-142 authorizes the exact `1.2.0` controlled release candidate from tag `v1.2.0` with operator `pedrozappa`. The candidate is unprepared for publication until the full gate is repeated on the exact tagged commit and the exact tag policy exists.
+- ADR-140 completed the formatter adoption by replacing ADR-139's interim local dependency with exact `strudel-formatter@0.1.0` and removing the CI/local-path staging steps; the advertised capability surface and configuration contract are unchanged.
+- ADR-141 pinned the parser to exact `tree-sitter-strudel@2.1.0` and projected its new mini-notation CST nodes out of the stable syntax contract; corpus evidence was deliberately regenerated with no capability, diagnostic-code or configuration change.
+- ADR-142 authorized the exact `1.2.0` controlled release; ADR-143 audited the exact tag and policy; ADR-144 records the completed publication, provenance and visibility-race evidence. `1.2.0` is published and is the latest release.
 
 Authority: `AGENTS.md` sections 2–18 and the other documents in `docs/`.
 

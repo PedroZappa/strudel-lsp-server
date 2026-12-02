@@ -1,6 +1,6 @@
 # Parser Integration
 
-Status: **version 2.1.0 adopted in the working tree; compatibility, adapter projection, real-corpus revalidation, resolved string-comment gap, remaining upstream operator gaps and AGPL licensing policy resolved. Version 2.0.3 evidence remains historical under ADR-122.**
+Status: **version 2.1.0 published in `1.2.0`; compatibility, adapter projection, real-corpus revalidation, resolved string-comment gap, remaining upstream operator gaps and AGPL licensing policy resolved. Version 2.0.3 evidence remains historical under ADR-122.**
 
 Authority: `AGENTS.md` section 3, "Tree-sitter integration".
 
@@ -76,7 +76,7 @@ The parser suite, full corpus, compatibility contract and benchmark regression c
 
 ### Upgrade from 2.0.3 to 2.1.0 (2026-12-02, ADR-141)
 
-The working tree now pins `tree-sitter-strudel@2.1.0`, published 2026-12-02. Upstream added a mini-notation CST inside string and template arguments: 19 `mini_*` named nodes, `template_chars`, and operator tokens including `%`, `..`, `@`, `^`, `_` and `|`. A direct upgrade changed `nodeAt` results, mini-notation diagnostics, quick fixes, import-path completion and template attachment, so the adapter now projects those nodes out at the Tree-sitter boundary:
+Published `1.2.0` pins `tree-sitter-strudel@2.1.0`, published 2026-12-02. Upstream added a mini-notation CST inside string and template arguments: 19 `mini_*` named nodes, `template_chars`, and operator tokens including `%`, `..`, `@`, `^`, `_` and `|`. A direct upgrade changed `nodeAt` results, mini-notation diagnostics, quick fixes, import-path completion and template attachment, so the adapter now projects those nodes out at the Tree-sitter boundary:
 
 - `src/syntax/kinds.ts` names the omitted parser node types.
 - `src/syntax/treeSitterSyntaxAdapter.ts` drops mini nodes and raw template chunks, suppresses error/missing children inside string and template hosts, restores fragmented opaque string literals into one `string` node, and recomputes `hasError` from the projected tree.

@@ -1,4 +1,4 @@
-Release notes for `strudel-lsp-server@1.2.0` (candidate). This note is prepared for exact tag `v1.2.0` under ADR-142. The version is not published and the tag is not created at the time this note was written; `1.1.0` remains the latest published release. Publication, registry, provenance and smoke evidence will be recorded separately after the controlled workflow completes.
+Release notes for `strudel-lsp-server@1.2.0`. Published from exact tag `v1.2.0` under ADR-142; ADR-144 records the registry, provenance and smoke evidence. `1.1.0` and earlier releases remain available.
 
 ## Requirements and pinned versions
 
@@ -47,7 +47,7 @@ Configure the LSP client to launch `strudel-lsp-server` over stdio. For a source
 
 ## Verification
 
-The candidate gate is recorded in `docs/TESTING_STRATEGY.md`: strict TypeScript, ESLint, Prettier, API-documentation check, full tests, protocol and soak suites, corpus validation, package and consumer checks, dependency audits and advisory benchmarks. At candidate preparation time ADR-142 records the authorization; a separate exact-tag audit and the controlled workflow's results will be recorded after the immutable tag is created and pushed. Performance thresholds remain advisory; correctness gates block release.
+The full candidate gate is recorded in `docs/TESTING_STRATEGY.md`: strict TypeScript, ESLint, Prettier, API-documentation check, 295/295 tests, protocol and soak suites, corpus validation, package and consumer checks, dependency audits and advisory benchmarks. The controlled workflow's validation job passed. Performance thresholds remain advisory; correctness gates block release. ADR-143 records the exact local tag audit and ADR-144 records the publication results.
 
 ## Corrections and rollback
 
@@ -55,7 +55,9 @@ npm versions are immutable. If a defect is found after publication, the fix will
 
 ## Publication record
 
-To be recorded after the controlled workflow completes and post-publication smoke checks pass, in a separate publication-evidence ADR.
+Published by operator `pedrozappa` from tag `v1.2.0` at commit `9b04d49b406c14153ec4325be59086b6d5ea6e2d` through controlled workflow run `46933854728` using OIDC trusted publishing in the protected `npm-release` environment. Validation job `143649934660` passed. The publish step succeeded (`+ strudel-lsp-server@1.2.0`, provenance transparency log index `4219132127`); the workflow's subsequent registry-visibility wait exhausted its 12 attempts five seconds before npm published the version at `2026-12-02T17:41:29Z`, so the workflow concluded `failure` even though the package was published correctly. No republish was attempted. ADR-144 records the correction and full evidence.
+
+Registry `dist-tags.latest` is `1.2.0`, `gitHead` matches the release commit, `fileCount` is 177, shasum is `32788d1165ef498dbc2a354c827c9c6d380253af` and integrity is `sha512-vJ6IGjX+Lq5gs[...]hxtm31iDnH/7Q==`. Two registry signatures and two attestations were present, including SLSA v1 with a subject digest matching the published integrity, workflow ref `refs/tags/v1.2.0`, repository `PedroZappa/strudel-lsp-server`, path `.github/workflows/release.yml` and commit `9b04d49b406c14153ec4325be59086b6d5ea6e2d`. An independently downloaded tarball reproduced both digests; a clean install with `--ignore-scripts` passed `npm audit signatures --include-attestations` and an `initialize`/`initialized`/`shutdown`/`exit` stdio handshake with formatting capabilities advertised. No deprecation, unpublish, retag or manual dist-tag change was performed.
 
 ## Links
 
