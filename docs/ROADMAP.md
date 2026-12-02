@@ -24,6 +24,14 @@ The source tree after `1.2.0` also carries documentation expansions and a lockfi
 - Historical evidence in `ROADMAP_ARCHIVE.md`, released artifacts, release notes and ADRs is immutable. Current-state corrections must not rewrite it.
 - Every release still requires a separate authorization naming the exact version, tag and operator, an exact tag policy, a candidate gate on the immutable commit, controlled publication and post-publication evidence.
 
+## Dependency coverage check
+
+Before treating any item below as new work, check what the pinned dependencies already provide:
+
+- `tree-sitter-strudel@2.1.0` provides syntax parsing, `mini_*` CST nodes and `@mini.*` highlight-query captures. It does not perform semantic analysis, evaluation, diagnostics, navigation or formatting. `%` modulo and `??` nullish coalescing remain rejected in host JavaScript expressions, as verified against the installed parser.
+- `strudel-formatter@0.1.0` already implements whole-document formatting, `formatRange` with `smallestSafeEnclosingRegion` selection, unsafe-region preservation and a wide configuration surface (`printWidth`, `quoteStyle`, `semi`, `trailingComma`, `bracketSpacing`, `bracketSameLine`, `arrowParens`, `endOfLine`, `chainStyle`, `multilineCalls`, `blankLines`, `errorPolicy`, `profile`). It preserves mini-notation content, strings and comments. It emits formatter diagnostics (`SYNTAX_ERROR`, `UNSAFE_REGION_PRESERVED`, `RANGE_NOT_SAFE`, and so on) but no language-server diagnostics, navigation or LSP transport.
+- The server currently exposes only `tabWidth` and `useTabs`, and converts a safe formatter result into a whole-document `TextEdit`. The useful future work is therefore at the server boundary, not reimplementing syntax, formatting rules or mini-notation recognition already present in these dependencies.
+
 ## `v1.2.1` — documentation patch (candidate, not authorized)
 
 Scope proposed for the next PATCH:
@@ -50,8 +58,8 @@ All items below require a new ADR, phase-specific authorization, tests and docum
 
 ### Formatting refinement
 
-- [ ] Narrow range-formatting edits to the verified safe region instead of returning a whole-document edit, with a before/after diff proof and Unicode/CRLF fixtures.
-- [ ] Evaluate whether any additional formatter options can be exposed without changing the narrow configuration contract.
+- [ ] Map the formatter's existing `smallestSafeEnclosingRegion` result to a narrow `TextEdit` instead of `fullDocumentEdit`, with a before/after diff proof and Unicode/CRLF fixtures. The safe-region detection itself already exists upstream.
+- [ ] Evaluate exposing a subset of the formatter's existing options rather than inventing new ones, without changing the narrow server configuration contract.
 
 ### Cross-file and semantic depth
 
@@ -61,8 +69,8 @@ All items below require a new ADR, phase-specific authorization, tests and docum
 
 ### Mini-notation and diagnostics
 
-- [ ] Evaluate step semantic tokens only with pinned evidence, a frozen legend contract and no inferred sample identity or runtime pitch (ADR-117).
-- [ ] Evaluate new mini-notation diagnostics only with exact ranges, lexer evidence and live-edit suppression fixtures (ADR-091).
+- [ ] Evaluate step semantic tokens only with pinned evidence, a frozen legend contract and no inferred sample identity or runtime pitch (ADR-117). `tree-sitter-strudel@2.1.0` already provides `mini_*` nodes and `@mini.*` query captures; the server currently projects them out under ADR-141, so future work must decide whether to consume upstream captures under a new contract rather than duplicate them.
+- [ ] Evaluate new mini-notation diagnostics only with exact ranges, pinned lexer evidence and live-edit suppression fixtures (ADR-091). The upstream grammar recognises more mini constructs but emits no diagnostics; do not repurpose formatter diagnostics as language diagnostics.
 - [ ] Evaluate causal diagnostic suppression and additional quick fixes only with before/after no-cascade fixtures (ADR-119).
 
 ### Configuration and editor ergonomics

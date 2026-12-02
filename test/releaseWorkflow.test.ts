@@ -1874,7 +1874,11 @@ void test('user manual and development notes split user guidance from process de
   assert.match(currentRoadmap, /^# Roadmap$/m);
   assert.match(currentRoadmap, /`v1\.2\.0` is the latest published release/);
   assert.match(currentRoadmap, /`v1\.2\.1` is a planned documentation-only PATCH/);
+  assert.match(currentRoadmap, /^## Dependency coverage check$/m);
+  assert.match(currentRoadmap, /smallestSafeEnclosingRegion/);
+  assert.match(currentRoadmap, /highlight-query captures/);
   assert.match(currentRoadmap, /^## Future MINOR candidates \(proposals, not committed\)$/m);
+  assert.match(currentRoadmap, /Map the formatter's existing `smallestSafeEnclosingRegion`/);
   assert.doesNotMatch(currentRoadmap, /^### Phase 28 —/m);
   assert.match(roadmap, /^## Archived live roadmap \(as of 2026-12-02/m);
   assert.match(roadmap, /^### Phase 28 — v1\.1 live-coding semantics/m);
