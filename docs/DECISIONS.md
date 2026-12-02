@@ -3658,14 +3658,14 @@ Evidence:
 - Exact-commit gate: after the candidate commit and before this record, `npm run check` passed strict TypeScript, ESLint, Prettier, typeref API check and 294/294 tests on darwin-arm64 with Node `v26.8.2`; `npm run validate:corpus` passed 484 examples with 482 clean parses and two known gaps; `npm run benchmark:check` passed all 20 baseline workloads with two advisory workloads; `npm run verify:contents` previewed 177 files and 220987 bytes; `npm audit --omit=dev --json` reported zero runtime vulnerabilities; and `git diff --check` was clean.
 - Tarball and release verifier: `npm pack --dry-run --json` produced `strudel-lsp-server-1.2.0.tgz` with 177 entries, shasum `32788d1165ef498dbc2a354c827c9c6d380253af` and integrity `sha512-vJ6IGjX+Lq5gso4xhMsrajTgv4f3rzNiHPyNQio1srBtbZyj/Zoo3ro532TjYcHzjMbZQk2Odhxtm31iDnH/7Q==`. `RELEASE_TAG=v1.2.0 RELEASE_OPERATOR=pedrozappa npm run verify:release` validated the exact tag and commit, manifest, licence notice, executable and matching pack/publish dry-runs without publishing.
 - Dependency and licence state: `package.json` and the lockfile pin `tree-sitter@0.25.1`, `tree-sitter-strudel@2.1.0`, `strudel-formatter@0.1.0`, `vscode-languageserver@11.0.1` and `vscode-languageserver-textdocument@1.0.16` exactly. The formatter uses the registry tarball, not a local `file:` path; CI and verification no longer stage a formatter checkout. AGPL-3.0-only is consistent across project, parser and formatter.
-- Tag policy gap: a read-only `gh api` check of the `npm-release` environment returned seven policies: exact tag policies through `v1.1.0` plus the `v*` branch policy. There is **no** exact `v1.2.0` policy, so the immutable tag must not be pushed until an operator creates that policy under ADR-125's rule that the wildcard branch policy is insufficient.
+- Tag policy: an initial read-only `gh api` check of the `npm-release` environment returned seven policies: exact tag policies through `v1.1.0` plus the `v*` branch policy. With the explicit approval recorded in ADR-142, the exact `v1.2.0` tag policy was created through `gh api` with id `69230260`; a follow-up read-only check returned that exact tag entry. The wildcard branch policy alone remains insufficient under ADR-125.
 
 Rationale: these checks establish that the artifact referenced by the immutable local tag is the audited candidate and expose the one remaining operator-side gate. Keeping this record separate from ADR-142 preserves the point-in-time authorization and prevents a post-tag document from claiming workflow, registry or installed-package results that do not yet exist.
 
 Consequences:
 
-- Pushing `v1.2.0` is the publication trigger and remains a later action with its own explicit command approval, after the exact tag policy exists.
+- Pushing `v1.2.0` is the publication trigger and remains a later action with its own explicit command approval; the exact tag policy now exists.
 - No claim is made about registry metadata, signatures, provenance, installed-package behaviour or a GitHub release for `1.2.0`.
 - `1.1.0` remains the latest published release.
 
-Recommendation: with explicit operator approval, add the exact `v1.2.0` tag policy to `npm-release`, recheck it read-only, then request separate approval for the tag push and controlled workflow. Do not push the tag or publish locally before then.
+Recommendation: the exact `v1.2.0` tag policy is in place. Request separate approval for the tag push and controlled workflow; do not push the tag or publish locally before then.

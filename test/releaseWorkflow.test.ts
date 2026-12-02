@@ -1746,7 +1746,10 @@ void test('ADR-143 records the exact v1.2.0 local tag audit without publishing',
   assert.match(decisions, /tag object `a8035648a6ba637afad6a759fcaf6ad2aba7fed2`/);
   assert.match(decisions, /commit `9b04d49b406c14153ec4325be59086b6d5ea6e2d`/);
   assert.match(decisions, /shasum `32788d1165ef498dbc2a354c827c9c6d380253af`/);
-  assert.match(decisions, /There is \*\*no\*\* exact `v1\.2\.0` policy/);
+  assert.match(
+    decisions,
+    /exact `v1\.2\.0` tag policy was created through `gh api` with id `69230260`/,
+  );
   assert.match(decisions, /The tag was not pushed, no workflow ran/);
   assert.match(testingStrategy, /^## Exact `v1\.2\.0` candidate audit \(ADR-143\)$/m);
   assert.equal(packageJson.version, '1.2.0');
