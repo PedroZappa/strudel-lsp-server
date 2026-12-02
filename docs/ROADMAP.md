@@ -36,10 +36,11 @@ Before treating any item below as new work, check what the pinned dependencies a
 
 Scope proposed for the next PATCH:
 
-- [ ] User-facing documentation published since `1.2.0`: `USER_MANUAL.md`, `NEOVIM.md`, `EDITOR_SETUP.md`, `EXAMPLES.md`, `FORMATTING.md`, `CONTRIBUTING.md`, `LSP_PROTOCOL.md`, `KNOWN_ISSUES.md`, `RELEASES.md` and the documentation index.
-- [ ] README cleanup that removes process detail from the entry point and links to the new guides.
-- [ ] Documentation contract tests that pin the new files and current-state wording.
-- [ ] ADR-145's lockfile-only development dependency remediation remains recorded as source-tree evidence, not a runtime change.
+- [x] User-facing documentation published since `1.2.0`: `USER_MANUAL.md`, `NEOVIM.md`, `EDITOR_SETUP.md`, `EXAMPLES.md`, `FORMATTING.md`, `CONTRIBUTING.md`, `LSP_PROTOCOL.md`, `KNOWN_ISSUES.md`, `RELEASES.md` and the documentation index.
+- [x] README cleanup that removes process detail from the entry point and links to the new guides.
+- [x] Documentation contract tests that pin the new files and current-state wording.
+- [x] ADR-145's lockfile-only development dependency remediation remains recorded as source-tree evidence, not a runtime change.
+- [x] ADR-146 authorizes exact `1.2.1` / `v1.2.1` / `pedrozappa` and the candidate artifacts were prepared.
 
 Classification under ADR-063: **PATCH** — documentation and development-tooling changes only. No advertised capability, trigger character, configuration key, diagnostic code, severity vocabulary, supported platform, Strudel snapshot or runtime dependency changes. The published `1.2.0` artifact is unchanged.
 

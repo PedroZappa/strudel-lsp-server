@@ -8,6 +8,21 @@ Version `0.3.0` was published on 2026-11-27 from tag `v0.3.0` at commit `b3451e2
 
 No changes are recorded here yet.
 
+## [1.2.1] - 2026-12-02
+
+Prepared as the exact `1.2.1` documentation-only PATCH for tag `v1.2.1` under ADR-146. It is not tagged or published at the time this section is written; `1.2.0` remains the latest published release. This PATCH changes no advertised capability, trigger character, configuration key, diagnostic code, severity vocabulary, supported platform, Strudel snapshot or runtime dependency. Full user-facing notes are in `.github/RELEASE_NOTES_v1.2.1.md`.
+
+### Added
+
+- User-facing documentation published since `1.2.0`: `USER_MANUAL.md`, `NEOVIM.md`, `EDITOR_SETUP.md`, `EXAMPLES.md`, `FORMATTING.md`, `CONTRIBUTING.md`, `LSP_PROTOCOL.md`, `KNOWN_ISSUES.md`, `RELEASES.md` and the documentation index.
+- Contract tests pin the new documentation and the roadmap archive boundary.
+
+### Changed
+
+- `README.md` now links to the user manual, Neovim guide, other-editors cookbook, contributing guide and documentation index without carrying release-process detail.
+- The live roadmap was archived and replaced with a forward-looking plan; the dependency-coverage check prevents duplicating parser or formatter work.
+- A lockfile-only development dependency remediation is recorded under ADR-145; no published runtime artifact is affected.
+
 ## [1.2.0] - 2026-12-02
 
 Published on 2026-12-02 from tag `v1.2.0` at commit `9b04d49b406c14153ec4325be59086b6d5ea6e2d` through the controlled OIDC workflow with `pedrozappa` as operator. ADR-142 authorized the release, ADR-143 records the exact tag audit and ADR-144 records the registry, provenance and smoke evidence, including the transient registry-visibility race after a successful publish. `1.1.0` and earlier releases remain available. This is an additive MINOR: the advertised capability matrix, configuration keys and defaults, diagnostic codes and supported platform floor are unchanged. Full user-facing notes are in `.github/RELEASE_NOTES_v1.2.0.md`.
