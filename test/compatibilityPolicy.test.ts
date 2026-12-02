@@ -267,7 +267,7 @@ void test('Phase 26 keeps consumer verification outside the compatibility matrix
 });
 
 void test('Phase 31 advisory platform evidence keeps the supported matrix unchanged', () => {
-  const roadmap = readProjectFile('docs', 'ROADMAP.md');
+  const roadmap = readProjectFile('docs', 'ROADMAP_ARCHIVE.md');
   const testingStrategy = readProjectFile('docs', 'TESTING_STRATEGY.md');
 
   assert.match(platformAdvisoryWorkflow, /^on:\n[ ]{2}workflow_dispatch:$/m);

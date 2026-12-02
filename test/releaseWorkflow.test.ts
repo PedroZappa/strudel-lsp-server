@@ -11,7 +11,8 @@ const makefile = readFileSync(join(repositoryRoot, 'Makefile'), 'utf8');
 const changelog = readFileSync(join(repositoryRoot, 'CHANGELOG.md'), 'utf8');
 const readme = readFileSync(join(repositoryRoot, 'README.md'), 'utf8');
 const developmentNotes = readFileSync(join(repositoryRoot, 'docs', 'DEVELOPMENT_NOTES.md'), 'utf8');
-const roadmap = readFileSync(join(repositoryRoot, 'docs', 'ROADMAP.md'), 'utf8');
+const roadmap = readFileSync(join(repositoryRoot, 'docs', 'ROADMAP_ARCHIVE.md'), 'utf8');
+const currentRoadmap = readFileSync(join(repositoryRoot, 'docs', 'ROADMAP.md'), 'utf8');
 const roadmapArchive = readFileSync(join(repositoryRoot, 'docs', 'ROADMAP_ARCHIVE.md'), 'utf8');
 const decisions = readFileSync(join(repositoryRoot, 'docs', 'DECISIONS.md'), 'utf8');
 const testingStrategy = readFileSync(join(repositoryRoot, 'docs', 'TESTING_STRATEGY.md'), 'utf8');
@@ -65,13 +66,14 @@ void test('active roadmap contains only post-v1 planning and links the completed
   assert.match(roadmap, /^### Phase 29 — v1\.x protocol efficiency/m);
   assert.match(roadmap, /^### Phase 30 — v1\.x semantic depth and workspace navigation/m);
   assert.match(roadmap, /^### Phase 31 — v1\.x compatibility and release engineering/m);
-  assert.doesNotMatch(roadmap, /^### Phase (?:[0-9]|1[0-9]|2[0-7]) —/m);
-  const phase28Start = roadmap.indexOf('### Phase 28 —');
-  const phase29Start = roadmap.indexOf('### Phase 29 —');
+  assert.doesNotMatch(currentRoadmap, /^### Phase (?:[0-9]|[12][0-9]|3[01]) —/m);
+  const archivedLive = roadmap.slice(roadmap.indexOf('## Archived live roadmap'));
+  const phase28Start = archivedLive.indexOf('### Phase 28 —');
+  const phase29Start = archivedLive.indexOf('### Phase 29 —');
   assert.ok(phase28Start >= 0 && phase29Start > phase28Start);
-  const phase28Section = roadmap.slice(phase28Start, phase29Start);
+  const phase28Section = archivedLive.slice(phase28Start, phase29Start);
   assert.equal(phase28Section.match(/^- \[x\]/gm)?.length ?? 0, 11);
-  assert.equal(roadmap.match(/^- \[x\]/gm)?.length ?? 0, 55);
+  assert.equal(archivedLive.match(/^- \[x\]/gm)?.length ?? 0, 55);
   assert.match(roadmap, /workspace\/didChangeWorkspaceFolders/);
   assert.match(roadmap, /signature-help `range`/);
   assert.match(roadmap, /optional, rest and overloaded parameters/);
@@ -1801,6 +1803,7 @@ void test('user manual and development notes split user guidance from process de
   const knownIssues = readFileSync(join(repositoryRoot, 'docs', 'KNOWN_ISSUES.md'), 'utf8');
   const contributing = readFileSync(join(repositoryRoot, 'docs', 'CONTRIBUTING.md'), 'utf8');
   const editorCookbook = readFileSync(join(repositoryRoot, 'docs', 'EDITOR_SETUP.md'), 'utf8');
+  const currentRoadmap = readFileSync(join(repositoryRoot, 'docs', 'ROADMAP.md'), 'utf8');
   for (const heading of [
     '## 3. Installation',
     '## 4. Editor setup',
@@ -1867,6 +1870,14 @@ void test('user manual and development notes split user guidance from process de
   assert.match(userManual, /\[Formatting guide\]\(FORMATTING\.md\)/);
   assert.match(userManual, /\[Protocol reference\]\(LSP_PROTOCOL\.md\)/);
   assert.match(userManual, /\[Known issues\]\(KNOWN_ISSUES\.md\)/);
+
+  assert.match(currentRoadmap, /^# Roadmap$/m);
+  assert.match(currentRoadmap, /`v1\.2\.0` is the latest published release/);
+  assert.match(currentRoadmap, /`v1\.2\.1` is a planned documentation-only PATCH/);
+  assert.match(currentRoadmap, /^## Future MINOR candidates \(proposals, not committed\)$/m);
+  assert.doesNotMatch(currentRoadmap, /^### Phase 28 —/m);
+  assert.match(roadmap, /^## Archived live roadmap \(as of 2026-12-02/m);
+  assert.match(roadmap, /^### Phase 28 — v1\.1 live-coding semantics/m);
 
   assert.match(developmentNotes, /^# Development and Release Notes$/m);
   assert.match(developmentNotes, /neovim-test\.lua/);
