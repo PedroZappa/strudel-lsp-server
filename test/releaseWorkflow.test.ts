@@ -1810,6 +1810,16 @@ void test('ADR-146 authorizes the exact v1.2.1 documentation candidate', () => {
   assert.equal(packageLock.packages['']?.version, '1.2.1');
 });
 
+void test('ADR-147 records the exact v1.2.1 local tag audit without publishing', () => {
+  assert.match(decisions, /^## ADR-147 — Exact `v1\.2\.1` candidate audit$/m);
+  assert.match(decisions, /tag object `2381e0d1295767d07141198be7de8d95d5a27c40`/);
+  assert.match(decisions, /commit `28ee90d6e9ebf772dcbf0d08fc88ada655ec6072`/);
+  assert.match(decisions, /id `69248411`/);
+  assert.match(decisions, /The tag was not pushed, no workflow ran/);
+  assert.match(testingStrategy, /^## Exact `v1\.2\.1` candidate audit \(ADR-147\)$/m);
+  assert.equal(packageJson.version, '1.2.1');
+});
+
 void test('user manual and development notes split user guidance from process detail', () => {
   const userManual = readFileSync(join(repositoryRoot, 'docs', 'USER_MANUAL.md'), 'utf8');
   const examples = readFileSync(join(repositoryRoot, 'docs', 'EXAMPLES.md'), 'utf8');
