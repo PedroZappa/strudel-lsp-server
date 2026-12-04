@@ -5,13 +5,14 @@ Release notes for `strudel-lsp-server@1.3.0` (candidate). This note is prepared 
 - Runtime: Node.js 24 or 26 with npm 11.x, declared in the package `engines` field.
 - Validated platforms: Linux x64 with glibc, macOS arm64 and Windows x64. Other parser prebuild platforms remain best-effort until separately validated.
 - Supported Strudel snapshot: `1.2.6`, represented by `@strudel/core@1.2.6`, `@strudel/mini@1.2.6` and `@strudel/transpiler@1.2.6`. `@strudel/reference@1.2.2` is the pinned JSDoc metadata source; it is not a second language version. Strudel version selection remains unexposed.
-- Parser: `tree-sitter-strudel@2.1.0` with `tree-sitter@0.25.1`. The mini-notation CST nodes are projected out of the server's stable syntax contract; no grammar, generated parser or binding source is copied into the package.
+- Parser: `tree-sitter-strudel@2.1.1` with `tree-sitter@0.25.1` for this candidate (ADR-152); published `1.2.x` uses `2.1.0`. The mini-notation CST nodes are projected out of the server's stable syntax contract; no grammar, generated parser or binding source is copied into the package.
 - Formatting: exact `strudel-formatter@0.1.0` from npm, AGPL-3.0-only, installed as a normal runtime dependency.
 - Licence: AGPL-3.0-only, consistent with the pinned parser and formatter. See the bundled `LICENSE`.
 
 ## What changed since 1.2.1
 
 - Runtime-registered Strudel functions such as `s`, `gain`, `stack` and `slow` are now indexed as both globals and Pattern methods from the pinned core source. Complete chains no longer produce spurious `unknown-pattern-method` findings or cascade unresolved types to downstream methods, and hover and signature help display their pinned documentation (ADR-150). The generated metadata and corpus evidence were regenerated deliberately (ADR-150).
+- The working-tree parser pin advances from `2.1.0` to `2.1.1` (ADR-152) to match CI and resolve corpus-evidence drift; the ADR-141 compatibility projection keeps the stable syntax contract unchanged. Published `1.2.x` artifacts retain `2.1.0`.
 - This is a post-publication correction to behaviour shipped in `1.2.0` and retained in `1.2.1`; those published artifacts remain immutable. The user-facing documentation added in `1.2.1` and the formatter/parser work added in `1.2.0` are unchanged.
 - ADR-149's project-scoped rename research remains research-only. It is not implemented and is not part of this candidate.
 

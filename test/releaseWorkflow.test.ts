@@ -586,7 +586,7 @@ void test('ADR-106 pins published-v1 editor-client smoke evidence and current-st
   assert.match(featuresDoc, /26 isolated tests/);
   assert.match(featuresDoc, /ten parser-integration tests/);
   assert.match(featuresDoc, /ten isolated tests/);
-  assert.match(featuresDoc, /307 tests in the current working tree/);
+  assert.match(featuresDoc, /308 tests in the current working tree/);
   assert.doesNotMatch(featuresDoc, /175\/175/);
   assert.doesNotMatch(featuresDoc, /174 tests/);
   assert.match(testingStrategy, /current working-tree gate is 275\/275/);
@@ -1088,8 +1088,8 @@ void test('ADR-122 completes the upstream parser-gap revisit without release aut
   assert.match(changelog, /^## \[1\.1\.0\]/m);
 
   assert.equal(packageJson.version, '1.3.0');
-  assert.equal(packageJson.dependencies['tree-sitter-strudel'], '2.1.0');
-  assert.equal(packageLock.packages['node_modules/tree-sitter-strudel']?.version, '2.1.0');
+  assert.equal(packageJson.dependencies['tree-sitter-strudel'], '2.1.1');
+  assert.equal(packageLock.packages['node_modules/tree-sitter-strudel']?.version, '2.1.1');
 
   const phase30Start = roadmap.indexOf('### Phase 30 —');
   const phase31Start = roadmap.indexOf('### Phase 31 —');
@@ -1161,7 +1161,7 @@ void test('ADR-124 records runtime extraction research without an implemented ex
 
   assert.equal(packageJson.version, '1.3.0');
   assert.equal(packageJson.dependencies['@strudel/core'], undefined);
-  assert.equal(packageJson.dependencies['tree-sitter-strudel'], '2.1.0');
+  assert.equal(packageJson.dependencies['tree-sitter-strudel'], '2.1.1');
   const phase31Section = roadmap.slice(roadmap.indexOf('### Phase 31 —'));
   assert.equal(phase31Section.match(/^- \[x\]/gm)?.length ?? 0, 14);
   assert.equal(phase31Section.match(/^- \[ \] /gm)?.length ?? 0, 0);
@@ -1189,7 +1189,7 @@ void test('ADR-125 records npm-release tag-policy preflight without a workflow c
 
   assert.equal(packageJson.version, '1.3.0');
   assert.equal(packageJson.dependencies['@strudel/core'], undefined);
-  assert.equal(packageJson.dependencies['tree-sitter-strudel'], '2.1.0');
+  assert.equal(packageJson.dependencies['tree-sitter-strudel'], '2.1.1');
   assert.doesNotMatch(workflow, /v1\.1\.0/);
   assert.match(workflow, /environment:\n[ ]{6}name: npm-release/);
 
@@ -1234,7 +1234,7 @@ void test('ADR-126 records published-package evidence review without a release c
 
   assert.equal(packageJson.version, '1.3.0');
   assert.equal(packageJson.dependencies['@strudel/core'], undefined);
-  assert.equal(packageJson.dependencies['tree-sitter-strudel'], '2.1.0');
+  assert.equal(packageJson.dependencies['tree-sitter-strudel'], '2.1.1');
 
   const phase31Section = roadmap.slice(roadmap.indexOf('### Phase 31 —'));
   assert.equal(phase31Section.match(/^- \[x\]/gm)?.length ?? 0, 14);
@@ -1621,7 +1621,7 @@ void test('ADR-137 records the exact v1.1.0 candidate audit and tag policy', () 
   assert.match(testingStrategy, /68777376/);
   assert.match(testingStrategy, /e612bbf8722923fbefca5c398cb7b40280705f09/);
   assert.match(testingStrategy, /current working-tree gate is 275\/275/);
-  assert.match(featuresDoc, /307 tests in the current working tree/);
+  assert.match(featuresDoc, /308 tests in the current working tree/);
   assert.match(featuresDoc, /ADR-137 exact local-tag audit contract/);
   assert.match(
     changelog,
@@ -1660,7 +1660,7 @@ void test('ADR-138 records the exact v1.1.0 publication evidence', () => {
   );
   assert.match(testingStrategy, /^## v1\.1\.0 publication evidence \(ADR-138\)$/m);
   assert.match(testingStrategy, /current working-tree gate is 275\/275/);
-  assert.match(featuresDoc, /307 tests in the current working tree/);
+  assert.match(featuresDoc, /308 tests in the current working tree/);
   assert.match(featuresDoc, /ADR-138 publication-evidence contract/);
   assert.match(roadmap, /ADR-138 records the subsequent controlled publication/);
   assert.match(changelog, /Published the audited tag through unchanged workflow run `46305978190`/);
@@ -1716,8 +1716,8 @@ void test('ADR-141 pins 2.1.0 with a stable syntax projection and no release', (
     /^## Parser pin 2\.1\.0 with compatibility projection \(ADR-141\)$/m,
   );
 
-  assert.equal(packageJson.dependencies['tree-sitter-strudel'], '2.1.0');
-  assert.equal(packageLock.packages['node_modules/tree-sitter-strudel']?.version, '2.1.0');
+  assert.equal(packageJson.dependencies['tree-sitter-strudel'], '2.1.1');
+  assert.equal(packageLock.packages['node_modules/tree-sitter-strudel']?.version, '2.1.1');
   assert.equal(packageJson.version, '1.3.0');
   assert.match(changelog, /^## \[1\.1\.0\]/m);
 });
@@ -1883,6 +1883,24 @@ void test('ADR-151 authorizes the exact v1.3.0 candidate release', () => {
   assert.equal(packageJson.version, '1.3.0');
   assert.equal(packageLock.version, '1.3.0');
   assert.equal(packageLock.packages['']?.version, '1.3.0');
+});
+
+void test('ADR-152 pins the candidate parser to 2.1.1', () => {
+  const parserIntegration = readFileSync(
+    join(repositoryRoot, 'docs', 'PARSER_INTEGRATION.md'),
+    'utf8',
+  );
+  assert.match(decisions, /^## ADR-152 — Upgrade the parser pin to 2\.1\.1$/m);
+  assert.match(
+    decisions,
+    /integrity `sha512-PLN6Y7qcLQGF2ROPW8BCiflJzzIYvXYghjHAVJSGTM7Cp0s\+Fdk7VOXgMBVeYRNLWm4XJdODkK387uNGB8\+41w==`/,
+  );
+  assert.match(parserIntegration, /ADR-152/);
+  assert.match(testingStrategy, /^## Parser pin 2\.1\.1 \(ADR-152\)$/m);
+  assert.match(currentRoadmap, /tree-sitter-strudel@2\.1\.1/);
+  assert.equal(packageJson.dependencies['tree-sitter-strudel'], '2.1.1');
+  assert.equal(packageLock.packages['node_modules/tree-sitter-strudel']?.version, '2.1.1');
+  assert.equal(packageJson.version, '1.3.0');
 });
 
 void test('user manual and development notes split user guidance from process detail', () => {

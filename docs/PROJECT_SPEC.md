@@ -68,7 +68,7 @@ Repository identity, Git history, ownership information and licensing obligation
 
 The user approved installation of the pinned root dependencies on 2026-11-25:
 
-- Runtime: `tree-sitter@0.25.1`, `tree-sitter-strudel@2.1.0` (upgraded from 1.1.8 on 2026-11-26, from 2.0.2 on 2026-11-29 under ADR-122 and from 2.0.3 on 2026-12-02 under ADR-141), `vscode-languageserver@11.0.1`, `vscode-languageserver-textdocument@1.0.16`
+- Runtime: `tree-sitter@0.25.1`, `tree-sitter-strudel@2.1.1` for the `1.3.0` candidate (upgraded from 1.1.8 on 2026-11-26, from 2.0.2 on 2026-11-29 under ADR-122, from 2.0.3 on 2026-12-02 under ADR-141 and from 2.1.0 on 2026-12-04 under ADR-152; published `1.2.x` retains `2.1.0`), `vscode-languageserver@11.0.1`, `vscode-languageserver-textdocument@1.0.16`
 - Development: `@eslint/js@9.33.0`, `@strudel/core@1.2.6`, `@strudel/mini@1.2.6`, `@strudel/reference@1.2.2`, `@strudel/transpiler@1.2.6`, `@stylistic/eslint-plugin@2.13.0`, `@types/node@26.6.10`, `eslint@9.33.0`, `prettier@3.10.1`, `typescript@6.0.3`, `typescript-eslint@8.74.0`
 
 The repository `.npmrc` was removed on 2026-11-27 after clean consumer and development installs were verified with `legacy-peer-deps=false`. The original setting covered `tree-sitter-strudel@1.1.8`'s stale `tree-sitter ^0.22.4` peer range; 2.0.2 and 2.0.3 declare an accurate `^0.25.0` peer. See `docs/DECISIONS.md`, `docs/PARSER_INTEGRATION.md` and `docs/TESTING_STRATEGY.md`.
@@ -95,7 +95,7 @@ All four packages come from `git+https://codeberg.org/uzu/strudel.git` and decla
 | Parser licence policy                                  | Resolved: project uses AGPL-3.0-only to match the pinned parser                                                                     | `docs/PARSER_INTEGRATION.md`, `docs/DECISIONS.md` |
 | Upstream parser licence file correction                | Solved for 2.0.2 and unchanged in 2.0.3: metadata and LICENSE both declare AGPL-3.0                                                 | `docs/PARSER_INTEGRATION.md`, `docs/DECISIONS.md` |
 | Parser redistribution licence gate                     | Resolved: AGPL-3.0-only project licence; `0.2.0` publication completed under ADR-060/ADR-061; future releases require authorization | `docs/PARSER_INTEGRATION.md`, `docs/DECISIONS.md` |
-| Exact parser npm version, provenance and compatibility | Resolved: `tree-sitter-strudel@2.1.0` with `tree-sitter@0.25.1`                                                                     | `docs/PARSER_INTEGRATION.md`, `docs/DECISIONS.md` |
+| Exact parser npm version, provenance and compatibility | Resolved: `tree-sitter-strudel@2.1.1` with `tree-sitter@0.25.1` for the candidate; published `1.2.x` uses `2.1.0` (ADR-152)         | `docs/PARSER_INTEGRATION.md`, `docs/DECISIONS.md` |
 | Missing `AGENTS.md` section 9                          | Resolved: complete section approved                                                                                                 | `docs/DECISIONS.md`, `docs/TESTING_STRATEGY.md`   |
 | Test tooling                                           | Accepted and installed: `node:test` over compiled TypeScript output                                                                 | `docs/TESTING_STRATEGY.md`                        |
 | Metadata source packages and pinned versions           | Resolved: reference 1.2.2 and core/mini/transpiler 1.2.6                                                                            | `docs/DECISIONS.md`, `docs/PROJECT_SPEC.md`       |

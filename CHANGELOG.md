@@ -24,6 +24,7 @@ Prepared as the exact `1.3.0` release candidate for tag `v1.3.0` under ADR-151. 
 ### Changed
 
 - Regenerated `src/languageDatabase/generated.ts` and `validation/real-corpus.json`. Unresolved corpus references fell from 1,254 to 844 and mini-notation arguments rose from 369 to 437; parser facts and all range/incremental invariants are unchanged. Historical phase and release evidence remains point-in-time and is not rewritten (ADR-150).
+- Upgraded the working-tree parser pin to exact `tree-sitter-strudel@2.1.1` to resolve CI corpus drift; the ADR-141 compatibility projection and published `1.2.x` pins are unchanged (ADR-152).
 - The fix applies to published `1.2.0` and `1.2.1` behaviour, which remains immutable; the correction requires a new `1.3.0` version through the controlled tag-gated workflow (ADR-150, ADR-151).
 
 ## [1.2.1] - 2026-12-02

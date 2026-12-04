@@ -72,7 +72,7 @@
   "dependencies": {
     "strudel-formatter": "0.1.0",
     "tree-sitter": "0.25.1",
-    "tree-sitter-strudel": "2.1.0",
+    "tree-sitter-strudel": "2.1.1",
     "vscode-languageserver": "11.0.1",
     "vscode-languageserver-textdocument": "1.0.16"
   },

@@ -17,7 +17,7 @@ A consolidated list of current limitations in published `1.2.0`. Some are upstre
 
 ## Upstream parser gaps
 
-- `%` modulo in JavaScript expressions is rejected by the pinned `tree-sitter-strudel@2.1.0` grammar. Semantic analysis continues for the rest of the document.
+- `%` modulo in JavaScript expressions is rejected by the pinned `tree-sitter-strudel@2.1.1` grammar (working-tree candidate; published `1.2.x` uses `2.1.0`). Semantic analysis continues for the rest of the document.
 - `??` nullish coalescing is likewise unsupported upstream.
 - The grammar is an external npm dependency and is not vendored or patched. See [PARSER_INTEGRATION.md](PARSER_INTEGRATION.md).
 

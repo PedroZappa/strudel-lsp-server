@@ -33,7 +33,7 @@ ADR-151 authorizes the replacement exact `1.3.0` candidate from tag `v1.3.0` wit
 
 Before treating any item below as new work, check what the pinned dependencies already provide:
 
-- `tree-sitter-strudel@2.1.0` provides syntax parsing, `mini_*` CST nodes and `@mini.*` highlight-query captures. It does not perform semantic analysis, evaluation, diagnostics, navigation or formatting. `%` modulo and `??` nullish coalescing remain rejected in host JavaScript expressions, as verified against the installed parser.
+- `tree-sitter-strudel@2.1.1` provides syntax parsing, `mini_*` CST nodes and `@mini.*` highlight-query captures (ADR-152; published `1.2.x` uses `2.1.0`). It does not perform semantic analysis, evaluation, diagnostics, navigation or formatting. `%` modulo and `??` nullish coalescing remain rejected in host JavaScript expressions, as verified against the installed parser.
 - `strudel-formatter@0.1.0` already implements whole-document formatting, `formatRange` with `smallestSafeEnclosingRegion` selection, unsafe-region preservation and a wide configuration surface (`printWidth`, `quoteStyle`, `semi`, `trailingComma`, `bracketSpacing`, `bracketSameLine`, `arrowParens`, `endOfLine`, `chainStyle`, `multilineCalls`, `blankLines`, `errorPolicy`, `profile`). It preserves mini-notation content, strings and comments. It emits formatter diagnostics (`SYNTAX_ERROR`, `UNSAFE_REGION_PRESERVED`, `RANGE_NOT_SAFE`, and so on) but no language-server diagnostics, navigation or LSP transport.
 - The server currently exposes only `tabWidth` and `useTabs`, and converts a safe formatter result into a whole-document `TextEdit`. The useful future work is therefore at the server boundary, not reimplementing syntax, formatting rules or mini-notation recognition already present in these dependencies.
 
@@ -77,7 +77,7 @@ All items below require a new ADR, phase-specific authorization, tests and docum
 
 ### Mini-notation and diagnostics
 
-- [ ] Evaluate step semantic tokens only with pinned evidence, a frozen legend contract and no inferred sample identity or runtime pitch (ADR-117). `tree-sitter-strudel@2.1.0` already provides `mini_*` nodes and `@mini.*` query captures; the server currently projects them out under ADR-141, so future work must decide whether to consume upstream captures under a new contract rather than duplicate them.
+- [ ] Evaluate step semantic tokens only with pinned evidence, a frozen legend contract and no inferred sample identity or runtime pitch (ADR-117). `tree-sitter-strudel@2.1.1` already provides `mini_*` nodes and `@mini.*` query captures; the server currently projects them out under ADR-141, so future work must decide whether to consume upstream captures under a new contract rather than duplicate them.
 - [ ] Evaluate new mini-notation diagnostics only with exact ranges, pinned lexer evidence and live-edit suppression fixtures (ADR-091). The upstream grammar recognises more mini constructs but emits no diagnostics; do not repurpose formatter diagnostics as language diagnostics.
 - [ ] Evaluate causal diagnostic suppression and additional quick fixes only with before/after no-cascade fixtures (ADR-119).
 
