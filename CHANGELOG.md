@@ -6,6 +6,12 @@ Version `0.3.0` was published on 2026-11-27 from tag `v0.3.0` at commit `b3451e2
 
 ## [Unreleased]
 
+No changes are recorded here yet.
+
+## [1.4.0] - 2026-12-04
+
+Prepared for controlled publication from exact tag `v1.4.0` with `pedrozappa` as operator under ADR-164. This is an additive MINOR: the advertised capability matrix, configuration keys and defaults, diagnostic codes and supported platform floor are unchanged. `1.3.0` remains the latest published release until the controlled workflow succeeds. Candidate-only user-facing notes are in `.github/RELEASE_NOTES_v1.4.0.md`.
+
 ### Added
 
 - Hydra-aware language facts in `.strudel` buffers: completion, hover and signature help describe runtime-injected Hydra globals and chain methods, and recognised names no longer produce unknown-name findings (ADR-156–160).
