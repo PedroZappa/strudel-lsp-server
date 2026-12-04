@@ -586,7 +586,7 @@ void test('ADR-106 pins published-v1 editor-client smoke evidence and current-st
   assert.match(featuresDoc, /26 isolated tests/);
   assert.match(featuresDoc, /ten parser-integration tests/);
   assert.match(featuresDoc, /ten isolated tests/);
-  assert.match(featuresDoc, /309 tests in the current working tree/);
+  assert.match(featuresDoc, /310 tests in the current working tree/);
   assert.doesNotMatch(featuresDoc, /175\/175/);
   assert.doesNotMatch(featuresDoc, /174 tests/);
   assert.match(testingStrategy, /current working-tree gate is 275\/275/);
@@ -1621,7 +1621,7 @@ void test('ADR-137 records the exact v1.1.0 candidate audit and tag policy', () 
   assert.match(testingStrategy, /68777376/);
   assert.match(testingStrategy, /e612bbf8722923fbefca5c398cb7b40280705f09/);
   assert.match(testingStrategy, /current working-tree gate is 275\/275/);
-  assert.match(featuresDoc, /309 tests in the current working tree/);
+  assert.match(featuresDoc, /310 tests in the current working tree/);
   assert.match(featuresDoc, /ADR-137 exact local-tag audit contract/);
   assert.match(
     changelog,
@@ -1660,7 +1660,7 @@ void test('ADR-138 records the exact v1.1.0 publication evidence', () => {
   );
   assert.match(testingStrategy, /^## v1\.1\.0 publication evidence \(ADR-138\)$/m);
   assert.match(testingStrategy, /current working-tree gate is 275\/275/);
-  assert.match(featuresDoc, /309 tests in the current working tree/);
+  assert.match(featuresDoc, /310 tests in the current working tree/);
   assert.match(featuresDoc, /ADR-138 publication-evidence contract/);
   assert.match(roadmap, /ADR-138 records the subsequent controlled publication/);
   assert.match(changelog, /Published the audited tag through unchanged workflow run `46305978190`/);
@@ -1911,6 +1911,18 @@ void test('ADR-153 authorizes the exact v1.3.0 controlled publication', () => {
   assert.match(decisions, /does not permit a local publish/);
   assert.match(decisions, /Each `git add`, `git commit`, `git tag` and `git push`/);
   assert.match(decisions, /only the `v\*` branch policy/);
+  assert.match(decisions, /id `69485783`/);
+  assert.match(changelog, /^## \[1\.3\.0\] - 2026-12-04$/m);
+  assert.equal(packageJson.version, '1.3.0');
+});
+
+void test('ADR-154 records the exact v1.3.0 local tag audit without publishing', () => {
+  assert.match(decisions, /^## ADR-154 — Exact `v1\.3\.0` candidate audit$/m);
+  assert.match(decisions, /tag object `c045a677d422e47cf24802216387bfc3a184e109`/);
+  assert.match(decisions, /candidate commit `395b997b9e1f0540704e13fb08e05a15a8658f48`/);
+  assert.match(decisions, /id `69485783`/);
+  assert.match(decisions, /ENOTCACHED/);
+  assert.match(testingStrategy, /^## Exact `v1\.3\.0` candidate audit \(ADR-154\)$/m);
   assert.match(changelog, /^## \[1\.3\.0\] - 2026-12-04$/m);
   assert.equal(packageJson.version, '1.3.0');
 });
