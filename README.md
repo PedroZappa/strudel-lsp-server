@@ -1,6 +1,6 @@
 # Strudel LSP Server
 
-An editor-agnostic Language Server Protocol implementation for [Strudel](https://strudel.cc/). The npm package is `strudel-lsp-server`; `1.2.1` is the latest published release and earlier releases remain available. The server speaks LSP over stdio and has no editor-client dependency.
+An editor-agnostic Language Server Protocol implementation for [Strudel](https://strudel.cc/). The npm package is `strudel-lsp-server`; `1.3.0` is the latest published release and earlier releases remain available. The server speaks LSP over stdio and has no editor-client dependency.
 
 ## Features
 
@@ -15,7 +15,7 @@ An editor-agnostic Language Server Protocol implementation for [Strudel](https:/
 
 See the [user manual](docs/USER_MANUAL.md) for editor setup, everyday use and troubleshooting, [worked examples](docs/EXAMPLES.md) for concrete walks through common tasks, and the [documentation index](docs/README.md) for the full document map. The exact capability contract is in [LSP_FEATURES.md](docs/LSP_FEATURES.md).
 
-Working-tree candidate `1.3.0` (ADR-150/ADR-151) indexes runtime-registered Strudel methods such as `s`, `gain` and `stack` from the pinned core source, so complete chains resolve with documentation instead of producing spurious method diagnostics. Published `1.2.1` and `1.2.0` remain unchanged; the candidate is not published.
+Published `1.3.0` (ADR-150/ADR-153) indexes runtime-registered Strudel methods such as `s`, `gain` and `stack` from the pinned core source, so complete chains resolve with documentation instead of producing spurious method diagnostics. Published `1.2.1` and `1.2.0` remain unchanged; the parser pin is now `tree-sitter-strudel@2.1.1` (ADR-152).
 
 ## Requirements
 
@@ -26,10 +26,10 @@ Working-tree candidate `1.3.0` (ADR-150/ADR-151) indexes runtime-registered Stru
 ## Quick start
 
 ```bash
-npm install --global strudel-lsp-server@1.2.0
+npm install --global strudel-lsp-server@1.3.0
 ```
 
-Configure any LSP client to run `strudel-lsp-server` over stdio with language id `strudel` and `.strudel` files. The latest published version is `1.2.1`; pin `@1.2.1` for a reproducible install. This release was published from tag `v1.2.1` through the controlled OIDC workflow driven by `scripts/publish-release.mjs` and verified against the public registry under ADR-148.
+Configure any LSP client to run `strudel-lsp-server` over stdio with language id `strudel` and `.strudel` files. The latest published version is `1.3.0`; pin `@1.3.0` for a reproducible install. This release was published from tag `v1.3.0` through the controlled OIDC workflow driven by `scripts/publish-release.mjs` and verified against the public registry under ADR-155.
 
 For a source checkout:
 

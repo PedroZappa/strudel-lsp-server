@@ -270,18 +270,18 @@ Unclosed groups, trailing operators and unsupported characters are intentionally
 
 ## 17. Compatibility matrix
 
-| Component                    | Version or target                                                                                 |
-| ---------------------------- | ------------------------------------------------------------------------------------------------- |
-| Package                      | `strudel-lsp-server@1.2.0`                                                                        |
-| Node.js                      | `^24.0.0 \|\| ^26.0.0`                                                                            |
-| npm                          | `>=11 <12`                                                                                        |
-| Validated platforms          | Linux x64 (glibc), macOS arm64, Windows x64                                                       |
-| Best-effort parser prebuilds | Linux arm64, macOS x64, Windows arm64                                                             |
-| Strudel snapshot             | `1.2.6`                                                                                           |
-| JSDoc metadata source        | `@strudel/reference@1.2.2`                                                                        |
-| Parser                       | `tree-sitter-strudel@2.1.1` with `tree-sitter@0.25.1` (candidate; published `1.2.x` uses `2.1.0`) |
-| Formatter                    | `strudel-formatter@0.1.0`                                                                         |
-| Licence                      | AGPL-3.0-only                                                                                     |
+| Component                    | Version or target                                                                                  |
+| ---------------------------- | -------------------------------------------------------------------------------------------------- |
+| Package                      | `strudel-lsp-server@1.3.0`                                                                         |
+| Node.js                      | `^24.0.0 \|\| ^26.0.0`                                                                             |
+| npm                          | `>=11 <12`                                                                                         |
+| Validated platforms          | Linux x64 (glibc), macOS arm64, Windows x64                                                        |
+| Best-effort parser prebuilds | Linux arm64, macOS x64, Windows arm64                                                              |
+| Strudel snapshot             | `1.2.6`                                                                                            |
+| JSDoc metadata source        | `@strudel/reference@1.2.2`                                                                         |
+| Parser                       | `tree-sitter-strudel@2.1.1` with `tree-sitter@0.25.1` (published in `1.3.0`; `1.2.x` uses `2.1.0`) |
+| Formatter                    | `strudel-formatter@0.1.0`                                                                          |
+| Licence                      | AGPL-3.0-only                                                                                      |
 
 ## 18. Frequently asked questions
 

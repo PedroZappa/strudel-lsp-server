@@ -1,6 +1,6 @@
 # Roadmap
 
-Status: `v1.2.1` is the latest published release, a documentation-only PATCH recorded in ADR-148; `v1.2.0` introduced formatter-backed formatting and the `2.1.0` parser pin. All earlier phases and their evidence are archived in [ROADMAP_ARCHIVE.md](ROADMAP_ARCHIVE.md), including accepted Phases 28–31 and the full live roadmap as of 2026-12-02. This document contains only future planning after `v1.2.1`. No future phase, version, tag or publication is authorized here.
+Status: `v1.3.0` is the latest published release under ADR-155; it corrects runtime-registered Pattern-method resolution (ADR-150) and pins `tree-sitter-strudel@2.1.1` (ADR-152). `v1.2.1` was a documentation-only PATCH recorded in ADR-148 and `v1.2.0` introduced formatter-backed formatting and the `2.1.0` parser pin. All earlier phases and their evidence are archived in [ROADMAP_ARCHIVE.md](ROADMAP_ARCHIVE.md), including accepted Phases 28–31 and the full live roadmap as of 2026-12-02. This document contains only future planning after `v1.2.1`. No future phase, version, tag or publication is authorized here.
 
 Authority: `AGENTS.md` sections 2–18, the specifications under `docs/`, and the decisions in [DECISIONS.md](DECISIONS.md).
 
@@ -12,12 +12,13 @@ Authority: `AGENTS.md` sections 2–18, the specifications under `docs/`, and th
 | `1.1.0` | 2026-11-29 | Additive negotiated pull diagnostics, semantic-token range/delta and signature-help response range (ADR-138).                                                           |
 | `1.2.0` | 2026-12-02 | Formatter-backed whole-document and range formatting; parser pin `2.1.0`; no capability, configuration, diagnostic-code, platform or Strudel-snapshot change (ADR-144). |
 | `1.2.1` | 2026-12-02 | Documentation-only PATCH; no contract or runtime-dependency change (ADR-148).                                                                                           |
+| `1.3.0` | 2026-12-04 | Runtime-registered Pattern-method resolution and parser pin `2.1.1`; additive MINOR with no capability, configuration or diagnostic-code change (ADR-150/152/155).      |
 
 Published versions remain immutable; corrections require a new version through the same tag-gated workflow.
 
-## Active candidate
+## Published `1.3.0`
 
-ADR-151 authorizes the replacement exact `1.3.0` candidate from tag `v1.3.0` with operator `pedrozappa`. It corrects runtime-registered Pattern-method resolution after `1.2.0` and `1.2.1` were published (ADR-150) without changing the frozen capability, configuration or diagnostic-code contracts. ADR-153 authorizes its controlled publication; the immutable tag must still follow the exact `v1.3.0` deployment tag policy, a final gate on the exact commit and the exact local-tag audit. ADR-149's project-scoped rename research remains unimplemented and is not part of this candidate.
+ADR-151 selected the exact `1.3.0` candidate from tag `v1.3.0` with operator `pedrozappa`, ADR-153 authorized its controlled publication and ADR-155 records the verified registry, provenance and smoke evidence from commit `395b997b9e1f0540704e13fb08e05a15a8658f48`. The release corrects runtime-registered Pattern-method resolution after `1.2.0` and `1.2.1` were published (ADR-150) and pins `tree-sitter-strudel@2.1.1` (ADR-152) without changing the frozen capability, configuration or diagnostic-code contracts. ADR-149's project-scoped rename research remains unimplemented and is not part of this release.
 
 ## Planning gates
 

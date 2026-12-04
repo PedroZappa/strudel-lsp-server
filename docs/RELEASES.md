@@ -17,10 +17,17 @@ Published versions are immutable. Corrections use a new version through the same
 | `1.1.0` | 2026-11-29 | [Release notes](../.github/RELEASE_NOTES_v1.1.0.md)                                            | Additive negotiated pull diagnostics, semantic-token range/delta and signature-help response range.                                                          |
 | `1.2.0` | 2026-12-02 | [Release notes](../.github/RELEASE_NOTES_v1.2.0.md)                                            | Formatter-backed whole-document and range formatting; parser pin `2.1.0`.                                                                                    |
 | `1.2.1` | 2026-12-02 | [Release notes](../.github/RELEASE_NOTES_v1.2.1.md)                                            | Documentation-only PATCH; no contract or runtime-dependency change.                                                                                          |
+| `1.3.0` | 2026-12-04 | [Release notes](../.github/RELEASE_NOTES_v1.3.0.md)                                            | Runtime-registered Pattern-method resolution; parser pin `2.1.1`.                                                                                            |
 
-The latest published release is `1.2.1`. Pin an exact version for reproducible installs.
+The latest published release is `1.3.0`. Pin an exact version for reproducible installs.
 
 ## Migration notes
+
+### To `1.3.0` from `1.2.x`
+
+- Complete method chains on runtime-registered Strudel functions such as `s`, `gain` and `stack` now resolve with pinned hover and signature documentation instead of producing spurious `unknown-pattern-method` findings. No user action is required; genuinely unknown methods still produce a finding.
+- The parser pin is now `tree-sitter-strudel@2.1.1`. The ADR-141 compatibility projection keeps the stable syntax contract unchanged, so diagnostics, hover, completion and navigation behaviour are preserved.
+- No capability, trigger character, diagnostic code, severity, configuration key, supported platform or Strudel snapshot was removed or renamed. Published `1.2.x` artifacts remain immutable on `2.1.0`.
 
 ### To `1.2.0` from `1.1.x`
 
