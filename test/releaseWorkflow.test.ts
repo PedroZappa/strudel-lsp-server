@@ -250,11 +250,11 @@ void test('ADR-094 refreshes corpus evidence without changing semantics', () => 
     join(repositoryRoot, 'test', 'compatibilityPolicy.test.ts'),
     'utf8',
   );
-  assert.match(compatibilityPolicy, /assert\.equal\(corpusReport\.totals\.symbols, 757\);/);
+  assert.match(compatibilityPolicy, /assert\.equal\(corpusReport\.totals\.symbols, 1159\);/);
   assert.match(compatibilityPolicy, /assert\.equal\(corpusReport\.totals\.references, 2031\);/);
   assert.match(
     compatibilityPolicy,
-    /assert\.equal\(corpusReport\.totals\.unresolvedReferences, 1254\);/,
+    /assert\.equal\(corpusReport\.totals\.unresolvedReferences, 844\);/,
   );
 
   const validationReadme = readFileSync(join(repositoryRoot, 'validation', 'README.md'), 'utf8');
@@ -1874,7 +1874,7 @@ void test('ADR-151 authorizes the exact v1.3.0 candidate release', () => {
   assert.match(decisions, /additive MINOR classification/);
   assert.match(decisions, /does not permit a local publish/);
   assert.match(decisions, /Each `git add`, `git commit`, `git tag` and `git push`/);
-  assert.match(roadmap, /ADR-151 authorizes the replacement exact `1\.3\.0` candidate/);
+  assert.match(currentRoadmap, /ADR-151 authorizes the replacement exact `1\.3\.0` candidate/);
   assert.match(changelog, /^## \[1\.3\.0\] - 2026-12-04$/m);
   assert.match(candidateNotes, /not published and the tag is not created/);
   assert.match(candidateNotes, /strudel-formatter@0\.1\.0/);
@@ -2133,8 +2133,8 @@ void test('changelog and current release notes match the release manifest', () =
   assert.match(currentReleaseNotes, /^## Verification$/m);
   assert.match(currentReleaseNotes, /^## Corrections and rollback$/m);
   assert.match(currentReleaseNotes, /^## Publication record$/m);
-  assert.match(currentReleaseNotes, /Published from exact tag `v1\.2\.1`/);
-  assert.match(currentReleaseNotes, /ADR-148 records the full evidence/);
+  assert.match(currentReleaseNotes, /prepared for exact tag `v1\.3\.0`/);
+  assert.match(currentReleaseNotes, /ADR-151 records the authorization/);
   assert.doesNotMatch(currentReleaseNotes, /Pending\./);
 });
 
