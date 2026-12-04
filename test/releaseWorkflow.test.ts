@@ -586,7 +586,7 @@ void test('ADR-106 pins published-v1 editor-client smoke evidence and current-st
   assert.match(featuresDoc, /26 isolated tests/);
   assert.match(featuresDoc, /ten parser-integration tests/);
   assert.match(featuresDoc, /ten isolated tests/);
-  assert.match(featuresDoc, /308 tests in the current working tree/);
+  assert.match(featuresDoc, /309 tests in the current working tree/);
   assert.doesNotMatch(featuresDoc, /175\/175/);
   assert.doesNotMatch(featuresDoc, /174 tests/);
   assert.match(testingStrategy, /current working-tree gate is 275\/275/);
@@ -1621,7 +1621,7 @@ void test('ADR-137 records the exact v1.1.0 candidate audit and tag policy', () 
   assert.match(testingStrategy, /68777376/);
   assert.match(testingStrategy, /e612bbf8722923fbefca5c398cb7b40280705f09/);
   assert.match(testingStrategy, /current working-tree gate is 275\/275/);
-  assert.match(featuresDoc, /308 tests in the current working tree/);
+  assert.match(featuresDoc, /309 tests in the current working tree/);
   assert.match(featuresDoc, /ADR-137 exact local-tag audit contract/);
   assert.match(
     changelog,
@@ -1660,7 +1660,7 @@ void test('ADR-138 records the exact v1.1.0 publication evidence', () => {
   );
   assert.match(testingStrategy, /^## v1\.1\.0 publication evidence \(ADR-138\)$/m);
   assert.match(testingStrategy, /current working-tree gate is 275\/275/);
-  assert.match(featuresDoc, /308 tests in the current working tree/);
+  assert.match(featuresDoc, /309 tests in the current working tree/);
   assert.match(featuresDoc, /ADR-138 publication-evidence contract/);
   assert.match(roadmap, /ADR-138 records the subsequent controlled publication/);
   assert.match(changelog, /Published the audited tag through unchanged workflow run `46305978190`/);
@@ -1878,7 +1878,7 @@ void test('ADR-151 authorizes the exact v1.3.0 candidate release', () => {
   assert.match(changelog, /^## \[1\.3\.0\] - 2026-12-04$/m);
   assert.match(candidateNotes, /not published and the tag is not created/);
   assert.match(candidateNotes, /strudel-formatter@0\.1\.0/);
-  assert.match(candidateNotes, /tree-sitter-strudel@2\.1\.0/);
+  assert.match(candidateNotes, /tree-sitter-strudel@2\.1\.1/);
   assert.match(candidateNotes, /ADR-150/);
   assert.equal(packageJson.version, '1.3.0');
   assert.equal(packageLock.version, '1.3.0');
@@ -1900,6 +1900,18 @@ void test('ADR-152 pins the candidate parser to 2.1.1', () => {
   assert.match(currentRoadmap, /tree-sitter-strudel@2\.1\.1/);
   assert.equal(packageJson.dependencies['tree-sitter-strudel'], '2.1.1');
   assert.equal(packageLock.packages['node_modules/tree-sitter-strudel']?.version, '2.1.1');
+  assert.equal(packageJson.version, '1.3.0');
+});
+
+void test('ADR-153 authorizes the exact v1.3.0 controlled publication', () => {
+  assert.match(decisions, /^## ADR-153 — v1\.3\.0 publication authorization$/m);
+  assert.match(decisions, /exact npm version `strudel-lsp-server@1\.3\.0`/);
+  assert.match(decisions, /exact tag `v1\.3\.0`/);
+  assert.match(decisions, /operator `pedrozappa`/);
+  assert.match(decisions, /does not permit a local publish/);
+  assert.match(decisions, /Each `git add`, `git commit`, `git tag` and `git push`/);
+  assert.match(decisions, /only the `v\*` branch policy/);
+  assert.match(changelog, /^## \[1\.3\.0\] - 2026-12-04$/m);
   assert.equal(packageJson.version, '1.3.0');
 });
 

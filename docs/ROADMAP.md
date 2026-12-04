@@ -17,7 +17,7 @@ Published versions remain immutable; corrections require a new version through t
 
 ## Active candidate
 
-ADR-151 authorizes the replacement exact `1.3.0` candidate from tag `v1.3.0` with operator `pedrozappa`. It corrects runtime-registered Pattern-method resolution after `1.2.0` and `1.2.1` were published (ADR-150) without changing the frozen capability, configuration or diagnostic-code contracts. The candidate is unprepared for publication until the full gate is repeated on a new exact commit, a `v1.3.0` deployment tag policy exists and publication is separately approved. ADR-149's project-scoped rename research remains unimplemented and is not part of this candidate.
+ADR-151 authorizes the replacement exact `1.3.0` candidate from tag `v1.3.0` with operator `pedrozappa`. It corrects runtime-registered Pattern-method resolution after `1.2.0` and `1.2.1` were published (ADR-150) without changing the frozen capability, configuration or diagnostic-code contracts. ADR-153 authorizes its controlled publication; the immutable tag must still follow the exact `v1.3.0` deployment tag policy, a final gate on the exact commit and the exact local-tag audit. ADR-149's project-scoped rename research remains unimplemented and is not part of this candidate.
 
 ## Planning gates
 
