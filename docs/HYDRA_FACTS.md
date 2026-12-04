@@ -1,6 +1,6 @@
 # Hydra Language Facts
 
-This document records the Phase 32 Hydra fact layer implemented in the working tree under ADR-156, ADR-157, ADR-158, ADR-159 and ADR-160. Phase 32 is accepted as an additive MINOR increment but not published; the latest published release remains `1.3.0`. The facts are offline metadata in this server, not a second server, package, transport, filetype or runtime dependency.
+This document records the Phase 32 Hydra fact layer implemented in the working tree under ADR-156, ADR-157, ADR-158, ADR-159 and ADR-160. Phase 32 is accepted as an additive MINOR increment and published in `1.4.0` under ADR-164/165/166; the latest published release is `1.4.0`. The facts are offline metadata in this server, not a second server, package, transport, filetype or runtime dependency.
 
 ## What editor users gain
 

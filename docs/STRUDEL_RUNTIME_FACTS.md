@@ -1,6 +1,6 @@
 # Strudel Runtime Facts
 
-This document records the Phase 33 fact layer implemented under ADR-161 and ADR-162. Phase 33 was accepted by ADR-163 as an additive MINOR and remains unreleased; the latest published release remains `1.3.0`. These facts are offline metadata in this server, not a second server, package, transport, filetype or runtime dependency.
+This document records the Phase 33 fact layer implemented under ADR-161 and ADR-162. Phase 33 was accepted by ADR-163 as an additive MINOR and published in `1.4.0` under ADR-164/165/166; the latest published release is `1.4.0`. These facts are offline metadata in this server, not a second server, package, transport, filetype or runtime dependency.
 
 ## Version relationship
 

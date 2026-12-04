@@ -1,4 +1,4 @@
-Candidate release notes for `strudel-lsp-server@1.4.0`, prepared on 2026-12-04 from exact tag `v1.4.0` with `pedrozappa` as operator under ADR-164. ADR-163 accepted the two additive-MINOR increments carried here. ADR-151 through ADR-155 remain the immutable records for published `1.3.0`, which stays the latest published release until this controlled workflow succeeds.
+Release notes for `strudel-lsp-server@1.4.0`, published on 2026-12-04 from exact tag `v1.4.0` at commit `bd8b8784b3eff8d2fe2984ef0f28b142c44b5048` under ADR-164 with `pedrozappa` as operator. ADR-163 accepted the two additive-MINOR increments carried here, ADR-165 records the exact local tag audit and ADR-166 records the registry, provenance and smoke evidence. `1.3.0` and earlier releases remain available and their artifacts are unchanged.
 
 ## Requirements and pinned versions
 
@@ -53,7 +53,7 @@ npm versions are immutable. If a defect is found after publication, the fix will
 
 ## Publication record
 
-This file is candidate-only. The controlled publication from exact tag `v1.4.0` with `pedrozappa` as operator is authorized by ADR-164 but has not completed; the final registry, provenance, signature, install and GitHub-release evidence will be reconciled here after the workflow succeeds.
+Published on 2026-12-04 from tag `v1.4.0` at commit `bd8b8784b3eff8d2fe2984ef0f28b142c44b5048` through `.github/workflows/release.yml` under the `npm-release` environment with OIDC trusted publishing and `pedrozappa` as operator. Controlled workflow run `47386692538` completed with validation job `145228788718` and publish job `145230104964` both successful. `dist-tags.latest` is `1.4.0`, `gitHead` is `bd8b8784b3eff8d2fe2984ef0f28b142c44b5048`, the tarball is 186 files with shasum `eab4d6bc979690d074f287fb35ee482256a2c85a` and integrity `sha512-vWGwzkvUH4KypI5UYqXyMt6YGNBvPRF73GHVlfwRYHXjHffJUg49jMAD3ZNAMuVWassu9Uzc9aXxOebEizdubw==`. A clean public-registry install reported 12 verified signatures and 3 verified attestations; SLSA v1 provenance was verified for ref `refs/tags/v1.4.0`, repository `https://github.com/PedroZappa/strudel-lsp-server` and workflow path `.github/workflows/release.yml`. GitHub release `v1.4.0` was created from the exact tag; `validation/release-1.4.0.json` records the evidence. No local publish, republish, deprecation, unpublish, retag or manual dist-tag change was performed.
 
 ## Links
 

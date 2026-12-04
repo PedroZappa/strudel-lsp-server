@@ -1,6 +1,6 @@
 # Roadmap
 
-Status: `v1.3.0` is the latest published release under ADR-155; it corrects runtime-registered Pattern-method resolution (ADR-150) and pins `tree-sitter-strudel@2.1.1` (ADR-152). `v1.2.1` was a documentation-only PATCH recorded in ADR-148 and `v1.2.0` introduced formatter-backed formatting and the `2.1.0` parser pin. All earlier phases and their evidence are archived in [ROADMAP_ARCHIVE.md](ROADMAP_ARCHIVE.md), including accepted Phases 28–31 and the full live roadmap as of 2026-12-02. This document contains future planning after `v1.2.1`. Phase 32 was authorized by ADR-158 and accepted by ADR-160 as an additive MINOR increment. Phase 33 was authorized by ADR-162 and accepted by ADR-163 as an additive MINOR increment; both remain unreleased, and no version, tag, changelog release section or publication is authorized here.
+Status: `v1.4.0` is the latest published release under ADR-166; it carries offline Hydra and Strudel runtime facts and authoritative Pattern return types (ADR-160/163). `v1.3.0` corrected runtime-registered Pattern-method resolution (ADR-150) and pins `tree-sitter-strudel@2.1.1` (ADR-152); `v1.2.1` was a documentation-only PATCH recorded in ADR-148 and `v1.2.0` introduced formatter-backed formatting. All earlier phases and their evidence are archived in [ROADMAP_ARCHIVE.md](ROADMAP_ARCHIVE.md), including accepted Phases 28–31 and the full live roadmap as of 2026-12-02. This document contains future planning after `v1.2.1`. Phases 32 and 33 were accepted as additive MINOR increments and published in `v1.4.0` under ADR-164/165/166.
 
 Authority: `AGENTS.md` sections 2–18, the specifications under `docs/`, and the decisions in [DECISIONS.md](DECISIONS.md).
 
@@ -13,8 +13,13 @@ Authority: `AGENTS.md` sections 2–18, the specifications under `docs/`, and th
 | `1.2.0` | 2026-12-02 | Formatter-backed whole-document and range formatting; parser pin `2.1.0`; no capability, configuration, diagnostic-code, platform or Strudel-snapshot change (ADR-144). |
 | `1.2.1` | 2026-12-02 | Documentation-only PATCH; no contract or runtime-dependency change (ADR-148).                                                                                           |
 | `1.3.0` | 2026-12-04 | Runtime-registered Pattern-method resolution and parser pin `2.1.1`; additive MINOR with no capability, configuration or diagnostic-code change (ADR-150/152/155).      |
+| `1.4.0` | 2026-12-04 | Offline Hydra and Strudel runtime facts, authoritative Pattern return types and registered globals; additive MINOR with no contract change (ADR-163/164/166).           |
 
 Published versions remain immutable; corrections require a new version through the same tag-gated workflow.
+
+## Published `1.4.0`
+
+ADR-164 selected the exact `1.4.0` candidate from tag `v1.4.0` with operator `pedrozappa`, ADR-165 recorded the exact local tag audit and ADR-166 records the verified registry, provenance and smoke evidence from commit `bd8b8784b3eff8d2fe2984ef0f28b142c44b5048`. The release carries the accepted Phase 32 Hydra facts and Phase 33 chained-method and runtime-name fixes without changing the frozen capability, configuration or diagnostic-code contracts.
 
 ## Published `1.3.0`
 

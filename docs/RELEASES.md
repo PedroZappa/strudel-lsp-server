@@ -18,10 +18,18 @@ Published versions are immutable. Corrections use a new version through the same
 | `1.2.0` | 2026-12-02 | [Release notes](../.github/RELEASE_NOTES_v1.2.0.md)                                            | Formatter-backed whole-document and range formatting; parser pin `2.1.0`.                                                                                    |
 | `1.2.1` | 2026-12-02 | [Release notes](../.github/RELEASE_NOTES_v1.2.1.md)                                            | Documentation-only PATCH; no contract or runtime-dependency change.                                                                                          |
 | `1.3.0` | 2026-12-04 | [Release notes](../.github/RELEASE_NOTES_v1.3.0.md)                                            | Runtime-registered Pattern-method resolution; parser pin `2.1.1`.                                                                                            |
+| `1.4.0` | 2026-12-04 | [Release notes](../.github/RELEASE_NOTES_v1.4.0.md)                                            | Offline Hydra and Strudel runtime facts; authoritative Pattern return types and registered globals.                                                          |
 
-The latest published release is `1.3.0`. Pin an exact version for reproducible installs.
+The latest published release is `1.4.0`. Pin an exact version for reproducible installs.
 
 ## Migration notes
+
+### To `1.4.0` from `1.3.x`
+
+- Hydra-aware completion, hover and signature help now describe runtime-injected Hydra globals and chain methods in `.strudel` buffers. Recognised Hydra names no longer produce unknown-name findings.
+- Valid chains built from controls and registered Pattern functions resolve instead of cascading into `unknown-pattern-method` findings; bare registered globals such as `rev()` also resolve. Mini-notation string operations such as `n("0 2 4".add("..."))` are understood.
+- Offline facts cover `setCps`, `s_polymeter`, `rand` and widget methods from pinned `@strudel/repl@1.3.0` and `@strudel/web@1.3.0` sources. They add no runtime dependency and no go-to-definition target.
+- No capability, trigger character, diagnostic code, severity, configuration key, supported platform or Strudel snapshot changed. The parser pin remains `tree-sitter-strudel@2.1.1`, and published `1.3.x` artifacts remain immutable.
 
 ### To `1.3.0` from `1.2.x`
 

@@ -274,7 +274,7 @@ Unclosed groups, trailing operators and unsupported characters are intentionally
 
 | Component                    | Version or target                                                                                  |
 | ---------------------------- | -------------------------------------------------------------------------------------------------- |
-| Package                      | `strudel-lsp-server@1.3.0`                                                                         |
+| Package                      | `strudel-lsp-server@1.4.0`                                                                         |
 | Node.js                      | `^24.0.0 \|\| ^26.0.0`                                                                             |
 | npm                          | `>=11 <12`                                                                                         |
 | Validated platforms          | Linux x64 (glibc), macOS arm64, Windows x64                                                        |
