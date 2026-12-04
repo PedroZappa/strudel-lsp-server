@@ -1,6 +1,6 @@
 # Roadmap
 
-Status: `v1.3.0` is the latest published release under ADR-155; it corrects runtime-registered Pattern-method resolution (ADR-150) and pins `tree-sitter-strudel@2.1.1` (ADR-152). `v1.2.1` was a documentation-only PATCH recorded in ADR-148 and `v1.2.0` introduced formatter-backed formatting and the `2.1.0` parser pin. All earlier phases and their evidence are archived in [ROADMAP_ARCHIVE.md](ROADMAP_ARCHIVE.md), including accepted Phases 28–31 and the full live roadmap as of 2026-12-02. This document contains only future planning after `v1.2.1`. No future phase, version, tag or publication is authorized here.
+Status: `v1.3.0` is the latest published release under ADR-155; it corrects runtime-registered Pattern-method resolution (ADR-150) and pins `tree-sitter-strudel@2.1.1` (ADR-152). `v1.2.1` was a documentation-only PATCH recorded in ADR-148 and `v1.2.0` introduced formatter-backed formatting and the `2.1.0` parser pin. All earlier phases and their evidence are archived in [ROADMAP_ARCHIVE.md](ROADMAP_ARCHIVE.md), including accepted Phases 28–31 and the full live roadmap as of 2026-12-02. This document contains future planning after `v1.2.1`. Phase 32 is authorized by ADR-158 for implementation, validation and release-preparation work only; no phase acceptance, version, tag or publication is authorized here.
 
 Authority: `AGENTS.md` sections 2–18, the specifications under `docs/`, and the decisions in [DECISIONS.md](DECISIONS.md).
 
@@ -22,7 +22,7 @@ ADR-151 selected the exact `1.3.0` candidate from tag `v1.3.0` with operator `pe
 
 ## Planning gates
 
-- A **proposed** item needs phase-specific authorization before implementation. A **candidate** needs a concrete usefulness and safety case. A **research** item produces evidence and an ADR recommendation, not a capability. A **watch item** has no phase until its trigger occurs.
+- A **proposed** item needs phase-specific authorization before implementation. A **candidate** needs a concrete usefulness and safety case. A **research** item produces evidence and an ADR recommendation, not a capability. A **watch item** has no phase until its trigger occurs. Phase 32 has that authorization under ADR-158; every other item below remains uncommitted.
 - New capabilities, diagnostic codes and configuration keys are additive MINOR candidates under ADR-063. Removal, renaming or incompatible contract change requires explicit approval and a new ADR.
 - Semantic additions require pinned evidence from official Strudel documentation, source or bounded local declarations. Speculative runtime behaviour is never advertised.
 - Cross-file edits require a closed-world safety contract over verified ranges, exports, imports, cancellation and stale edits.
@@ -58,6 +58,35 @@ Publication gates completed:
 - [x] Controlled OIDC workflow, post-publication smoke checks and a publication-evidence ADR (ADR-148).
 
 The immutable `1.2.1` tarball contains the documentation as of its candidate commit. Repository documentation may be corrected afterward without changing the published artifact.
+
+## Authorized phases
+
+### Phase 32 — Hydra-aware language facts for `.strudel` files (authorized, not accepted)
+
+**Status: authorized/open.** ADR-158 records the user's phase-specific authorization for implementation, validation and release-preparation work only. ADR-156 records the research and ADR-157 the implementation contract. No task or exit criterion below is complete, no implementation has been performed, and the phase is not accepted. No version, tag or publication is authorized.
+
+Problem: Hydra code is written inside ordinary `.strudel` buffers (`await initHydra()`, `osc(...).color(...).diff(...).out()`, `shape(H("3 4 5 [6 7]*2")).out(o0)`), but its globals are injected at runtime by the editor/helper page and are absent from the committed language database. The database knows `Pattern.osc` (OSC output), not the Hydra global `osc(...)`, `shape`, `src`, `solid`, `noise`, `voronoi`, `H`, output sources `o0`–`o3` or Hydra chain methods such as `.color()`, `.modulate()`, `.modulateScale()`, `.diff()` and `.out()`. Name collisions, especially bare `osc(...)` versus member `.osc()`, make a name-only lookup unsafe, and Hydra availability cannot be inferred statically because it depends on `initHydra()`.
+
+Proposed outcome: extend this server's language database with a provenance-tagged Hydra fact layer and serve it through the already advertised completion, hover and signature-help providers. Initial surface is limited to Hydra globals, `H(pattern)`, `o0`–`o3` and common chain methods described by the pinned Hydra sources and official Strudel documentation. No diagnostics, no definition/references into vendored bundles, no settings keys, no capability matrix entries, no new dependency, no new filetype and no second server.
+
+Dependencies: ADR-156 (research and evidence), ADR-157 (implementation contract) and ADR-158 (phase authorization); the pinned `@strudel/hydra@1.2.6` and `hydra-synth@1.4.0` provenance and licence record (generic `AGPL` manifest versus bundled AGPL-3.0 licence text must be stated explicitly); no change to the parser pin, Strudel snapshot, frozen capability matrix or configuration contract. Adding those packages as build-time dependencies would require separate approval under `AGENTS.md`.
+
+Authorization: ADR-158 records the user's phase-specific authorization for Phase 32 implementation, validation and release-preparation work. It does not accept the phase, select a version, authorize a tag or publication, alter the evidence gates below or authorize any other phase. Provisional SemVer intent is additive MINOR for user-visible completion/hover/signature enrichment under ADR-063; acceptance requires a separate decision.
+
+Tasks:
+
+- [ ] Add a distinct, provenance-tagged Hydra fact layer derived from the pinned sources without changing the generated Strudel snapshot or adding a runtime dependency.
+- [ ] Resolve Hydra facts by call form in the feature layer, with a negative collision test for global `osc(...)` versus member `.osc()` and no reuse of Strudel Pattern docs for Hydra chain methods.
+- [ ] Serve Hydra completion, hover and signature help through the existing providers, triggers and capability advertisement.
+- [ ] Record provenance and licensing for the exact Hydra metadata sources and produce the strdl.nvim-compatible user note.
+
+Exit criteria:
+
+- [ ] Contract tests prove advertised capabilities, configuration keys and defaults, diagnostic codes and protocol version are unchanged; no new capability matrix entry, setting, diagnostic code or runtime dependency is introduced.
+- [ ] Focused provider tests cover completion, hover and signature help for Hydra sample code from the official documentation and pinned sources, including a negative/collision test distinguishing global `osc(...)` from member `.osc()` and asserting that Hydra chain methods do not reuse Strudel Pattern documentation.
+- [ ] A provenance/licence record identifies the exact metadata source versions, tarballs and integrity values for `hydra-synth@1.4.0` and `@strudel/hydra@1.2.6`, states the licence discrepancy for `hydra-synth`, and confirms no Hydra source is vendored into the repository or published package.
+- [ ] A documentation note in strdl.nvim-compatible terms describes what editor users gain from the implemented increment without changing existing `gd` behaviour for runtime-injected globals.
+- [ ] No Hydra diagnostics are published, and definition/references requests do not enter vendored bundles by default.
 
 ## Future MINOR candidates (proposals, not committed)
 
