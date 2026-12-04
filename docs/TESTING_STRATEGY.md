@@ -1579,3 +1579,18 @@ Phase 32 was accepted by ADR-160 as an additive MINOR increment and is not publi
 | Package contents       | Pass   | `npm run verify:contents`: the tarball contains the new compiled Hydra fact modules and no Hydra source, bundle or dependency; the `files` allowlist remains `dist/src` and `LICENSE`.                                                                                             |
 
 Measured Hydra-specific latency is covered by the existing completion/hover/signature-help benchmark workloads; no Hydra-specific workload or threshold was invented. `npm run verify:package` was not run: it needs registry cache access and is a release gate, not a Phase 32 implementation gate.
+
+## Phase 33 chained methods and runtime facts — validation evidence (ADR-161, ADR-162)
+
+Phase 33 was accepted by ADR-163 as an additive MINOR and is not published. These results record accepted working-tree evidence, not a release candidate; no version, tag, publication or registry action was performed.
+
+| Check                  | Result | Evidence                                                                                                                                                                                                                                                                       |
+| ---------------------- | ------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Focused provider suite | Pass   | `npm run test:features`: 89 tests, including `test/features/strudelRuntimeProviders.test.ts` for valid control chains, runtime-injected names, mini-notation string methods, collision-safe hover/signature help and the absence of definition targets.                        |
+| Focused metadata suite | Pass   | `npm run test:metadata`: 18 tests, including `test/metadata/strudelRuntimeFacts.test.ts` for exact `1.3.0` provenance, authoritative return types and registered globals, the `drawLine` exclusion, runtime receiver kinds and no vendored or declared Strudel runtime source. |
+| Full correctness gate  | Pass   | `npm run check` (strict typecheck, ESLint, Prettier, typeref API check and all tests): 327 tests passed, zero failures.                                                                                                                                                        |
+| Corpus                 | Pass   | `npm run validate:corpus`: 484 examples, 482 clean parses, the same two known parser gaps and zero invariant failures. The regenerated report records 1,563 symbols and 416 unresolved references, down from 1,159 and 844 after ADR-150; the parser layer is unchanged.       |
+| Performance            | Pass   | `npm run benchmark:check`: all 20 baseline workloads within thresholds; two advisory workloads reported without thresholds. No baseline was rewritten.                                                                                                                         |
+| Package contents       | Pass   | `npm run verify:contents`: the tarball contains the new compiled runtime-fact modules and no Strudel runtime source, bundle or dependency; the `files` allowlist remains `dist/src` and `LICENSE`.                                                                             |
+
+Measured runtime-fact latency is covered by the existing completion/hover/signature-help benchmark workloads; no new workload or threshold was invented. `npm run verify:package` was not run: it needs registry cache access and is a release gate, not a Phase 33 implementation gate.

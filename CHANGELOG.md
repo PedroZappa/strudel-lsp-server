@@ -6,7 +6,18 @@ Version `0.3.0` was published on 2026-11-27 from tag `v0.3.0` at commit `b3451e2
 
 ## [Unreleased]
 
-No changes are recorded here yet.
+### Added
+
+- Hydra-aware language facts in `.strudel` buffers: completion, hover and signature help describe runtime-injected Hydra globals and chain methods, and recognised names no longer produce unknown-name findings (ADR-156–160).
+- Offline Strudel runtime facts from pinned `@strudel/repl@1.3.0` and `@strudel/web@1.3.0` sources: `setCps`, `s_polymeter`, `rand`, widget methods and mini-notation string operations, with exact provenance and no runtime dependency (ADR-161–163).
+
+### Changed
+
+- Pattern return types and registered-global membership are derived from the pinned `@strudel/core@1.2.6` source during metadata generation, removing cascading `unknown-pattern-method` findings on valid chains (ADR-161). The generated snapshot remains `strudel-1.2.6`; `1.3.0` is published only for the runtime bundles used as facts.
+
+### Known issues
+
+- Runtime-injected Hydra and Strudel names still have no go-to-definition target. No client configuration is required for the new language facts.
 
 ## [1.3.0] - 2026-12-04
 

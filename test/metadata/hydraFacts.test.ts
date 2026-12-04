@@ -14,6 +14,7 @@ import {
   HYDRA_CHAIN_FACTS,
   HYDRA_GLOBAL_FACTS,
   HYDRA_PROVENANCE,
+  STRUDEL_RUNTIME_FACTS,
 } from '../../src/languageDatabase/index.js';
 import { generatedMetadata } from '../../src/languageDatabase/generated.js';
 import { manualSemanticSnapshot } from '../../src/languageDatabase/manual.js';
@@ -107,7 +108,13 @@ void test('Hydra facts record the pinned surface and authoritative parameters', 
 void test('Hydra facts never enter the Strudel snapshot or Pattern-method index', () => {
   const database = createDefaultLanguageDatabase();
   const standalone = createLanguageDatabase({
-    versions: [{ generated: generatedMetadata, manual: manualSemanticSnapshot }],
+    versions: [
+      {
+        generated: generatedMetadata,
+        manual: manualSemanticSnapshot,
+        runtime: STRUDEL_RUNTIME_FACTS,
+      },
+    ],
   });
   assert.equal(database.getSnapshot().catalogVersion, standalone.getSnapshot().catalogVersion);
   assert.equal(database.getSnapshot().version, generatedMetadata.id);

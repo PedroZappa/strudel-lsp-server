@@ -16,9 +16,13 @@ function returnTypeOf(kind: StrudelTypeKind): StrudelType {
 }
 
 function globalEntry(record: LanguageMetadataRecord): SemanticCatalogEntry {
+  // Pattern-valued constants such as `saw` and `rand` are signals, not calls.
+  const isPatternConstant = record.kind === 'constant' && record.returnType === 'Pattern';
   return {
-    kind: 'function',
-    type: functionType(returnTypeOf(record.returnType)),
+    kind: isPatternConstant ? 'value' : 'function',
+    type: isPatternConstant
+      ? strudelType('Pattern')
+      : functionType(returnTypeOf(record.returnType)),
     miniNotationArguments: record.miniNotationArguments,
     signatures: record.signatures,
   };
@@ -54,11 +58,14 @@ export function createCatalogFromLanguageDatabase(
       return record === undefined ? undefined : globalEntry(record);
     },
     getMethod: (name, receiverType) => {
-      if (receiverType.kind !== 'Pattern') {
+      const record = database.getMethodRecord(name, snapshot.version);
+      if (record === undefined) {
         return undefined;
       }
-      const record = database.getMethodRecord(name, snapshot.version);
-      return record === undefined ? undefined : methodEntry(record);
+      const acceptsReceiver =
+        receiverType.kind === 'Pattern' ||
+        (record.receiverKinds?.includes(receiverType.kind) ?? false);
+      return acceptsReceiver ? methodEntry(record) : undefined;
     },
     getSample: (name) => {
       const record = database.getSampleRecord(name, snapshot.version);

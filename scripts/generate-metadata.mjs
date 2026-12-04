@@ -212,20 +212,37 @@ function inferReturnType(doc) {
 
 /**
  * Strudel registers controls and pattern functions on `Pattern.prototype` at runtime
- * (`@strudel/core@1.2.6 pattern.mjs:1605-1686` and `controls.mjs:36-54, 63-94`).
- * The reference JSDoc does not record `@memberof Pattern` for those globals, so the
- * pinned runtime prototype is the authoritative source for this metadata field.
+ * (`@strudel/core@1.2.6 pattern.mjs:1605-1689`, `controls.mjs:40-53, 63-74`).
+ * The reference JSDoc does not record `@memberof Pattern` or a return type for those
+ * globals, so the pinned runtime modules are authoritative for Pattern membership,
+ * Pattern-returning names and registered global functions. `isControlName` excludes
+ * prototype methods such as `drawLine` that genuinely do not return a Pattern.
  */
-async function collectPatternMethods() {
+async function collectRuntimeFacts() {
   const coreRoot = join(repositoryRoot, 'node_modules', '@strudel', 'core');
   const patternModule = pathToFileURL(join(coreRoot, 'pattern.mjs')).href;
   const controlsModule = pathToFileURL(join(coreRoot, 'controls.mjs')).href;
+  const evaluateModule = pathToFileURL(join(coreRoot, 'evaluate.mjs')).href;
   const { Pattern } = await import(patternModule);
-  await import(controlsModule);
-  return new Set(Object.getOwnPropertyNames(Pattern.prototype));
+  const { isControlName } = await import(controlsModule);
+  const { strudelScope } = await import(evaluateModule);
+  const prototypeNames = Object.getOwnPropertyNames(Pattern.prototype);
+  const registeredScopeNames = new Set(Object.keys(strudelScope));
+  // `drawLine` is the only pinned prototype method whose reference record is
+  // not Pattern-returning; it logs a drawing and must keep its own type.
+  const nonPatternPrototypeMethods = new Set(['drawLine']);
+  return {
+    patternMethods: new Set(prototypeNames),
+    patternReturningNames: new Set([
+      ...prototypeNames.filter((name) => !nonPatternPrototypeMethods.has(name)),
+      ...registeredScopeNames,
+    ]),
+    registeredScopeNames,
+    controlNames: new Set(prototypeNames.filter(isControlName)),
+  };
 }
 
-function toSymbol(doc, patternMethods) {
+function toSymbol(doc, runtime) {
   if (typeof doc.name !== 'string' || doc.name === '') {
     return undefined;
   }
@@ -235,7 +252,7 @@ function toSymbol(doc, patternMethods) {
     longName: typeof doc.longname === 'string' ? doc.longname : doc.name,
     kind: normalizeKind(doc.kind),
     scope: normalizeScope(doc.scope),
-    returnType: inferReturnType(doc),
+    returnType: runtime.patternReturningNames.has(doc.name) ? 'Pattern' : inferReturnType(doc),
     examples: Array.isArray(doc.examples) ? doc.examples : [],
     parameters: (doc.params ?? []).map((parameter) => {
       const entry = {
@@ -281,8 +298,11 @@ function toSymbol(doc, patternMethods) {
   if (typeof doc.memberof === 'string' && doc.memberof !== '') {
     symbol.memberOf = doc.memberof;
   }
-  if (symbol.scope === 'global' && patternMethods.has(symbol.name)) {
+  if (symbol.scope === 'global' && runtime.patternMethods.has(symbol.name)) {
     symbol.patternMethod = true;
+  }
+  if (symbol.scope !== 'global' && runtime.registeredScopeNames.has(symbol.name)) {
+    symbol.runtimeGlobal = true;
   }
   if (doc.deprecated === true) {
     symbol.deprecated = true;
@@ -297,9 +317,9 @@ function toSymbol(doc, patternMethods) {
   return symbol;
 }
 
-function createSnapshot(sources, patternMethods) {
+function createSnapshot(sources, runtime) {
   const symbols = reference.docs
-    .map((doc) => toSymbol(doc, patternMethods))
+    .map((doc) => toSymbol(doc, runtime))
     .filter((symbol) => symbol !== undefined)
     .sort(
       (left, right) =>
@@ -319,7 +339,7 @@ async function main() {
   const outputPath = parseOutputPath(process.argv.slice(2));
   const lock = readJson(join(repositoryRoot, 'package-lock.json'));
   const sources = verifyPinnedSources(lock);
-  const snapshot = createSnapshot(sources, await collectPatternMethods());
+  const snapshot = createSnapshot(sources, await collectRuntimeFacts());
 
   const source = `import type { GeneratedMetadataSnapshot } from './types.js';\n\nexport const generatedMetadata = ${JSON.stringify(
     snapshot,

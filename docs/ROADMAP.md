@@ -1,6 +1,6 @@
 # Roadmap
 
-Status: `v1.3.0` is the latest published release under ADR-155; it corrects runtime-registered Pattern-method resolution (ADR-150) and pins `tree-sitter-strudel@2.1.1` (ADR-152). `v1.2.1` was a documentation-only PATCH recorded in ADR-148 and `v1.2.0` introduced formatter-backed formatting and the `2.1.0` parser pin. All earlier phases and their evidence are archived in [ROADMAP_ARCHIVE.md](ROADMAP_ARCHIVE.md), including accepted Phases 28–31 and the full live roadmap as of 2026-12-02. This document contains future planning after `v1.2.1`. Phase 32 was authorized by ADR-158 and accepted by ADR-160 as an additive MINOR increment; no version, tag, changelog release section or publication is authorized here.
+Status: `v1.3.0` is the latest published release under ADR-155; it corrects runtime-registered Pattern-method resolution (ADR-150) and pins `tree-sitter-strudel@2.1.1` (ADR-152). `v1.2.1` was a documentation-only PATCH recorded in ADR-148 and `v1.2.0` introduced formatter-backed formatting and the `2.1.0` parser pin. All earlier phases and their evidence are archived in [ROADMAP_ARCHIVE.md](ROADMAP_ARCHIVE.md), including accepted Phases 28–31 and the full live roadmap as of 2026-12-02. This document contains future planning after `v1.2.1`. Phase 32 was authorized by ADR-158 and accepted by ADR-160 as an additive MINOR increment. Phase 33 was authorized by ADR-162 and accepted by ADR-163 as an additive MINOR increment; both remain unreleased, and no version, tag, changelog release section or publication is authorized here.
 
 Authority: `AGENTS.md` sections 2–18, the specifications under `docs/`, and the decisions in [DECISIONS.md](DECISIONS.md).
 
@@ -87,6 +87,32 @@ Exit criteria:
 - [x] A provenance/licence record identifies the exact metadata source versions, tarballs and integrity values for `hydra-synth@1.4.0` and `@strudel/hydra@1.2.6`, states the licence discrepancy for `hydra-synth`, and confirms no Hydra source is vendored into the repository or published package.
 - [x] A documentation note in strdl.nvim-compatible terms describes what editor users gain from the implemented increment without changing existing `gd` behaviour for runtime-injected globals.
 - [x] Recognised Hydra names publish no unknown-global or unknown-pattern-method information diagnostic, no Hydra-specific diagnostic code, severity or quick fix is introduced, and definition/references requests do not enter vendored bundles by default (ADR-159).
+
+### Phase 33 — Chained method resolution and runtime-injected names (accepted)
+
+**Status: accepted (ADR-163).** ADR-162 recorded the user's phase-specific authorization for implementation, validation and release-preparation work, and ADR-161 records the evidence and design contract. ADR-163 accepts the phase as an additive MINOR and records release-preparation documentation; every task and exit criterion below is complete. No version, tag, changelog release section or publication is authorized.
+
+Problem: `../tree-sitter-strdl/test/fixtures/test.strdl` still produced 69 informational findings after Phase 32, including valid control chains and runtime-injected names. Registered Pattern methods whose JSDoc lacks a return annotation carry `Unknown`, so `SemanticCatalog.getMethod` refuses every method after the first such control. `setCps`, `s_polymeter` and widget methods are injected or aliased by Strudel's REPL bundles and are absent from the committed database. Bare calls such as `rev()` are absent because registered globals with static JSDoc scope are not indexed as globals. The three `.color()` findings in the original report are already suppressed by Phase 32 and are out of scope.
+
+Proposed outcome: derive Pattern return types and registered-global membership from the pinned `@strudel/core@1.2.6` source during metadata generation, and add a distinct provenance-tagged offline fact layer for runtime-injected names from pinned `@strudel/repl@1.3.0` and `@strudel/web@1.3.0`. Serve those facts through the existing completion, hover, signature-help and diagnostics providers without changing the frozen capability, configuration or diagnostic-code contracts.
+
+Dependencies: ADR-161 (evidence and design), ADR-162 (authorization), ADR-150 (runtime registration precedent), ADR-157/159 (call-form collision rule), the integrity-checked pinned core source already used by the generator, and verified registry provenance for the `1.3.0` REPL bundles. No new dependency, parser pin change, snapshot version bump, runtime import or editor-specific requirement is authorized.
+
+Tasks:
+
+- [x] Extend `scripts/generate-metadata.mjs` with authoritative Pattern-returning and registered-global name sets derived from pinned `@strudel/core@1.2.6`; regenerate `generated.ts` and verify the exact diff against the recorded counts.
+- [x] Add a distinct provenance-tagged offline fact layer for `setCps`, `s_polymeter` and the reported widget methods, with exact versions, tarballs, integrity values and licence evidence, and no vendored source, runtime dependency, declaration or navigation target.
+- [x] Serve both corrected metadata and runtime facts through completion, hover, signature help and the existing diagnostic codes, preserving Strudel catalog precedence on collisions and suppressing the pre-existing unknown-name finding only for recognised names.
+- [x] Add deterministic regression tests from the reported `.strdl` composition, including long control chains, bare registered globals, runtime-injected names and a negative case that still reports genuinely unknown names.
+- [x] Document the fact surface, provenance and the actual `1.2.6`/`1.2.2` metadata versus `1.3.0` runtime version relationship, and update the architecture, feature, testing and user documentation.
+
+Exit criteria:
+
+- [x] Contract tests prove advertised capabilities, configuration keys and defaults, diagnostic codes and protocol version are unchanged; no new capability, setting, diagnostic code, runtime dependency or filetype is introduced.
+- [x] Focused tests show the reported `.strdl` composition produces no unknown-name findings for valid chains or recognised runtime names, while genuinely unknown names still produce the existing informational codes.
+- [x] Metadata tests prove the recorded return-type and global-membership changes come only from the pinned core source, including the `drawLine` exclusion and the correct `legato`/`clip` and `lp`/`lpf` aliases.
+- [x] Provenance tests record exact `@strudel/repl@1.3.0` and `@strudel/web@1.3.0` versions, tarballs, integrity values and licences, and confirm no runtime source or dependency is vendored.
+- [x] Full correctness gate, corpus validation, benchmark check and package-contents preview pass; evidence is recorded in `docs/TESTING_STRATEGY.md`, with no release action.
 
 ## Future MINOR candidates (proposals, not committed)
 

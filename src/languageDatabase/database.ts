@@ -2,6 +2,7 @@ import type { SemanticSignature } from '../semantic/index.js';
 
 import { generatedMetadata } from './generated.js';
 import { manualSemanticSnapshot } from './manual.js';
+import { STRUDEL_RUNTIME_FACTS } from './strudelRuntime.js';
 import type {
   GeneratedSymbolMetadata,
   LanguageDatabase,
@@ -83,7 +84,14 @@ function generatedRecord(
 }
 
 function runtimeRecord(entry: RuntimeSymbolMetadata): LanguageMetadataRecord {
-  const kind = entry.kind === 'global' ? 'function' : entry.kind === 'method' ? 'member' : 'value';
+  const kind =
+    entry.kind === 'global'
+      ? 'function'
+      : entry.kind === 'constant'
+        ? 'constant'
+        : entry.kind === 'method'
+          ? 'member'
+          : 'value';
   return {
     name: entry.name,
     longName: entry.name,
@@ -93,6 +101,8 @@ function runtimeRecord(entry: RuntimeSymbolMetadata): LanguageMetadataRecord {
     returnType: entry.returnType,
     miniNotationArguments: entry.miniNotationArguments,
     description: entry.description,
+    signatures: entry.signatures,
+    receiverKinds: entry.receiverKinds,
     examples: [],
     parameters: [],
     returns: [],
@@ -183,6 +193,18 @@ function buildIndex(data: LanguageVersionData): SnapshotIndex {
     }
   }
 
+  // Pinned Strudel source registers these names in `strudelScope` even though the
+  // reference JSDoc gives them static scope, so they are callable as globals too.
+  for (const symbol of data.generated.symbols) {
+    if (symbol.runtimeGlobal !== true || globals.has(symbol.name)) {
+      continue;
+    }
+    const record = recordsByLongName.get(symbol.longName);
+    if (record !== undefined) {
+      globals.set(symbol.name, record);
+    }
+  }
+
   const addAliases = (
     aliases: ReadonlyMap<string, string>,
     target: Map<string, LanguageMetadataRecord>,
@@ -203,7 +225,7 @@ function buildIndex(data: LanguageVersionData): SnapshotIndex {
 
   for (const entry of runtime) {
     const record = runtimeRecord(entry);
-    if (entry.kind === 'global') {
+    if (entry.kind === 'global' || entry.kind === 'constant') {
       globals.set(entry.name, record);
     } else if (entry.kind === 'method') {
       methods.set(entry.name, record);
@@ -267,7 +289,7 @@ export function createDefaultLanguageDatabase(
       {
         generated: generatedMetadata,
         manual: manualSemanticSnapshot,
-        runtime: options.runtime,
+        runtime: [...STRUDEL_RUNTIME_FACTS, ...(options.runtime ?? [])],
       },
     ],
   });

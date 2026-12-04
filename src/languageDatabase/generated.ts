@@ -334,7 +334,7 @@ export const generatedMetadata = {
       longName: 'DoughVoice#attack',
       kind: 'member',
       scope: 'instance',
-      returnType: 'Unknown',
+      returnType: 'Pattern',
       examples: [],
       parameters: [],
       returns: [],
@@ -348,7 +348,7 @@ export const generatedMetadata = {
       longName: 'DoughVoice#bandf',
       kind: 'member',
       scope: 'instance',
-      returnType: 'Unknown',
+      returnType: 'Pattern',
       examples: [],
       parameters: [],
       returns: [],
@@ -362,7 +362,7 @@ export const generatedMetadata = {
       longName: 'DoughVoice#bpattack',
       kind: 'member',
       scope: 'instance',
-      returnType: 'Unknown',
+      returnType: 'Pattern',
       examples: [],
       parameters: [],
       returns: [],
@@ -376,7 +376,7 @@ export const generatedMetadata = {
       longName: 'DoughVoice#bpdecay',
       kind: 'member',
       scope: 'instance',
-      returnType: 'Unknown',
+      returnType: 'Pattern',
       examples: [],
       parameters: [],
       returns: [],
@@ -390,7 +390,7 @@ export const generatedMetadata = {
       longName: 'DoughVoice#bpenv',
       kind: 'member',
       scope: 'instance',
-      returnType: 'Unknown',
+      returnType: 'Pattern',
       examples: [],
       parameters: [],
       returns: [],
@@ -404,7 +404,7 @@ export const generatedMetadata = {
       longName: 'DoughVoice#bprelease',
       kind: 'member',
       scope: 'instance',
-      returnType: 'Unknown',
+      returnType: 'Pattern',
       examples: [],
       parameters: [],
       returns: [],
@@ -418,7 +418,7 @@ export const generatedMetadata = {
       longName: 'DoughVoice#bpsustain',
       kind: 'member',
       scope: 'instance',
-      returnType: 'Unknown',
+      returnType: 'Pattern',
       examples: [],
       parameters: [],
       returns: [],
@@ -432,7 +432,7 @@ export const generatedMetadata = {
       longName: 'DoughVoice#coarse',
       kind: 'member',
       scope: 'instance',
-      returnType: 'Unknown',
+      returnType: 'Pattern',
       examples: [],
       parameters: [],
       returns: [],
@@ -446,7 +446,7 @@ export const generatedMetadata = {
       longName: 'DoughVoice#crush',
       kind: 'member',
       scope: 'instance',
-      returnType: 'Unknown',
+      returnType: 'Pattern',
       examples: [],
       parameters: [],
       returns: [],
@@ -460,7 +460,7 @@ export const generatedMetadata = {
       longName: 'DoughVoice#cutoff',
       kind: 'member',
       scope: 'instance',
-      returnType: 'Unknown',
+      returnType: 'Pattern',
       examples: [],
       parameters: [],
       returns: [],
@@ -474,7 +474,7 @@ export const generatedMetadata = {
       longName: 'DoughVoice#decay',
       kind: 'member',
       scope: 'instance',
-      returnType: 'Unknown',
+      returnType: 'Pattern',
       examples: [],
       parameters: [],
       returns: [],
@@ -488,7 +488,7 @@ export const generatedMetadata = {
       longName: 'DoughVoice#distort',
       kind: 'member',
       scope: 'instance',
-      returnType: 'Unknown',
+      returnType: 'Pattern',
       examples: [],
       parameters: [],
       returns: [],
@@ -502,7 +502,7 @@ export const generatedMetadata = {
       longName: 'DoughVoice#fmattack',
       kind: 'member',
       scope: 'instance',
-      returnType: 'Unknown',
+      returnType: 'Pattern',
       examples: [],
       parameters: [],
       returns: [],
@@ -516,7 +516,7 @@ export const generatedMetadata = {
       longName: 'DoughVoice#fmdecay',
       kind: 'member',
       scope: 'instance',
-      returnType: 'Unknown',
+      returnType: 'Pattern',
       examples: [],
       parameters: [],
       returns: [],
@@ -530,7 +530,7 @@ export const generatedMetadata = {
       longName: 'DoughVoice#fmh',
       kind: 'member',
       scope: 'instance',
-      returnType: 'Unknown',
+      returnType: 'Pattern',
       examples: [],
       parameters: [],
       returns: [],
@@ -544,7 +544,7 @@ export const generatedMetadata = {
       longName: 'DoughVoice#fmi',
       kind: 'member',
       scope: 'instance',
-      returnType: 'Unknown',
+      returnType: 'Pattern',
       examples: [],
       parameters: [],
       returns: [],
@@ -558,7 +558,7 @@ export const generatedMetadata = {
       longName: 'DoughVoice#fmrelease',
       kind: 'member',
       scope: 'instance',
-      returnType: 'Unknown',
+      returnType: 'Pattern',
       examples: [],
       parameters: [],
       returns: [],
@@ -572,7 +572,7 @@ export const generatedMetadata = {
       longName: 'DoughVoice#fmsustain',
       kind: 'member',
       scope: 'instance',
-      returnType: 'Unknown',
+      returnType: 'Pattern',
       examples: [],
       parameters: [],
       returns: [],
@@ -586,7 +586,7 @@ export const generatedMetadata = {
       longName: 'DoughVoice#freq',
       kind: 'member',
       scope: 'instance',
-      returnType: 'Unknown',
+      returnType: 'Pattern',
       examples: [],
       parameters: [],
       returns: [],
@@ -600,7 +600,7 @@ export const generatedMetadata = {
       longName: 'DoughVoice#hcutoff',
       kind: 'member',
       scope: 'instance',
-      returnType: 'Unknown',
+      returnType: 'Pattern',
       examples: [],
       parameters: [],
       returns: [],
@@ -614,7 +614,7 @@ export const generatedMetadata = {
       longName: 'DoughVoice#hpattack',
       kind: 'member',
       scope: 'instance',
-      returnType: 'Unknown',
+      returnType: 'Pattern',
       examples: [],
       parameters: [],
       returns: [],
@@ -628,7 +628,7 @@ export const generatedMetadata = {
       longName: 'DoughVoice#hpdecay',
       kind: 'member',
       scope: 'instance',
-      returnType: 'Unknown',
+      returnType: 'Pattern',
       examples: [],
       parameters: [],
       returns: [],
@@ -642,7 +642,7 @@ export const generatedMetadata = {
       longName: 'DoughVoice#hpenv',
       kind: 'member',
       scope: 'instance',
-      returnType: 'Unknown',
+      returnType: 'Pattern',
       examples: [],
       parameters: [],
       returns: [],
@@ -656,7 +656,7 @@ export const generatedMetadata = {
       longName: 'DoughVoice#hprelease',
       kind: 'member',
       scope: 'instance',
-      returnType: 'Unknown',
+      returnType: 'Pattern',
       examples: [],
       parameters: [],
       returns: [],
@@ -670,7 +670,7 @@ export const generatedMetadata = {
       longName: 'DoughVoice#hpsustain',
       kind: 'member',
       scope: 'instance',
-      returnType: 'Unknown',
+      returnType: 'Pattern',
       examples: [],
       parameters: [],
       returns: [],
@@ -698,7 +698,7 @@ export const generatedMetadata = {
       longName: 'DoughVoice#lpattack',
       kind: 'member',
       scope: 'instance',
-      returnType: 'Unknown',
+      returnType: 'Pattern',
       examples: [],
       parameters: [],
       returns: [],
@@ -712,7 +712,7 @@ export const generatedMetadata = {
       longName: 'DoughVoice#lpdecay',
       kind: 'member',
       scope: 'instance',
-      returnType: 'Unknown',
+      returnType: 'Pattern',
       examples: [],
       parameters: [],
       returns: [],
@@ -726,7 +726,7 @@ export const generatedMetadata = {
       longName: 'DoughVoice#lprelease',
       kind: 'member',
       scope: 'instance',
-      returnType: 'Unknown',
+      returnType: 'Pattern',
       examples: [],
       parameters: [],
       returns: [],
@@ -740,7 +740,7 @@ export const generatedMetadata = {
       longName: 'DoughVoice#lpsustain',
       kind: 'member',
       scope: 'instance',
-      returnType: 'Unknown',
+      returnType: 'Pattern',
       examples: [],
       parameters: [],
       returns: [],
@@ -754,7 +754,7 @@ export const generatedMetadata = {
       longName: 'DoughVoice#note',
       kind: 'member',
       scope: 'instance',
-      returnType: 'Unknown',
+      returnType: 'Pattern',
       examples: [],
       parameters: [],
       returns: [],
@@ -768,7 +768,7 @@ export const generatedMetadata = {
       longName: 'DoughVoice#out',
       kind: 'member',
       scope: 'instance',
-      returnType: 'Unknown',
+      returnType: 'Pattern',
       examples: [],
       parameters: [],
       returns: [],
@@ -782,7 +782,7 @@ export const generatedMetadata = {
       longName: 'DoughVoice#pattack',
       kind: 'member',
       scope: 'instance',
-      returnType: 'Unknown',
+      returnType: 'Pattern',
       examples: [],
       parameters: [],
       returns: [],
@@ -796,7 +796,7 @@ export const generatedMetadata = {
       longName: 'DoughVoice#pdecay',
       kind: 'member',
       scope: 'instance',
-      returnType: 'Unknown',
+      returnType: 'Pattern',
       examples: [],
       parameters: [],
       returns: [],
@@ -810,7 +810,7 @@ export const generatedMetadata = {
       longName: 'DoughVoice#penv',
       kind: 'member',
       scope: 'instance',
-      returnType: 'Unknown',
+      returnType: 'Pattern',
       examples: [],
       parameters: [],
       returns: [],
@@ -824,7 +824,7 @@ export const generatedMetadata = {
       longName: 'DoughVoice#prelease',
       kind: 'member',
       scope: 'instance',
-      returnType: 'Unknown',
+      returnType: 'Pattern',
       examples: [],
       parameters: [],
       returns: [],
@@ -838,7 +838,7 @@ export const generatedMetadata = {
       longName: 'DoughVoice#psustain',
       kind: 'member',
       scope: 'instance',
-      returnType: 'Unknown',
+      returnType: 'Pattern',
       examples: [],
       parameters: [],
       returns: [],
@@ -852,7 +852,7 @@ export const generatedMetadata = {
       longName: 'DoughVoice#release',
       kind: 'member',
       scope: 'instance',
-      returnType: 'Unknown',
+      returnType: 'Pattern',
       examples: [],
       parameters: [],
       returns: [],
@@ -866,7 +866,7 @@ export const generatedMetadata = {
       longName: 'DoughVoice#sustain',
       kind: 'member',
       scope: 'instance',
-      returnType: 'Unknown',
+      returnType: 'Pattern',
       examples: [],
       parameters: [],
       returns: [],
@@ -880,7 +880,7 @@ export const generatedMetadata = {
       longName: 'DoughVoice#unit',
       kind: 'member',
       scope: 'instance',
-      returnType: 'Unknown',
+      returnType: 'Pattern',
       examples: [],
       parameters: [],
       returns: [],
@@ -894,7 +894,7 @@ export const generatedMetadata = {
       longName: 'DoughVoice#vib',
       kind: 'member',
       scope: 'instance',
-      returnType: 'Unknown',
+      returnType: 'Pattern',
       examples: [],
       parameters: [],
       returns: [],
@@ -908,7 +908,7 @@ export const generatedMetadata = {
       longName: 'DoughVoice#vibmod',
       kind: 'member',
       scope: 'instance',
-      returnType: 'Unknown',
+      returnType: 'Pattern',
       examples: [],
       parameters: [],
       returns: [],
@@ -1306,7 +1306,7 @@ export const generatedMetadata = {
       longName: 'Pattern#defragmentHaps',
       kind: 'function',
       scope: 'instance',
-      returnType: 'Unknown',
+      returnType: 'Pattern',
       examples: [],
       parameters: [],
       returns: [],
@@ -1422,7 +1422,7 @@ export const generatedMetadata = {
       longName: 'Pattern#firstCycle',
       kind: 'function',
       scope: 'instance',
-      returnType: 'Unknown',
+      returnType: 'Pattern',
       examples: [],
       parameters: [
         {
@@ -1463,7 +1463,7 @@ export const generatedMetadata = {
       longName: 'Pattern#firstCycleValues',
       kind: 'member',
       scope: 'instance',
-      returnType: 'Unknown',
+      returnType: 'Pattern',
       examples: [],
       parameters: [],
       returns: [],
@@ -1478,7 +1478,7 @@ export const generatedMetadata = {
       longName: 'Pattern#fmap',
       kind: 'function',
       scope: 'instance',
-      returnType: 'Unknown',
+      returnType: 'Pattern',
       examples: [],
       parameters: [],
       returns: [],
@@ -1493,7 +1493,7 @@ export const generatedMetadata = {
       longName: 'Pattern#hush',
       kind: 'function',
       scope: 'instance',
-      returnType: 'Unknown',
+      returnType: 'Pattern',
       examples: ['stack(\n  s("bd").hush(),\n  s("hh*3")\n)'],
       parameters: [],
       returns: [],
@@ -1508,7 +1508,7 @@ export const generatedMetadata = {
       longName: 'Pattern#mask',
       kind: 'function',
       scope: 'instance',
-      returnType: 'Unknown',
+      returnType: 'Pattern',
       examples: ['note("c [eb,g] d [eb,g]").mask("<1 [0 1]>")'],
       parameters: [],
       returns: [],
@@ -1589,7 +1589,7 @@ export const generatedMetadata = {
       longName: 'Pattern#queryArc',
       kind: 'function',
       scope: 'instance',
-      returnType: 'Unknown',
+      returnType: 'Pattern',
       examples: [
         "const pattern = sequence('a', ['b', 'c'])\nconst haps = pattern.queryArc(0, 1)\nconsole.log(haps)\nsilence",
       ],
@@ -1659,7 +1659,7 @@ export const generatedMetadata = {
       longName: 'Pattern#reset',
       kind: 'function',
       scope: 'instance',
-      returnType: 'Unknown',
+      returnType: 'Pattern',
       examples: ['s("[<bd lt> sd]*2, hh*8").reset("<x@3 x(5,8)>")'],
       parameters: [],
       returns: [],
@@ -1675,7 +1675,7 @@ export const generatedMetadata = {
       longName: 'Pattern#restart',
       kind: 'function',
       scope: 'instance',
-      returnType: 'Unknown',
+      returnType: 'Pattern',
       examples: ['s("[<bd lt> sd]*2, hh*8").restart("<x@3 x(5,8)>")'],
       parameters: [],
       returns: [],
@@ -1728,7 +1728,7 @@ export const generatedMetadata = {
       longName: 'Pattern#showFirstCycle',
       kind: 'member',
       scope: 'instance',
-      returnType: 'Unknown',
+      returnType: 'Pattern',
       examples: [],
       parameters: [],
       returns: [],
@@ -1806,7 +1806,7 @@ export const generatedMetadata = {
       longName: 'Pattern#struct',
       kind: 'function',
       scope: 'instance',
-      returnType: 'Unknown',
+      returnType: 'Pattern',
       examples: ['note("c,eb,g")\n  .struct("x ~ x ~ ~ x ~ x ~ ~ ~ x ~ x ~ ~")\n  .slow(2)'],
       parameters: [],
       returns: [],
@@ -2239,7 +2239,7 @@ export const generatedMetadata = {
       longName: 'Pattern.add',
       kind: 'member',
       scope: 'static',
-      returnType: 'Unknown',
+      returnType: 'Pattern',
       examples: [
         '// Here, the triad 0, 2, 4 is shifted by different amounts\nn("0 2 4".add("<0 3 4 0>")).scale("C:major")\n// Without add, the equivalent would be:\n// n("<[0 2 4] [3 5 7] [4 6 8] [0 2 4]>").scale("C:major")',
         '// You can also use add with notes:\nnote("c3 e3 g3".add("<0 5 7 0>"))\n// Behind the scenes, the notes are converted to midi numbers:\n// note("48 52 55".add("<0 5 7 0>"))',
@@ -2376,13 +2376,14 @@ export const generatedMetadata = {
       longName: 'Pattern.apply',
       kind: 'member',
       scope: 'static',
-      returnType: 'Unknown',
+      returnType: 'Pattern',
       examples: ['"<c3 eb3 g3>".scale(\'C minor\').apply(scaleTranspose("0,2,4")).note()'],
       parameters: [],
       returns: [],
       synonyms: [],
       description: 'Like layer, but with a single function:',
       memberOf: 'Pattern',
+      runtimeGlobal: true,
       sourceFile: 'pattern.mjs',
       sourceLine: 2028,
     },
@@ -2391,7 +2392,7 @@ export const generatedMetadata = {
       longName: 'Pattern.begin',
       kind: 'member',
       scope: 'static',
-      returnType: 'Unknown',
+      returnType: 'Pattern',
       examples: [
         'samples({ rave: \'rave/AREUREADY.wav\' }, \'github:tidalcycles/dirt-samples\')\ns("rave").begin("<0 .25 .5 .75>").fast(2)',
       ],
@@ -2440,6 +2441,7 @@ export const generatedMetadata = {
       description:
         'Assumes a numerical pattern. Returns a new pattern with all values set to their mathematical ceiling. E.g. 3.2 replaced with 4 , and -4.2 replaced with -4 .',
       memberOf: 'Pattern',
+      runtimeGlobal: true,
       sourceFile: 'pattern.mjs',
       sourceLine: 1727,
     },
@@ -2463,6 +2465,7 @@ export const generatedMetadata = {
       description:
         "Cuts each sample into the given number of parts, allowing you to explore a technique known as 'granular synthesis'. It turns a pattern of samples into a pattern of parts of samples.",
       memberOf: 'Pattern',
+      runtimeGlobal: true,
       sourceFile: 'pattern.mjs',
       sourceLine: 3277,
     },
@@ -2484,6 +2487,7 @@ export const generatedMetadata = {
       description:
         'Divides a pattern into a given number of parts, then cycles through those parts in turn, applying the given function to each part in turn (one part per cycle).',
       memberOf: 'Pattern',
+      runtimeGlobal: true,
       sourceFile: 'pattern.mjs',
       sourceLine: 2549,
     },
@@ -2505,6 +2509,7 @@ export const generatedMetadata = {
       description:
         "Like chunk , but cycles through the parts in reverse order. Known as chunk' in tidalcycles",
       memberOf: 'Pattern',
+      runtimeGlobal: true,
       sourceFile: 'pattern.mjs',
       sourceLine: 2580,
     },
@@ -2513,13 +2518,14 @@ export const generatedMetadata = {
       longName: 'Pattern.chunkBackInto',
       kind: 'member',
       scope: 'static',
-      returnType: 'Unknown',
+      returnType: 'Pattern',
       examples: ['sound("bd sd ht lt bd - cp lt").chunkInto(4, hurry(2))\n  .bank("tr909")'],
       parameters: [],
       returns: [],
       synonyms: ['chunkbackinto'],
       description: 'Like chunkInto , but moves backwards through the chunks.',
       memberOf: 'Pattern',
+      runtimeGlobal: true,
       sourceFile: 'pattern.mjs',
       sourceLine: 2633,
     },
@@ -2528,7 +2534,7 @@ export const generatedMetadata = {
       longName: 'Pattern.chunkInto',
       kind: 'member',
       scope: 'static',
-      returnType: 'Unknown',
+      returnType: 'Pattern',
       examples: ['sound("bd sd ht lt bd - cp lt").chunkInto(4, hurry(2))\n  .bank("tr909")'],
       parameters: [],
       returns: [],
@@ -2536,6 +2542,7 @@ export const generatedMetadata = {
       description:
         'Like chunk , but the function is applied to a looped subcycle of the source pattern.',
       memberOf: 'Pattern',
+      runtimeGlobal: true,
       sourceFile: 'pattern.mjs',
       sourceLine: 2620,
     },
@@ -2607,7 +2614,7 @@ export const generatedMetadata = {
       longName: 'Pattern.div',
       kind: 'member',
       scope: 'static',
-      returnType: 'Unknown',
+      returnType: 'Pattern',
       examples: [],
       parameters: [],
       returns: [],
@@ -2652,6 +2659,7 @@ export const generatedMetadata = {
       ],
       description: "Nudge a pattern to start earlier in time. Equivalent of Tidal's <~ operator",
       memberOf: 'Pattern',
+      runtimeGlobal: true,
       sourceFile: 'pattern.mjs',
       sourceLine: 2051,
     },
@@ -2708,6 +2716,7 @@ export const generatedMetadata = {
       ],
       description: 'Superimpose and offset multiple times, gradually decreasing the velocity',
       memberOf: 'Pattern',
+      runtimeGlobal: true,
       sourceFile: 'pattern.mjs',
       sourceLine: 2402,
     },
@@ -2716,7 +2725,7 @@ export const generatedMetadata = {
       longName: 'Pattern.end',
       kind: 'member',
       scope: 'static',
-      returnType: 'Unknown',
+      returnType: 'Pattern',
       examples: ['s("bd*2,oh*4").end("<.1 .2 .5 1>").fast(2)'],
       parameters: [
         {
@@ -3058,6 +3067,7 @@ export const generatedMetadata = {
       ],
       description: 'An alias for firstOf',
       memberOf: 'Pattern',
+      runtimeGlobal: true,
       sourceFile: 'pattern.mjs',
       sourceLine: 2012,
     },
@@ -3096,6 +3106,7 @@ export const generatedMetadata = {
       ],
       description: 'Speed up a pattern by the given factor. Used by "*" in mini notation.',
       memberOf: 'Pattern',
+      runtimeGlobal: true,
       sourceFile: 'pattern.mjs',
       sourceLine: 1913,
     },
@@ -3119,6 +3130,7 @@ export const generatedMetadata = {
       description:
         "Like chunk , but the cycles of the source pattern aren't repeated for each set of chunks.",
       memberOf: 'Pattern',
+      runtimeGlobal: true,
       sourceFile: 'pattern.mjs',
       sourceLine: 2599,
     },
@@ -3166,6 +3178,7 @@ export const generatedMetadata = {
       ],
       description: 'Applies the given function every n cycles, starting from the first cycle.',
       memberOf: 'Pattern',
+      runtimeGlobal: true,
       sourceFile: 'pattern.mjs',
       sourceLine: 2001,
     },
@@ -3187,6 +3200,7 @@ export const generatedMetadata = {
       description:
         'Assumes a numerical pattern. Returns a new pattern with all values set to their mathematical floor. E.g. 3.7 replaced with to 3 , and -4.2 replaced with -5 .',
       memberOf: 'Pattern',
+      runtimeGlobal: true,
       sourceFile: 'pattern.mjs',
       sourceLine: 1713,
     },
@@ -3195,7 +3209,7 @@ export const generatedMetadata = {
       longName: 'Pattern.into',
       kind: 'member',
       scope: 'static',
-      returnType: 'Unknown',
+      returnType: 'Pattern',
       examples: ['sound("bd sd ht lt").into("1 0", hurry(2))'],
       parameters: [],
       returns: [],
@@ -3224,6 +3238,7 @@ export const generatedMetadata = {
       description:
         'Divides a pattern into a given number of subdivisions, plays the subdivisions in order, but increments the starting subdivision each cycle. The pattern wraps to the first subdivision after the last subdivision is played.',
       memberOf: 'Pattern',
+      runtimeGlobal: true,
       sourceFile: 'pattern.mjs',
       sourceLine: 2481,
     },
@@ -3245,6 +3260,7 @@ export const generatedMetadata = {
       description:
         "Like iter , but plays the subdivisions in reverse order. Known as iter' in tidalcycles",
       memberOf: 'Pattern',
+      runtimeGlobal: true,
       sourceFile: 'pattern.mjs',
       sourceLine: 2508,
     },
@@ -3312,6 +3328,7 @@ export const generatedMetadata = {
       ],
       description: 'Applies the given function every n cycles, starting from the last cycle.',
       memberOf: 'Pattern',
+      runtimeGlobal: true,
       sourceFile: 'pattern.mjs',
       sourceLine: 1985,
     },
@@ -3350,6 +3367,7 @@ export const generatedMetadata = {
       ],
       description: "Nudge a pattern to start later in time. Equivalent of Tidal's ~> operator",
       memberOf: 'Pattern',
+      runtimeGlobal: true,
       sourceFile: 'pattern.mjs',
       sourceLine: 2071,
     },
@@ -3381,7 +3399,7 @@ export const generatedMetadata = {
       longName: 'Pattern.log',
       kind: 'member',
       scope: 'static',
-      returnType: 'Unknown',
+      returnType: 'Pattern',
       examples: ['s("bd sd").log()'],
       parameters: [],
       returns: [],
@@ -3397,7 +3415,7 @@ export const generatedMetadata = {
       longName: 'Pattern.logValues',
       kind: 'member',
       scope: 'static',
-      returnType: 'Unknown',
+      returnType: 'Pattern',
       examples: ['s("bd sd").gain("0.25 0.5 1").n("2 1 0").logValues()'],
       parameters: [],
       returns: [],
@@ -3427,6 +3445,7 @@ export const generatedMetadata = {
       synonyms: [],
       description: 'Makes the sample fit the given number of cycles by changing the speed.',
       memberOf: 'Pattern',
+      runtimeGlobal: true,
       sourceFile: 'pattern.mjs',
       sourceLine: 3326,
     },
@@ -3450,6 +3469,7 @@ export const generatedMetadata = {
       description:
         'Makes the sample fit the given number of cycles and cps value, by changing the speed. Please note that at some point cps will be given by a global clock and this function will be deprecated/removed.',
       memberOf: 'Pattern',
+      runtimeGlobal: true,
       sourceFile: 'pattern.mjs',
       sourceLine: 3455,
     },
@@ -3458,7 +3478,7 @@ export const generatedMetadata = {
       longName: 'Pattern.mul',
       kind: 'member',
       scope: 'static',
-      returnType: 'Unknown',
+      returnType: 'Pattern',
       examples: ['"<1 1.5 [1.66, <2 2.33>]>*4".mul(150).freq()'],
       parameters: [],
       returns: [],
@@ -3533,6 +3553,7 @@ export const generatedMetadata = {
       description:
         'Superimposes the function result on top of the original pattern, delayed by the given time.',
       memberOf: 'Pattern',
+      runtimeGlobal: true,
       sourceFile: 'pattern.mjs',
       sourceLine: 2226,
     },
@@ -3616,6 +3637,7 @@ export const generatedMetadata = {
       description:
         'Assumes a numerical pattern, containing unipolar values in the range 0 .. 1. Returns a new pattern with values scaled to the given min/max range. Most useful in combination with continuous patterns.',
       memberOf: 'Pattern',
+      runtimeGlobal: true,
       sourceFile: 'pattern.mjs',
       sourceLine: 1760,
     },
@@ -3637,6 +3659,7 @@ export const generatedMetadata = {
       description:
         'Assumes a numerical pattern, containing bipolar values in the range -1 .. 1 Returns a new pattern with values scaled to the given min/max range.',
       memberOf: 'Pattern',
+      runtimeGlobal: true,
       sourceFile: 'pattern.mjs',
       sourceLine: 1790,
     },
@@ -3658,6 +3681,7 @@ export const generatedMetadata = {
       description:
         'Assumes a numerical pattern, containing unipolar values in the range 0 .. 1 Returns a new pattern with values scaled to the given min/max range, following an exponential curve.',
       memberOf: 'Pattern',
+      runtimeGlobal: true,
       sourceFile: 'pattern.mjs',
       sourceLine: 1775,
     },
@@ -3699,6 +3723,7 @@ export const generatedMetadata = {
       description:
         'Allows dividing numbers via list notation using ":". Returns a new pattern with just numbers.',
       memberOf: 'Pattern',
+      runtimeGlobal: true,
       sourceFile: 'pattern.mjs',
       sourceLine: 1804,
     },
@@ -3721,6 +3746,7 @@ export const generatedMetadata = {
       synonyms: [],
       description: 'Repeats each cycle the given number of times.',
       memberOf: 'Pattern',
+      runtimeGlobal: true,
       sourceFile: 'pattern.mjs',
       sourceLine: 2526,
     },
@@ -3741,6 +3767,7 @@ export const generatedMetadata = {
       synonyms: [],
       description: 'Reverse all cycles in a pattern. See also revv for reversing a whole pattern.',
       memberOf: 'Pattern',
+      runtimeGlobal: true,
       sourceFile: 'pattern.mjs',
       sourceLine: 2250,
     },
@@ -3763,6 +3790,7 @@ export const generatedMetadata = {
       synonyms: [],
       description: 'Reverse a whole pattern. See also rev for reversing each cycle.',
       memberOf: 'Pattern',
+      runtimeGlobal: true,
       sourceFile: 'pattern.mjs',
       sourceLine: 2283,
     },
@@ -3822,6 +3850,7 @@ export const generatedMetadata = {
       description:
         'Assumes a numerical pattern. Returns a new pattern with all values rounded to the nearest integer.',
       memberOf: 'Pattern',
+      runtimeGlobal: true,
       sourceFile: 'pattern.mjs',
       sourceLine: 1700,
     },
@@ -3887,6 +3916,7 @@ export const generatedMetadata = {
       description:
         'Allows you to scrub an audio file like a tape loop by passing values that represents the position in the audio file in the optional array syntax ex: "0.5:2", the second value controls the speed of playback',
       memberOf: 'Pattern',
+      runtimeGlobal: true,
       sourceFile: 'controls.mjs',
       sourceLine: 2787,
     },
@@ -3911,6 +3941,7 @@ export const generatedMetadata = {
       description:
         'Chops samples into the given number of slices, triggering those slices with a given pattern of slice numbers. Instead of a number, it also accepts a list of numbers from 0 to 1 to slice at specific points.',
       memberOf: 'Pattern',
+      runtimeGlobal: true,
       sourceFile: 'pattern.mjs',
       sourceLine: 3343,
     },
@@ -3950,6 +3981,7 @@ export const generatedMetadata = {
       description:
         'Slow down a pattern over the given number of cycles. Like the "/" operator in mini notation.',
       memberOf: 'Pattern',
+      runtimeGlobal: true,
       sourceFile: 'pattern.mjs',
       sourceLine: 1947,
     },
@@ -4125,6 +4157,7 @@ export const generatedMetadata = {
       description:
         'Cuts each sample into the given number of parts, triggering progressive portions of each sample at each loop.',
       memberOf: 'Pattern',
+      runtimeGlobal: true,
       sourceFile: 'pattern.mjs',
       sourceLine: 3308,
     },
@@ -4133,7 +4166,7 @@ export const generatedMetadata = {
       longName: 'Pattern.sub',
       kind: 'member',
       scope: 'static',
-      returnType: 'Unknown',
+      returnType: 'Pattern',
       examples: ['n("0 2 4".sub("<0 1 2 3>")).scale("C4:minor")\n// See add for more information.'],
       parameters: [],
       returns: [],
@@ -4353,6 +4386,7 @@ export const generatedMetadata = {
       ],
       description: 'Applies the given function whenever the given pattern is in a true state.',
       memberOf: 'Pattern',
+      runtimeGlobal: true,
       sourceFile: 'pattern.mjs',
       sourceLine: 2212,
     },
@@ -4594,7 +4628,7 @@ export const generatedMetadata = {
       longName: 'accelerate',
       kind: 'member',
       scope: 'global',
-      returnType: 'Unknown',
+      returnType: 'Pattern',
       examples: ['s("sax").accelerate("<0 1 2 4 8 16>").slow(2).osc()'],
       parameters: [
         {
@@ -4682,7 +4716,7 @@ export const generatedMetadata = {
       longName: 'adsr',
       kind: 'member',
       scope: 'global',
-      returnType: 'Unknown',
+      returnType: 'Pattern',
       examples: ['note("[c3 bb2 f3 eb3]*2").sound("sawtooth").lpf(600).adsr(".1:.1:.5:.2")'],
       parameters: [
         {
@@ -4785,7 +4819,7 @@ export const generatedMetadata = {
       longName: 'amp',
       kind: 'member',
       scope: 'global',
-      returnType: 'Unknown',
+      returnType: 'Pattern',
       examples: ['s("bd*8").amp(".1*2 .5 .1*2 .5 .1 .5").osc()'],
       parameters: [
         {
@@ -4818,7 +4852,7 @@ export const generatedMetadata = {
       longName: 'anchor',
       kind: 'member',
       scope: 'global',
-      returnType: 'Unknown',
+      returnType: 'Pattern',
       examples: ['anchor("<c4 g4 c5 g5>").chord("C").voicing()'],
       parameters: [
         {
@@ -4913,7 +4947,7 @@ export const generatedMetadata = {
       longName: 'arp',
       kind: 'constant',
       scope: 'global',
-      returnType: 'Unknown',
+      returnType: 'Pattern',
       examples: ['note("<[c,eb,g]!2 [c,f,ab] [d,f,ab]>")\n.arp("0 [0,2] 1 [0,2]")'],
       parameters: [],
       returns: [],
@@ -4928,7 +4962,7 @@ export const generatedMetadata = {
       longName: 'arpWith',
       kind: 'constant',
       scope: 'global',
-      returnType: 'Unknown',
+      returnType: 'Pattern',
       examples: ['note("<[c,eb,g]!2 [c,f,ab] [d,f,ab]>")\n.arpWith(haps => haps[2])'],
       parameters: [],
       returns: [],
@@ -4962,7 +4996,7 @@ export const generatedMetadata = {
       longName: 'as',
       kind: 'member',
       scope: 'global',
-      returnType: 'Unknown',
+      returnType: 'Pattern',
       examples: [
         '"c:.5 a:1 f:.25 e:.8".as("note:clip")',
         '"{0@2 0.25 0 0.5 .3 .5}%8".as("begin").s("sax_vib").clip(1)',
@@ -4998,7 +5032,7 @@ export const generatedMetadata = {
       longName: 'asym',
       kind: 'member',
       scope: 'global',
-      returnType: 'Unknown',
+      returnType: 'Pattern',
       examples: [],
       parameters: [
         {
@@ -5040,7 +5074,7 @@ export const generatedMetadata = {
       longName: 'attack',
       kind: 'member',
       scope: 'global',
-      returnType: 'Unknown',
+      returnType: 'Pattern',
       examples: ['note("c3 e3 f3 g3").attack("<0 .1 .5>")'],
       parameters: [
         {
@@ -5074,7 +5108,7 @@ export const generatedMetadata = {
       longName: 'bank',
       kind: 'member',
       scope: 'global',
-      returnType: 'Unknown',
+      returnType: 'Pattern',
       examples: [
         's("bd sd [~ bd] sd").bank(\'RolandTR909\') // = s("RolandTR909_bd RolandTR909_sd")',
       ],
@@ -5110,7 +5144,7 @@ export const generatedMetadata = {
       longName: 'beat',
       kind: 'member',
       scope: 'global',
-      returnType: 'Unknown',
+      returnType: 'Pattern',
       examples: ['s("bd").beat("0,7,10", 16)', 's("sd").beat("4,12", 16)'],
       parameters: [],
       returns: [],
@@ -5291,7 +5325,7 @@ export const generatedMetadata = {
       longName: 'bite',
       kind: 'constant',
       scope: 'global',
-      returnType: 'Unknown',
+      returnType: 'Pattern',
       examples: [
         'note("0 1 2 3 4 5 6 7".scale(\'c:mixolydian\'))\n.bite(4, "3 2 1 0")',
         'sound("bd - bd bd*2, - sd:6 - sd:5 sd:1 - [- sd:2] -, hh [- cp:7]")\n  .bank("RolandTR909").speed(1.2)\n  .bite(4, "0 0 [1 2] <3 2> 0 0 [2 1] 3")',
@@ -5465,7 +5499,7 @@ export const generatedMetadata = {
       longName: 'bpattack',
       kind: 'member',
       scope: 'global',
-      returnType: 'Unknown',
+      returnType: 'Pattern',
       examples: [
         'note("c2 e2 f2 g2")\n.sound(\'sawtooth\')\n.bpf(500)\n.bpa("<.5 .25 .1 .01>/4")\n.bpenv(4)',
       ],
@@ -5500,7 +5534,7 @@ export const generatedMetadata = {
       longName: 'bpdc',
       kind: 'member',
       scope: 'global',
-      returnType: 'Unknown',
+      returnType: 'Pattern',
       examples: [],
       parameters: [
         {
@@ -5533,7 +5567,7 @@ export const generatedMetadata = {
       longName: 'bpdecay',
       kind: 'member',
       scope: 'global',
-      returnType: 'Unknown',
+      returnType: 'Pattern',
       examples: [
         'note("c2 e2 f2 g2")\n.sound(\'sawtooth\')\n.bpf(500)\n.bpd("<.5 .25 .1 0>/4")\n.bps(0.2)\n.bpenv(4)',
       ],
@@ -5568,7 +5602,7 @@ export const generatedMetadata = {
       longName: 'bpdepth',
       kind: 'member',
       scope: 'global',
-      returnType: 'Unknown',
+      returnType: 'Pattern',
       examples: [],
       parameters: [
         {
@@ -5601,7 +5635,7 @@ export const generatedMetadata = {
       longName: 'bpdepthfrequency',
       kind: 'member',
       scope: 'global',
-      returnType: 'Unknown',
+      returnType: 'Pattern',
       examples: [
         'note("<c c c# c c c4>*16").s("sawtooth").lpf(600).bpdepthfrequency("<200 500 100 0>")',
       ],
@@ -5636,7 +5670,7 @@ export const generatedMetadata = {
       longName: 'bpenv',
       kind: 'member',
       scope: 'global',
-      returnType: 'Unknown',
+      returnType: 'Pattern',
       examples: [
         'note("c2 e2 f2 g2")\n.sound(\'sawtooth\')\n.bpf(500)\n.bpa(.5)\n.bpenv("<4 2 1 0 -1 -2 -4>/4")',
       ],
@@ -5671,7 +5705,7 @@ export const generatedMetadata = {
       longName: 'bpf',
       kind: 'member',
       scope: 'global',
-      returnType: 'Unknown',
+      returnType: 'Pattern',
       examples: ['s("bd sd [~ bd] sd,hh*6").bpf("<1000 2000 4000 8000>")'],
       parameters: [
         {
@@ -5705,7 +5739,7 @@ export const generatedMetadata = {
       longName: 'bpq',
       kind: 'member',
       scope: 'global',
-      returnType: 'Unknown',
+      returnType: 'Pattern',
       examples: ['s("bd sd [~ bd] sd").bpf(500).bpq("<0 1 2 3>")'],
       parameters: [
         {
@@ -5738,7 +5772,7 @@ export const generatedMetadata = {
       longName: 'bprate',
       kind: 'member',
       scope: 'global',
-      returnType: 'Unknown',
+      returnType: 'Pattern',
       examples: [],
       parameters: [
         {
@@ -5771,7 +5805,7 @@ export const generatedMetadata = {
       longName: 'bprelease',
       kind: 'member',
       scope: 'global',
-      returnType: 'Unknown',
+      returnType: 'Pattern',
       examples: [
         'note("c2 e2 f2 g2")\n.sound(\'sawtooth\')\n.clip(.5)\n.bpf(500)\n.bpenv(4)\n.bpr("<.5 .25 .1 0>/4")\n.release(.5)',
       ],
@@ -5806,7 +5840,7 @@ export const generatedMetadata = {
       longName: 'bpshape',
       kind: 'member',
       scope: 'global',
-      returnType: 'Unknown',
+      returnType: 'Pattern',
       examples: [],
       parameters: [
         {
@@ -5839,7 +5873,7 @@ export const generatedMetadata = {
       longName: 'bpskew',
       kind: 'member',
       scope: 'global',
-      returnType: 'Unknown',
+      returnType: 'Pattern',
       examples: [],
       parameters: [
         {
@@ -5872,7 +5906,7 @@ export const generatedMetadata = {
       longName: 'bpsustain',
       kind: 'member',
       scope: 'global',
-      returnType: 'Unknown',
+      returnType: 'Pattern',
       examples: [
         'note("c2 e2 f2 g2")\n.sound(\'sawtooth\')\n.bpf(500)\n.bpd(.5)\n.bps("<0 .25 .5 1>/4")\n.bpenv(4)',
       ],
@@ -5907,7 +5941,7 @@ export const generatedMetadata = {
       longName: 'bpsync',
       kind: 'member',
       scope: 'global',
-      returnType: 'Unknown',
+      returnType: 'Pattern',
       examples: [],
       parameters: [
         {
@@ -6008,7 +6042,7 @@ export const generatedMetadata = {
       longName: 'bus',
       kind: 'member',
       scope: 'global',
-      returnType: 'Unknown',
+      returnType: 'Pattern',
       examples: [],
       parameters: [
         {
@@ -6040,7 +6074,7 @@ export const generatedMetadata = {
       longName: 'busgain',
       kind: 'member',
       scope: 'global',
-      returnType: 'Unknown',
+      returnType: 'Pattern',
       examples: [],
       parameters: [
         {
@@ -6071,7 +6105,7 @@ export const generatedMetadata = {
       longName: 'byteBeatExpression',
       kind: 'member',
       scope: 'global',
-      returnType: 'Unknown',
+      returnType: 'Pattern',
       examples: ['s("bytebeat").bbexpr(\'t*(t>>15^t>>66)\')'],
       parameters: [
         {
@@ -6104,7 +6138,7 @@ export const generatedMetadata = {
       longName: 'byteBeatStartTime',
       kind: 'member',
       scope: 'global',
-      returnType: 'Unknown',
+      returnType: 'Pattern',
       examples: [
         'note("c3!8".add("{0 0 12 0 7 5 3}%8")).s("bytebeat:5").bbst("<3 1>".mul(10000))._scope()',
       ],
@@ -6181,7 +6215,7 @@ export const generatedMetadata = {
       longName: 'ccn',
       kind: 'member',
       scope: 'global',
-      returnType: 'Unknown',
+      returnType: 'Pattern',
       examples: [],
       parameters: [
         {
@@ -6214,7 +6248,7 @@ export const generatedMetadata = {
       longName: 'ccv',
       kind: 'member',
       scope: 'global',
-      returnType: 'Unknown',
+      returnType: 'Pattern',
       examples: [],
       parameters: [
         {
@@ -6247,7 +6281,7 @@ export const generatedMetadata = {
       longName: 'channel',
       kind: 'member',
       scope: 'global',
-      returnType: 'Unknown',
+      returnType: 'Pattern',
       examples: [],
       parameters: [
         {
@@ -6280,7 +6314,7 @@ export const generatedMetadata = {
       longName: 'channels',
       kind: 'member',
       scope: 'global',
-      returnType: 'Unknown',
+      returnType: 'Pattern',
       examples: ['note("e a d b g").channels("3:4")'],
       parameters: [
         {
@@ -6313,7 +6347,7 @@ export const generatedMetadata = {
       longName: 'chebyshev',
       kind: 'member',
       scope: 'global',
-      returnType: 'Unknown',
+      returnType: 'Pattern',
       examples: [],
       parameters: [
         {
@@ -6498,7 +6532,7 @@ export const generatedMetadata = {
       longName: 'chord',
       kind: 'member',
       scope: 'global',
-      returnType: 'Unknown',
+      returnType: 'Pattern',
       examples: ['chord("<Am C D F Am E Am E>").voicing()'],
       parameters: [
         {
@@ -6533,7 +6567,7 @@ export const generatedMetadata = {
       longName: 'chorus',
       kind: 'member',
       scope: 'global',
-      returnType: 'Unknown',
+      returnType: 'Pattern',
       examples: ['note("d d a# a").s("sawtooth").chorus(.5)'],
       parameters: [
         {
@@ -6580,7 +6614,7 @@ export const generatedMetadata = {
       longName: 'clip',
       kind: 'member',
       scope: 'global',
-      returnType: 'Unknown',
+      returnType: 'Pattern',
       examples: ['note("c a f e").s("piano").clip("<.5 1 2>")'],
       parameters: [
         {
@@ -6614,7 +6648,7 @@ export const generatedMetadata = {
       longName: 'coarse',
       kind: 'member',
       scope: 'global',
-      returnType: 'Unknown',
+      returnType: 'Pattern',
       examples: ['s("bd sd [~ bd] sd,hh*8").coarse("<1 4 8 16 32>")'],
       parameters: [
         {
@@ -6648,7 +6682,7 @@ export const generatedMetadata = {
       longName: 'color',
       kind: 'member',
       scope: 'global',
-      returnType: 'Unknown',
+      returnType: 'Pattern',
       examples: [],
       parameters: [
         {
@@ -6681,7 +6715,7 @@ export const generatedMetadata = {
       longName: 'compress',
       kind: 'constant',
       scope: 'global',
-      returnType: 'Unknown',
+      returnType: 'Pattern',
       examples: ['cat(\n  s("bd sd").compress(.25,.75),\n  s("~ bd sd ~")\n)'],
       parameters: [],
       returns: [],
@@ -6696,7 +6730,7 @@ export const generatedMetadata = {
       longName: 'compressor',
       kind: 'member',
       scope: 'global',
-      returnType: 'Unknown',
+      returnType: 'Pattern',
       examples: ['s("bd sd [~ bd] sd,hh*8")\n.compressor("-20:20:10:.002:.02")'],
       parameters: [],
       returns: [],
@@ -6712,7 +6746,7 @@ export const generatedMetadata = {
       longName: 'contract',
       kind: 'constant',
       scope: 'global',
-      returnType: 'Unknown',
+      returnType: 'Pattern',
       examples: ['sound("tha dhi thom nam").bank("mridangam").contract("3 2 1 1 2 3").pace(8)'],
       parameters: [],
       returns: [],
@@ -6728,7 +6762,7 @@ export const generatedMetadata = {
       longName: 'control',
       kind: 'member',
       scope: 'global',
-      returnType: 'Unknown',
+      returnType: 'Pattern',
       examples: [],
       parameters: [
         {
@@ -6806,7 +6840,7 @@ export const generatedMetadata = {
       longName: 'cpm',
       kind: 'constant',
       scope: 'global',
-      returnType: 'Unknown',
+      returnType: 'Pattern',
       examples: ['s("<bd sd>,hh*2").cpm(90) // = 90 bpm'],
       parameters: [],
       returns: [],
@@ -6880,7 +6914,7 @@ export const generatedMetadata = {
       longName: 'crush',
       kind: 'member',
       scope: 'global',
-      returnType: 'Unknown',
+      returnType: 'Pattern',
       examples: ['s("<bd sd>,hh*3").fast(2).crush("<16 8 7 6 5 4 3 2>")'],
       parameters: [
         {
@@ -6930,7 +6964,7 @@ export const generatedMetadata = {
       longName: 'cubic',
       kind: 'member',
       scope: 'global',
-      returnType: 'Unknown',
+      returnType: 'Pattern',
       examples: [],
       parameters: [
         {
@@ -6972,7 +7006,7 @@ export const generatedMetadata = {
       longName: 'cut',
       kind: 'member',
       scope: 'global',
-      returnType: 'Unknown',
+      returnType: 'Pattern',
       examples: ['s("[oh hh]*4").cut(1)'],
       parameters: [
         {
@@ -7024,7 +7058,7 @@ export const generatedMetadata = {
       longName: 'decay',
       kind: 'member',
       scope: 'global',
-      returnType: 'Unknown',
+      returnType: 'Pattern',
       examples: ['note("c3 e3 f3 g3").decay("<.1 .2 .3 .4>").sustain(0)'],
       parameters: [
         {
@@ -7074,7 +7108,7 @@ export const generatedMetadata = {
       longName: 'delay',
       kind: 'member',
       scope: 'global',
-      returnType: 'Unknown',
+      returnType: 'Pattern',
       examples: [
         's("bd bd").delay("<0 .25 .5 1>")',
         's("bd bd").delay("0.65:0.25:0.9 0.65:0.125:0.7")',
@@ -7111,7 +7145,7 @@ export const generatedMetadata = {
       longName: 'delayfeedback',
       kind: 'member',
       scope: 'global',
-      returnType: 'Unknown',
+      returnType: 'Pattern',
       examples: ['s("bd").delay(.25).delayfeedback("<.25 .5 .75 1>")'],
       parameters: [
         {
@@ -7145,7 +7179,7 @@ export const generatedMetadata = {
       longName: 'delayfeedback',
       kind: 'member',
       scope: 'global',
-      returnType: 'Unknown',
+      returnType: 'Pattern',
       examples: ['s("bd").delay(.25).delayfeedback("<.25 .5 .75 1>")'],
       parameters: [
         {
@@ -7179,7 +7213,7 @@ export const generatedMetadata = {
       longName: 'delayspeed',
       kind: 'member',
       scope: 'global',
-      returnType: 'Unknown',
+      returnType: 'Pattern',
       examples: [
         'note("d d a# a".fast(2)).s("sawtooth").delay(.8).delaytime(1/2).delayspeed("<2 .5 -1 -2>")',
       ],
@@ -7214,7 +7248,7 @@ export const generatedMetadata = {
       longName: 'delaysync',
       kind: 'member',
       scope: 'global',
-      returnType: 'Unknown',
+      returnType: 'Pattern',
       examples: ['s("bd bd").delay(.25).delaysync("<1 2 3 5>".div(8))'],
       parameters: [
         {
@@ -7247,7 +7281,7 @@ export const generatedMetadata = {
       longName: 'density',
       kind: 'member',
       scope: 'global',
-      returnType: 'Unknown',
+      returnType: 'Pattern',
       examples: ['s("crackle*4").density("<0.01 0.04 0.2 0.5>".slow(4))'],
       parameters: [
         {
@@ -7280,7 +7314,7 @@ export const generatedMetadata = {
       longName: 'detune',
       kind: 'member',
       scope: 'global',
-      returnType: 'Unknown',
+      returnType: 'Pattern',
       examples: ['note("d f a a# a d3").fast(2).s("supersaw").detune("<.1 .2 .5 24.1>")'],
       parameters: [
         {
@@ -7311,7 +7345,7 @@ export const generatedMetadata = {
       longName: 'dictionary',
       kind: 'member',
       scope: 'global',
-      returnType: 'Unknown',
+      returnType: 'Pattern',
       examples: [
         "addVoicings('house', {\n'': ['7 12 16', '0 7 16', '4 7 12'],\n'm': ['0 3 7']\n})\nchord(\"<Am C D F Am E Am E>\")\n.dict('house').anchor(66)\n.voicing().room(.5)",
       ],
@@ -7347,7 +7381,7 @@ export const generatedMetadata = {
       longName: 'diode',
       kind: 'member',
       scope: 'global',
-      returnType: 'Unknown',
+      returnType: 'Pattern',
       examples: [],
       parameters: [
         {
@@ -7389,7 +7423,7 @@ export const generatedMetadata = {
       longName: 'distort',
       kind: 'member',
       scope: 'global',
-      returnType: 'Unknown',
+      returnType: 'Pattern',
       examples: [
         's("bd sd [~ bd] sd,hh*8").distort("<0 2 3 10:.5>")',
         'note("d1!8").s("sine").penv(36).pdecay(.12).decay(.23).distort("8:.4")',
@@ -7446,7 +7480,7 @@ export const generatedMetadata = {
       longName: 'distorttype',
       kind: 'member',
       scope: 'global',
-      returnType: 'Unknown',
+      returnType: 'Pattern',
       examples: [
         's("bd*4").bank("tr909").distort(2).distorttype("<0 1 2>")',
         's("sine").note("F1*2").release(1)\n  .penv(24).pdecay(0.05)\n  .distort(rand.range(1, 8))\n  .distorttype("<fold chebyshev scurve diode asym sinefold>")',
@@ -7482,7 +7516,7 @@ export const generatedMetadata = {
       longName: 'distortvol',
       kind: 'member',
       scope: 'global',
-      returnType: 'Unknown',
+      returnType: 'Pattern',
       examples: ['s("bd*4").bank("tr909").distort(2).distortvol(0.8)'],
       parameters: [
         {
@@ -7515,7 +7549,7 @@ export const generatedMetadata = {
       longName: 'djf',
       kind: 'member',
       scope: 'global',
-      returnType: 'Unknown',
+      returnType: 'Pattern',
       examples: ['n(irand(16).seg(8)).scale("d:phrygian").s("supersaw").djf("<.5 .3 .2 .75>")'],
       parameters: [
         {
@@ -7598,7 +7632,7 @@ export const generatedMetadata = {
       longName: 'drive',
       kind: 'member',
       scope: 'global',
-      returnType: 'Unknown',
+      returnType: 'Pattern',
       examples: [
         'note("{f g g c d a a#}%16".sub(17)).s("supersaw").lpenv(8).lpf(150).lpq(.8).ftype(\'ladder\').drive("<.5 4>")',
       ],
@@ -7656,7 +7690,7 @@ export const generatedMetadata = {
       longName: 'dry',
       kind: 'member',
       scope: 'global',
-      returnType: 'Unknown',
+      returnType: 'Pattern',
       examples: ['n("[0,3,7](3,8)").s("superpiano").room(.7).dry("<0 .5 .75 1>").osc()'],
       parameters: [
         {
@@ -7689,7 +7723,7 @@ export const generatedMetadata = {
       longName: 'duckattack',
       kind: 'member',
       scope: 'global',
-      returnType: 'Unknown',
+      returnType: 'Pattern',
       examples: [
         'sound: n(run(8)).scale("c:minor").s("sawtooth").delay(.7).orbit(2)\nducker: s("bd:4!4").beat("0,4,8,11,14",16).duckorbit(2).duckattack("<0.2 0 0.4>").duckdepth(1)',
         'moreduck: n(run(8)).scale("c:minor").s("sawtooth").delay(.7).orbit(2)\nlessduck: s("hh*16").orbit(5)\nducker: s("bd:4!4").beat("0,4,8,11,14",16).duckorbit("2:5").duckattack("0.4:0.1")',
@@ -7726,7 +7760,7 @@ export const generatedMetadata = {
       longName: 'duckdepth',
       kind: 'member',
       scope: 'global',
-      returnType: 'Unknown',
+      returnType: 'Pattern',
       examples: [
         'stack( n(run(8)).scale("c:minor").s("sawtooth").delay(.7).orbit(2), s("bd:4!4").beat("0,4,8,11,14",16).duckorbit(2).duckattack(0.2).duckdepth("<1 .9 .6 0>"))',
         '$: n(run(16)).scale("c:minor:pentatonic").s("sawtooth").delay(.7).orbit(2)\n$: s("hh*16").orbit(3)\n$: s("bd:4!4").beat("0,4,8,11,14",16).duckorbit("2:3").duckattack(0.2).duckdepth("1:0.5")',
@@ -7763,7 +7797,7 @@ export const generatedMetadata = {
       longName: 'duckonset',
       kind: 'member',
       scope: 'global',
-      returnType: 'Unknown',
+      returnType: 'Pattern',
       examples: [
         '// Clicks\nsound: freq("63.2388").s("sine").orbit(2).gain(4)\nduckerWithClick: s("bd*4").duckorbit(2).duckattack(0.3).duckonset(0).postgain(0)',
         '// No clicks\nsound: freq("63.2388").s("sine").orbit(2).gain(4)\nduckerWithoutClick: s("bd*4").duckorbit(2).duckattack(0.3).duckonset(0.01).postgain(0)',
@@ -7801,7 +7835,7 @@ export const generatedMetadata = {
       longName: 'duckorbit',
       kind: 'member',
       scope: 'global',
-      returnType: 'Unknown',
+      returnType: 'Pattern',
       examples: [
         '$: n(run(16)).scale("c:minor:pentatonic").s("sawtooth").delay(.7).orbit(2)\n$: s("bd:4!4").beat("0,4,8,11,14",16).duckorbit(2).duckattack(0.2).duckdepth(1)',
         '$: n(run(16)).scale("c:minor:pentatonic").s("sawtooth").delay(.7).orbit(2)\n$: s("hh*16").orbit(3)\n$: s("bd:4!4").beat("0,4,8,11,14",16).duckorbit("2:3").duckattack(0.2).duckdepth(1)',
@@ -7838,7 +7872,7 @@ export const generatedMetadata = {
       longName: 'duration',
       kind: 'member',
       scope: 'global',
-      returnType: 'Unknown',
+      returnType: 'Pattern',
       examples: ['note("c a f e").s("piano").dur("<.5 1 2>")'],
       parameters: [
         {
@@ -7872,7 +7906,7 @@ export const generatedMetadata = {
       longName: 'echoWith',
       kind: 'member',
       scope: 'global',
-      returnType: 'Unknown',
+      returnType: 'Pattern',
       examples: ['"<0 [2 4]>"\n.echoWith(4, 1/8, (p,n) => p.add(n*2))\n.scale("C:minor").note()'],
       parameters: [
         {
@@ -8110,7 +8144,7 @@ export const generatedMetadata = {
       longName: 'expand',
       kind: 'constant',
       scope: 'global',
-      returnType: 'Unknown',
+      returnType: 'Pattern',
       examples: ['sound("tha dhi thom nam").bank("mridangam").expand("3 2 1 1 2 3").pace(8)'],
       parameters: [],
       returns: [],
@@ -8125,7 +8159,7 @@ export const generatedMetadata = {
       longName: 'extend',
       kind: 'constant',
       scope: 'global',
-      returnType: 'Unknown',
+      returnType: 'Pattern',
       examples: ['stepcat(\n  sound("bd bd - cp").extend(2),\n  sound("bd - sd -")\n).pace(8)'],
       parameters: [],
       returns: [],
@@ -8141,7 +8175,7 @@ export const generatedMetadata = {
       longName: 'fanchor',
       kind: 'member',
       scope: 'global',
-      returnType: 'Unknown',
+      returnType: 'Pattern',
       examples: [
         'note("{f g g c d a a#}%8").s("sawtooth").lpf("{1000}%2")\n.lpenv(8).fanchor("<0 .5 1>")',
       ],
@@ -8177,7 +8211,7 @@ export const generatedMetadata = {
       longName: 'fastGap',
       kind: 'member',
       scope: 'global',
-      returnType: 'Unknown',
+      returnType: 'Pattern',
       examples: ['s("bd sd").fastGap(2)'],
       parameters: [],
       returns: [],
@@ -8193,7 +8227,7 @@ export const generatedMetadata = {
       longName: 'filter',
       kind: 'member',
       scope: 'global',
-      returnType: 'Unknown',
+      returnType: 'Pattern',
       examples: ['s("hh!7 oh").filter(hap => hap.value.s === \'hh\')'],
       parameters: [
         {
@@ -8226,7 +8260,7 @@ export const generatedMetadata = {
       longName: 'filterWhen',
       kind: 'member',
       scope: 'global',
-      returnType: 'Unknown',
+      returnType: 'Pattern',
       examples: ['oneCycle: s("bd*4").filterWhen((t) => t < 1)'],
       parameters: [
         {
@@ -8259,7 +8293,7 @@ export const generatedMetadata = {
       longName: 'fit',
       kind: 'member',
       scope: 'global',
-      returnType: 'Unknown',
+      returnType: 'Pattern',
       examples: [
         'samples({ rhodes: \'https://cdn.freesound.org/previews/132/132051_316502-lq.mp3\' })\ns("rhodes/2").fit()',
       ],
@@ -8277,7 +8311,7 @@ export const generatedMetadata = {
       longName: 'fmattack',
       kind: 'member',
       scope: 'global',
-      returnType: 'Unknown',
+      returnType: 'Pattern',
       examples: ['note("c e g b g e")\n.fm(4)\n.fmattack("<0 .05 .1 .2>")\n._scope()'],
       parameters: [
         {
@@ -8311,7 +8345,7 @@ export const generatedMetadata = {
       longName: 'fmdecay',
       kind: 'member',
       scope: 'global',
-      returnType: 'Unknown',
+      returnType: 'Pattern',
       examples: [
         'note("c e g b g e")\n.fm(4)\n.fmdecay("<.01 .05 .1 .2>")\n.fmsustain(.4)\n._scope()',
       ],
@@ -8347,7 +8381,7 @@ export const generatedMetadata = {
       longName: 'fmenv',
       kind: 'member',
       scope: 'global',
-      returnType: 'Unknown',
+      returnType: 'Pattern',
       examples: [
         'note("c e g b g e")\n.fm(4)\n.fmdecay(.2)\n.fmsustain(0)\n.fmenv("<exp lin>")\n._scope()',
       ],
@@ -8383,7 +8417,7 @@ export const generatedMetadata = {
       longName: 'fmh',
       kind: 'member',
       scope: 'global',
-      returnType: 'Unknown',
+      returnType: 'Pattern',
       examples: ['note("c e g b g e")\n.fm(4)\n.fmh("<1 2 1.5 1.61>")\n._scope()'],
       parameters: [
         {
@@ -8415,7 +8449,7 @@ export const generatedMetadata = {
       longName: 'fmi',
       kind: 'member',
       scope: 'global',
-      returnType: 'Unknown',
+      returnType: 'Pattern',
       examples: [
         'note("c e g b g e")\n.fm("<0 1 2 8 32>")\n._scope()',
         's("sine").note("F1").seg(8)\n .fm(4).fm2(rand.mul(4)).fm3(saw.mul(8).slow(8))\n .fmh(1.06).fmh2(10).fmh3(0.1)',
@@ -8452,7 +8486,7 @@ export const generatedMetadata = {
       longName: 'fmrelease',
       kind: 'member',
       scope: 'global',
-      returnType: 'Unknown',
+      returnType: 'Pattern',
       examples: [],
       parameters: [
         {
@@ -8486,7 +8520,7 @@ export const generatedMetadata = {
       longName: 'fmsustain',
       kind: 'member',
       scope: 'global',
-      returnType: 'Unknown',
+      returnType: 'Pattern',
       examples: [
         'note("c e g b g e")\n.fm(4)\n.fmdecay(.1)\n.fmsustain("<1 .75 .5 0>")\n._scope()',
       ],
@@ -8522,7 +8556,7 @@ export const generatedMetadata = {
       longName: 'fmwave',
       kind: 'member',
       scope: 'global',
-      returnType: 'Unknown',
+      returnType: 'Pattern',
       examples: [
         'n("0 1 2 3".fast(4)).scale("d:minor").s("sine").fmwave("<sine square sawtooth crackle>").fm(4).fmh(2.01)',
         'n("0 1 2 3".fast(4)).chord("<Dm Am F G>").voicing().s("sawtooth").fmwave("brown").fm(.6)',
@@ -8559,7 +8593,7 @@ export const generatedMetadata = {
       longName: 'focus',
       kind: 'constant',
       scope: 'global',
-      returnType: 'Unknown',
+      returnType: 'Pattern',
       examples: ['s("bd hh sd hh").focus(1/4, 3/4)'],
       parameters: [],
       returns: [],
@@ -8575,7 +8609,7 @@ export const generatedMetadata = {
       longName: 'fold',
       kind: 'member',
       scope: 'global',
-      returnType: 'Unknown',
+      returnType: 'Pattern',
       examples: [],
       parameters: [
         {
@@ -8617,7 +8651,7 @@ export const generatedMetadata = {
       longName: 'freq',
       kind: 'member',
       scope: 'global',
-      returnType: 'Unknown',
+      returnType: 'Pattern',
       examples: [
         'freq("220 110 440 110").s("superzow").osc()',
         'freq("110".mul.out(".5 1.5 .6 [2 3]")).s("superzow").osc()',
@@ -8752,7 +8786,7 @@ export const generatedMetadata = {
       longName: 'ftype',
       kind: 'member',
       scope: 'global',
-      returnType: 'Unknown',
+      returnType: 'Pattern',
       examples: [
         'note("{f g g c d a a#}%8").s("sawtooth").lpenv(4).lpf(500).ftype("<0 1 2>").lpq(1)',
         'note("c f g g a c d4").fast(2)\n.sound(\'sawtooth\')\n.lpf(200).fanchor(0)\n.lpenv(3).lpq(1)\n.ftype("<ladder 12db 24db>")',
@@ -8789,7 +8823,7 @@ export const generatedMetadata = {
       longName: 'gain',
       kind: 'member',
       scope: 'global',
-      returnType: 'Unknown',
+      returnType: 'Pattern',
       examples: ['s("hh*8").gain(".4!2 1 .4!2 1 .4 1").fast(2)'],
       parameters: [
         {
@@ -8978,7 +9012,7 @@ export const generatedMetadata = {
       longName: 'hard',
       kind: 'member',
       scope: 'global',
-      returnType: 'Unknown',
+      returnType: 'Pattern',
       examples: [],
       parameters: [
         {
@@ -9020,7 +9054,7 @@ export const generatedMetadata = {
       longName: 'hpattack',
       kind: 'member',
       scope: 'global',
-      returnType: 'Unknown',
+      returnType: 'Pattern',
       examples: [
         'note("c2 e2 f2 g2")\n.sound(\'sawtooth\')\n.hpf(500)\n.hpa("<.5 .25 .1 .01>/4")\n.hpenv(4)',
       ],
@@ -9055,7 +9089,7 @@ export const generatedMetadata = {
       longName: 'hpdc',
       kind: 'member',
       scope: 'global',
-      returnType: 'Unknown',
+      returnType: 'Pattern',
       examples: [],
       parameters: [
         {
@@ -9088,7 +9122,7 @@ export const generatedMetadata = {
       longName: 'hpdecay',
       kind: 'member',
       scope: 'global',
-      returnType: 'Unknown',
+      returnType: 'Pattern',
       examples: [
         'note("c2 e2 f2 g2")\n.sound(\'sawtooth\')\n.hpf(500)\n.hpd("<.5 .25 .1 0>/4")\n.hps(0.2)\n.hpenv(4)',
       ],
@@ -9123,7 +9157,7 @@ export const generatedMetadata = {
       longName: 'hpdepth',
       kind: 'member',
       scope: 'global',
-      returnType: 'Unknown',
+      returnType: 'Pattern',
       examples: [],
       parameters: [
         {
@@ -9156,7 +9190,7 @@ export const generatedMetadata = {
       longName: 'hpdepthfrequency',
       kind: 'member',
       scope: 'global',
-      returnType: 'Unknown',
+      returnType: 'Pattern',
       examples: [
         'note("<c c c# c c c4>*16").s("sawtooth").lpf(600).hpdepthfrequency("<200 500 100 0>")',
       ],
@@ -9191,7 +9225,7 @@ export const generatedMetadata = {
       longName: 'hpenv',
       kind: 'member',
       scope: 'global',
-      returnType: 'Unknown',
+      returnType: 'Pattern',
       examples: [
         'note("c2 e2 f2 g2")\n.sound(\'sawtooth\')\n.hpf(500)\n.hpa(.5)\n.hpenv("<4 2 1 0 -1 -2 -4>/4")',
       ],
@@ -9226,7 +9260,7 @@ export const generatedMetadata = {
       longName: 'hpf',
       kind: 'member',
       scope: 'global',
-      returnType: 'Unknown',
+      returnType: 'Pattern',
       examples: [
         's("bd sd [~ bd] sd,hh*8").hpf("<4000 2000 1000 500 200 100>")',
         's("bd sd [~ bd] sd,hh*8").hpf("<2000 2000:25>")',
@@ -9263,7 +9297,7 @@ export const generatedMetadata = {
       longName: 'hpq',
       kind: 'member',
       scope: 'global',
-      returnType: 'Unknown',
+      returnType: 'Pattern',
       examples: ['s("bd sd [~ bd] sd,hh*8").hpf(2000).hpq("<0 10 20 30>")'],
       parameters: [
         {
@@ -9296,7 +9330,7 @@ export const generatedMetadata = {
       longName: 'hprate',
       kind: 'member',
       scope: 'global',
-      returnType: 'Unknown',
+      returnType: 'Pattern',
       examples: [],
       parameters: [
         {
@@ -9329,7 +9363,7 @@ export const generatedMetadata = {
       longName: 'hprelease',
       kind: 'member',
       scope: 'global',
-      returnType: 'Unknown',
+      returnType: 'Pattern',
       examples: [
         'note("c2 e2 f2 g2")\n.sound(\'sawtooth\')\n.clip(.5)\n.hpf(500)\n.hpenv(4)\n.hpr("<.5 .25 .1 0>/4")\n.release(.5)',
       ],
@@ -9364,7 +9398,7 @@ export const generatedMetadata = {
       longName: 'hpshape',
       kind: 'member',
       scope: 'global',
-      returnType: 'Unknown',
+      returnType: 'Pattern',
       examples: [],
       parameters: [
         {
@@ -9397,7 +9431,7 @@ export const generatedMetadata = {
       longName: 'hpskew',
       kind: 'member',
       scope: 'global',
-      returnType: 'Unknown',
+      returnType: 'Pattern',
       examples: [],
       parameters: [
         {
@@ -9430,7 +9464,7 @@ export const generatedMetadata = {
       longName: 'hpsustain',
       kind: 'member',
       scope: 'global',
-      returnType: 'Unknown',
+      returnType: 'Pattern',
       examples: [
         'note("c2 e2 f2 g2")\n.sound(\'sawtooth\')\n.hpf(500)\n.hpd(.5)\n.hps("<0 .25 .5 1>/4")\n.hpenv(4)',
       ],
@@ -9465,7 +9499,7 @@ export const generatedMetadata = {
       longName: 'hpsync',
       kind: 'member',
       scope: 'global',
-      returnType: 'Unknown',
+      returnType: 'Pattern',
       examples: [],
       parameters: [
         {
@@ -9498,7 +9532,7 @@ export const generatedMetadata = {
       longName: 'hurry',
       kind: 'constant',
       scope: 'global',
-      returnType: 'Unknown',
+      returnType: 'Pattern',
       examples: ['s("bd sd:2").hurry("<1 2 4 3>").slow(1.5)'],
       parameters: [],
       returns: [],
@@ -9601,7 +9635,7 @@ export const generatedMetadata = {
       longName: 'inside',
       kind: 'constant',
       scope: 'global',
-      returnType: 'Unknown',
+      returnType: 'Pattern',
       examples: [
         '"0 1 2 3 4 3 2 1".inside(4, rev).scale(\'C major\').note()\n// "0 1 2 3 4 3 2 1".slow(4).rev().fast(4).scale(\'C major\').note()',
       ],
@@ -9618,7 +9652,7 @@ export const generatedMetadata = {
       longName: 'invert',
       kind: 'member',
       scope: 'global',
-      returnType: 'Unknown',
+      returnType: 'Pattern',
       examples: ['s("bd").struct("1 0 0 1 0 0 1 0".lastOf(4, invert))'],
       parameters: [],
       returns: [],
@@ -9667,7 +9701,7 @@ export const generatedMetadata = {
       longName: 'irbegin',
       kind: 'member',
       scope: 'global',
-      returnType: 'Unknown',
+      returnType: 'Pattern',
       examples: [
         'samples(\'github:switchangel/pad\')\n$: s("brk/2").fit().scrub(irand(16).div(16).seg(8)).ir("swpad:4").room(.65).irspeed("-2").irbegin("<0 .5 .75>/2").roomsize(.6)',
       ],
@@ -9702,7 +9736,7 @@ export const generatedMetadata = {
       longName: 'iresponse',
       kind: 'member',
       scope: 'global',
-      returnType: 'Unknown',
+      returnType: 'Pattern',
       examples: ['s("bd sd [~ bd] sd").room(.8).ir("<shaker_large:0 shaker_large:2>")'],
       parameters: [
         {
@@ -9735,7 +9769,7 @@ export const generatedMetadata = {
       longName: 'irspeed',
       kind: 'member',
       scope: 'global',
-      returnType: 'Unknown',
+      returnType: 'Pattern',
       examples: [
         'samples(\'github:switchangel/pad\')\n$: s("brk/2").fit().scrub(irand(16).div(16).seg(8)).ir("swpad:4").room(.2).irspeed("<2 1 .5>/2").irbegin(.5).roomsize(.5)',
       ],
@@ -9843,7 +9877,7 @@ export const generatedMetadata = {
       longName: 'jux',
       kind: 'constant',
       scope: 'global',
-      returnType: 'Unknown',
+      returnType: 'Pattern',
       examples: [
         's("bd lt [~ ht] mt cp ~ bd hh").jux(rev)',
         's("bd lt [~ ht] mt cp ~ bd hh").jux(press)',
@@ -9863,7 +9897,7 @@ export const generatedMetadata = {
       longName: 'juxBy',
       kind: 'member',
       scope: 'global',
-      returnType: 'Unknown',
+      returnType: 'Pattern',
       examples: ['s("bd lt [~ ht] mt cp ~ bd hh").juxBy("<0 .5 1>/2", rev)'],
       parameters: [],
       returns: [],
@@ -9878,7 +9912,7 @@ export const generatedMetadata = {
       longName: 'label',
       kind: 'member',
       scope: 'global',
-      returnType: 'Unknown',
+      returnType: 'Pattern',
       examples: [],
       parameters: [
         {
@@ -9911,7 +9945,7 @@ export const generatedMetadata = {
       longName: 'leslie',
       kind: 'member',
       scope: 'global',
-      returnType: 'Unknown',
+      returnType: 'Pattern',
       examples: ['n("0,4,7").s("supersquare").leslie("<0 .4 .6 1>").osc()'],
       parameters: [
         {
@@ -10121,7 +10155,7 @@ export const generatedMetadata = {
       longName: 'linger',
       kind: 'constant',
       scope: 'global',
-      returnType: 'Unknown',
+      returnType: 'Pattern',
       examples: ['s("lt ht mt cp, [hh oh]*2").linger("<1 .5 .25 .125>")'],
       parameters: [
         {
@@ -10155,7 +10189,7 @@ export const generatedMetadata = {
       longName: 'lock',
       kind: 'member',
       scope: 'global',
-      returnType: 'Unknown',
+      returnType: 'Pattern',
       examples: ['s("sd").delay().lock(1).osc()'],
       parameters: [
         {
@@ -10188,7 +10222,7 @@ export const generatedMetadata = {
       longName: 'loop',
       kind: 'member',
       scope: 'global',
-      returnType: 'Unknown',
+      returnType: 'Pattern',
       examples: ['s("casio").loop(1)'],
       parameters: [
         {
@@ -10222,7 +10256,7 @@ export const generatedMetadata = {
       longName: 'loopBegin',
       kind: 'member',
       scope: 'global',
-      returnType: 'Unknown',
+      returnType: 'Pattern',
       examples: ['s("space").loop(1)\n.loopBegin("<0 .125 .25>")._scope()'],
       parameters: [
         {
@@ -10256,7 +10290,7 @@ export const generatedMetadata = {
       longName: 'loopEnd',
       kind: 'member',
       scope: 'global',
-      returnType: 'Unknown',
+      returnType: 'Pattern',
       examples: ['s("space").loop(1)\n.loopEnd("<1 .75 .5 .25>")._scope()'],
       parameters: [
         {
@@ -10290,7 +10324,7 @@ export const generatedMetadata = {
       longName: 'lpattack',
       kind: 'member',
       scope: 'global',
-      returnType: 'Unknown',
+      returnType: 'Pattern',
       examples: [
         'note("c2 e2 f2 g2")\n.sound(\'sawtooth\')\n.lpf(300)\n.lpa("<.5 .25 .1 .01>/4")\n.lpenv(4)',
       ],
@@ -10325,7 +10359,7 @@ export const generatedMetadata = {
       longName: 'lpdc',
       kind: 'member',
       scope: 'global',
-      returnType: 'Unknown',
+      returnType: 'Pattern',
       examples: [],
       parameters: [
         {
@@ -10358,7 +10392,7 @@ export const generatedMetadata = {
       longName: 'lpdecay',
       kind: 'member',
       scope: 'global',
-      returnType: 'Unknown',
+      returnType: 'Pattern',
       examples: [
         'note("c2 e2 f2 g2")\n.sound(\'sawtooth\')\n.lpf(300)\n.lpd("<.5 .25 .1 0>/4")\n.lpenv(4)',
       ],
@@ -10393,7 +10427,7 @@ export const generatedMetadata = {
       longName: 'lpdepth',
       kind: 'member',
       scope: 'global',
-      returnType: 'Unknown',
+      returnType: 'Pattern',
       examples: ['note("<c c c# c c c4>*16").s("sawtooth").lpf(600).lpdepth("<1 .5 1.8 0>")'],
       parameters: [
         {
@@ -10426,7 +10460,7 @@ export const generatedMetadata = {
       longName: 'lpdepthfrequency',
       kind: 'member',
       scope: 'global',
-      returnType: 'Unknown',
+      returnType: 'Pattern',
       examples: [
         'note("<c c c# c c c4>*16").s("sawtooth").lpf(600).lpdepthfrequency("<200 500 100 0>")',
       ],
@@ -10461,7 +10495,7 @@ export const generatedMetadata = {
       longName: 'lpenv',
       kind: 'member',
       scope: 'global',
-      returnType: 'Unknown',
+      returnType: 'Pattern',
       examples: [
         'note("c2 e2 f2 g2")\n.sound(\'sawtooth\')\n.lpf(300)\n.lpa(.5)\n.lpenv("<4 2 1 0 -1 -2 -4>/4")',
       ],
@@ -10496,7 +10530,7 @@ export const generatedMetadata = {
       longName: 'lpf',
       kind: 'member',
       scope: 'global',
-      returnType: 'Unknown',
+      returnType: 'Pattern',
       examples: [
         's("bd sd [~ bd] sd,hh*6").lpf("<4000 2000 1000 500 200 100>")',
         's("bd*16").lpf("1000:0 1000:10 1000:20 1000:30")',
@@ -10533,7 +10567,7 @@ export const generatedMetadata = {
       longName: 'lpq',
       kind: 'member',
       scope: 'global',
-      returnType: 'Unknown',
+      returnType: 'Pattern',
       examples: ['s("bd sd [~ bd] sd,hh*8").lpf(2000).lpq("<0 10 20 30>")'],
       parameters: [
         {
@@ -10566,7 +10600,7 @@ export const generatedMetadata = {
       longName: 'lprate',
       kind: 'member',
       scope: 'global',
-      returnType: 'Unknown',
+      returnType: 'Pattern',
       examples: ['note("<c c c# c c c4>*16").s("sawtooth").lpf(600).lprate("<4 8 2 1>")'],
       parameters: [
         {
@@ -10599,7 +10633,7 @@ export const generatedMetadata = {
       longName: 'lprelease',
       kind: 'member',
       scope: 'global',
-      returnType: 'Unknown',
+      returnType: 'Pattern',
       examples: [
         'note("c2 e2 f2 g2")\n.sound(\'sawtooth\')\n.clip(.5)\n.lpf(300)\n.lpenv(4)\n.lpr("<.5 .25 .1 0>/4")\n.release(.5)',
       ],
@@ -10634,7 +10668,7 @@ export const generatedMetadata = {
       longName: 'lpshape',
       kind: 'member',
       scope: 'global',
-      returnType: 'Unknown',
+      returnType: 'Pattern',
       examples: [],
       parameters: [
         {
@@ -10667,7 +10701,7 @@ export const generatedMetadata = {
       longName: 'lpskew',
       kind: 'member',
       scope: 'global',
-      returnType: 'Unknown',
+      returnType: 'Pattern',
       examples: [],
       parameters: [
         {
@@ -10700,7 +10734,7 @@ export const generatedMetadata = {
       longName: 'lpsustain',
       kind: 'member',
       scope: 'global',
-      returnType: 'Unknown',
+      returnType: 'Pattern',
       examples: [
         'note("c2 e2 f2 g2")\n.sound(\'sawtooth\')\n.lpf(300)\n.lpd(.5)\n.lps("<0 .25 .5 1>/4")\n.lpenv(4)',
       ],
@@ -10735,7 +10769,7 @@ export const generatedMetadata = {
       longName: 'lpsync',
       kind: 'member',
       scope: 'global',
-      returnType: 'Unknown',
+      returnType: 'Pattern',
       examples: ['note("<c c c# c c c4>*16").s("sawtooth").lpf(600).lpsync("<4 8 2 1>")'],
       parameters: [
         {
@@ -10768,7 +10802,7 @@ export const generatedMetadata = {
       longName: 'lrate',
       kind: 'member',
       scope: 'global',
-      returnType: 'Unknown',
+      returnType: 'Pattern',
       examples: ['n("0,4,7").s("supersquare").leslie(1).lrate("<1 2 4 8>").osc()'],
       parameters: [
         {
@@ -10801,7 +10835,7 @@ export const generatedMetadata = {
       longName: 'lsize',
       kind: 'member',
       scope: 'global',
-      returnType: 'Unknown',
+      returnType: 'Pattern',
       examples: ['n("0,4,7").s("supersquare").leslie(1).lrate(2).lsize("<.1 .5 1>").osc()'],
       parameters: [
         {
@@ -10862,7 +10896,7 @@ export const generatedMetadata = {
       longName: 'midibend',
       kind: 'member',
       scope: 'global',
-      returnType: 'Unknown',
+      returnType: 'Pattern',
       examples: ['note("c4").midibend(sine.slow(4).range(-0.4,0.4)).midi()'],
       parameters: [
         {
@@ -10895,7 +10929,7 @@ export const generatedMetadata = {
       longName: 'midichan',
       kind: 'member',
       scope: 'global',
-      returnType: 'Unknown',
+      returnType: 'Pattern',
       examples: ['note("c4").midichan(1).midi()'],
       parameters: [
         {
@@ -10928,7 +10962,7 @@ export const generatedMetadata = {
       longName: 'midicmd',
       kind: 'member',
       scope: 'global',
-      returnType: 'Unknown',
+      returnType: 'Pattern',
       examples: ['midicmd("clock*48,<start stop>/2").midi()'],
       parameters: [
         {
@@ -11063,7 +11097,7 @@ export const generatedMetadata = {
       longName: 'midiport',
       kind: 'member',
       scope: 'global',
-      returnType: 'Unknown',
+      returnType: 'Pattern',
       examples: ['note("c a f e").midiport("<0 1 2 3>").midi()'],
       parameters: [
         {
@@ -11096,7 +11130,7 @@ export const generatedMetadata = {
       longName: 'miditouch',
       kind: 'member',
       scope: 'global',
-      returnType: 'Unknown',
+      returnType: 'Pattern',
       examples: ['note("c4").miditouch(sine.slow(4).range(0,1)).midi()'],
       parameters: [
         {
@@ -11129,7 +11163,7 @@ export const generatedMetadata = {
       longName: 'mode',
       kind: 'member',
       scope: 'global',
-      returnType: 'Unknown',
+      returnType: 'Pattern',
       examples: ['mode("<below above duck root>").chord("C").voicing()'],
       parameters: [
         {
@@ -11216,7 +11250,7 @@ export const generatedMetadata = {
       longName: 'n',
       kind: 'member',
       scope: 'global',
-      returnType: 'Unknown',
+      returnType: 'Pattern',
       examples: ['s("bd sd [~ bd] sd,hh*6").n("<0 1>")'],
       parameters: [
         {
@@ -11250,7 +11284,7 @@ export const generatedMetadata = {
       longName: 'noise',
       kind: 'member',
       scope: 'global',
-      returnType: 'Unknown',
+      returnType: 'Pattern',
       examples: ['sound("<white pink brown>/2")'],
       parameters: [
         {
@@ -11283,7 +11317,7 @@ export const generatedMetadata = {
       longName: 'note',
       kind: 'member',
       scope: 'global',
-      returnType: 'Unknown',
+      returnType: 'Pattern',
       examples: [
         'note("c a f e")',
         'note("c4 a4 f4 e4")',
@@ -11304,7 +11338,7 @@ export const generatedMetadata = {
       longName: 'nrpnn',
       kind: 'member',
       scope: 'global',
-      returnType: 'Unknown',
+      returnType: 'Pattern',
       examples: ['note("c4").nrpnn("1:8").nrpv("123").midichan(1).midi()'],
       parameters: [
         {
@@ -11338,7 +11372,7 @@ export const generatedMetadata = {
       longName: 'nrpv',
       kind: 'member',
       scope: 'global',
-      returnType: 'Unknown',
+      returnType: 'Pattern',
       examples: ['note("c4").nrpnn("1:8").nrpv("123").midichan(1).midi()'],
       parameters: [
         {
@@ -11372,7 +11406,7 @@ export const generatedMetadata = {
       longName: 'octave',
       kind: 'member',
       scope: 'global',
-      returnType: 'Unknown',
+      returnType: 'Pattern',
       examples: ['n("0,4,7").scale("F:minor").s(\'supersaw\').octave("<0 1 2 3>")'],
       parameters: [
         {
@@ -11405,7 +11439,7 @@ export const generatedMetadata = {
       longName: 'octaves',
       kind: 'member',
       scope: 'global',
-      returnType: 'Unknown',
+      returnType: 'Pattern',
       examples: ['chord("<Am C D F Am E Am E>").octaves("<2 4>").voicing()'],
       parameters: [
         {
@@ -11438,7 +11472,7 @@ export const generatedMetadata = {
       longName: 'offset',
       kind: 'member',
       scope: 'global',
-      returnType: 'Unknown',
+      returnType: 'Pattern',
       examples: [
         'chord("<Am C D F Am E Am E>").offset("<0 1 2 3 4 5>") // alter the voicing each time',
       ],
@@ -11473,7 +11507,7 @@ export const generatedMetadata = {
       longName: 'orbit',
       kind: 'member',
       scope: 'global',
-      returnType: 'Unknown',
+      returnType: 'Pattern',
       examples: [
         'stack(\n  s("hh*6").delay(.5).delaytime(.25).orbit(1),\n  s("~ sd ~ sd").delay(.5).delaytime(.125).orbit(2)\n)',
       ],
@@ -11561,7 +11595,7 @@ export const generatedMetadata = {
       longName: 'oschost',
       kind: 'member',
       scope: 'global',
-      returnType: 'Unknown',
+      returnType: 'Pattern',
       examples: ['note("c4").oschost(\'127.0.0.1\').oscport(57120).osc();'],
       parameters: [
         {
@@ -11595,7 +11629,7 @@ export const generatedMetadata = {
       longName: 'oscport',
       kind: 'member',
       scope: 'global',
-      returnType: 'Unknown',
+      returnType: 'Pattern',
       examples: ['note("c4").oschost(\'127.0.0.1\').oscport(57120).osc();'],
       parameters: [
         {
@@ -11629,7 +11663,7 @@ export const generatedMetadata = {
       longName: 'outside',
       kind: 'constant',
       scope: 'global',
-      returnType: 'Unknown',
+      returnType: 'Pattern',
       examples: [
         '"<[0 1] 2 [3 4] 5>".outside(4, rev).scale(\'C major\').note()\n// "<[0 1] 2 [3 4] 5>".fast(4).rev().slow(4).scale(\'C major\').note()',
       ],
@@ -11646,7 +11680,7 @@ export const generatedMetadata = {
       longName: 'pace',
       kind: 'constant',
       scope: 'global',
-      returnType: 'Unknown',
+      returnType: 'Pattern',
       examples: [
         'sound("bd sd cp").pace(4)\n// The same as sound("{bd sd cp}%4") or sound("<bd sd cp>*4")',
       ],
@@ -11664,7 +11698,7 @@ export const generatedMetadata = {
       longName: 'palindrome',
       kind: 'constant',
       scope: 'global',
-      returnType: 'Unknown',
+      returnType: 'Pattern',
       examples: ['note("c d e g").palindrome()'],
       parameters: [],
       returns: [],
@@ -11680,7 +11714,7 @@ export const generatedMetadata = {
       longName: 'pan',
       kind: 'member',
       scope: 'global',
-      returnType: 'Unknown',
+      returnType: 'Pattern',
       examples: [
         's("[bd hh]*2").pan("<.5 1 .5 0>")',
         's("bd rim sd rim bd ~ cp rim").pan(sine.slow(2))',
@@ -11718,7 +11752,7 @@ export const generatedMetadata = {
       longName: 'panchor',
       kind: 'member',
       scope: 'global',
-      returnType: 'Unknown',
+      returnType: 'Pattern',
       examples: ['note("c c4").penv(12).panchor("<0 .5 1 .5>")'],
       parameters: [
         {
@@ -11771,7 +11805,7 @@ export const generatedMetadata = {
       longName: 'partials',
       kind: 'member',
       scope: 'global',
-      returnType: 'Unknown',
+      returnType: 'Pattern',
       examples: [
         's("user").seg(16).n(irand(8)).scale("A:major")\n  .partials([1, 0, 1, 0, 0, 1])',
         's("saw").seg(8).n(irand(12)).scale("G#:minor")\n  .partials(binaryL(irand(256).add("1")))',
@@ -11810,7 +11844,7 @@ export const generatedMetadata = {
       longName: 'pattack',
       kind: 'member',
       scope: 'global',
-      returnType: 'Unknown',
+      returnType: 'Pattern',
       examples: ['note("c eb g bb").pattack("0 .1 .25 .5").slow(2)'],
       parameters: [
         {
@@ -11843,7 +11877,7 @@ export const generatedMetadata = {
       longName: 'pcurve',
       kind: 'member',
       scope: 'global',
-      returnType: 'Unknown',
+      returnType: 'Pattern',
       examples: ['note("g1*4")\n.s("sine").pdec(.5)\n.penv(32)\n.pcurve("<0 1>")'],
       parameters: [
         {
@@ -11876,7 +11910,7 @@ export const generatedMetadata = {
       longName: 'pdecay',
       kind: 'member',
       scope: 'global',
-      returnType: 'Unknown',
+      returnType: 'Pattern',
       examples: ['note("<c eb g bb>").pdecay("<0 .1 .25 .5>")'],
       parameters: [
         {
@@ -11909,7 +11943,7 @@ export const generatedMetadata = {
       longName: 'penv',
       kind: 'member',
       scope: 'global',
-      returnType: 'Unknown',
+      returnType: 'Pattern',
       examples: ['note("c")\n.penv("<12 7 1 .5 0 -1 -7 -12>")'],
       parameters: [
         {
@@ -11989,7 +12023,7 @@ export const generatedMetadata = {
       longName: 'phaser',
       kind: 'member',
       scope: 'global',
-      returnType: 'Unknown',
+      returnType: 'Pattern',
       examples: [
         'n(run(8)).scale("D:pentatonic").s("sawtooth").release(0.5)\n.phaser("<1 2 4 8>")',
       ],
@@ -12024,7 +12058,7 @@ export const generatedMetadata = {
       longName: 'phasercenter',
       kind: 'member',
       scope: 'global',
-      returnType: 'Unknown',
+      returnType: 'Pattern',
       examples: [
         'n(run(8)).scale("D:pentatonic").s("sawtooth").release(0.5)\n.phaser(2).phasercenter("<800 2000 4000>")',
       ],
@@ -12059,7 +12093,7 @@ export const generatedMetadata = {
       longName: 'phaserdepth',
       kind: 'member',
       scope: 'global',
-      returnType: 'Unknown',
+      returnType: 'Pattern',
       examples: [
         'n(run(8)).scale("D:pentatonic").s("sawtooth").release(0.5)\n.phaser(2).phaserdepth("<0 .5 .75 1>")',
       ],
@@ -12094,7 +12128,7 @@ export const generatedMetadata = {
       longName: 'phasersweep',
       kind: 'member',
       scope: 'global',
-      returnType: 'Unknown',
+      returnType: 'Pattern',
       examples: [
         'n(run(8)).scale("D:pentatonic").s("sawtooth").release(0.5)\n.phaser(2).phasersweep("<800 2000 4000>")',
       ],
@@ -12129,7 +12163,7 @@ export const generatedMetadata = {
       longName: 'phases',
       kind: 'member',
       scope: 'global',
-      returnType: 'Unknown',
+      returnType: 'Pattern',
       examples: [
         '// Phase cancellation\ns("saw").seg(8).n(irand(12)).scale("G#1:minor")\n  .partials(partials([1, 1, 1]))\n  .superimpose(x => x.phases([0.5, 0.5, 0.5]))',
       ],
@@ -12979,7 +13013,7 @@ export const generatedMetadata = {
       longName: 'ply',
       kind: 'constant',
       scope: 'global',
-      returnType: 'Unknown',
+      returnType: 'Pattern',
       examples: ['s("bd ~ sd cp").ply("<1 2 3>")'],
       parameters: [],
       returns: [],
@@ -12994,7 +13028,7 @@ export const generatedMetadata = {
       longName: 'plyForEach',
       kind: 'member',
       scope: 'global',
-      returnType: 'Unknown',
+      returnType: 'Pattern',
       examples: ['"<0 [2 4]>"\n.plyForEach(4, (p,n) => p.add(n*2))\n.scale("C:minor").note()'],
       parameters: [
         {
@@ -13037,7 +13071,7 @@ export const generatedMetadata = {
       longName: 'plyWith',
       kind: 'member',
       scope: 'global',
-      returnType: 'Unknown',
+      returnType: 'Pattern',
       examples: ['"<0 [2 4]>"\n.plyWith(4, (p) => p.add(2))\n.scale("C:minor").note()'],
       parameters: [
         {
@@ -13095,7 +13129,7 @@ export const generatedMetadata = {
       longName: 'postgain',
       kind: 'member',
       scope: 'global',
-      returnType: 'Unknown',
+      returnType: 'Pattern',
       examples: ['s("bd sd [~ bd] sd,hh*8")\n.compressor("-20:20:10:.002:.02").postgain(1.5)'],
       parameters: [],
       returns: [],
@@ -13110,7 +13144,7 @@ export const generatedMetadata = {
       longName: 'prelease',
       kind: 'member',
       scope: 'global',
-      returnType: 'Unknown',
+      returnType: 'Pattern',
       examples: [
         'note("<c eb g bb> ~")\n.release(.5) // to hear the pitch release\n.prelease("<0 .1 .25 .5>")',
       ],
@@ -13145,7 +13179,7 @@ export const generatedMetadata = {
       longName: 'press',
       kind: 'constant',
       scope: 'global',
-      returnType: 'Unknown',
+      returnType: 'Pattern',
       examples: ['stack(s("hh*4"),\n      s("bd mt sd ht").every(4, press)\n     ).slow(2)'],
       parameters: [],
       returns: [],
@@ -13160,7 +13194,7 @@ export const generatedMetadata = {
       longName: 'pressBy',
       kind: 'constant',
       scope: 'global',
-      returnType: 'Unknown',
+      returnType: 'Pattern',
       examples: [
         'stack(s("hh*4"),\n      s("bd mt sd ht").pressBy("<0 0.5 0.25>")\n     ).slow(2)',
       ],
@@ -13178,7 +13212,7 @@ export const generatedMetadata = {
       longName: 'progNum',
       kind: 'member',
       scope: 'global',
-      returnType: 'Unknown',
+      returnType: 'Pattern',
       examples: ['note("c4").progNum(10).midichan(1).midi()'],
       parameters: [
         {
@@ -13229,7 +13263,7 @@ export const generatedMetadata = {
       longName: 'pw',
       kind: 'member',
       scope: 'global',
-      returnType: 'Unknown',
+      returnType: 'Pattern',
       examples: [
         'note("{f a c e}%16").s("pulse").pw(".8:1:.2")',
         'n(run(8)).scale("D:pentatonic").s("pulse").pw("0 .75 .5 1")',
@@ -13263,7 +13297,7 @@ export const generatedMetadata = {
       longName: 'pwrate',
       kind: 'member',
       scope: 'global',
-      returnType: 'Unknown',
+      returnType: 'Pattern',
       examples: [
         'n(run(8)).scale("D:pentatonic").s("pulse").pw("0.5").pwrate("<5 .1 25>").pwsweep("<0.3 .8>")',
       ],
@@ -13296,7 +13330,7 @@ export const generatedMetadata = {
       longName: 'pwsweep',
       kind: 'member',
       scope: 'global',
-      returnType: 'Unknown',
+      returnType: 'Pattern',
       examples: [
         'n(run(8)).scale("D:pentatonic").s("pulse").pw("0.5").pwrate("<5 .1 25>").pwsweep("<0.3 .8>")',
       ],
@@ -13477,7 +13511,7 @@ export const generatedMetadata = {
       longName: 'release',
       kind: 'member',
       scope: 'global',
-      returnType: 'Unknown',
+      returnType: 'Pattern',
       examples: ['note("c3 e3 g3 c4").release("<0 .1 .4 .6 1>/2")'],
       parameters: [
         {
@@ -13511,7 +13545,7 @@ export const generatedMetadata = {
       longName: 'replicate',
       kind: 'constant',
       scope: 'global',
-      returnType: 'Unknown',
+      returnType: 'Pattern',
       examples: ['stepcat(\n  sound("bd bd - cp").replicate(2),\n  sound("bd - sd -")\n).pace(8)'],
       parameters: [],
       returns: [],
@@ -13678,7 +13712,7 @@ export const generatedMetadata = {
       longName: 'ribbon',
       kind: 'member',
       scope: 'global',
-      returnType: 'Unknown',
+      returnType: 'Pattern',
       examples: [
         'note("<c d e f>").ribbon(1, 2)',
         '// Looping a portion of randomness\nn(irand(8).segment(4)).scale("c:pentatonic").ribbon(1337, 2)',
@@ -13725,7 +13759,7 @@ export const generatedMetadata = {
       longName: 'room',
       kind: 'member',
       scope: 'global',
-      returnType: 'Unknown',
+      returnType: 'Pattern',
       examples: [
         's("bd sd [~ bd] sd").room("<0 .2 .4 .6 .8 1>")',
         's("bd sd [~ bd] sd").room("<0.9:1 0.9:4>")',
@@ -13762,7 +13796,7 @@ export const generatedMetadata = {
       longName: 'roomdim',
       kind: 'member',
       scope: 'global',
-      returnType: 'Unknown',
+      returnType: 'Pattern',
       examples: [
         's("bd sd [~ bd] sd").room(0.5).rlp(10000).rdim(8000)',
         's("bd sd [~ bd] sd").room(0.5).rlp(5000).rdim(400)',
@@ -13799,7 +13833,7 @@ export const generatedMetadata = {
       longName: 'roomfade',
       kind: 'member',
       scope: 'global',
-      returnType: 'Unknown',
+      returnType: 'Pattern',
       examples: [
         's("bd sd [~ bd] sd").room(0.5).rlp(10000).rfade(0.5)',
         's("bd sd [~ bd] sd").room(0.5).rlp(5000).rfade(4)',
@@ -13836,7 +13870,7 @@ export const generatedMetadata = {
       longName: 'roomlp',
       kind: 'member',
       scope: 'global',
-      returnType: 'Unknown',
+      returnType: 'Pattern',
       examples: [
         's("bd sd [~ bd] sd").room(0.5).rlp(10000)',
         's("bd sd [~ bd] sd").room(0.5).rlp(5000)',
@@ -13873,7 +13907,7 @@ export const generatedMetadata = {
       longName: 'roomsize',
       kind: 'member',
       scope: 'global',
-      returnType: 'Unknown',
+      returnType: 'Pattern',
       examples: [
         's("bd sd [~ bd] sd").room(.8).rsize(1)',
         's("bd sd [~ bd] sd").room(.8).rsize(4)',
@@ -13978,7 +14012,7 @@ export const generatedMetadata = {
       longName: 's',
       kind: 'member',
       scope: 'global',
-      returnType: 'Unknown',
+      returnType: 'Pattern',
       examples: ['s("bd hh")', 's("bd:0 bd:1 bd:0:0.3 bd:1:1.4")'],
       parameters: [
         {
@@ -14254,7 +14288,7 @@ export const generatedMetadata = {
       longName: 'segment',
       kind: 'member',
       scope: 'global',
-      returnType: 'Unknown',
+      returnType: 'Pattern',
       examples: ['note(saw.range(40,52).segment(24))'],
       parameters: [
         {
@@ -14288,7 +14322,7 @@ export const generatedMetadata = {
       longName: 'seq',
       kind: 'function',
       scope: 'global',
-      returnType: 'Unknown',
+      returnType: 'Pattern',
       examples: [
         'seq("e5", "b4", ["d5", "c5"]).note()\n// "e5 b4 [d5 c5]".note()',
         '// As a chained function:\ns("hh*4").seq(\n  note("c4(5,8)")\n)',
@@ -14325,7 +14359,7 @@ export const generatedMetadata = {
       longName: 'sequence',
       kind: 'function',
       scope: 'global',
-      returnType: 'Unknown',
+      returnType: 'Pattern',
       examples: [],
       parameters: [],
       returns: [],
@@ -14456,7 +14490,7 @@ export const generatedMetadata = {
       longName: 'shape',
       kind: 'member',
       scope: 'global',
-      returnType: 'Unknown',
+      returnType: 'Pattern',
       examples: ['s("bd sd [~ bd] sd,hh*8").shape("<0 .2 .4 .6 .8>")'],
       parameters: [
         {
@@ -14583,7 +14617,7 @@ export const generatedMetadata = {
       longName: 'sinefold',
       kind: 'member',
       scope: 'global',
-      returnType: 'Unknown',
+      returnType: 'Pattern',
       examples: [],
       parameters: [
         {
@@ -14743,7 +14777,7 @@ export const generatedMetadata = {
       longName: 'soft',
       kind: 'member',
       scope: 'global',
-      returnType: 'Unknown',
+      returnType: 'Pattern',
       examples: [],
       parameters: [
         {
@@ -14826,7 +14860,7 @@ export const generatedMetadata = {
       longName: 'source',
       kind: 'member',
       scope: 'global',
-      returnType: 'Unknown',
+      returnType: 'Pattern',
       examples: [],
       parameters: [
         {
@@ -14928,7 +14962,7 @@ export const generatedMetadata = {
       longName: 'speed',
       kind: 'member',
       scope: 'global',
-      returnType: 'Unknown',
+      returnType: 'Pattern',
       examples: ['s("bd*6").speed("1 2 4 1 -2 -4")', 'speed("1 1.5*2 [2 1.1]").s("piano").clip(1)'],
       parameters: [
         {
@@ -15135,7 +15169,7 @@ export const generatedMetadata = {
       longName: 'splice',
       kind: 'member',
       scope: 'global',
-      returnType: 'Unknown',
+      returnType: 'Pattern',
       examples: [
         'samples(\'github:tidalcycles/dirt-samples\')\ns("breaks165")\n.splice(8,  "0 1 [2 3 0]@2 3 0@2 7")',
       ],
@@ -15153,7 +15187,7 @@ export const generatedMetadata = {
       longName: 'spread',
       kind: 'member',
       scope: 'global',
-      returnType: 'Unknown',
+      returnType: 'Pattern',
       examples: ['note("d f a a# a d3").fast(2).s("supersaw").spread("<0 .3 1>")'],
       parameters: [
         {
@@ -15265,7 +15299,7 @@ export const generatedMetadata = {
       longName: 'squiz',
       kind: 'member',
       scope: 'global',
-      returnType: 'Unknown',
+      returnType: 'Pattern',
       examples: ['squiz("2 4/2 6 [8 16]").s("bd").osc()'],
       parameters: [
         {
@@ -15362,7 +15396,7 @@ export const generatedMetadata = {
       longName: 'stretch',
       kind: 'member',
       scope: 'global',
-      returnType: 'Unknown',
+      returnType: 'Pattern',
       examples: ['s("gm_flute").stretch("1 2 .5")'],
       parameters: [
         {
@@ -15395,7 +15429,7 @@ export const generatedMetadata = {
       longName: 'stut',
       kind: 'member',
       scope: 'global',
-      returnType: 'Unknown',
+      returnType: 'Pattern',
       examples: ['s("bd sd").stut(3, .8, 1/6)'],
       parameters: [
         {
@@ -15446,7 +15480,7 @@ export const generatedMetadata = {
       longName: 'sustain',
       kind: 'member',
       scope: 'global',
-      returnType: 'Unknown',
+      returnType: 'Pattern',
       examples: ['note("c3 e3 f3 g3").decay(.2).sustain("<0 .1 .4 .6 1>")'],
       parameters: [
         {
@@ -15480,7 +15514,7 @@ export const generatedMetadata = {
       longName: 'swing',
       kind: 'constant',
       scope: 'global',
-      returnType: 'Unknown',
+      returnType: 'Pattern',
       examples: ['s("hh*8").swing(4)\n// s("hh*8").swingBy(1/3, 4)'],
       parameters: [
         {
@@ -15511,7 +15545,7 @@ export const generatedMetadata = {
       longName: 'swingBy',
       kind: 'constant',
       scope: 'global',
-      returnType: 'Unknown',
+      returnType: 'Pattern',
       examples: ['s("hh*8").swingBy(1/3, 4)'],
       parameters: [
         {
@@ -15550,7 +15584,7 @@ export const generatedMetadata = {
       longName: 'sysex',
       kind: 'member',
       scope: 'global',
-      returnType: 'Unknown',
+      returnType: 'Pattern',
       examples: ['note("c4").sysex(["0x77", "0x01:0x02:0x03:0x04"]).midichan(1).midi()'],
       parameters: [
         {
@@ -15592,7 +15626,7 @@ export const generatedMetadata = {
       longName: 'sysexdata',
       kind: 'member',
       scope: 'global',
-      returnType: 'Unknown',
+      returnType: 'Pattern',
       examples: ['note("c4").sysexid("0x77").sysexdata("0x01:0x02:0x03:0x04").midichan(1).midi()'],
       parameters: [
         {
@@ -15625,7 +15659,7 @@ export const generatedMetadata = {
       longName: 'sysexid',
       kind: 'member',
       scope: 'global',
-      returnType: 'Unknown',
+      returnType: 'Pattern',
       examples: ['note("c4").sysexid("0x77").sysexdata("0x01:0x02:0x03:0x04").midichan(1).midi()'],
       parameters: [
         {
@@ -15672,7 +15706,7 @@ export const generatedMetadata = {
       longName: 'tag',
       kind: 'member',
       scope: 'global',
-      returnType: 'Unknown',
+      returnType: 'Pattern',
       examples: [
         's("saw!16").note("F1")\n  .lpf(tri.range(40, 80).slow(4)).lpenv(5).lpq(4).lpd(0.15)\n  .when(rand.late(0.1).gte(0.5), x => x.transpose("12").tag(\'altered\'))\n  .when(rand.late(0.2).gte(0.5), x => x.s("square").tag(\'altered\'))\n  .when("<0 1>", x => x.filter((hap) => hap.hasTag(\'altered\')))',
       ],
@@ -15807,7 +15841,7 @@ export const generatedMetadata = {
       longName: 'transient',
       kind: 'member',
       scope: 'global',
-      returnType: 'Unknown',
+      returnType: 'Pattern',
       examples: [
         's("bd").transient("<-1 -0.5 0 0.5 1>")',
         's("hh*16").bank("tr909").transient("<-1:1 1:-1>")',
@@ -15854,7 +15888,7 @@ export const generatedMetadata = {
       longName: 'tremolo',
       kind: 'member',
       scope: 'global',
-      returnType: 'Unknown',
+      returnType: 'Pattern',
       examples: [
         'note("d d d# d".fast(4)).s("supersaw").tremolo("<3 2 100> ").tremoloskew("<.5>")',
       ],
@@ -15889,7 +15923,7 @@ export const generatedMetadata = {
       longName: 'tremolodepth',
       kind: 'member',
       scope: 'global',
-      returnType: 'Unknown',
+      returnType: 'Pattern',
       examples: ['note("a1 a1 a#1 a1".fast(4)).s("pulse").tremsync(4).tremolodepth("<1 2 .7>")'],
       parameters: [
         {
@@ -15920,7 +15954,7 @@ export const generatedMetadata = {
       longName: 'tremolophase',
       kind: 'member',
       scope: 'global',
-      returnType: 'Unknown',
+      returnType: 'Pattern',
       examples: ['note("{f a c e}%16").s("sawtooth").tremsync(4).tremolophase("<0 .25 .66>")'],
       parameters: [
         {
@@ -15953,7 +15987,7 @@ export const generatedMetadata = {
       longName: 'tremoloshape',
       kind: 'member',
       scope: 'global',
-      returnType: 'Unknown',
+      returnType: 'Pattern',
       examples: [
         'note("{f g c d}%16").tremsync(4).tremoloshape("<sine tri square>").s("sawtooth")',
       ],
@@ -15988,7 +16022,7 @@ export const generatedMetadata = {
       longName: 'tremoloskew',
       kind: 'member',
       scope: 'global',
-      returnType: 'Unknown',
+      returnType: 'Pattern',
       examples: ['note("{f a c e}%16").s("sawtooth").tremsync(4).tremoloskew("<.5 0 1>")'],
       parameters: [
         {
@@ -16021,7 +16055,7 @@ export const generatedMetadata = {
       longName: 'tremolosync',
       kind: 'member',
       scope: 'global',
-      returnType: 'Unknown',
+      returnType: 'Pattern',
       examples: ['note("d d d# d".fast(4)).s("supersaw").tremolosync("4").tremoloskew("<1 .5 0>")'],
       parameters: [
         {
@@ -16090,7 +16124,7 @@ export const generatedMetadata = {
       longName: 'unison',
       kind: 'member',
       scope: 'global',
-      returnType: 'Unknown',
+      returnType: 'Pattern',
       examples: ['note("d f a a# a d3").fast(2).s("supersaw").unison("<1 2 7>")'],
       parameters: [
         {
@@ -16121,7 +16155,7 @@ export const generatedMetadata = {
       longName: 'unit',
       kind: 'member',
       scope: 'global',
-      returnType: 'Unknown',
+      returnType: 'Pattern',
       examples: ['speed("1 2 .5 3").s("bd").unit("c").osc()'],
       parameters: [
         {
@@ -16190,7 +16224,7 @@ export const generatedMetadata = {
       longName: 'velocity',
       kind: 'member',
       scope: 'global',
-      returnType: 'Unknown',
+      returnType: 'Pattern',
       examples: ['s("hh*8")\n.gain(".4!2 1 .4!2 1 .4 1")\n.velocity(".4 1")'],
       parameters: [],
       returns: [],
@@ -16205,7 +16239,7 @@ export const generatedMetadata = {
       longName: 'vib',
       kind: 'member',
       scope: 'global',
-      returnType: 'Unknown',
+      returnType: 'Pattern',
       examples: [
         'note("a e")\n.vib("<.5 1 2 4 8 16>")\n._scope()',
         '// change the modulation depth with ":"\nnote("a e")\n.vib("<.5 1 2 4 8 16>:12")\n._scope()',
@@ -16241,7 +16275,7 @@ export const generatedMetadata = {
       longName: 'vibmod',
       kind: 'member',
       scope: 'global',
-      returnType: 'Unknown',
+      returnType: 'Pattern',
       examples: [
         'note("a e").vib(4)\n.vibmod("<.25 .5 1 2 12>")\n._scope()',
         '// change the vibrato frequency with ":"\nnote("a e")\n.vibmod("<.25 .5 1 2 12>:8")\n._scope()',
@@ -16298,7 +16332,7 @@ export const generatedMetadata = {
       longName: 'vowel',
       kind: 'member',
       scope: 'global',
-      returnType: 'Unknown',
+      returnType: 'Pattern',
       examples: [
         'note("[c2 <eb2 <g2 g1>>]*2").s(\'sawtooth\')\n.vowel("<a e i <o u>>")',
         's("bd sd mt ht bd [~ cp] ht lt").vowel("[a|e|i|o|u]")',
@@ -16336,7 +16370,7 @@ export const generatedMetadata = {
       longName: 'warp',
       kind: 'member',
       scope: 'global',
-      returnType: 'Unknown',
+      returnType: 'Pattern',
       examples: [
         's("basique").bank("wt_digital").seg(8).note("F1").warp("0 0.25 0.5 0.75 1")\n  .warpmode("spin")',
       ],
@@ -16372,7 +16406,7 @@ export const generatedMetadata = {
       longName: 'warpattack',
       kind: 'member',
       scope: 'global',
-      returnType: 'Unknown',
+      returnType: 'Pattern',
       examples: [],
       parameters: [
         {
@@ -16405,7 +16439,7 @@ export const generatedMetadata = {
       longName: 'warpdc',
       kind: 'member',
       scope: 'global',
-      returnType: 'Unknown',
+      returnType: 'Pattern',
       examples: [],
       parameters: [
         {
@@ -16438,7 +16472,7 @@ export const generatedMetadata = {
       longName: 'warpdecay',
       kind: 'member',
       scope: 'global',
-      returnType: 'Unknown',
+      returnType: 'Pattern',
       examples: [],
       parameters: [
         {
@@ -16471,7 +16505,7 @@ export const generatedMetadata = {
       longName: 'warpdepth',
       kind: 'member',
       scope: 'global',
-      returnType: 'Unknown',
+      returnType: 'Pattern',
       examples: [],
       parameters: [
         {
@@ -16504,7 +16538,7 @@ export const generatedMetadata = {
       longName: 'warpenv',
       kind: 'member',
       scope: 'global',
-      returnType: 'Unknown',
+      returnType: 'Pattern',
       examples: [],
       parameters: [
         {
@@ -16537,7 +16571,7 @@ export const generatedMetadata = {
       longName: 'warpmode',
       kind: 'member',
       scope: 'global',
-      returnType: 'Unknown',
+      returnType: 'Pattern',
       examples: [
         's("morgana").bank("wt_digital").seg(8).note("F1").warp("0 0.25 0.5 0.75 1")\n  .warpmode("<asym bendp spin logistic sync wormhole brownian>*2")',
       ],
@@ -16573,7 +16607,7 @@ export const generatedMetadata = {
       longName: 'warprate',
       kind: 'member',
       scope: 'global',
-      returnType: 'Unknown',
+      returnType: 'Pattern',
       examples: [],
       parameters: [
         {
@@ -16606,7 +16640,7 @@ export const generatedMetadata = {
       longName: 'warprelease',
       kind: 'member',
       scope: 'global',
-      returnType: 'Unknown',
+      returnType: 'Pattern',
       examples: [],
       parameters: [
         {
@@ -16639,7 +16673,7 @@ export const generatedMetadata = {
       longName: 'warpshape',
       kind: 'member',
       scope: 'global',
-      returnType: 'Unknown',
+      returnType: 'Pattern',
       examples: [],
       parameters: [
         {
@@ -16672,7 +16706,7 @@ export const generatedMetadata = {
       longName: 'warpskew',
       kind: 'member',
       scope: 'global',
-      returnType: 'Unknown',
+      returnType: 'Pattern',
       examples: [],
       parameters: [
         {
@@ -16705,7 +16739,7 @@ export const generatedMetadata = {
       longName: 'warpsustain',
       kind: 'member',
       scope: 'global',
-      returnType: 'Unknown',
+      returnType: 'Pattern',
       examples: [],
       parameters: [
         {
@@ -16738,7 +16772,7 @@ export const generatedMetadata = {
       longName: 'warpsync',
       kind: 'member',
       scope: 'global',
-      returnType: 'Unknown',
+      returnType: 'Pattern',
       examples: [],
       parameters: [
         {
@@ -16880,7 +16914,7 @@ export const generatedMetadata = {
       longName: 'within',
       kind: 'member',
       scope: 'global',
-      returnType: 'Unknown',
+      returnType: 'Pattern',
       examples: [],
       parameters: [
         {
@@ -16946,7 +16980,7 @@ export const generatedMetadata = {
       longName: 'wt',
       kind: 'member',
       scope: 'global',
-      returnType: 'Unknown',
+      returnType: 'Pattern',
       examples: ['s("squelch").bank("wt_digital").seg(8).note("F1").wt("0 0.25 0.5 0.75 1")'],
       parameters: [
         {
@@ -16979,7 +17013,7 @@ export const generatedMetadata = {
       longName: 'wtattack',
       kind: 'member',
       scope: 'global',
-      returnType: 'Unknown',
+      returnType: 'Pattern',
       examples: [],
       parameters: [
         {
@@ -17012,7 +17046,7 @@ export const generatedMetadata = {
       longName: 'wtdc',
       kind: 'member',
       scope: 'global',
-      returnType: 'Unknown',
+      returnType: 'Pattern',
       examples: [],
       parameters: [
         {
@@ -17045,7 +17079,7 @@ export const generatedMetadata = {
       longName: 'wtdecay',
       kind: 'member',
       scope: 'global',
-      returnType: 'Unknown',
+      returnType: 'Pattern',
       examples: [],
       parameters: [
         {
@@ -17078,7 +17112,7 @@ export const generatedMetadata = {
       longName: 'wtdepth',
       kind: 'member',
       scope: 'global',
-      returnType: 'Unknown',
+      returnType: 'Pattern',
       examples: [],
       parameters: [
         {
@@ -17111,7 +17145,7 @@ export const generatedMetadata = {
       longName: 'wtenv',
       kind: 'member',
       scope: 'global',
-      returnType: 'Unknown',
+      returnType: 'Pattern',
       examples: [],
       parameters: [
         {
@@ -17144,7 +17178,7 @@ export const generatedMetadata = {
       longName: 'wtphaserand',
       kind: 'member',
       scope: 'global',
-      returnType: 'Unknown',
+      returnType: 'Pattern',
       examples: ['s("basique").bank("wt_digital").seg(16).wtphaserand("<0 1>")'],
       parameters: [
         {
@@ -17179,7 +17213,7 @@ export const generatedMetadata = {
       longName: 'wtrate',
       kind: 'member',
       scope: 'global',
-      returnType: 'Unknown',
+      returnType: 'Pattern',
       examples: [],
       parameters: [
         {
@@ -17212,7 +17246,7 @@ export const generatedMetadata = {
       longName: 'wtrelease',
       kind: 'member',
       scope: 'global',
-      returnType: 'Unknown',
+      returnType: 'Pattern',
       examples: [],
       parameters: [
         {
@@ -17245,7 +17279,7 @@ export const generatedMetadata = {
       longName: 'wtshape',
       kind: 'member',
       scope: 'global',
-      returnType: 'Unknown',
+      returnType: 'Pattern',
       examples: [],
       parameters: [
         {
@@ -17278,7 +17312,7 @@ export const generatedMetadata = {
       longName: 'wtskew',
       kind: 'member',
       scope: 'global',
-      returnType: 'Unknown',
+      returnType: 'Pattern',
       examples: [],
       parameters: [
         {
@@ -17311,7 +17345,7 @@ export const generatedMetadata = {
       longName: 'wtsustain',
       kind: 'member',
       scope: 'global',
-      returnType: 'Unknown',
+      returnType: 'Pattern',
       examples: [],
       parameters: [
         {
@@ -17344,7 +17378,7 @@ export const generatedMetadata = {
       longName: 'wtsync',
       kind: 'member',
       scope: 'global',
-      returnType: 'Unknown',
+      returnType: 'Pattern',
       examples: [],
       parameters: [
         {
@@ -17377,7 +17411,7 @@ export const generatedMetadata = {
       longName: 'xfade',
       kind: 'member',
       scope: 'global',
-      returnType: 'Unknown',
+      returnType: 'Pattern',
       examples: ['xfade(s("bd*2"), "<0 .25 .5 .75 1>", s("hh*8"))'],
       parameters: [],
       returns: [],
@@ -17414,7 +17448,7 @@ export const generatedMetadata = {
       longName: 'zoom',
       kind: 'constant',
       scope: 'global',
-      returnType: 'Unknown',
+      returnType: 'Pattern',
       examples: [
         's("bd*2 hh*3 [sd bd]*2 perc").zoom(0.25, 0.75)\n// s("hh*3 [sd bd]*2") // equivalent',
       ],

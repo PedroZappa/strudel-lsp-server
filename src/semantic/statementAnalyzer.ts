@@ -772,10 +772,9 @@ export class StatementAnalyzer {
     }
 
     const receiverType = this.receiverType(node, scopeId);
-    const entry =
-      receiverType.kind === 'Pattern'
-        ? this.catalog.getMethod(property.text, receiverType)
-        : undefined;
+    // The catalog decides which receiver types each method applies to. Most
+    // methods require `Pattern`; runtime facts may declare additional kinds.
+    const entry = this.catalog.getMethod(property.text, receiverType);
     const symbol =
       entry === undefined ? undefined : this.ensureBuiltin(property.text, 'method', entry);
 

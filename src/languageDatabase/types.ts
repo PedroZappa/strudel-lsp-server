@@ -39,6 +39,8 @@ export interface GeneratedSymbolMetadata {
   readonly memberOf?: string;
   /** True when pinned Strudel source registers the global on `Pattern.prototype`. */
   readonly patternMethod?: boolean;
+  /** True when pinned Strudel source registers a non-global record in `strudelScope`. */
+  readonly runtimeGlobal?: boolean;
   readonly returnType: StrudelTypeKind;
   readonly description?: string;
   readonly examples: readonly string[];
@@ -75,10 +77,13 @@ export interface ManualSemanticSnapshot {
 
 export interface RuntimeSymbolMetadata {
   readonly name: string;
-  readonly kind: 'global' | 'method' | 'sample';
+  readonly kind: 'global' | 'constant' | 'method' | 'sample';
   readonly returnType: StrudelTypeKind;
   readonly miniNotationArguments?: readonly number[];
   readonly description?: string;
+  readonly signatures?: readonly SemanticSignature[];
+  /** Receiver types this runtime method applies to; defaults to `Pattern`. */
+  readonly receiverKinds?: readonly StrudelTypeKind[];
 }
 
 export interface LanguageMetadataRecord {
@@ -96,6 +101,8 @@ export interface LanguageMetadataRecord {
   readonly deprecated?: true;
   /** Curated signatures. Whole-field precedence over generated signatures. */
   readonly signatures?: readonly SemanticSignature[];
+  /** Receiver types declared by runtime facts, outside the generated Pattern catalog. */
+  readonly receiverKinds?: readonly StrudelTypeKind[];
   /** Signatures grouped from authoritative generated records; never curated. */
   readonly generatedSignatures?: readonly SemanticSignature[];
   readonly examples: readonly string[];

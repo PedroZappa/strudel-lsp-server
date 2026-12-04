@@ -254,11 +254,11 @@ void test('ADR-094 refreshes corpus evidence without changing semantics', () => 
     join(repositoryRoot, 'test', 'compatibilityPolicy.test.ts'),
     'utf8',
   );
-  assert.match(compatibilityPolicy, /assert\.equal\(corpusReport\.totals\.symbols, 1159\);/);
+  assert.match(compatibilityPolicy, /assert\.equal\(corpusReport\.totals\.symbols, 1563\);/);
   assert.match(compatibilityPolicy, /assert\.equal\(corpusReport\.totals\.references, 2031\);/);
   assert.match(
     compatibilityPolicy,
-    /assert\.equal\(corpusReport\.totals\.unresolvedReferences, 844\);/,
+    /assert\.equal\(corpusReport\.totals\.unresolvedReferences, 416\);/,
   );
 
   const validationReadme = readFileSync(join(repositoryRoot, 'validation', 'README.md'), 'utf8');
@@ -586,7 +586,7 @@ void test('ADR-106 pins published-v1 editor-client smoke evidence and current-st
 
   assert.match(serverSource, /ADR-082 re-froze the ADR-077 resolved-symbol provider/);
   assert.doesNotMatch(serverSource, /deliberately not advertised until an explicit re-freeze/);
-  assert.match(featuresDoc, /76 provider tests/);
+  assert.match(featuresDoc, /89 provider tests/);
   assert.match(featuresDoc, /26 isolated tests/);
   assert.match(featuresDoc, /ten parser-integration tests/);
   assert.match(featuresDoc, /ten isolated tests/);
