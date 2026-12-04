@@ -1,6 +1,12 @@
+import {
+  hydraFormLabel,
+  hydraProvenanceNote,
+  hydraSignatureLabel,
+} from '../languageDatabase/index.js';
 import { miniNotationAstNodes } from '../miniNotation/index.js';
 import { findReferenceAt, findSymbolAt, resolveReference } from '../semantic/index.js';
 
+import { hydraFactAtOffset, type HydraNameOccurrence } from './hydra.js';
 import { formatStrudelType, metadataRecordForSymbol, recordDocumentation } from './metadata.js';
 import {
   provideMiniNotationStepHover,
@@ -106,8 +112,37 @@ function provideMiniNotationHover(
   return undefined;
 }
 
+function hydraHover(occurrence: HydraNameOccurrence): HoverResult {
+  const { fact, range } = occurrence;
+  const sections = [`**${fact.name}** — ${hydraFormLabel(fact.form)}`];
+  if (fact.form !== 'output-source') {
+    sections.push(`Signature: \`${hydraSignatureLabel(fact)}\``);
+  }
+  sections.push(fact.description);
+  if (fact.parameters.length > 0) {
+    sections.push(
+      [
+        'Parameters:',
+        ...fact.parameters.map((parameter) =>
+          parameter.default === undefined
+            ? `- \`${parameter.name}\``
+            : `- \`${parameter.name}\` — default \`${parameter.default}\``,
+        ),
+      ].join('\n'),
+    );
+  }
+  sections.push(hydraProvenanceNote(fact));
+  return { range, contents: sections.join('\n\n') };
+}
+
 export function provideHover(context: FeatureContext, offset: number): HoverResult | undefined {
   const declared = findSymbolAt(context.semantic, offset);
+  if (declared === undefined) {
+    const hydra = hydraFactAtOffset(context, offset);
+    if (hydra !== undefined) {
+      return hydraHover(hydra);
+    }
+  }
   const reference = declared === undefined ? findReferenceAt(context.semantic, offset) : undefined;
   if (declared === undefined && reference === undefined) {
     return provideMiniNotationHover(context, offset);

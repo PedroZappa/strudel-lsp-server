@@ -1,4 +1,12 @@
-import type { LanguageMetadataRecord, MetadataParameter } from '../languageDatabase/index.js';
+import {
+  findHydraChainFact,
+  findHydraGlobalFact,
+  hydraProvenanceNote,
+  hydraSignatureLabel,
+  type HydraFact,
+  type LanguageMetadataRecord,
+  type MetadataParameter,
+} from '../languageDatabase/index.js';
 import {
   findReferenceAt,
   resolveReference,
@@ -156,6 +164,20 @@ function signatureFromCatalog(
   return toSignature(label, signature.documentation ?? recordDocumentation(record), parameters);
 }
 
+function signatureFromHydra(fact: HydraFact): SignatureHelpSignature {
+  const parameters = fact.parameters.map((parameter) => ({
+    label: parameter.name,
+    documentation:
+      parameter.default === undefined ? undefined : `Default: \`${parameter.default}\``,
+    optional: parameter.default !== undefined,
+  }));
+  return toSignature(
+    hydraSignatureLabel(fact),
+    `${fact.description}\n\n${hydraProvenanceNote(fact)}`,
+    parameters,
+  );
+}
+
 function signatureFromRecord(name: string, record: LanguageMetadataRecord): SignatureHelpSignature {
   const parameters = record.parameters.map((parameter) => ({
     label: formatParameter(parameter),
@@ -267,8 +289,36 @@ export function provideSignatureHelp(
       };
     }
 
+    const form = calleeNode(call)?.kind === 'identifier' ? 'bare' : 'member';
+    // Bare Hydra facts win over Strudel globals of the same spelling. Members
+    // stay with Strudel and use Hydra facts only when no method resolves.
+    const bareHydra = form === 'bare' ? findHydraGlobalFact(name) : undefined;
+    if (bareHydra !== undefined) {
+      const signatures = [signatureFromHydra(bareHydra)];
+      return {
+        signatures,
+        activeSignature: 0,
+        activeParameter: resolveActiveParameter(activeParameter, signatures[0]),
+        range: call.range,
+      };
+    }
+
+    // An unresolved member has no Strudel Pattern receiver, so a Hydra chain
+    // fact is the authoritative source; a resolved member stays with Strudel.
+    const chainHydra =
+      form === 'member' && calleeSymbol === undefined ? findHydraChainFact(name) : undefined;
+    if (chainHydra !== undefined) {
+      const signatures = [signatureFromHydra(chainHydra)];
+      return {
+        signatures,
+        activeSignature: 0,
+        activeParameter: resolveActiveParameter(activeParameter, signatures[0]),
+        range: call.range,
+      };
+    }
+
     const record =
-      calleeNode(call)?.kind === 'identifier'
+      form === 'bare'
         ? context.database.getGlobalRecord(name)
         : context.database.getMethodRecord(name);
     if (record === undefined) {

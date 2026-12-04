@@ -130,6 +130,8 @@ ADR-098 is a research-only deferred-provider review. It adds no architecture lay
 - Work offline after installation.
 - Support future selection between Strudel versions.
 
+The Phase 32 working tree adds `src/languageDatabase/hydra.ts`, a distinct provenance-tagged fact layer for Hydra globals, `H`, output sources and chain methods from pinned `@strudel/hydra@1.2.6` and `hydra-synth@1.4.0` sources (ADR-156, ADR-157, ADR-159). It is metadata only: the facts are not merged into the Strudel snapshot, not indexed as Pattern methods and not imported from Hydra at runtime. `src/features/hydra.ts` resolves names by call form for the existing completion, hover, signature-help and diagnostics providers; bare names use Hydra global facts, member names stay with the Strudel Pattern-method catalog and fall back to Hydra chain facts only when no Strudel method resolves. No capability, configuration, transport or diagnostic-code contract changes. See [HYDRA_FACTS.md](HYDRA_FACTS.md).
+
 `src/languageDatabase/generated.ts` is committed output of `scripts/generate-metadata.mjs`. It contains 576 named records from `@strudel/reference@1.2.2`, source provenance for all four pinned Strudel packages, and no machine-specific paths. The generator validates versions, tarball integrity, licences and repository URLs before writing output. `manual.ts` supplies curated semantics for common pattern constructors and controls, while `LanguageDatabaseOptions` permits explicit runtime-derived entries and additional Strudel versions. Pinned `deprecated` flags are copied into language records and rendered by completion, completion resolve and hover as a flag plus Markdown documentation; no diagnostic code is added for deprecation. ADR-121 designs future snapshot identity, per-snapshot provenance, workspace-first selection and refusal fallbacks. It is a design record only: the server still constructs one default `1.2.6` catalog and no compatibility setting is exposed. ADR-124 records a research-only, build-time Node path for runtime corroboration using a narrow ESM resolution hook; no Strudel runtime import, extractor or runtime fact is part of the server boundary.
 
 ## Data flow
@@ -172,6 +174,7 @@ Implemented language database contracts (exported from `src/languageDatabase/ind
 - `ManualSemanticEntry` — curated return types, mini-notation argument positions, curated signatures and per-signature provenance from pinned official sources.
 - `RuntimeSymbolMetadata` — optional runtime-derived extension point; no runtime import is used by default.
 - `createCatalogFromLanguageDatabase` — adapter from the database to `SemanticCatalog`.
+- `HydraFact`, `HydraFactForm`, `HydraParameter`, `HydraPackageProvenance`, `HYDRA_GLOBAL_FACTS`, `HYDRA_CHAIN_FACTS` and `HYDRA_PROVENANCE` — offline, provenance-tagged Hydra facts resolved by call form in the feature layer (Phase 32 working tree; not part of the Strudel snapshot).
 
 Implemented document and feature contracts (exported from `src/lsp/index.ts` and `src/features/index.ts`):
 

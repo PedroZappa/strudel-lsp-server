@@ -1,4 +1,15 @@
 export { createDefaultLanguageDatabase, createLanguageDatabase } from './database.js';
+export {
+  findHydraChainFact,
+  findHydraGlobalFact,
+  hydraFormLabel,
+  hydraProvenanceNote,
+  hydraSignatureLabel,
+  HYDRA_CHAIN_FACTS,
+  HYDRA_GLOBAL_FACTS,
+  HYDRA_PROVENANCE,
+} from './hydra.js';
+export type { HydraFact, HydraFactForm, HydraPackageProvenance, HydraParameter } from './hydra.js';
 export { createCatalogFromLanguageDatabase } from './semanticCatalog.js';
 export type {
   GeneratedMetadataSnapshot,

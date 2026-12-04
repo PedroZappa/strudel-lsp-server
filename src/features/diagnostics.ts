@@ -7,6 +7,7 @@ import type { MiniNotationIssue } from '../miniNotation/index.js';
 import type { SemanticReference } from '../semantic/index.js';
 import type { SyntaxNode } from '../syntax/index.js';
 
+import { hydraFactForReference } from './hydra.js';
 import type { DiagnosticFix, FeatureContext, LanguageDiagnostic } from './types.js';
 
 function collectOutermostErrorNodes(node: SyntaxNode, found: SyntaxNode[]): void {
@@ -109,6 +110,12 @@ export function provideDiagnostics(
   }
 
   for (const reference of context.semantic.references) {
+    // A recognised Hydra fact is a known name in this server. Suppress the
+    // pre-existing informational code rather than inventing a new diagnostic
+    // or claiming runtime availability (ADR-159).
+    if (hydraFactForReference(context, reference) !== undefined) {
+      continue;
+    }
     const diagnostic = unknownDiagnostic(reference);
     if (diagnostic !== undefined) {
       diagnostics.push(diagnostic);

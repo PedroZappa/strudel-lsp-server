@@ -261,6 +261,8 @@ Implemented and advertised in `initialize` in the current tree:
 - `signatureHelpProvider` with `(` and `,` trigger characters.
 - Push diagnostics through `textDocument/publishDiagnostics` in the published v1 matrix; the ADR-096 working tree adds capability-negotiated document pull diagnostics without changing diagnostic semantics.
 
+The Phase 32 working tree enriches the existing completion, hover and signature-help providers with offline Hydra facts in `.strudel` buffers and stops reporting recognised Hydra names as unknown. No capability entry, trigger character, setting, diagnostic code, protocol version or second server is added; see [HYDRA_FACTS.md](HYDRA_FACTS.md).
+
 Verification evidence:
 
 - `npm run test:features`: 76 provider tests cover the established diagnostics, quick-fix, completion, hover, signature, navigation, symbol, formatting, rename, semantic-token and mini-notation behaviour plus folding boundaries, leaf-to-root selection chains, opt-in type hints, conservative extract refactoring, validated completion/workspace-symbol resolution, call hierarchy, bounded cross-file navigation and ADR-077 step-context candidates.

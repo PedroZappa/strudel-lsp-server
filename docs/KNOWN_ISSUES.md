@@ -14,6 +14,7 @@ A consolidated list of current limitations in published `1.2.0`. Some are upstre
 | Mini-notation analysis is lexical plus a recovery tree | It is not a full Strudel mini parser or evaluator                                                                        | Supported constructs are in [LANGUAGE_SPECIFICATION.md](LANGUAGE_SPECIFICATION.md)                                                 |
 | Inlay hints are opt-in and type-only                   | No parameter-name, value or mini-step hints                                                                              | Set `strudelLsp.inlayHints.enabled`                                                                                                |
 | No on-type formatting or expression reflow             | These providers are unadvertised                                                                                         | Use explicit format requests                                                                                                       |
+| Hydra globals have no go-to-definition target          | `gd` cannot follow runtime-injected names such as `initHydra`, `osc` or `H`, and never enters vendored Hydra bundles     | Completion, hover and signature help describe Hydra facts; see [HYDRA_FACTS.md](HYDRA_FACTS.md)                                    |
 
 ## Upstream parser gaps
 

@@ -1,0 +1,46 @@
+# Hydra Language Facts
+
+This document records the Phase 32 Hydra fact layer implemented in the working tree under ADR-156, ADR-157, ADR-158, ADR-159 and ADR-160. Phase 32 is accepted as an additive MINOR increment but not published; the latest published release remains `1.3.0`. The facts are offline metadata in this server, not a second server, package, transport, filetype or runtime dependency.
+
+## What editor users gain
+
+In an ordinary `.strudel` buffer, completion, hover and signature help now understand the Hydra API that `initHydra()` injects at runtime:
+
+- Bare calls such as `osc(10, 0.9, 300)`, `shape(H("3 4 5 [6 7]*2"))`, `H(pattern)`, `initHydra()` and `clearHydra()`, and output names `o0`–`o3`, offer completion and hover with a short provenance note. Signature help shows the pinned parameter names and defaults.
+- Hydra chain methods such as `.diff()`, `.modulate()`, `.modulateScale()`, `.out()`, `.rotate()`, `.pixelate()`, `.kaleid()`, `.scrollX()`, `.scrollY()`, `.luma()`, `.repeatX()`, `.repeatY()`, `.scale()` and `.colorama()` are offered where no Strudel Pattern method owns the name.
+- Recognised Hydra names no longer produce the pre-existing `unknown-global` or `unknown-pattern-method` information diagnostic. Unrecognised names keep the existing conservative policy, which is configurable through `strudelLsp.diagnostics.severity`.
+- No new settings, diagnostic codes, capability entries, trigger characters or protocol changes are introduced. There is still one server over stdio.
+
+**strdl.nvim-compatible note.** `gd` (`vim.lsp.buf.definition`) behaves exactly as before: runtime-injected Hydra globals have no source declaration, so it does not follow `initHydra`, `osc`, `shape`, `H`, `o0`–`o3` or Hydra chain methods, and it does not enter vendored Hydra bundles. Open the relevant `@strudel/hydra` or `hydra-synth` source directly when you need the implementation. Hover, completion and signature help work without any extra client configuration or plugin.
+
+Overlapping names follow the call form: a bare `osc(...)` is the Hydra generator, while `s("bd").osc()` remains the Strudel `Pattern.osc` method. The same rule applies to `shape`, `color`, `noise` and every other overlapping spelling. A member reference that resolves against a Strudel Pattern receiver keeps its Strudel documentation; an unresolved Hydra-chain member such as `osc(10).color(...)` uses the Hydra fact, so Hydra chain facts never reuse Strudel Pattern documentation or signatures. Member completion is deliberately conservative for an incomplete prefix: it does not add a duplicate item when a Strudel Pattern-method record already owns that spelling.
+
+## Supported surface
+
+| Form                 | Names                                                                                                                                                        |
+| -------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Initializer/teardown | `initHydra`, `clearHydra`                                                                                                                                    |
+| Bridge               | `H`                                                                                                                                                          |
+| Global generators    | `osc`, `shape`, `src`, `solid`, `noise`, `voronoi`                                                                                                           |
+| Output sources       | `o0`, `o1`, `o2`, `o3`                                                                                                                                       |
+| Chain methods        | `color`, `modulate`, `modulateScale`, `diff`, `out`, `rotate`, `pixelate`, `kaleid`, `scrollX`, `scrollY`, `luma`, `repeatX`, `repeatY`, `scale`, `colorama` |
+
+Input sources (`s0`–`s3`), audio helpers, custom transforms, runtime options beyond the pinned `@strudel/hydra` option keys, Hydra execution and Hydra availability diagnostics remain out of scope.
+
+## Provenance and licence record
+
+| Package          | Version | Role                                                 | Licence declaration                                                                             |
+| ---------------- | ------- | ---------------------------------------------------- | ----------------------------------------------------------------------------------------------- |
+| `@strudel/hydra` | `1.2.6` | `initHydra`, `clearHydra`, `H`                       | Manifest `AGPL-3.0-or-later`; repository `git+https://codeberg.org/uzu/strudel.git`             |
+| `hydra-synth`    | `1.4.0` | Generators, outputs and GLSL chain-method signatures | Manifest `AGPL`; bundled `LICENSE` is the full GNU Affero General Public License version 3 text |
+
+- `@strudel/hydra@1.2.6` tarball: `https://registry.npmjs.org/@strudel/hydra/-/hydra-1.2.6.tgz`, integrity `sha512-8eBNHLffyj7G5b5L5bXP9ZjUzYll+SdRVZleIauOt5OOD4/0ezzqiEnqt4jQG/qlbQw9Jcwvzqvm0JWMEGVSuQ==`.
+- `hydra-synth@1.4.0` tarball: `https://registry.npmjs.org/hydra-synth/-/hydra-synth-1.4.0.tgz`, integrity `sha512-suKn8wjx5Kqvj5Ev0aTByNzpT+7PTX2Qu83h9mIp7CArFn14VVNxlm6hBS0T/O4GG2E9P9SHvhyN2Ue0f1jH5A==`.
+- Licence discrepancy: `hydra-synth@1.4.0` declares the generic value `AGPL` in its manifest while its bundled licence file is the full AGPL-3.0 text. Both values are recorded without being silently normalised.
+- No Hydra source, generated bundle, GLSL file or Hydra `node_modules` directory is vendored into this repository or the published package. No Hydra package is a runtime, development or build dependency here; the pins above come from the `strdl.nvim` `runtime-helper/package-lock.json` evidence in ADR-156.
+
+The facts are recorded manually from the pinned sources in `src/languageDatabase/hydra.ts`. Each fact carries a short source identity such as `hydra-synth@1.4.0 src/glsl/glsl-functions.js:145`, shown in completion and hover. The server imports no Hydra code and needs no network access.
+
+One evidence correction is recorded here: ADR-156 cited the format-example comment at `glsl-functions.js:5-23` for `osc(freq, sync, offset)`. The authoritative `osc` definition in the same pinned file is at line 145 and names its inputs `frequency` (default `60`), `sync` (default `0.1`) and `offset` (default `0`). The fact layer uses the authoritative definition, not the illustrative comment.
+
+See [DECISIONS.md](DECISIONS.md) for ADR-156, ADR-157, ADR-158, ADR-159 and ADR-160, and [ROADMAP.md](ROADMAP.md) for the accepted Phase 32 gates.

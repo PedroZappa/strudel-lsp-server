@@ -1,3 +1,11 @@
+import {
+  hydraFormLabel,
+  hydraProvenanceNote,
+  hydraSignatureLabel,
+  HYDRA_CHAIN_FACTS,
+  HYDRA_GLOBAL_FACTS,
+  type HydraFact,
+} from '../languageDatabase/index.js';
 import { miniNotationAstNodes, TOKEN_DESCRIPTIONS } from '../miniNotation/index.js';
 import type { MiniNotationTokenKind } from '../miniNotation/index.js';
 import { offsetsToRange } from '../syntax/textCoordinates.js';
@@ -165,6 +173,25 @@ function matches(label: string, prefix: string): boolean {
   return label.toLowerCase().startsWith(prefix.toLowerCase());
 }
 
+function hydraCompletionCandidate(
+  fact: HydraFact,
+  form: 'bare' | 'member',
+  replacementRange: CompletionCandidate['replacementRange'],
+): CompletionCandidate {
+  return {
+    label: fact.name,
+    kind:
+      fact.form === 'output-source'
+        ? 'value'
+        : form === 'member' || fact.form === 'chain-method'
+          ? 'method'
+          : 'function',
+    detail: fact.form === 'output-source' ? hydraFormLabel(fact.form) : hydraSignatureLabel(fact),
+    documentation: [fact.description, hydraProvenanceNote(fact)].join('\n\n'),
+    replacementRange,
+  };
+}
+
 export function provideCompletion(
   context: FeatureContext,
   offset: number,
@@ -216,6 +243,24 @@ export function provideCompletion(
         replacementRange: offsetsToRange(context.text, prefix.startOffset, offset),
       });
     }
+    // A member name that resolves to a Strudel Pattern method keeps that
+    // meaning; Hydra chain facts fill only the otherwise-unresolved names.
+    for (const fact of HYDRA_CHAIN_FACTS) {
+      if (
+        !matches(fact.name, prefix.text) ||
+        candidates.has(fact.name) ||
+        context.database.getMethodRecord(fact.name) !== undefined
+      ) {
+        continue;
+      }
+      add(
+        hydraCompletionCandidate(
+          fact,
+          'member',
+          offsetsToRange(context.text, prefix.startOffset, offset),
+        ),
+      );
+    }
     return [...candidates.values()];
   }
 
@@ -235,6 +280,21 @@ export function provideCompletion(
         });
       }
     }
+  }
+
+  // Bare Hydra facts take precedence over the Strudel global of the same
+  // spelling (ADR-157), but never over a user-declared symbol above.
+  for (const fact of HYDRA_GLOBAL_FACTS) {
+    if (!matches(fact.name, prefix.text)) {
+      continue;
+    }
+    add(
+      hydraCompletionCandidate(
+        fact,
+        'bare',
+        offsetsToRange(context.text, prefix.startOffset, offset),
+      ),
+    );
   }
 
   for (const record of listGlobalRecords(context.database)) {

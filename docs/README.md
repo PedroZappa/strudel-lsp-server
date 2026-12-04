@@ -15,6 +15,7 @@ Start here depending on what you want to do. The [repository README](../README.m
 | [KNOWN_ISSUES.md](KNOWN_ISSUES.md) | Consolidated current limitations and workarounds |
 | [LSP_FEATURES.md](LSP_FEATURES.md) | Exact capability matrix, configuration contract and deliberately unsupported surface |
 | [LANGUAGE_SPECIFICATION.md](LANGUAGE_SPECIFICATION.md) | Evidence-backed Strudel host-language and mini-notation constructs |
+| [HYDRA_FACTS.md](HYDRA_FACTS.md) | Hydra completion, hover and signature facts in `.strudel` buffers: surface, provenance and licensing |
 | [PERFORMANCE.md](PERFORMANCE.md) | Advisory p50/p95/p99 measurements and benchmark methodology |
 
 ## Understanding the implementation
