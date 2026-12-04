@@ -183,6 +183,8 @@ ADR-122 deliberately regenerated the report with `tree-sitter-strudel@2.0.3` aft
 
 ADR-141 regenerated the report again under `tree-sitter-strudel@2.1.0`. The 484 examples still yield 482 clean parses, the same two gaps, 757 symbols, 2,031 references (1,254 unresolved), 369 mini-notation arguments and zero invariant failures. The only aggregate change is the error-node total dropping from 3 to 2 as the 2.1.0 grammar accepts one additional literal region; the adapter projection described above keeps those node kinds out of the stable syntax contract.
 
+ADR-150 deliberately regenerated the report after adding runtime-registered Pattern-method metadata. Parser facts are unchanged: 484 examples, 482 clean parses, the same two gaps and zero invariant failures; the error-node total is recorded as three in the current report. Semantic facts changed because 266 registered globals now resolve as methods: 1,159 symbols, 2,031 references (844 unresolved) and 437 mini-notation arguments. The earlier figures above remain historical phase evidence.
+
 The check runs as `npm run validate:corpus` or `make validate-corpus`, with deliberate regeneration through `npm run validate:corpus:write` or `make validate-corpus-write`. CI runs the check on Node 24 and 26; `validation/README.md` describes the evidence format.
 
 ## Integration requirements

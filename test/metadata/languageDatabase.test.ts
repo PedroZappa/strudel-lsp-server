@@ -264,6 +264,22 @@ void test('semantic engine consumes the generated language database', () => {
   assert.equal(result.miniNotationArguments[0]?.ownerName, 's');
 });
 
+void test('indexes runtime-registered globals as pattern methods and globals', () => {
+  const snapshot = createDefaultLanguageDatabase().getSnapshot();
+  const sound = snapshot.generated.symbols.find((symbol) => symbol.longName === 's');
+  assert.ok(sound !== undefined);
+  assert.equal(sound.patternMethod, true);
+
+  const database = createDefaultLanguageDatabase();
+  assert.equal(database.getMethodRecord('s')?.name, 's');
+  assert.equal(database.getMethodRecord('sound')?.aliasOf, 's');
+  for (const name of ['s', 'n', 'gain', 'lpf', 'stack']) {
+    assert.ok(database.getGlobalRecord(name) !== undefined, `${name} missing as a global`);
+    assert.ok(database.getMethodRecord(name) !== undefined, `${name} missing as a method`);
+  }
+  assert.equal(database.getMethodRecord('sine'), undefined);
+});
+
 void test('indexes unambiguous generated synonyms and curated signatures', () => {
   const database = createDefaultLanguageDatabase();
   const sound = database.getGlobalRecord('sound');
@@ -273,7 +289,8 @@ void test('indexes unambiguous generated synonyms and curated signatures', () =>
 
   const density = database.getMethodRecord('density');
   assert.ok(density !== undefined);
-  assert.equal(density.aliasOf, 'Pattern.fast');
+  assert.equal(density.aliasOf, undefined);
+  assert.equal(density.generatedSignatures?.[0]?.label, 'density(density: number | Pattern)');
 
   assert.equal(database.getGlobalRecord('ir'), undefined);
   assert.equal(database.getGlobalRecord('dt'), undefined);
@@ -316,8 +333,8 @@ void test('curated signatures record pinned source provenance', () => {
   assert.equal(database.getMethodRecord('echo')?.signatures?.[0]?.parameters.length, 3);
   assert.equal(database.getMethodRecord('rev')?.signatures?.[0]?.label, 'rev()');
   assert.equal(
-    database.getMethodRecord('density')?.signatures?.[0]?.label,
-    'fast(factor: number | Pattern)',
+    database.getMethodRecord('sound')?.signatures?.[0]?.label,
+    's(sound: string | Pattern)',
   );
   assert.equal(
     manualSemanticSnapshot.entries.find((entry) => entry.longName === 'note')?.signatures,

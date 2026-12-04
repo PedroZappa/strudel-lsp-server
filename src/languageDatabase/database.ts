@@ -99,6 +99,12 @@ function runtimeRecord(entry: RuntimeSymbolMetadata): LanguageMetadataRecord {
   };
 }
 
+function isPatternMethod(symbol: GeneratedSymbolMetadata): boolean {
+  return (
+    symbol.patternMethod === true || (symbol.memberOf === 'Pattern' && symbol.scope === 'static')
+  );
+}
+
 function unambiguousAliases(
   symbols: readonly GeneratedSymbolMetadata[],
   accepts: (symbol: GeneratedSymbolMetadata) => boolean,
@@ -140,6 +146,7 @@ function buildIndex(data: LanguageVersionData): SnapshotIndex {
     longName: symbol.longName,
     scope: symbol.scope,
     memberOf: symbol.memberOf,
+    patternMethod: symbol.patternMethod,
     synonyms: symbol.synonyms,
     parameters: symbol.parameters,
     signatures: symbol.signatures,
@@ -171,7 +178,7 @@ function buildIndex(data: LanguageVersionData): SnapshotIndex {
     if (symbol.scope === 'global' && !globals.has(symbol.name)) {
       globals.set(symbol.name, record);
     }
-    if (symbol.memberOf === 'Pattern' && symbol.scope === 'static' && !methods.has(symbol.name)) {
+    if (isPatternMethod(symbol) && !methods.has(symbol.name)) {
       methods.set(symbol.name, record);
     }
   }
@@ -192,13 +199,7 @@ function buildIndex(data: LanguageVersionData): SnapshotIndex {
     unambiguousAliases(data.generated.symbols, (symbol) => symbol.scope === 'global'),
     globals,
   );
-  addAliases(
-    unambiguousAliases(
-      data.generated.symbols,
-      (symbol) => symbol.memberOf === 'Pattern' && symbol.scope === 'static',
-    ),
-    methods,
-  );
+  addAliases(unambiguousAliases(data.generated.symbols, isPatternMethod), methods);
 
   for (const entry of runtime) {
     const record = runtimeRecord(entry);

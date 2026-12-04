@@ -49,6 +49,33 @@ void test('incomplete live-coding input never produces error diagnostics', () =>
   );
 });
 
+void test('runtime-registered control methods are not reported as unknown', () => {
+  const complete = createFeatureHarness('note("c4 e4 g4").s("piano Trigger")');
+  assert.deepEqual(provideDiagnostics(complete.context), []);
+
+  const partial = createFeatureHarness('sound("bd").s');
+  assert.deepEqual(provideDiagnostics(partial.context), []);
+
+  const unknown = createFeatureHarness('s("bd").nope("x")');
+  assert.deepEqual(
+    provideDiagnostics(unknown.context).map((diagnostic) => diagnostic.code),
+    ['unknown-pattern-method'],
+  );
+});
+
+void test('chained registered methods stay resolved and show documentation', () => {
+  const text = 's("bd").gain(0.5).stack(s("hh")).slow(2)';
+  assert.deepEqual(provideDiagnostics(createFeatureHarness(text).context), []);
+
+  for (const name of ['gain', 'stack', 'slow']) {
+    const offset = text.indexOf(`.${name}`) + 1;
+    const harness = createFeatureHarness(text, offset);
+    const hover = provideHover(harness.context, offset);
+    assert.ok(hover !== undefined, `${name} has no hover documentation`);
+    assert.match(hover.contents, new RegExp(`\\*\\*${name}\\*\\* — Pattern method`));
+  }
+});
+
 void test('diagnostics configuration remaps severity and supports suppression', () => {
   const unknown = createFeatureHarness('unknownFn()');
   const remapped = parseDiagnosticsConfiguration({

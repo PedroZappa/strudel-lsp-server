@@ -8,6 +8,24 @@ Version `0.3.0` was published on 2026-11-27 from tag `v0.3.0` at commit `b3451e2
 
 No changes are recorded here yet.
 
+## [1.3.0] - 2026-12-04
+
+Prepared as the exact `1.3.0` release candidate for tag `v1.3.0` under ADR-151. It is not tagged or published at the time this section is written; `1.2.1` remains the latest published release and the published `1.2.0` and `1.2.1` artifacts remain unchanged. The candidate is an additive MINOR: the advertised capability matrix, configuration keys and defaults, diagnostic codes and supported platform floor are unchanged. Full user-facing notes are in `.github/RELEASE_NOTES_v1.3.0.md`.
+
+### Added
+
+- Runtime-registered Strudel functions are indexed as Pattern methods from the integrity-checked pinned `@strudel/core@1.2.6` source. The generated snapshot carries 266 `patternMethod` facts covering controls and registered pattern functions such as `s`, `sound`, `gain`, `n`, `lpf`, `speed`, `stack` and `cat` (ADR-150).
+- Selected `strudel-lsp-server@1.3.0`, tag `v1.3.0` and operator `pedrozappa` for a controlled OIDC release candidate (ADR-151).
+
+### Fixed
+
+- Complete chained calls such as `note("c4 e4 g4").s("piano Trigger")` and `s("bd").gain(0.5).stack(s("hh")).slow(2)` no longer produce `unknown-pattern-method` or cascade unresolved types to downstream methods. Hover and signature help show the pinned documentation for those methods. Genuinely unknown methods still produce a finding; no capability, configuration key, diagnostic code or severity changed (ADR-150).
+
+### Changed
+
+- Regenerated `src/languageDatabase/generated.ts` and `validation/real-corpus.json`. Unresolved corpus references fell from 1,254 to 844 and mini-notation arguments rose from 369 to 437; parser facts and all range/incremental invariants are unchanged. Historical phase and release evidence remains point-in-time and is not rewritten (ADR-150).
+- The fix applies to published `1.2.0` and `1.2.1` behaviour, which remains immutable; the correction requires a new `1.3.0` version through the controlled tag-gated workflow (ADR-150, ADR-151).
+
 ## [1.2.1] - 2026-12-02
 
 Published on 2026-12-02 from tag `v1.2.1` at commit `28ee90d6e9ebf772dcbf0d08fc88ada655ec6072` through the controlled OIDC workflow with `pedrozappa` as operator. ADR-146 authorized the release, ADR-147 records the exact tag audit and ADR-148 records the registry, provenance and smoke evidence. `1.2.0` and earlier releases remain available. This PATCH changes no advertised capability, trigger character, configuration key, diagnostic code, severity vocabulary, supported platform, Strudel snapshot or runtime dependency. Full user-facing notes are in `.github/RELEASE_NOTES_v1.2.1.md`.

@@ -15,6 +15,10 @@ Authority: `AGENTS.md` sections 2–18, the specifications under `docs/`, and th
 
 Published versions remain immutable; corrections require a new version through the same tag-gated workflow.
 
+## Active candidate
+
+ADR-151 authorizes the replacement exact `1.3.0` candidate from tag `v1.3.0` with operator `pedrozappa`. It corrects runtime-registered Pattern-method resolution after `1.2.0` and `1.2.1` were published (ADR-150) without changing the frozen capability, configuration or diagnostic-code contracts. The candidate is unprepared for publication until the full gate is repeated on a new exact commit, a `v1.3.0` deployment tag policy exists and publication is separately approved. ADR-149's project-scoped rename research remains unimplemented and is not part of this candidate.
+
 ## Planning gates
 
 - A **proposed** item needs phase-specific authorization before implementation. A **candidate** needs a concrete usefulness and safety case. A **research** item produces evidence and an ADR recommendation, not a capability. A **watch item** has no phase until its trigger occurs.

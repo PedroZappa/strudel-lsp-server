@@ -586,7 +586,7 @@ void test('ADR-106 pins published-v1 editor-client smoke evidence and current-st
   assert.match(featuresDoc, /26 isolated tests/);
   assert.match(featuresDoc, /ten parser-integration tests/);
   assert.match(featuresDoc, /ten isolated tests/);
-  assert.match(featuresDoc, /302 tests in the current working tree/);
+  assert.match(featuresDoc, /307 tests in the current working tree/);
   assert.doesNotMatch(featuresDoc, /175\/175/);
   assert.doesNotMatch(featuresDoc, /174 tests/);
   assert.match(testingStrategy, /current working-tree gate is 275\/275/);
@@ -1087,7 +1087,7 @@ void test('ADR-122 completes the upstream parser-gap revisit without release aut
   assert.match(changelog, /upstream parser-gap revisit under ADR-122/);
   assert.match(changelog, /^## \[1\.1\.0\]/m);
 
-  assert.equal(packageJson.version, '1.2.1');
+  assert.equal(packageJson.version, '1.3.0');
   assert.equal(packageJson.dependencies['tree-sitter-strudel'], '2.1.0');
   assert.equal(packageLock.packages['node_modules/tree-sitter-strudel']?.version, '2.1.0');
 
@@ -1127,7 +1127,7 @@ void test('ADR-123 records advisory platform evidence without release authorizat
   assert.match(changelog, /advisory platform evidence under ADR-123/);
   assert.match(changelog, /^## \[1\.1\.0\]/m);
 
-  assert.equal(packageJson.version, '1.2.1');
+  assert.equal(packageJson.version, '1.3.0');
   const phase31Section = roadmap.slice(roadmap.indexOf('### Phase 31 —'));
   assert.equal(phase31Section.match(/^- \[x\]/gm)?.length ?? 0, 14);
   assert.equal(phase31Section.match(/^- \[ \] /gm)?.length ?? 0, 0);
@@ -1159,7 +1159,7 @@ void test('ADR-124 records runtime extraction research without an implemented ex
   assert.match(changelog, /Node-compatible runtime-extraction research under ADR-124/);
   assert.match(changelog, /^## \[1\.1\.0\]/m);
 
-  assert.equal(packageJson.version, '1.2.1');
+  assert.equal(packageJson.version, '1.3.0');
   assert.equal(packageJson.dependencies['@strudel/core'], undefined);
   assert.equal(packageJson.dependencies['tree-sitter-strudel'], '2.1.0');
   const phase31Section = roadmap.slice(roadmap.indexOf('### Phase 31 —'));
@@ -1187,7 +1187,7 @@ void test('ADR-125 records npm-release tag-policy preflight without a workflow c
   assert.match(changelog, /`npm-release` tag-policy preflight under ADR-125/);
   assert.match(changelog, /^## \[1\.1\.0\]/m);
 
-  assert.equal(packageJson.version, '1.2.1');
+  assert.equal(packageJson.version, '1.3.0');
   assert.equal(packageJson.dependencies['@strudel/core'], undefined);
   assert.equal(packageJson.dependencies['tree-sitter-strudel'], '2.1.0');
   assert.doesNotMatch(workflow, /v1\.1\.0/);
@@ -1232,7 +1232,7 @@ void test('ADR-126 records published-package evidence review without a release c
   assert.doesNotMatch(workflow, /sbom/i);
   assert.match(workflow, /npm audit signatures --prefix/);
 
-  assert.equal(packageJson.version, '1.2.1');
+  assert.equal(packageJson.version, '1.3.0');
   assert.equal(packageJson.dependencies['@strudel/core'], undefined);
   assert.equal(packageJson.dependencies['tree-sitter-strudel'], '2.1.0');
 
@@ -1260,7 +1260,7 @@ void test('ADR-127 records the original TypeDoc backport gate as point-in-time e
   assert.match(changelog, /Rechecked the ADR-089 TypeDoc backport removal gate/);
   assert.match(changelog, /^## \[1\.1\.0\]/m);
 
-  assert.equal(packageJson.version, '1.2.1');
+  assert.equal(packageJson.version, '1.3.0');
   assert.doesNotMatch(workflow, /1\.1\.0/);
 
   const phase31Section = roadmap.slice(roadmap.indexOf('### Phase 31 —'));
@@ -1313,7 +1313,7 @@ void test('ADR-128 quarantines legacy prototype directories without deletion', (
   assert.match(prettierIgnore, /^server\/$/m);
   assert.deepEqual(packageJson.files, ['dist/src', 'LICENSE']);
 
-  assert.equal(packageJson.version, '1.2.1');
+  assert.equal(packageJson.version, '1.3.0');
   assert.doesNotMatch(workflow, /1\.1\.0/);
 
   const phase31Section = roadmap.slice(roadmap.indexOf('### Phase 31 —'));
@@ -1371,7 +1371,7 @@ void test('ADR-129 keeps runtime audit blocking and full audit advisory in both 
   }
   assert.match(workflow, /npm audit signatures --prefix/);
   assert.deepEqual(packageJson.files, ['dist/src', 'LICENSE']);
-  assert.equal(packageJson.version, '1.2.1');
+  assert.equal(packageJson.version, '1.3.0');
   assert.doesNotMatch(workflow, /1\.1\.0/);
 
   const phase31Section = roadmap.slice(roadmap.indexOf('### Phase 31 —'));
@@ -1398,7 +1398,7 @@ void test('ADR-130 records the second TypeDoc gate recheck as point-in-time evid
   assert.match(changelog, /Reconfirmed the ADR-089 TypeDoc backport removal gate/);
   assert.match(changelog, /^## \[1\.1\.0\]/m);
 
-  assert.equal(packageJson.version, '1.2.1');
+  assert.equal(packageJson.version, '1.3.0');
   assert.doesNotMatch(workflow, /1\.1\.0/);
 
   const phase31Section = roadmap.slice(roadmap.indexOf('### Phase 31 —'));
@@ -1428,7 +1428,7 @@ void test('ADR-131 replaces TypeDoc with typeref and removes the local backport'
   assert.match(changelog, /Replaced the TypeDoc API generator with typeref/);
   assert.match(changelog, /^## \[1\.1\.0\]/m);
 
-  assert.equal(packageJson.version, '1.2.1');
+  assert.equal(packageJson.version, '1.3.0');
   assert.equal(packageJson.devDependencies.typeref, '0.2.0');
   assert.equal(packageJson.devDependencies.typedoc, undefined);
   assert.equal(packageJson.overrides, undefined);
@@ -1488,7 +1488,7 @@ void test('ADR-132 verifies Phase 31 exit criteria without accepting Phase 31 or
   assert.match(testingStrategy, /^## Phase 31 exit-criteria verification \(ADR-132\)$/m);
   assert.match(changelog, /Verified all five Phase 31 exit criteria under ADR-132/);
   assert.match(changelog, /^## \[1\.1\.0\]/m);
-  assert.equal(packageJson.version, '1.2.1');
+  assert.equal(packageJson.version, '1.3.0');
   assert.doesNotMatch(workflow, /1\.1\.0/);
 
   const phase31Section = roadmap.slice(roadmap.indexOf('### Phase 31 —'));
@@ -1521,7 +1521,7 @@ void test('ADR-133 accepts Phase 30 without accepting Phase 31 or a release', ()
   assert.match(featuresDoc, /ADR-133 accepts Phase 30/);
   assert.match(changelog, /Accepted Phase 30 under ADR-133/);
   assert.match(changelog, /^## \[1\.1\.0\]/m);
-  assert.equal(packageJson.version, '1.2.1');
+  assert.equal(packageJson.version, '1.3.0');
   assert.doesNotMatch(workflow, /1\.1\.0/);
 
   const phase30Section = roadmap.slice(
@@ -1561,7 +1561,7 @@ void test('ADR-134 accepts Phase 31 without a release', () => {
   assert.match(featuresDoc, /ADR-134 accepts Phase 31/);
   assert.match(changelog, /Accepted Phase 31 under ADR-134/);
   assert.match(changelog, /^## \[1\.1\.0\]/m);
-  assert.equal(packageJson.version, '1.2.1');
+  assert.equal(packageJson.version, '1.3.0');
   assert.doesNotMatch(workflow, /1\.1\.0/);
 
   const phase30Section = roadmap.slice(
@@ -1587,7 +1587,7 @@ void test('ADR-135 adds documented sound candidates without new contracts', () =
     /ADR-135 extracts names from pinned official examples for completion and hover presentation only/,
   );
   assert.match(changelog, /Added provenance-backed documented sound examples/);
-  assert.equal(packageJson.version, '1.2.1');
+  assert.equal(packageJson.version, '1.3.0');
   assert.match(changelog, /^## \[1\.1\.0\]/m);
   assert.doesNotMatch(workflow, /1\.1\.0/);
 });
@@ -1605,9 +1605,9 @@ void test('ADR-136 authorizes the exact v1.1.0 candidate release', () => {
   assert.match(testingStrategy, /^## v1\.1\.0 candidate evidence \(ADR-136\)$/m);
   assert.match(changelog, /^## \[1\.1\.0\] - 2026-11-29$/m);
   assert.match(releaseNotesV1_1_0, /not published and the tag is not created/);
-  assert.equal(packageJson.version, '1.2.1');
-  assert.equal(packageLock.version, '1.2.1');
-  assert.equal(packageLock.packages['']?.version, '1.2.1');
+  assert.equal(packageJson.version, '1.3.0');
+  assert.equal(packageLock.version, '1.3.0');
+  assert.equal(packageLock.packages['']?.version, '1.3.0');
   assert.doesNotMatch(workflow, /1\.1\.0/);
 });
 
@@ -1621,14 +1621,14 @@ void test('ADR-137 records the exact v1.1.0 candidate audit and tag policy', () 
   assert.match(testingStrategy, /68777376/);
   assert.match(testingStrategy, /e612bbf8722923fbefca5c398cb7b40280705f09/);
   assert.match(testingStrategy, /current working-tree gate is 275\/275/);
-  assert.match(featuresDoc, /302 tests in the current working tree/);
+  assert.match(featuresDoc, /307 tests in the current working tree/);
   assert.match(featuresDoc, /ADR-137 exact local-tag audit contract/);
   assert.match(
     changelog,
     /Recorded the exact local `v1\.1\.0` tag audit and exact `npm-release` tag policy/,
   );
   assert.match(releaseNotesV1_1_0, /ADR-137 recorded the exact local-tag audit/);
-  assert.equal(packageJson.version, '1.2.1');
+  assert.equal(packageJson.version, '1.3.0');
   assert.doesNotMatch(workflow, /1\.1\.0/);
 });
 
@@ -1660,13 +1660,13 @@ void test('ADR-138 records the exact v1.1.0 publication evidence', () => {
   );
   assert.match(testingStrategy, /^## v1\.1\.0 publication evidence \(ADR-138\)$/m);
   assert.match(testingStrategy, /current working-tree gate is 275\/275/);
-  assert.match(featuresDoc, /302 tests in the current working tree/);
+  assert.match(featuresDoc, /307 tests in the current working tree/);
   assert.match(featuresDoc, /ADR-138 publication-evidence contract/);
   assert.match(roadmap, /ADR-138 records the subsequent controlled publication/);
   assert.match(changelog, /Published the audited tag through unchanged workflow run `46305978190`/);
   assert.match(releaseNotesV1_1_0, /Published by operator `pedrozappa`/);
   assert.match(readme, /latest published version is `1\.2\.1`/);
-  assert.equal(packageJson.version, '1.2.1');
+  assert.equal(packageJson.version, '1.3.0');
   assert.doesNotMatch(workflow, /1\.1\.0/);
 });
 
@@ -1689,7 +1689,7 @@ void test('ADR-140 replaces the interim formatter dependency with the registry r
 
   assert.equal(packageJson.dependencies['strudel-formatter'], '0.1.0');
   assert.equal(packageLock.packages['node_modules/strudel-formatter']?.version, '0.1.0');
-  assert.equal(packageJson.version, '1.2.1');
+  assert.equal(packageJson.version, '1.3.0');
   assert.match(changelog, /^## \[1\.1\.0\]/m);
 });
 
@@ -1718,7 +1718,7 @@ void test('ADR-141 pins 2.1.0 with a stable syntax projection and no release', (
 
   assert.equal(packageJson.dependencies['tree-sitter-strudel'], '2.1.0');
   assert.equal(packageLock.packages['node_modules/tree-sitter-strudel']?.version, '2.1.0');
-  assert.equal(packageJson.version, '1.2.1');
+  assert.equal(packageJson.version, '1.3.0');
   assert.match(changelog, /^## \[1\.1\.0\]/m);
 });
 
@@ -1739,9 +1739,9 @@ void test('ADR-142 authorizes the exact v1.2.0 candidate release', () => {
   assert.match(candidateNotes, /Published by operator `pedrozappa`/);
   assert.match(candidateNotes, /strudel-formatter@0\.1\.0/);
   assert.match(candidateNotes, /tree-sitter-strudel@2\.1\.0/);
-  assert.equal(packageJson.version, '1.2.1');
-  assert.equal(packageLock.version, '1.2.1');
-  assert.equal(packageLock.packages['']?.version, '1.2.1');
+  assert.equal(packageJson.version, '1.3.0');
+  assert.equal(packageLock.version, '1.3.0');
+  assert.equal(packageLock.packages['']?.version, '1.3.0');
 });
 
 void test('ADR-143 records the exact v1.2.0 local tag audit without publishing', () => {
@@ -1755,7 +1755,7 @@ void test('ADR-143 records the exact v1.2.0 local tag audit without publishing',
   );
   assert.match(decisions, /The tag was not pushed, no workflow ran/);
   assert.match(testingStrategy, /^## Exact `v1\.2\.0` candidate audit \(ADR-143\)$/m);
-  assert.equal(packageJson.version, '1.2.1');
+  assert.equal(packageJson.version, '1.3.0');
   assert.doesNotMatch(changelog, /Published the audited tag through.*v1\.2\.0/);
 });
 
@@ -1778,7 +1778,7 @@ void test('ADR-144 records the completed v1.2.0 publication and visibility race'
   assert.match(readme, /`1\.2\.1` is the latest published release/);
   assert.match(publishedNotes, /Published by operator `pedrozappa`/);
   assert.match(publishedNotes, /visibility wait exhausted its 12 attempts/);
-  assert.equal(packageJson.version, '1.2.1');
+  assert.equal(packageJson.version, '1.3.0');
 });
 
 void test('ADR-145 pins the remediated cross-spawn lockfile entry without manifest changes', () => {
@@ -1789,7 +1789,7 @@ void test('ADR-145 pins the remediated cross-spawn lockfile entry without manife
   assert.equal(packageLock.packages['node_modules/cross-spawn']?.version, '7.1.2');
   assert.equal(packageJson.overrides, undefined);
   assert.equal(packageJson.dependencies['cross-spawn'], undefined);
-  assert.equal(packageJson.version, '1.2.1');
+  assert.equal(packageJson.version, '1.3.0');
 });
 
 void test('ADR-146 authorizes the exact v1.2.1 documentation candidate', () => {
@@ -1805,9 +1805,10 @@ void test('ADR-146 authorizes the exact v1.2.1 documentation candidate', () => {
   assert.match(changelog, /^## \[1\.2\.1\] - 2026-12-02$/m);
   assert.match(candidateNotes, /Published from exact tag `v1\.2\.1`/);
   assert.match(candidateNotes, /documentation-only PATCH/);
-  assert.equal(packageJson.version, '1.2.1');
-  assert.equal(packageLock.version, '1.2.1');
-  assert.equal(packageLock.packages['']?.version, '1.2.1');
+  assert.match(
+    decisions,
+    /Bump `package\.json` and both root lockfile version fields to `1\.2\.1`/,
+  );
 });
 
 void test('ADR-147 records the exact v1.2.1 local tag audit without publishing', () => {
@@ -1817,7 +1818,7 @@ void test('ADR-147 records the exact v1.2.1 local tag audit without publishing',
   assert.match(decisions, /id `69248411`/);
   assert.match(decisions, /The tag was not pushed, no workflow ran/);
   assert.match(testingStrategy, /^## Exact `v1\.2\.1` candidate audit \(ADR-147\)$/m);
-  assert.equal(packageJson.version, '1.2.1');
+  assert.match(decisions, /It is not a second publication authorization/);
 });
 
 void test('ADR-148 records the completed v1.2.1 publication', () => {
@@ -1831,7 +1832,7 @@ void test('ADR-148 records the completed v1.2.1 publication', () => {
   assert.match(testingStrategy, /^## `v1\.2\.1` publication evidence \(ADR-148\)$/m);
   assert.match(changelog, /^## \[1\.2\.1\] - 2026-12-02$/m);
   assert.match(readme, /`1\.2\.1` is the latest published release/);
-  assert.equal(packageJson.version, '1.2.1');
+  assert.match(decisions, /`1\.2\.1` remains the latest published release/);
 });
 
 void test('ADR-149 records project-scoped rename research without implementation', () => {
@@ -1844,7 +1845,44 @@ void test('ADR-149 records project-scoped rename research without implementation
     currentRoadmap,
     /ADR-149 records the outcome without implementing or authorizing the capability/,
   );
-  assert.equal(packageJson.version, '1.2.1');
+  assert.match(decisions, /Recommend targeting a future `v1\.3\.0` MINOR candidate/);
+});
+
+void test('ADR-150 records the runtime Pattern-method metadata correctness fix', () => {
+  assert.match(decisions, /^## ADR-150 — Runtime-registered Pattern method metadata$/m);
+  assert.match(decisions, /266 documented globals on `Pattern\.prototype`/);
+  assert.match(
+    decisions,
+    /no capability, trigger, configuration key, diagnostic code, severity, dependency, parser change/,
+  );
+  assert.match(decisions, /Published `1\.2\.0` and `1\.2\.1` artifacts remain immutable/);
+  assert.match(testingStrategy, /^## ADR-150 metadata correctness validation/m);
+  assert.match(changelog, /^## \[1\.3\.0\] - 2026-12-04$/m);
+  assert.match(changelog, /Runtime-registered Strudel functions/);
+  assert.equal(packageJson.version, '1.3.0');
+});
+
+void test('ADR-151 authorizes the exact v1.3.0 candidate release', () => {
+  const candidateNotes = readFileSync(
+    join(repositoryRoot, '.github', 'RELEASE_NOTES_v1.3.0.md'),
+    'utf8',
+  );
+  assert.match(decisions, /^## ADR-151 — v1\.3\.0 release authorization$/m);
+  assert.match(decisions, /exact npm version `strudel-lsp-server@1\.3\.0`/);
+  assert.match(decisions, /exact tag `v1\.3\.0`/);
+  assert.match(decisions, /operator `pedrozappa`/);
+  assert.match(decisions, /additive MINOR classification/);
+  assert.match(decisions, /does not permit a local publish/);
+  assert.match(decisions, /Each `git add`, `git commit`, `git tag` and `git push`/);
+  assert.match(roadmap, /ADR-151 authorizes the replacement exact `1\.3\.0` candidate/);
+  assert.match(changelog, /^## \[1\.3\.0\] - 2026-12-04$/m);
+  assert.match(candidateNotes, /not published and the tag is not created/);
+  assert.match(candidateNotes, /strudel-formatter@0\.1\.0/);
+  assert.match(candidateNotes, /tree-sitter-strudel@2\.1\.0/);
+  assert.match(candidateNotes, /ADR-150/);
+  assert.equal(packageJson.version, '1.3.0');
+  assert.equal(packageLock.version, '1.3.0');
+  assert.equal(packageLock.packages['']?.version, '1.3.0');
 });
 
 void test('user manual and development notes split user guidance from process detail', () => {
@@ -2082,9 +2120,9 @@ void test('release verifier switches from dry-run parity to published registry p
 
 void test('changelog and current release notes match the release manifest', () => {
   const version = packageJson.version.replaceAll('.', '\\.');
-  assert.equal(packageJson.version, '1.2.1');
-  assert.equal(packageLock.version, '1.2.1');
-  assert.equal(packageLock.packages['']?.version, '1.2.1');
+  assert.equal(packageJson.version, '1.3.0');
+  assert.equal(packageLock.version, '1.3.0');
+  assert.equal(packageLock.packages['']?.version, '1.3.0');
   assert.match(changelog, new RegExp(`^## \\[${version}\\] - \\d{4}-\\d{2}-\\d{2}$`, 'm'));
   assert.match(changelog, /^## \[Unreleased\]$/m);
   assert.match(changelog, /^### Known issues$/m);

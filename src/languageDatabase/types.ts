@@ -37,6 +37,8 @@ export interface GeneratedSymbolMetadata {
   readonly kind: MetadataRecordKind;
   readonly scope: MetadataScope;
   readonly memberOf?: string;
+  /** True when pinned Strudel source registers the global on `Pattern.prototype`. */
+  readonly patternMethod?: boolean;
   readonly returnType: StrudelTypeKind;
   readonly description?: string;
   readonly examples: readonly string[];

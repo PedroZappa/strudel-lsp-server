@@ -1,6 +1,6 @@
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 
 import { reference } from '@strudel/reference';
 import { format, resolveConfig } from 'prettier';
@@ -210,7 +210,22 @@ function inferReturnType(doc) {
   return 'Unknown';
 }
 
-function toSymbol(doc) {
+/**
+ * Strudel registers controls and pattern functions on `Pattern.prototype` at runtime
+ * (`@strudel/core@1.2.6 pattern.mjs:1605-1686` and `controls.mjs:36-54, 63-94`).
+ * The reference JSDoc does not record `@memberof Pattern` for those globals, so the
+ * pinned runtime prototype is the authoritative source for this metadata field.
+ */
+async function collectPatternMethods() {
+  const coreRoot = join(repositoryRoot, 'node_modules', '@strudel', 'core');
+  const patternModule = pathToFileURL(join(coreRoot, 'pattern.mjs')).href;
+  const controlsModule = pathToFileURL(join(coreRoot, 'controls.mjs')).href;
+  const { Pattern } = await import(patternModule);
+  await import(controlsModule);
+  return new Set(Object.getOwnPropertyNames(Pattern.prototype));
+}
+
+function toSymbol(doc, patternMethods) {
   if (typeof doc.name !== 'string' || doc.name === '') {
     return undefined;
   }
@@ -266,6 +281,9 @@ function toSymbol(doc) {
   if (typeof doc.memberof === 'string' && doc.memberof !== '') {
     symbol.memberOf = doc.memberof;
   }
+  if (symbol.scope === 'global' && patternMethods.has(symbol.name)) {
+    symbol.patternMethod = true;
+  }
   if (doc.deprecated === true) {
     symbol.deprecated = true;
   }
@@ -279,9 +297,9 @@ function toSymbol(doc) {
   return symbol;
 }
 
-function createSnapshot(sources) {
+function createSnapshot(sources, patternMethods) {
   const symbols = reference.docs
-    .map(toSymbol)
+    .map((doc) => toSymbol(doc, patternMethods))
     .filter((symbol) => symbol !== undefined)
     .sort(
       (left, right) =>
@@ -301,7 +319,7 @@ async function main() {
   const outputPath = parseOutputPath(process.argv.slice(2));
   const lock = readJson(join(repositoryRoot, 'package-lock.json'));
   const sources = verifyPinnedSources(lock);
-  const snapshot = createSnapshot(sources);
+  const snapshot = createSnapshot(sources, await collectPatternMethods());
 
   const source = `import type { GeneratedMetadataSnapshot } from './types.js';\n\nexport const generatedMetadata = ${JSON.stringify(
     snapshot,
