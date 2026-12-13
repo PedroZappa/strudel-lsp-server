@@ -1998,6 +1998,34 @@ void test('ADR-166 records the completed v1.4.0 publication', () => {
   assert.match(changelog, /published on 2026-12-04 from tag `v1\.4\.0`/);
 });
 
+void test('ADR-171 authorizes the dispatched v1.5.0 publication and scoped client-audit exception', () => {
+  const dispatchWorkflow = readFileSync(
+    join(repositoryRoot, '.github', 'workflows', 'release-dispatch.yml'),
+    'utf8',
+  );
+  assert.match(
+    decisions,
+    /^## ADR-171 — `v1\.5\.0` controlled publication and prototype-client audit exception$/m,
+  );
+  assert.match(decisions, /immutable tag `v1\.5\.0`/);
+  assert.match(decisions, /GHSA-3924-r96c-gp9w/);
+  assert.match(decisions, /exact `main` deployment policy/);
+  assert.match(
+    decisions,
+    /supersedes the blocking client-audit step of ADR-129 only for this one publication/,
+  );
+  assert.match(dispatchWorkflow, /inputs\.version == '1\.5\.0' && inputs\.ref == 'v1\.5\.0'/);
+  assert.match(dispatchWorkflow, /ref: \$\{\{ inputs\.ref \}\}/);
+  assert.match(dispatchWorkflow, /run: npm publish --access public/);
+  assert.match(dispatchWorkflow, /id-token: write/);
+  assert.match(dispatchWorkflow, /run: npm audit --omit=dev/);
+  assert.match(
+    dispatchWorkflow,
+    /Audit prototype client dependencies \(advisory for v1\.5\.0, ADR-171\)/,
+  );
+  assert.equal(packageJson.version, '1.5.0');
+});
+
 void test('user manual and development notes split user guidance from process detail', () => {
   const userManual = readFileSync(join(repositoryRoot, 'docs', 'USER_MANUAL.md'), 'utf8');
   const examples = readFileSync(join(repositoryRoot, 'docs', 'EXAMPLES.md'), 'utf8');
