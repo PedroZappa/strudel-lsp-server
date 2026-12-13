@@ -1,4 +1,4 @@
-Release notes candidate for `strudel-lsp-server@1.5.0`, prepared for tag `v1.5.0` with `pedrozappa` as operator under ADR-169 and ADR-170. This is an additive MINOR on top of published `1.4.0` under ADR-063. The candidate is **not published** by this repository state: no `v1.5.0` tag is pushed and publication is performed separately on the machine holding npm credentials. Published `1.4.0` and earlier releases remain immutable and unchanged.
+Release notes for `strudel-lsp-server@1.5.0`, published on 2026-12-13 from exact tag `v1.5.0` at commit `5ed9a785b98fb17f706e9eb9f440722d274f2039` under ADR-170 and ADR-171 with `pedrozappa` as operator. ADR-169 accepted Phase 34 as an additive MINOR on top of published `1.4.0` under ADR-063, ADR-172 records the exact local tag audit and ADR-173 records the registry, provenance and smoke evidence. `1.4.0` and earlier releases remain available and unchanged.
 
 ## Requirements and pinned versions
 
@@ -24,7 +24,7 @@ Published `1.4.0` capabilities are not removed or made incompatible. The adverti
 
 ## Install and launch
 
-Install after publication:
+Install:
 
 ```bash
 npm install --global strudel-lsp-server@1.5.0
@@ -47,11 +47,15 @@ Configure the LSP client to launch `strudel-lsp-server` over stdio. For a source
 
 ## Verification
 
-The candidate gate is recorded in `docs/TESTING_STRATEGY.md`: strict TypeScript, ESLint, Prettier, API-documentation check, full tests, corpus validation, package-contents verification and advisory benchmarks. On Linux x64 with Node `26.14.0`, `npm run check`, `npm run validate:corpus`, `npm run docs:api:check`, `npm run benchmark:check` and `npm run verify:contents` passed after the merged catalog regeneration. Only the `completion-medium` advisory baseline changed relative to `1.4.0`; the other committed workload values and advisory entries are unchanged. ADR-169 accepts Phase 34 and ADR-170 authorizes the exact release identity. `verify:release`, tag creation and publication are deliberately left to the machine that holds the npm credentials.
+Candidate and publication gates are recorded in `docs/TESTING_STRATEGY.md`: strict TypeScript, ESLint, Prettier, API-documentation check, full tests, corpus validation, package-contents verification and advisory benchmarks. On Linux x64 with Node `26.14.0`, the Phase 34 gate passed; on darwin-arm64 with Node `26.8.2` the exact-commit gate passed 332/332 tests, corpus validation, all 20 benchmark baselines, package/consumer checks and `verify:release` with pack/publish dry-run parity. On Linux x64 with Node `26.13.1`, controlled workflow run `49138012652` repeated the full gate on the immutable tag and published successfully. Only the `completion-medium` advisory baseline changed relative to `1.4.0`. A client-only `minimatch` advisory was advisory for this dispatch under ADR-171; the runtime audit remained blocking.
 
 ## Corrections and rollback
 
 npm versions are immutable. If a defect is found after publication, the fix will use a new version through the same tag-gated workflow; the published version will not be replaced. A known-bad version may be deprecated with an npm warning naming the replacement version. Unpublishing is reserved for exceptional security, legal or policy cases because it is irreversible and does not free the version number; it requires explicit operator authorization. See ADR-045 in `docs/DECISIONS.md`.
+
+## Publication record
+
+Published on 2026-12-13 from tag `v1.5.0` at commit `5ed9a785b98fb17f706e9eb9f440722d274f2039` through `.github/workflows/release.yml` under the `npm-release` environment with OIDC trusted publishing and `pedrozappa` as operator. Controlled workflow run `49138012652` completed with validation job `151156172437` and dispatch publish job `151156789090` both successful. `dist-tags.latest` is `1.5.0`, `gitHead` is `5ed9a785b98fb17f706e9eb9f440722d274f2039`, the tarball is 186 files with shasum `960c44d376c55f6abc1e171fc832a0b7dbda7362` and integrity `sha512-wbFTOPQRXxqoJHCv+1A7x2D57k3qhxdo4usEVswp7GsAtJc+b/p58W6x7rE6Kv21954fhwWhGL2uEIRxx/+8lQ==`. A clean public-registry install reported 12 verified signatures and 3 verified attestations; SLSA v1 provenance was verified for ref `refs/tags/v1.5.0`, repository `https://github.com/PedroZappa/strudel-lsp-server` and workflow path `.github/workflows/release.yml`. GitHub release `v1.5.0` was created from the exact tag; `validation/release-1.5.0.json` records the evidence. No local publish, republish, deprecation, unpublish, retag or manual dist-tag change was performed.
 
 ## Links
 

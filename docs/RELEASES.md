@@ -19,14 +19,20 @@ Published versions are immutable. Corrections use a new version through the same
 | `1.2.1` | 2026-12-02 | [Release notes](../.github/RELEASE_NOTES_v1.2.1.md)                                            | Documentation-only PATCH; no contract or runtime-dependency change.                                                                                          |
 | `1.3.0` | 2026-12-04 | [Release notes](../.github/RELEASE_NOTES_v1.3.0.md)                                            | Runtime-registered Pattern-method resolution; parser pin `2.1.1`.                                                                                            |
 | `1.4.0` | 2026-12-04 | [Release notes](../.github/RELEASE_NOTES_v1.4.0.md)                                            | Offline Hydra and Strudel runtime facts; authoritative Pattern return types and registered globals.                                                          |
+| `1.5.0` | 2026-12-13 | [Release notes](../.github/RELEASE_NOTES_v1.5.0.md)                                            | Complete pinned Strudel 1.2.6 Pattern method inventory across all fifteen method-registering packages; no contract change.                                   |
 
-The latest published release is `1.4.0`. Pin an exact version for reproducible installs.
+The latest published release is `1.5.0`. Pin an exact version for reproducible installs.
 
-A `1.5.0` additive MINOR candidate is prepared in the working tree under ADR-170, with CHANGELOG and candidate notes in `.github/RELEASE_NOTES_v1.5.0.md`. It is **not published**, no `v1.5.0` tag is pushed, and publication is performed separately on the machine holding npm credentials. Do not install `1.5.0` until that publication is confirmed.
-
-A `1.4.0` additive MINOR candidate is prepared in the working tree under ADR-162, with CHANGELOG and candidate notes in `.github/RELEASE_NOTES_v1.4.0.md`. It is **not published**, no `v1.4.0` tag is pushed, and publication is performed separately on the machine holding npm credentials. Do not install `1.4.0` until that publication is confirmed.
+`1.5.0` was published on 2026-12-13 from the immutable `v1.5.0` tag under ADR-170 and ADR-171; ADR-172 records the exact tag audit and ADR-173 records the publication evidence. The earlier candidate-only statements were reconciled after publication and do not affect the immutable tarball.
 
 ## Migration notes
+
+### To `1.5.0` from `1.4.x`
+
+- Hover and diagnostics now recognise the complete pinned Strudel 1.2.6 Pattern method inventory registered by all fifteen packages, including inline visualizers such as `._spectrum()` and `._scope()`, documented methods from draw, tonal, xen, csound and codemirror, instance-scoped methods and internal plain-value variants. Genuinely unknown names still produce the existing informational finding.
+- Twelve exact-pinned `@strudel@1.2.6` development packages are metadata inputs with verified version, integrity, licence and repository provenance. No Strudel runtime is imported by the published server and no upstream source is vendored.
+- Completion reuses its replacement range and caches method records and documentation; the `completion-medium` advisory benchmark baseline was deliberately re-established. No latency SLA is claimed.
+- No capability, trigger character, diagnostic code, severity, configuration key, supported platform or Strudel snapshot changed. The parser pin remains `tree-sitter-strudel@2.1.1`, and published `1.4.x` artifacts remain immutable.
 
 ### To `1.4.0` from `1.3.x`
 

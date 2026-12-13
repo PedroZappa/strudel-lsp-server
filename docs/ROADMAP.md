@@ -1,21 +1,26 @@
 # Roadmap
 
-Status: `v1.4.0` is the latest published release under ADR-166; it carries offline Hydra and Strudel runtime facts and authoritative Pattern return types (ADR-160/163). `v1.3.0` corrected runtime-registered Pattern-method resolution (ADR-150) and pins `tree-sitter-strudel@2.1.1` (ADR-152); `v1.2.1` was a documentation-only PATCH recorded in ADR-148 and `v1.2.0` introduced formatter-backed formatting. All earlier phases and their evidence are archived in [ROADMAP_ARCHIVE.md](ROADMAP_ARCHIVE.md), including accepted Phases 28–31 and the full live roadmap as of 2026-12-02. This document contains future planning after `v1.2.1`. Phases 32 and 33 were accepted as additive MINOR increments and published in `v1.4.0` under ADR-164/165/166.
+Status: `v1.5.0` is the latest published release under ADR-173; it carries the complete pinned Strudel 1.2.6 Pattern method inventory (ADR-167). `v1.4.0` published offline Hydra and Strudel runtime facts and authoritative Pattern return types (ADR-160/163) under ADR-164/165/166; `v1.3.0` corrected runtime-registered Pattern-method resolution (ADR-150) and pins `tree-sitter-strudel@2.1.1` (ADR-152); `v1.2.1` was a documentation-only PATCH recorded in ADR-148 and `v1.2.0` introduced formatter-backed formatting. All earlier phases and their evidence are archived in [ROADMAP_ARCHIVE.md](ROADMAP_ARCHIVE.md), including accepted Phases 28–31 and the full live roadmap as of 2026-12-02. This document contains future planning after `v1.2.1`. Phases 32–34 were accepted as additive MINOR increments and published in `v1.4.0` and `v1.5.0`. ADR-171 records the one-off dispatch publication exception for a newly surfaced prototype-client advisory; the ordinary release policy is unchanged.
 
 Authority: `AGENTS.md` sections 2–18, the specifications under `docs/`, and the decisions in [DECISIONS.md](DECISIONS.md).
 
 ## Published baseline
 
-| Version | Published  | Contract impact                                                                                                                                                         |
-| ------- | ---------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `1.0.0` | 2026-11-28 | Frozen v1 capability and configuration contract (ADR-082, ADR-085).                                                                                                     |
-| `1.1.0` | 2026-11-29 | Additive negotiated pull diagnostics, semantic-token range/delta and signature-help response range (ADR-138).                                                           |
-| `1.2.0` | 2026-12-02 | Formatter-backed whole-document and range formatting; parser pin `2.1.0`; no capability, configuration, diagnostic-code, platform or Strudel-snapshot change (ADR-144). |
-| `1.2.1` | 2026-12-02 | Documentation-only PATCH; no contract or runtime-dependency change (ADR-148).                                                                                           |
-| `1.3.0` | 2026-12-04 | Runtime-registered Pattern-method resolution and parser pin `2.1.1`; additive MINOR with no capability, configuration or diagnostic-code change (ADR-150/152/155).      |
-| `1.4.0` | 2026-12-04 | Offline Hydra and Strudel runtime facts, authoritative Pattern return types and registered globals; additive MINOR with no contract change (ADR-163/164/166).           |
+| Version | Published  | Contract impact                                                                                                                                                           |
+| ------- | ---------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `1.0.0` | 2026-11-28 | Frozen v1 capability and configuration contract (ADR-082, ADR-085).                                                                                                       |
+| `1.1.0` | 2026-11-29 | Additive negotiated pull diagnostics, semantic-token range/delta and signature-help response range (ADR-138).                                                             |
+| `1.2.0` | 2026-12-02 | Formatter-backed whole-document and range formatting; parser pin `2.1.0`; no capability, configuration, diagnostic-code, platform or Strudel-snapshot change (ADR-144).   |
+| `1.2.1` | 2026-12-02 | Documentation-only PATCH; no contract or runtime-dependency change (ADR-148).                                                                                             |
+| `1.3.0` | 2026-12-04 | Runtime-registered Pattern-method resolution and parser pin `2.1.1`; additive MINOR with no capability, configuration or diagnostic-code change (ADR-150/152/155).        |
+| `1.4.0` | 2026-12-04 | Offline Hydra and Strudel runtime facts, authoritative Pattern return types and registered globals; additive MINOR with no contract change (ADR-163/164/166).             |
+| `1.5.0` | 2026-12-13 | Complete pinned Pattern method inventory across all fifteen registering packages and tier-tagged runtime facts; additive MINOR with no contract change (ADR-167/170/173). |
 
 Published versions remain immutable; corrections require a new version through the same tag-gated workflow.
+
+## Published `1.5.0`
+
+ADR-170 selected the exact `1.5.0` candidate from tag `v1.5.0` with operator `pedrozappa`, ADR-172 recorded the exact local tag audit and ADR-173 records the verified registry, provenance and smoke evidence from commit `5ed9a785b98fb17f706e9eb9f440722d274f2039`. ADR-171 authorized the controlled dispatch publication after a newly published low-severity advisory in the unchanged, unshipped prototype client lockfile blocked the ordinary push-triggered workflow; no correctness gate or runtime audit was bypassed. The release carries accepted Phase 34 without changing the frozen capability, configuration, diagnostic-code or diagnostic-severity contracts.
 
 ## Published `1.4.0`
 
@@ -121,7 +126,7 @@ Exit criteria:
 
 ### Phase 34 — Complete pinned Pattern method inventory (accepted, not released)
 
-**Status: accepted with recorded evidence; release candidate prepared but not published.** ADR-169 records phase acceptance, ADR-168 the original authorization and ADR-167 the implementation decision. ADR-170 selects exact `1.5.0` / `v1.5.0` / `pedrozappa` for a candidate whose tag is deliberately not pushed in this repository state.
+**Status: accepted and published in `v1.5.0` under ADR-173.** ADR-169 records phase acceptance, ADR-168 the original authorization and ADR-167 the implementation decision. ADR-170 selected the exact `1.5.0` / `v1.5.0` / `pedrozappa` candidate, ADR-171 authorized the controlled dispatch publication and ADR-172 recorded the exact tag audit.
 
 Problem: method chains that are valid in Strudel 1.2.6, including `._spectrum()`, produced no hover information or `unknown-pattern-method` findings. The generator inspected only `@strudel/core/pattern.mjs` and `controls.mjs`, while fifteen packages register Pattern methods at runtime and reference JSDoc records neither all registrations nor the generated underscore variants.
 
@@ -141,11 +146,11 @@ Tasks (implemented in the working tree):
 Exit criteria (verified):
 
 - [x] All 313 tests, `npm run check`, `npm run docs:api:check`, `npm run validate:corpus` and `npm run benchmark:check` pass after deliberate regeneration.
-- [x] Catalog `strudel-1.2.6:9b9bce2b` records 1,295 symbols and 695 unresolved references, down from 1,159 and 844, with unchanged parser facts and invariants.
+- [x] Generated catalog `strudel-1.2.6:49c5ecf8` records 1,242 symbols with 960 `patternMethod` facts; the regenerated corpus reports 1,646 symbols and 328 unresolved references, down from 1,563 and 416, with unchanged parser facts and invariants.
 - [x] `_spectrum`, `_scope`, `_pianoroll`, `_punchcard`, `_spiral`, `_pitchwheel`, `spectrum`, `struct`, `fft` and other pinned methods resolve; `_fscope`, `_tscope`, `_sound`, `_lpf` and `_gain` are not invented.
 - [x] Frozen capability, configuration, diagnostic-code and protocol contracts remain unchanged; no Hydra fact enters the Strudel snapshot.
 
-Acceptance is recorded in ADR-169. The additive MINOR release candidate is authorized in ADR-170; publication and release acceptance remain separate decisions performed outside this repository state.
+Acceptance is recorded in ADR-169. The additive MINOR was published from the exact `v1.5.0` tag under ADR-170/171, with tag evidence in ADR-172 and publication evidence in ADR-173. The prototype-client audit exception was scoped to that single publication.
 
 ## Future MINOR candidates (proposals, not committed)
 
