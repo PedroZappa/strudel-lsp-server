@@ -129,7 +129,11 @@ jobs:
         continue-on-error: true
         run: npm audit
 
+      # ADR-171: advisory only for the exact dispatched v1.5.0 publication;
+      # the advisory affects an unchanged, unshipped prototype client lockfile.
+      # Every other dispatch remains blocking, as does every push-triggered release.
       - name: Audit prototype client dependencies
+        continue-on-error: ${{ github.event_name == 'workflow_dispatch' && inputs.version == '1.5.0' && inputs.ref == 'v1.5.0' }}
         run: npm audit --prefix client
 
   publish:
@@ -194,6 +198,77 @@ jobs:
       - name: Verify published signatures and attestations
         env:
           RELEASE_TAG: ${{ github.ref_name }}
+        run: |
+          version="${RELEASE_TAG#v}"
+          check_dir="$(mktemp -d)"
+          npm install --prefix "$check_dir" --ignore-scripts --prefer-online "strudel-lsp-server@${version}"
+          npm audit signatures --prefix "$check_dir"
+
+  # ADR-171: one-off dispatch path from the immutable v1.5.0 tag. This job
+  # lives in the trusted release.yml workflow because npm trusted publishing
+  # authorizes the workflow path, and it is restricted to the exact identity.
+  publish-dispatch:
+    name: Publish dispatched release with OIDC provenance
+    needs: validate
+    if: >-
+      github.event_name == 'workflow_dispatch' &&
+      inputs.version == '1.5.0' && inputs.ref == 'v1.5.0'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment:
+      name: npm-release
+      url: https://www.npmjs.com/package/strudel-lsp-server
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - name: Check out immutable release tag
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+          ref: ${{ inputs.ref }}
+
+      - name: Set up Node.js
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: '26'
+          registry-url: 'https://registry.npmjs.org'
+          package-manager-cache: false
+
+      - name: Install dependencies
+        run: npm ci --ignore-scripts
+
+      - name: Reverify immutable release commit
+        env:
+          RELEASE_VERSION: ${{ inputs.version }}
+          RELEASE_TAG: ${{ inputs.ref }}
+          RELEASE_OPERATOR: ${{ inputs.operator }}
+        run: npm run verify:release
+
+      - name: Publish with trusted publishing
+        run: npm publish --access public
+
+      - name: Wait for published version to become visible
+        env:
+          RELEASE_TAG: ${{ inputs.ref }}
+        run: |
+          version="${RELEASE_TAG#v}"
+          package_name="strudel-lsp-server"
+          for ((attempt = 1; attempt <= 12; attempt++)); do
+            if npm view "${package_name}@${version}" version --prefer-online >/dev/null 2>&1; then
+              echo "${package_name}@${version} visible (attempt ${attempt})"
+              exit 0
+            fi
+            echo "not visible yet (attempt ${attempt}/12); retrying in 15s"
+            sleep 15
+          done
+          echo "${package_name}@${version} never became visible" >&2
+          exit 1
+
+      - name: Verify published signatures and attestations
+        env:
+          RELEASE_TAG: ${{ inputs.ref }}
         run: |
           version="${RELEASE_TAG#v}"
           check_dir="$(mktemp -d)"

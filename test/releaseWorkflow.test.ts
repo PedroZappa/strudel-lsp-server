@@ -1377,11 +1377,26 @@ void test('ADR-129 keeps runtime audit blocking and full audit advisory in both 
       /- name: Audit all dependencies\n\s+continue-on-error: true\n\s+run: npm audit\n/,
       `${label} full audit is not advisory`,
     );
-    assert.match(
-      source,
-      /- name: Audit prototype client dependencies\n\s+run: npm audit --prefix client\n/,
-      `${label} prototype client audit is not blocking`,
-    );
+    if (label === 'ci') {
+      assert.match(
+        source,
+        /- name: Audit prototype client dependencies\n\s+run: npm audit --prefix client\n/,
+        `${label} prototype client audit is not blocking`,
+      );
+    } else {
+      // ADR-171: the only advisory client audit is scoped to the exact
+      // dispatched v1.5.0 identity; all other release paths stay blocking.
+      assert.match(
+        source,
+        /- name: Audit prototype client dependencies\n\s+continue-on-error: \$\{\{ github\.event_name == 'workflow_dispatch' && inputs\.version == '1\.5\.0' && inputs\.ref == 'v1\.5\.0' \}\}\n\s+run: npm audit --prefix client\n/,
+        'release prototype client audit is not scoped to the ADR-171 dispatch',
+      );
+      assert.doesNotMatch(
+        source,
+        /- name: Audit prototype client dependencies\n\s+continue-on-error: true\n/,
+        'release prototype client audit became unconditionally advisory',
+      );
+    }
   }
   assert.match(workflow, /npm audit signatures --prefix/);
   assert.deepEqual(packageJson.files, ['dist/src', 'LICENSE']);
@@ -1999,10 +2014,7 @@ void test('ADR-166 records the completed v1.4.0 publication', () => {
 });
 
 void test('ADR-171 authorizes the dispatched v1.5.0 publication and scoped client-audit exception', () => {
-  const dispatchWorkflow = readFileSync(
-    join(repositoryRoot, '.github', 'workflows', 'release-dispatch.yml'),
-    'utf8',
-  );
+  const dispatchWorkflow = workflow;
   assert.match(
     decisions,
     /^## ADR-171 — `v1\.5\.0` controlled publication and prototype-client audit exception$/m,
@@ -2014,6 +2026,7 @@ void test('ADR-171 authorizes the dispatched v1.5.0 publication and scoped clien
     decisions,
     /supersedes the blocking client-audit step of ADR-129 only for this one publication/,
   );
+  assert.match(dispatchWorkflow, /^ {2}publish-dispatch:$/m);
   assert.match(dispatchWorkflow, /inputs\.version == '1\.5\.0' && inputs\.ref == 'v1\.5\.0'/);
   assert.match(dispatchWorkflow, /ref: \$\{\{ inputs\.ref \}\}/);
   assert.match(dispatchWorkflow, /run: npm publish --access public/);
@@ -2021,8 +2034,9 @@ void test('ADR-171 authorizes the dispatched v1.5.0 publication and scoped clien
   assert.match(dispatchWorkflow, /run: npm audit --omit=dev/);
   assert.match(
     dispatchWorkflow,
-    /Audit prototype client dependencies \(advisory for v1\.5\.0, ADR-171\)/,
+    /continue-on-error: \$\{\{ github\.event_name == 'workflow_dispatch' && inputs\.version == '1\.5\.0' && inputs\.ref == 'v1\.5\.0' \}\}/,
   );
+  assert.ok(!existsSync(join(repositoryRoot, '.github', 'workflows', 'release-dispatch.yml')));
   assert.equal(packageJson.version, '1.5.0');
 });
 
@@ -2137,7 +2151,11 @@ void test('release workflow publishes only from a tagged commit after approval',
     /if: github\.event_name == 'push' && startsWith\(github\.ref, 'refs\/tags\/v'\)/,
   );
   assert.match(workflow, /github\.ref_name != 'v0\.1\.0'/);
-  assert.equal(workflow.match(/npm publish --access public/g)?.length, 1);
+  // ADR-171 adds one input-restricted dispatch publish path; the push path
+  // remains the only publication trigger for ordinary releases.
+  assert.equal(workflow.match(/npm publish --access public/g)?.length, 2);
+  assert.match(workflow, /^ {2}publish-dispatch:$/m);
+  assert.match(workflow, /inputs\.version == '1\.5\.0' && inputs\.ref == 'v1\.5\.0'/);
   assert.doesNotMatch(workflow, /--provenance/);
   assert.match(workflow, /npm audit signatures --prefix/);
 });
@@ -2585,7 +2603,8 @@ void test('first-publish bootstrap exception is version-limited and blocks workf
   assert.match(section, /no workflow publish for `v0\.1\.0`/);
   assert.match(section, /provenance attestation for `0\.1\.0` is not assumed/);
   assert.match(workflow, /github\.ref_name != 'v0\.1\.0'/);
-  assert.equal(workflow.match(/npm publish --access public/g)?.length, 1);
+  assert.equal(workflow.match(/npm publish --access public/g)?.length, 2);
+  assert.match(workflow, /inputs\.version == '1\.5\.0' && inputs\.ref == 'v1\.5\.0'/);
 });
 
 void test('Phase 25 records exact authorization and completed publication evidence', () => {
