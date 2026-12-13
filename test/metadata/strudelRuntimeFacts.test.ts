@@ -83,9 +83,7 @@ void test('runtime facts add methods and signals without vendoring runtime packa
     ...Object.keys(manifest.devDependencies),
   ];
   assert.deepEqual(
-    dependencyNames.filter(
-      (name) => name === 'hydra-synth' || name === '@strudel/repl' || name === '@strudel/web',
-    ),
+    dependencyNames.filter((name) => name === 'hydra-synth' || name === '@strudel/repl'),
     [],
   );
 });

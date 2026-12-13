@@ -119,6 +119,34 @@ Exit criteria:
 - [x] Provenance tests record exact `@strudel/repl@1.3.0` and `@strudel/web@1.3.0` versions, tarballs, integrity values and licences, and confirm no runtime source or dependency is vendored.
 - [x] Full correctness gate, corpus validation, benchmark check and package-contents preview pass; evidence is recorded in `docs/TESTING_STRATEGY.md`, with no release action.
 
+### Phase 34 — Complete pinned Pattern method inventory (accepted, not released)
+
+**Status: accepted with recorded evidence; release candidate prepared but not published.** ADR-169 records phase acceptance, ADR-168 the original authorization and ADR-167 the implementation decision. ADR-170 selects exact `1.5.0` / `v1.5.0` / `pedrozappa` for a candidate whose tag is deliberately not pushed in this repository state.
+
+Problem: method chains that are valid in Strudel 1.2.6, including `._spectrum()`, produced no hover information or `unknown-pattern-method` findings. The generator inspected only `@strudel/core/pattern.mjs` and `controls.mjs`, while fifteen packages register Pattern methods at runtime and reference JSDoc records neither all registrations nor the generated underscore variants.
+
+Dependencies: ADR-014 pinning, ADR-124's build-time extraction path, ADR-150's runtime-registration seam, ADR-156/157's separate Hydra boundary and ADR-063's additive-MINOR classification.
+
+Tasks (implemented in the working tree):
+
+- [x] Add 12 exact-pinned `@strudel@1.2.6` dev dependencies and verify version, integrity, licence and repository provenance for all 16 metadata sources.
+- [x] Add an isolated build-time extractor that rewrites only the two required specifiers, imports the pinned source modules, records per-module registrations and recovers seven Node-incompatible names from explicit source assignments. Do not import REPL packages or patch upstream files.
+- [x] Flag every documented method registered by the pinned packages, index instance-scoped `Pattern` doclets and use the same membership rule for completion enumeration.
+- [x] Add tier-tagged method records for runtime names without their own JSDoc, reusing authoritative base JSDoc for inline widgets and plain-value variants and excluding names that do not exist on the pinned prototype.
+- [x] Regenerate `generated.ts` and `validation/real-corpus.json` deliberately and add failing-then-passing metadata and feature regressions.
+- [x] Preserve the frozen capability, configuration and diagnostic-code contracts and ADR-093's double-quoted scale fallback.
+- [x] Measure completion latency, apply targeted caching and range reuse, and re-establish the benchmark baseline with documented evidence.
+- [x] Record the decision, authorization, validation evidence and user-facing documentation.
+
+Exit criteria (verified):
+
+- [x] All 313 tests, `npm run check`, `npm run docs:api:check`, `npm run validate:corpus` and `npm run benchmark:check` pass after deliberate regeneration.
+- [x] Catalog `strudel-1.2.6:9b9bce2b` records 1,295 symbols and 695 unresolved references, down from 1,159 and 844, with unchanged parser facts and invariants.
+- [x] `_spectrum`, `_scope`, `_pianoroll`, `_punchcard`, `_spiral`, `_pitchwheel`, `spectrum`, `struct`, `fft` and other pinned methods resolve; `_fscope`, `_tscope`, `_sound`, `_lpf` and `_gain` are not invented.
+- [x] Frozen capability, configuration, diagnostic-code and protocol contracts remain unchanged; no Hydra fact enters the Strudel snapshot.
+
+Acceptance is recorded in ADR-169. The additive MINOR release candidate is authorized in ADR-170; publication and release acceptance remain separate decisions performed outside this repository state.
+
 ## Future MINOR candidates (proposals, not committed)
 
 All items below require a new ADR, phase-specific authorization, tests and documentation. Version numbers are provisional.

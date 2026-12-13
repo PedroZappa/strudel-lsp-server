@@ -76,6 +76,48 @@ void test('chained registered methods stay resolved and show documentation', () 
   }
 });
 
+void test('ecosystem and underscore Pattern methods resolve in hover, diagnostics and completion', () => {
+  const cases: readonly [string, string, RegExp][] = [
+    ['s("sine")._spectrum()', '_spectrum', /Inline variant/],
+    ['s("bd")._scope()', '_scope', /oscilloscope visualization widget/],
+    ['s("bd").spectrum()', 'spectrum', /spectrum analyzer/],
+    ['s("bd").struct("x ~")', 'struct', /structure/],
+    ['s("bd").pianoroll()', 'pianoroll', /pianoroll/],
+    ['s("bd").fft(8)', 'fft', /Pattern method/],
+    ['s("bd")._add(2)', '_add', /plain-value variant/],
+  ];
+
+  for (const [text, name, expected] of cases) {
+    assert.deepEqual(
+      provideDiagnostics(createFeatureHarness(text).context),
+      [],
+      `${name} reported unknown`,
+    );
+    const offset = text.indexOf(name) + 1;
+    const hover = provideHover(createFeatureHarness(text, offset).context, offset);
+    assert.ok(hover !== undefined, `${name} has no hover documentation`);
+    assert.match(hover.contents, expected);
+  }
+
+  const nonexistent = 's("bd")._fscope()';
+  assert.deepEqual(
+    provideDiagnostics(createFeatureHarness(nonexistent).context).map(
+      (diagnostic) => diagnostic.code,
+    ),
+    ['unknown-pattern-method'],
+  );
+
+  const completionText = 's("bd").spe';
+  const completion = provideCompletion(
+    createFeatureHarness(completionText, completionText.length).context,
+    completionText.length,
+  );
+  assert.ok(
+    completion.some((candidate) => candidate.label === 'spectrum'),
+    'spectrum missing from pattern-method completion candidates',
+  );
+});
+
 void test('diagnostics configuration remaps severity and supports suppression', () => {
   const unknown = createFeatureHarness('unknownFn()');
   const remapped = parseDiagnosticsConfiguration({

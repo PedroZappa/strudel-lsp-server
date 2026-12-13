@@ -221,6 +221,7 @@ export function provideCompletion(
   }
 
   const metadataVersion = context.database.getSnapshot().catalogVersion;
+  const replacementRange = offsetsToRange(context.text, prefix.startOffset, offset);
   const candidates = new Map<string, CompletionCandidate>();
   const add = (candidate: CompletionCandidate): void => {
     if (!candidates.has(candidate.label)) {
@@ -240,7 +241,7 @@ export function provideCompletion(
         documentation: recordDocumentation(record),
         ...(record.deprecated === true ? { deprecated: true } : {}),
         data: completionData(metadataVersion, 'method', record.name),
-        replacementRange: offsetsToRange(context.text, prefix.startOffset, offset),
+        replacementRange,
       });
     }
     // A member name that resolves to a Strudel Pattern method keeps that
@@ -253,15 +254,11 @@ export function provideCompletion(
       ) {
         continue;
       }
-      add(
-        hydraCompletionCandidate(
-          fact,
-          'member',
-          offsetsToRange(context.text, prefix.startOffset, offset),
-        ),
-      );
+      add(hydraCompletionCandidate(fact, 'member', replacementRange));
     }
-    return [...candidates.values()];
+    return [...candidates.values()].sort((left, right) =>
+      left.label < right.label ? -1 : left.label > right.label ? 1 : 0,
+    );
   }
 
   for (const symbol of context.semantic.symbols.values()) {
@@ -308,7 +305,7 @@ export function provideCompletion(
       documentation: recordDocumentation(record),
       ...(record.deprecated === true ? { deprecated: true } : {}),
       data: completionData(metadataVersion, 'global', record.name),
-      replacementRange: offsetsToRange(context.text, prefix.startOffset, offset),
+      replacementRange,
     });
   }
 

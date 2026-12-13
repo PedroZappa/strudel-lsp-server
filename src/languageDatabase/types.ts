@@ -13,7 +13,7 @@ export interface MetadataSource {
   readonly integrity: string;
   readonly license: string;
   readonly repository: string;
-  readonly role: 'record-source' | 'integrity-input';
+  readonly role: 'record-source' | 'integrity-input' | 'pattern-method-input';
 }
 
 export interface MetadataParameter {
@@ -31,6 +31,9 @@ export interface MetadataReturn {
   readonly description?: string;
 }
 
+/** Provenance tier for a runtime-extracted Pattern method fact. */
+export type PatternMethodFactTier = 'inline-widget' | 'plain-variant' | 'runtime-only';
+
 export interface GeneratedSymbolMetadata {
   readonly name: string;
   readonly longName: string;
@@ -41,6 +44,7 @@ export interface GeneratedSymbolMetadata {
   readonly patternMethod?: boolean;
   /** True when pinned Strudel source registers a non-global record in `strudelScope`. */
   readonly runtimeGlobal?: boolean;
+  readonly methodFactTier?: PatternMethodFactTier;
   readonly returnType: StrudelTypeKind;
   readonly description?: string;
   readonly examples: readonly string[];
@@ -97,6 +101,7 @@ export interface LanguageMetadataRecord {
   readonly miniNotationArguments?: readonly number[];
   readonly description?: string;
   readonly aliasOf?: string;
+  readonly methodFactTier?: PatternMethodFactTier;
   /** True only when the pinned generated snapshot marks the symbol deprecated. */
   readonly deprecated?: true;
   /** Curated signatures. Whole-field precedence over generated signatures. */

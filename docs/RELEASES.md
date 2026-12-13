@@ -22,6 +22,10 @@ Published versions are immutable. Corrections use a new version through the same
 
 The latest published release is `1.4.0`. Pin an exact version for reproducible installs.
 
+A `1.5.0` additive MINOR candidate is prepared in the working tree under ADR-170, with CHANGELOG and candidate notes in `.github/RELEASE_NOTES_v1.5.0.md`. It is **not published**, no `v1.5.0` tag is pushed, and publication is performed separately on the machine holding npm credentials. Do not install `1.5.0` until that publication is confirmed.
+
+A `1.4.0` additive MINOR candidate is prepared in the working tree under ADR-162, with CHANGELOG and candidate notes in `.github/RELEASE_NOTES_v1.4.0.md`. It is **not published**, no `v1.4.0` tag is pushed, and publication is performed separately on the machine holding npm credentials. Do not install `1.4.0` until that publication is confirmed.
+
 ## Migration notes
 
 ### To `1.4.0` from `1.3.x`

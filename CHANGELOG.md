@@ -24,6 +24,24 @@ Published on 2026-12-04 from tag `v1.4.0` at commit `bd8b8784b3eff8d2fe2984ef0f2
 ### Known issues
 
 - Runtime-injected Hydra and Strudel names still have no go-to-definition target. No client configuration is required for the new language facts.
+## [1.5.0] - 2026-12-13
+
+Candidate prepared for tag `v1.5.0` with `pedrozappa` as operator under ADR-169 and ADR-170. Phase 34 is accepted with the recorded evidence. This is an additive MINOR on top of published `1.4.0`: the advertised capability matrix, configuration keys and defaults, diagnostic codes and supported platform floor are unchanged. The candidate is not published in this working tree, no `v1.5.0` tag is pushed, and publication is performed separately on the machine holding npm credentials. Full user-facing candidate notes are in `.github/RELEASE_NOTES_v1.5.0.md`. Published `1.4.0` and earlier releases remain immutable.
+
+### Added
+
+- Language knowledge now covers the complete pinned Strudel 1.2.6 Pattern method inventory across all fifteen method-registering `@strudel` packages. The generated snapshot contains 1,242 symbols with 960 `patternMethod` facts and 666 tier-tagged runtime records; the method index serves 1,194 names including aliases (ADR-167).
+- Inline visualizer variants `._spectrum()`, `._scope()`, `._pianoroll()`, `._punchcard()`, `._spiral()` and `._pitchwheel()` now have hover documentation derived from the authoritative base JSDoc and the official inline-visualizer convention.
+- Documented methods from previously uninspected packages resolve as Pattern methods, including `.spectrum()`, `.scope()`, `.fscope()`, `.pianoroll()`, `.pick()`, `.scale()`, `.voicing()` and `.csoundm()`; instance-scoped methods such as `.struct()`, `.mask()`, `.hush()` and `.fmap()` are indexed too.
+- Internal plain-value variants (`._add()`, `._mul()`, and similar generated forms) and other runtime methods such as `.fft()` receive explicit provenance-tagged hover facts. Names that do not exist on the pinned prototype, including `._fscope()`, `._sound()` and `._lpf()`, are deliberately not invented.
+
+### Changed
+
+- Twelve exact-pinned `@strudel@1.2.6` development dependencies were added as metadata inputs; all 16 sources have verified version, tarball integrity, AGPL-3.0-or-later licence and Codeberg provenance.
+- Pattern method extraction now runs in an isolated child process using the ADR-124 resolution-hook path, with recorded source-module evidence for seven Node-incompatible registrations. The server itself performs no Strudel runtime import.
+- Regenerated the catalog to `strudel-1.2.6:49c5ecf8`: corpus symbols rose from 1,563 to 1,646 and unresolved references fell from 416 to 328, with parser facts and invariants unchanged.
+- Rebalanced completion to reuse the replacement range, cached immutable documentation and method records, and sorts only matching candidates. Measured `completion-medium` p50/p95/p99 is approximately 0.391/0.422/0.430 ms on Linux x64 with Node 26.14.0; only the `completion-medium` benchmark baseline was deliberately re-established with recorded evidence; the other 19 workloads are unchanged.
+- No advertised capability, trigger, configuration key, diagnostic code, severity, protocol field or supported platform changed. Hydra facts remain in their own provenance-tagged layer published in 1.4.0.
 
 ## [1.3.0] - 2026-12-04
 

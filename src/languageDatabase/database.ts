@@ -69,6 +69,7 @@ function generatedRecord(
     kind: symbol.kind,
     scope: symbol.scope,
     memberOf: symbol.memberOf,
+    methodFactTier: symbol.methodFactTier,
     returnType: override?.returnType ?? symbol.returnType,
     miniNotationArguments: override?.miniNotationArguments,
     signatures: override?.signatures,
@@ -109,9 +110,10 @@ function runtimeRecord(entry: RuntimeSymbolMetadata): LanguageMetadataRecord {
   };
 }
 
-function isPatternMethod(symbol: GeneratedSymbolMetadata): boolean {
+export function isPatternMethod(symbol: GeneratedSymbolMetadata): boolean {
   return (
-    symbol.patternMethod === true || (symbol.memberOf === 'Pattern' && symbol.scope === 'static')
+    symbol.patternMethod === true ||
+    (symbol.memberOf === 'Pattern' && (symbol.scope === 'static' || symbol.scope === 'instance'))
   );
 }
 

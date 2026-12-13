@@ -61,12 +61,14 @@ void test('Hydra completion serves bare facts and leaves member collisions with 
   const chains = provideCompletion(createFeatureHarness('osc(1).mod').context, 10);
   assert.deepEqual(
     chains.map((candidate) => candidate.label),
-    ['modulate', 'modulateScale'],
+    ['mod', 'mode', 'modulate', 'modulateScale'],
   );
   assert.ok(chains.every((candidate) => candidate.kind === 'method'));
 
   const colorama = provideCompletion(createFeatureHarness('osc(1).co').context, 8);
-  assert.equal(colorama.find((candidate) => candidate.label === 'color')?.detail, undefined);
+  // `color` is a real Strudel Pattern method, so it keeps its Strudel detail
+  // and the Hydra chain fact of the same name does not replace it.
+  assert.equal(colorama.find((candidate) => candidate.label === 'color')?.detail, 'Pattern');
   assert.equal(
     colorama.find((candidate) => candidate.label === 'colorama')?.detail,
     'colorama(amount)',

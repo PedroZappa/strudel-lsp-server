@@ -1,3 +1,4 @@
+import { execFileSync } from 'node:child_process';
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
@@ -42,6 +43,62 @@ const expectedSources = [
       'sha512-NzmyQDS4BqjafOPzHGFowxILDx3ZRAPD47YszxNaPB7PggMA2rMo9t3rLz80G0GxA0ZAyMbVMR3px9jDWnJ5hg==',
     role: 'integrity-input',
   },
+  ...[
+    [
+      'tonal',
+      'sha512-I2ev0IJFmqvDt/vFkL8vIDXNanK5EZF+MNhlio3nHt1d6ngZZJyCNzC1OxoaiQKxZNN7+mpGIC3Cx/zcBC3weQ==',
+    ],
+    [
+      'xen',
+      'sha512-eIeejbfm98KyVeejOMlS5oCV1tPA9n+OVpeuKkER+RiuESxVMsE1IBrr8lS4Eq4XA0fZVD6NX1Oj0StIO/KxPA==',
+    ],
+    [
+      'draw',
+      'sha512-7UPJ4xgDi2bt12KWSVAEt4rZjcOajxhHBJikvNA3LQT5IA/FTfD+TRSNu0CSB7zhmFM0Njgq6t7ttgsC8fdKCg==',
+    ],
+    [
+      'webaudio',
+      'sha512-4LnyNvyeAXYNmXQGGw2f0chIkDr9Rbwo+SK6Y0p8C3W8juDiOfKq2ihSVph95yaBBPRYFJ5Kttj1kLknRHYsog==',
+    ],
+    [
+      'midi',
+      'sha512-H3heSKnfjrAfWZB7zoFdq3fsA4pepxYWHTRmSy4/vsukyvXxK/NoOyRRKS0dIysu/n8dvdX8D+j3IIIGrAiQQg==',
+    ],
+    [
+      'osc',
+      'sha512-IBXOzS31T8z7XN6d7LtsH8v8TAFGpue/pPV5NW9iYM8W0k5mLHA6bRHi5VmrC7r/gDsyzA5XOCXOnF/iDL+Ikg==',
+    ],
+    [
+      'mqtt',
+      'sha512-hCeZtvFEk0aZyAK1IPy54lkETwjMa/orTxzljlCAtO2IJBgOvmEkEt6MvRiU2q2GcgLZHma1ujjR2QwOwGhPhg==',
+    ],
+    [
+      'serial',
+      'sha512-vaTkuMvIedBryfPOMLzM3lG1r0RfDDuA4fL8S6Ocsu/B2q6CDs7S96n/4XC++YDqvqqa8sfjOUwRd84M05qVbQ==',
+    ],
+    [
+      'soundfonts',
+      'sha512-F7eBhohkCXCMo8WiufSAhD3JCfL5GTgCh9RlOJVT+1swiFeIss1vUAWJR3WjonB6moL8BiuNpcYOqO6i6cFy4A==',
+    ],
+    [
+      'csound',
+      'sha512-R01zVcguT6DY6ixlk5hqkN+iKgVTS7IBi0xLtZWTM/2Zw/TpU3HZDREptVyhrtvtOqx60lGLwVNcnfeZGdlBOQ==',
+    ],
+    [
+      'codemirror',
+      'sha512-zjKbnbnOY40dlIAQu1poq28rcngYliLsuDwXXVnJsaXzCZSVuXEOMq91LqY4IGz/2QUOIDGm663ziz6Nb4IXeg==',
+    ],
+    [
+      'web',
+      'sha512-e6VltuX90zZz8JVe1FtN23DCaXA9p8zGDakp5OuUb5kZ5hC6cySFkkOsHdGC6dJ0EAsZSCKXMihRxgk9GhBwKA==',
+    ],
+  ].map(([packageName, integrity]) => ({
+    packageName: `@strudel/${packageName}`,
+    version: '1.2.6',
+    tarball: `https://registry.npmjs.org/@strudel/${packageName}/-/${packageName}-1.2.6.tgz`,
+    integrity,
+    role: 'pattern-method-input',
+  })),
 ];
 
 function parseOutputPath(argv) {
@@ -211,14 +268,17 @@ function inferReturnType(doc) {
 }
 
 /**
- * Strudel registers controls and pattern functions on `Pattern.prototype` at runtime
- * (`@strudel/core@1.2.6 pattern.mjs:1605-1689`, `controls.mjs:40-53, 63-74`).
- * The reference JSDoc does not record `@memberof Pattern` or a return type for those
- * globals, so the pinned runtime modules are authoritative for Pattern membership,
- * Pattern-returning names and registered global functions. `isControlName` excludes
- * prototype methods such as `drawLine` that genuinely do not return a Pattern.
+ * Strudel registers controls, pattern functions, visualizers, runtime-injected
+ * names and draw/xen/tonal helpers at runtime. Reference JSDoc does not record
+ * `@memberof Pattern` or a return type for registered globals, so the pinned
+ * runtime modules are authoritative for Pattern membership, Pattern-returning
+ * names and registered global functions. `isControlName` excludes prototype
+ * methods such as `drawLine` that genuinely do not return a Pattern.
+ *
+ * Method membership is extracted across all pinned packages by a short-lived
+ * child process so package output cannot reach the LSP stdio transport (ADR-167).
  */
-async function collectRuntimeFacts() {
+async function collectRuntimeFacts(extractedMethods) {
   const coreRoot = join(repositoryRoot, 'node_modules', '@strudel', 'core');
   const patternModule = pathToFileURL(join(coreRoot, 'pattern.mjs')).href;
   const controlsModule = pathToFileURL(join(coreRoot, 'controls.mjs')).href;
@@ -227,19 +287,168 @@ async function collectRuntimeFacts() {
   const { isControlName } = await import(controlsModule);
   const { strudelScope } = await import(evaluateModule);
   const prototypeNames = Object.getOwnPropertyNames(Pattern.prototype);
+  const extractedNames = Object.keys(extractedMethods);
   const registeredScopeNames = new Set(Object.keys(strudelScope));
   // `drawLine` is the only pinned prototype method whose reference record is
   // not Pattern-returning; it logs a drawing and must keep its own type.
   const nonPatternPrototypeMethods = new Set(['drawLine']);
   return {
-    patternMethods: new Set(prototypeNames),
+    patternMethods: new Set(extractedNames),
     patternReturningNames: new Set([
       ...prototypeNames.filter((name) => !nonPatternPrototypeMethods.has(name)),
       ...registeredScopeNames,
+      ...extractedNames.filter((name) => !nonPatternPrototypeMethods.has(name)),
     ]),
     registeredScopeNames,
     controlNames: new Set(prototypeNames.filter(isControlName)),
   };
+}
+
+/**
+ * Child-process extraction of Pattern registrations from every pinned
+ * `@strudel@1.2.6` package (ADR-167). The child applies the ADR-124 hook path.
+ */
+function extractPatternMethods() {
+  const extractor = join(scriptDirectory, 'extract-pattern-methods.mjs');
+  const output = execFileSync(process.execPath, [extractor], {
+    cwd: repositoryRoot,
+    encoding: 'utf8',
+    stdio: ['ignore', 'pipe', 'pipe'],
+  });
+  const prefix = 'STRUDEL_PATTERN_METHODS=';
+  const line = output
+    .split('\n')
+    .reverse()
+    .find((value) => value.startsWith(prefix));
+  if (line === undefined) {
+    throw new Error('Pattern method extractor produced no result');
+  }
+  const result = JSON.parse(line.slice(prefix.length));
+  if (result.schemaVersion !== 1 || result.extractorRevision !== 1) {
+    throw new Error(`Unsupported pattern method extractor result: ${JSON.stringify(result)}`);
+  }
+  if (Object.keys(result.methods).length < 1000) {
+    throw new Error('Pattern method extractor returned an incomplete inventory');
+  }
+  return result.methods;
+}
+
+const inlineWidgetMethods = new Set([
+  '_pianoroll',
+  '_pitchwheel',
+  '_punchcard',
+  '_scope',
+  '_spectrum',
+  '_spiral',
+]);
+
+function referenceIndexes(docs) {
+  const byName = new Map();
+  const aliases = new Map();
+  const owners = new Map();
+
+  for (const doc of docs) {
+    if (typeof doc.name !== 'string' || doc.name === '') {
+      continue;
+    }
+    const records = byName.get(doc.name) ?? [];
+    records.push(doc);
+    byName.set(doc.name, records);
+    for (const synonym of doc.synonyms ?? []) {
+      const candidates = owners.get(synonym) ?? new Set();
+      candidates.add(doc.name);
+      owners.set(synonym, candidates);
+    }
+  }
+  for (const [alias, candidates] of owners) {
+    if (candidates.size === 1) {
+      aliases.set(alias, [...candidates][0]);
+    }
+  }
+  return { byName, aliases };
+}
+
+function runtimeMethodSymbol(name, origin, indexes, existingLongNames) {
+  // A documented synonym stays an alias of its canonical record so the
+  // database resolves it in both namespaces (e.g. sound -> s).
+  if (indexes.byName.has(name) || indexes.aliases.has(name)) {
+    return undefined;
+  }
+  const longName = `Pattern.${name}`;
+  if (existingLongNames.has(longName)) {
+    return undefined;
+  }
+
+  const baseName = name.startsWith('_') ? name.slice(1) : undefined;
+  const baseDoc =
+    (baseName === undefined ? undefined : indexes.byName.get(baseName)?.[0]) ??
+    (indexes.aliases.has(name) ? indexes.byName.get(indexes.aliases.get(name))?.[0] : undefined) ??
+    (baseName !== undefined && indexes.aliases.has(baseName)
+      ? indexes.byName.get(indexes.aliases.get(baseName))?.[0]
+      : undefined);
+  const tier = inlineWidgetMethods.has(name)
+    ? 'inline-widget'
+    : name.startsWith('_')
+      ? 'plain-variant'
+      : 'runtime-only';
+  const description =
+    baseDoc?.description === undefined ? undefined : stripHtml(baseDoc.description);
+  const source = `@strudel/${origin.packageName}/${origin.module}`;
+
+  let documentation;
+  if (tier === 'inline-widget' && description !== undefined) {
+    documentation = `Inline variant of \`${baseName}\`: ${description} With the \`_\` prefix, the visual renders inside the code editor and multiple visuals can be active; without it, it renders to the page background.`;
+  } else if (tier === 'plain-variant' && description !== undefined) {
+    documentation = `Internal plain-value variant of \`${baseName}\`: ${description} This runtime-generated variant applies the operation directly to plain values without patternifying its arguments.`;
+  } else if (description !== undefined) {
+    documentation = `Runtime Pattern method registered by ${source}: ${description}`;
+  } else {
+    documentation = `Runtime Pattern method registered by ${source}. No reference JSDoc is available for this name.`;
+  }
+
+  const record = {
+    name,
+    longName,
+    kind: 'member',
+    scope: 'static',
+    memberOf: 'Pattern',
+    patternMethod: true,
+    methodFactTier: tier,
+    returnType: 'Pattern',
+    examples:
+      tier === 'inline-widget' && baseDoc !== undefined ? [...(baseDoc.examples ?? [])] : [],
+    parameters:
+      baseDoc === undefined
+        ? []
+        : (baseDoc.params ?? []).map((parameter) => {
+            const entry = { types: parameter.type?.names ?? [] };
+            if (typeof parameter.name === 'string' && parameter.name !== '') {
+              entry.name = parameter.name;
+            }
+            const parameterDescription = stripHtml(parameter.description);
+            if (parameterDescription !== undefined) {
+              entry.description = parameterDescription;
+            }
+            if (parameter.optional === true) {
+              entry.optional = true;
+            }
+            if (parameter.variable === true) {
+              entry.rest = true;
+            }
+            return entry;
+          }),
+    returns: [],
+    synonyms: [],
+    description: documentation,
+    sourceFile: source,
+  };
+  if (origin.line !== undefined) {
+    record.sourceLine = origin.line;
+  }
+  if (record.parameters.length > 0) {
+    record.signatures = [signatureFromParameters(name, record.parameters)];
+  }
+  return record;
 }
 
 function toSymbol(doc, runtime) {
@@ -317,14 +526,25 @@ function toSymbol(doc, runtime) {
   return symbol;
 }
 
-function createSnapshot(sources, runtime) {
+function createSnapshot(sources, runtime, methodOrigins) {
   const symbols = reference.docs
     .map((doc) => toSymbol(doc, runtime))
-    .filter((symbol) => symbol !== undefined)
-    .sort(
-      (left, right) =>
-        compareStrings(left.longName, right.longName) || compareStrings(left.name, right.name),
-    );
+    .filter((symbol) => symbol !== undefined);
+  const indexes = referenceIndexes(reference.docs);
+  const existingLongNames = new Set(symbols.map((symbol) => symbol.longName));
+
+  for (const [name, origin] of Object.entries(methodOrigins)) {
+    const record = runtimeMethodSymbol(name, origin, indexes, existingLongNames);
+    if (record !== undefined) {
+      symbols.push(record);
+      existingLongNames.add(record.longName);
+    }
+  }
+
+  symbols.sort(
+    (left, right) =>
+      compareStrings(left.longName, right.longName) || compareStrings(left.name, right.name),
+  );
 
   return {
     schemaVersion: 1,
@@ -339,13 +559,17 @@ async function main() {
   const outputPath = parseOutputPath(process.argv.slice(2));
   const lock = readJson(join(repositoryRoot, 'package-lock.json'));
   const sources = verifyPinnedSources(lock);
-  const snapshot = createSnapshot(sources, await collectRuntimeFacts());
+  const methodOrigins = extractPatternMethods();
+  const runtime = await collectRuntimeFacts(methodOrigins);
+  const snapshot = createSnapshot(sources, runtime, methodOrigins);
 
-  const source = `import type { GeneratedMetadataSnapshot } from './types.js';\n\nexport const generatedMetadata = ${JSON.stringify(
-    snapshot,
-    null,
-    2,
-  )} satisfies GeneratedMetadataSnapshot;\n`;
+  // A large inline object literal makes TypeScript build an unrepresentable
+  // union (TS2590). The snapshot is authoritative JSON from the pinned inputs;
+  // parse it with one explicit boundary type instead.
+  const snapshotJson = JSON.stringify(snapshot);
+  const chunks = snapshotJson.match(/[\s\S]{1,4000}/g) ?? [snapshotJson];
+  const chunkLiterals = chunks.map((chunk) => `  ${JSON.stringify(chunk)},`).join('\n');
+  const source = `import type { GeneratedMetadataSnapshot } from './types.js';\n\nconst snapshotJson = [\n${chunkLiterals}\n].join('');\n\nexport const generatedMetadata = JSON.parse(snapshotJson) as GeneratedMetadataSnapshot;\n`;
   const prettierConfig = (await resolveConfig(defaultOutput)) ?? {};
   const formatted = await format(source, {
     ...prettierConfig,

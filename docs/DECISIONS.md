@@ -4308,3 +4308,98 @@ Consequences:
 - `1.4.0` is the latest published release. `1.3.0`, `1.2.1`, `1.2.0` and earlier releases remain available and unchanged.
 - Current-state documentation, release notes and contract tests are reconciled with the published state in a later commit; that commit is not part of the immutable tag and does not change the published tarball.
 - Corrections use a new version through the same tag-gated workflow; no published artifact is replaced.
+
+## ADR-167 — Complete pinned Pattern method inventory
+
+Status: accepted on 2026-12-13 in the working tree. This is an additive metadata and language-intelligence change for a future MINOR; it selects no version, tag or publication and leaves published `1.4.0` immutable.
+
+Problem: users of `strdl.nvim` reported that `._spectrum()` and other valid Pattern chains had no hover information. The committed catalog indexed 341 Pattern-method names: 265 reference globals flagged by ADR-150 plus 76 static `Pattern` doclets. An independent runtime sweep of all 19 `@strudel` packages with a `1.2.6` release found 1,191 real `Pattern.prototype` names. Three distinct gaps were verified: all 36 instance-scoped `Pattern` doclets were excluded by the `scope === 'static'` rule; 32 documented globals such as `spectrum`, `scope`, `fscope`, `pianoroll`, `pick` and `scale` were registered by packages the generator never imported; and 663 real runtime methods had no reference JSDoc at all, including the six public inline visualizers registered by `@strudel/codemirror/widget.mjs`. Treating reference names as authoritative without runtime corroboration would also invent methods that do not exist: `_fscope`, `_tscope`, `_sound`, `_lpf`, `_gain`, `_crush`, `_coarse`, `_bpf`, `_chorus`, `_distort` and `_duration` are absent from the pinned prototype despite names in the reference docs. REPL-injected names (`p`, `q`, `d1`–`d9`, `p1`–`p9`, `q1`–`q9`) exist only after `evaluate()` and are not static language facts.
+
+Alternatives considered:
+
+- Leave the catalog as published and document the limitation. Rejected: it does not fix the reported hover failure.
+- Extend only the already-installed `@strudel/core` extraction and add instance scoping. Rejected: it cannot recover `_spectrum` or any method registered by webaudio, codemirror, tonal, xen, draw, csound or web.
+- Add only documented methods and the six inline widgets. Rejected by the user, who requested the complete inventory.
+- Add every runtime name with speculative docs or arity. Rejected under ADR-124: runtime presence is not a type, arity, mini-notation or validity claim.
+
+Decision:
+
+- Add 12 exact-pinned `@strudel@1.2.6` dev dependencies (`tonal`, `xen`, `draw`, `webaudio`, `midi`, `osc`, `mqtt`, `serial`, `soundfonts`, `csound`, `codemirror`, `web`) beside the four ADR-014 pins. The generator verifies version, tarball integrity, `AGPL-3.0-or-later` licence and `git+https://codeberg.org/uzu/strudel.git` provenance for all 16 sources before emitting; the 12 new sources have role `pattern-method-input`.
+- Replace the in-process core-only prototype read with `scripts/extract-pattern-methods.mjs`, a short-lived child process implementing ADR-124's `module.registerHooks` path. It rewrites exactly `@strudel/core` to the pinned source `index.mjs` and `@kabelsalat/web` to its declared ESM `dist/index.mjs`, imports 25 source modules deterministically, records which names each module adds, and never imports REPL packages. Four Node-incompatible modules (`csound/index.mjs`, `soundfonts/sfumato.mjs`, `web/web.mjs`, `codemirror/codemirror.mjs`) contribute seven names through explicit `Pattern.prototype` / `register` / `registerControl` source assignments with recorded line numbers. No upstream file is patched and no browser shim is used.
+- Index every extracted name that has no own reference doclet or canonical alias as a generated method record with `memberOf: 'Pattern'`, `scope: 'static'`, `patternMethod: true`, a `methodFactTier` of `inline-widget`, `plain-variant` or `runtime-only`, and the source package/module. Descriptions reuse the authoritative reference JSDoc of the base name where one exists; inline widgets state that `_` renders inside the editor while the bare form renders to the page background; mechanical variants are labelled internal plain-value variants; undocumented names receive a provenance-only description. No return type, signature, arity, mini-notation position or validity claim is derived from runtime introspection.
+- Index all instance-scoped `Pattern` doclets as methods and use the same membership predicate for completion enumeration. Keep documented synonyms as aliases of their canonical record instead of emitting competing runtime records. Remove the stale generic `miniNotationArguments` marker from the `scale` manual entry so ADR-093's double-quoted-literal-only scale fallback is preserved now that `scale` also resolves as a method.
+- Emit the large snapshot as typed chunks joined into `JSON.parse(...)` with one explicit `GeneratedMetadataSnapshot` assertion. Inline object literals of this size exceed TypeScript's union limit (TS2590).
+- Memoize immutable record documentation, cache the method-record list per database instance, compute the completion replacement range once per request and sort only matching candidates. These keep the larger inventory from multiplying per-candidate work.
+
+Evidence: the extractor produced 1,191 names (1,184 runtime and 7 static), matching an independent tarball-based sweep with one additional static `markcss` registration. The regenerated snapshot contains 1,242 symbols, 960 `patternMethod` facts, 666 tier-tagged runtime records and 16 provenance sources; the method index serves 1,194 names including aliases. `s`, `sound`, `gain`, `spectrum`, `pianoroll`, `pick`, `scale`, `fft` and `_spectrum` resolve as methods; `_fscope`, `_tscope`, `_sound`, `_lpf` and `_gain` do not. The deliberate corpus regeneration moved the catalog to `strudel-1.2.6:49c5ecf8`: 1,646 symbols and 328 unresolved references, down from 1,563 and 416, with parser facts and all range/incremental invariants unchanged. `npm run check`, the full 313-test suite, `npm run validate:corpus`, `npm run docs:api:check`, `npm run benchmark:baseline` and two subsequent `npm run benchmark:check` runs passed on Linux x64 with Node `26.14.0`.
+
+Rationale: ADR-150 established that pinned runtime registration is the authoritative seam for deciding _whether_ a name is a Pattern method. This decision applies that seam across the whole pinned ecosystem while keeping reference JSDoc as the only source of semantics. Distinct tiers make the limits of each hover fact explicit rather than presenting generated aliases as documented API.
+
+Consequences:
+
+- Completion, hover, signature help and diagnostics recognise the full pinned method inventory; no capability, trigger, configuration key, diagnostic code, severity or protocol change is made.
+- Completion candidate counts grow from 341 to 1,194 Pattern-method names including aliases. Measured p50/p95/p99 for `completion-medium` rose from 0.148/0.181/0.202 ms to approximately 0.391/0.422/0.430 ms; only the `completion-medium` baseline was deliberately re-established through measurement, with an advisory note in `docs/PERFORMANCE.md`; the other 19 workload values and two advisory entries are unchanged. No blocking latency SLA is claimed.
+- The generated snapshot format changes from inline `satisfies` to typed JSON parsing; the reproducibility test still requires byte equality with the committed artifact.
+- Documentation is regenerated deliberately; ADR-150, phase and release evidence remain point-in-time and are not rewritten.
+- Hydra facts remain in the separate ADR-156/157 layer and are not Pattern methods.
+- Publication requires a separate decision naming an exact version, tag and operator; this decision does not bump the manifest, create a tag or publish.
+
+## ADR-168 — Phase 34 authorization for the complete Pattern method inventory
+
+Status: accepted on 2026-12-13. This ADR records phase-specific authorization only.
+
+Problem: the roadmap requires phase-specific authorization before implementation, and ADR-167 changes the generated language database and developer dependencies.
+
+Evidence: the user explicitly requested a complete sweep of the Strudel ecosystem, inclusion of every missing method in the next MINOR, pinned-package extraction, implementation in the working tree and no release action at this time. ADR-063 classifies compatible additive metadata as a MINOR under the frozen v1 contract.
+
+Decision:
+
+- Authorize Phase 34 implementation, validation and release preparation bounded by ADR-167 and the Phase 34 roadmap tasks. Implementation was performed in the working tree under this authorization.
+- Keep every evidence gate in force: frozen capability, configuration, diagnostic-code and protocol contracts; a failing regression before the fix; pinned provenance and licence checks; deliberate regeneration of `generated.ts` and the corpus report; full tests, `npm run check`, corpus validation, API documentation check and measured benchmark rebaselining.
+- Do not accept the phase, select a version, change the manifest version, create a tag, commit, push, publish or alter the registry. Phase acceptance and release authorization require separate explicit decisions.
+
+Rationale: the user's instruction satisfies the phase gate while the repository's release and Git rules still require separate, per-action approval.
+
+Consequences: `docs/ROADMAP.md` records Phase 34 as authorized with implemented tasks and acceptance pending. No published artifact changes.
+
+## ADR-169 — Phase 34 acceptance
+
+Status: accepted on 2026-12-13. This decision accepts Phase 34 only; it does not publish a release.
+
+Problem: Phase 34 recorded complete implementation but remained unaccepted. The user explicitly asked to accept it while preparing the next MINOR.
+
+Evidence: every Phase 34 task and exit criterion is recorded as complete in `docs/ROADMAP.md`. `npm run check` passed typecheck, lint, formatting, 300 API-documentation pages and 313 tests. `npm run validate:corpus` passed 484 examples, 482 clean parses, two upstream gaps, two error nodes and zero invariant failures against catalog `strudel-1.2.6:49c5ecf8`, with 1,646 symbols and 328 unresolved references. `npm run docs:api:check` and two `npm run benchmark:check` runs passed. The frozen capability, configuration, diagnostic-code and protocol contracts are unchanged.
+
+Decision:
+
+- Accept Phase 34, "Complete pinned Pattern method inventory", with the recorded evidence.
+- Record the phase as accepted in `docs/ROADMAP.md`; do not rewrite historical phase or release evidence.
+- Keep release identity, tag creation, publication and registry actions under the separate authorization in ADR-170.
+
+Rationale: acceptance follows verified exit criteria and the user's explicit instruction; it changes no runtime behaviour beyond the implementation already recorded in ADR-167.
+
+Consequences: no contract, dependency, generated artifact or published version changes because of this acceptance alone.
+
+## ADR-170 — `1.5.0` release candidate authorization
+
+Status: accepted on 2026-12-13. This decision prepares an exact release candidate only. It does not publish, tag, push a tag, mutate a registry or create a GitHub release.
+
+Problem: the completed Phase 34 metadata work needs a controlled additive MINOR. The user requested that everything be committed and pushed so publication can be performed on a different machine that holds the npm credentials. Pushing a `v*` tag would trigger the repository's controlled OIDC workflow and publish immediately, bypassing that machine.
+
+Evidence: the user explicitly named `1.5.0`, `v1.5.0` and `pedrozappa` as the exact release identity; explicitly chose no tag at this time; and explicitly asked for commit and push of the prepared branch. ADR-063 classifies compatible additive metadata as MINOR under the frozen v1 contract. `.github/workflows/release.yml` publishes on any pushed `v*` tag, so no tag may be pushed in this phase.
+
+Decision:
+
+- Select exact `strudel-lsp-server@1.5.0`, exact tag `v1.5.0` and operator `pedrozappa` for a candidate prepared in the working tree.
+- Bump `package.json` and `package-lock.json` to `1.5.0`; publish a `[1.5.0]` CHANGELOG section and `.github/RELEASE_NOTES_v1.5.0.md` as candidate-only artifacts that do not claim publication.
+- Commit all release-preparation artifacts and push branches to `origin`. Do not create a local tag, push a tag, create a GitHub release, change an npm dist-tag, publish or run the release driver with mutation flags.
+- The publishing machine must check out the exact pushed commit, create annotated tag `v1.5.0` there, run `RELEASE_TAG=v1.5.0 RELEASE_OPERATOR=pedrozappa npm run verify:release`, and publish only after that gate passes. If `v1.5.0` is already registered, no further action is authorized.
+- Keep the exact tag policy, provenance verification and controlled workflow available for the publishing machine; this decision grants no credential or OIDC authority here.
+
+Rationale: the repository requires an exact version, tag and operator before release work, and keeps Git and publication mutations separately authorized. Deferring tag creation preserves the user's chosen publication path and avoids an unintended workflow-triggered publish.
+
+Consequences:
+
+- Published `1.4.0` and earlier artifacts remain immutable; `1.5.0` is not published by this decision.
+- The pushed branch contains the candidate manifest, changelog, notes, generated metadata and validation evidence; no remote tag exists from this work.
+- Acceptance and registry evidence for `1.5.0` require a separate decision after publication.

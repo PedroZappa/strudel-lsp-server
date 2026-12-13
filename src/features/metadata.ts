@@ -1,3 +1,4 @@
+import { isPatternMethod } from '../languageDatabase/index.js';
 import type { LanguageDatabase, LanguageMetadataRecord } from '../languageDatabase/index.js';
 import type { SemanticSymbol, StrudelType } from '../semantic/index.js';
 
@@ -43,21 +44,29 @@ export function listGlobalRecords(database: LanguageDatabase): readonly Language
   return sortedRecords(names, (name) => database.getGlobalRecord(name, snapshot.version));
 }
 
+const patternMethodRecordsCache = new WeakMap<
+  LanguageDatabase,
+  readonly LanguageMetadataRecord[]
+>();
+
 export function listPatternMethodRecords(
   database: LanguageDatabase,
 ): readonly LanguageMetadataRecord[] {
+  const cached = patternMethodRecordsCache.get(database);
+  if (cached !== undefined) {
+    return cached;
+  }
   const snapshot = database.getSnapshot();
   const names = new Set<string>();
 
   for (const symbol of snapshot.generated.symbols) {
-    if (symbol.memberOf === 'Pattern' && symbol.scope === 'static') {
-      names.add(symbol.name);
+    if (!isPatternMethod(symbol)) {
+      continue;
     }
-    if (symbol.memberOf === 'Pattern' && symbol.scope === 'static') {
-      for (const alias of symbol.synonyms) {
-        if (database.getMethodRecord(alias, snapshot.version)?.aliasOf === symbol.longName) {
-          names.add(alias);
-        }
+    names.add(symbol.name);
+    for (const alias of symbol.synonyms) {
+      if (database.getMethodRecord(alias, snapshot.version)?.aliasOf === symbol.longName) {
+        names.add(alias);
       }
     }
   }
@@ -67,7 +76,13 @@ export function listPatternMethodRecords(
     }
   }
 
-  return sortedRecords(names, (name) => database.getMethodRecord(name, snapshot.version));
+  // Callers sort only the candidates they use; sorting this full inventory on
+  // every completion request is a measurable latency regression.
+  const records = [...names]
+    .map((name) => database.getMethodRecord(name, snapshot.version))
+    .filter((record): record is LanguageMetadataRecord => record !== undefined);
+  patternMethodRecordsCache.set(database, records);
+  return records;
 }
 
 export function listSampleRecords(database: LanguageDatabase): readonly LanguageMetadataRecord[] {
@@ -99,7 +114,12 @@ export function metadataRecordForSymbol(
   }
 }
 
+const documentationCache = new WeakMap<LanguageMetadataRecord, string | undefined>();
+
 export function recordDocumentation(record: LanguageMetadataRecord): string | undefined {
+  if (documentationCache.has(record)) {
+    return documentationCache.get(record);
+  }
   const sections: string[] = [];
 
   if (record.deprecated === true) {
@@ -122,5 +142,15 @@ export function recordDocumentation(record: LanguageMetadataRecord): string | un
     sections.push(`_Source: \`${location}\`_`);
   }
 
-  return sections.length === 0 ? undefined : sections.join('\n\n');
+  if (record.methodFactTier === 'inline-widget') {
+    sections.push('_Fact: inline visualizer variant_');
+  } else if (record.methodFactTier === 'plain-variant') {
+    sections.push('_Fact: internal plain-value variant_');
+  } else if (record.methodFactTier === 'runtime-only') {
+    sections.push('_Fact: runtime-registered method_');
+  }
+
+  const documentation = sections.length === 0 ? undefined : sections.join('\n\n');
+  documentationCache.set(record, documentation);
+  return documentation;
 }

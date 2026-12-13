@@ -57,7 +57,9 @@ export const manualSemanticSnapshot = {
     {
       longName: 'scale',
       returnType: 'Pattern',
-      miniNotationArguments: [0],
+      // Scale names are handled by the dedicated double-quoted literal path in
+      // miniNotationCandidates.ts (ADR-093); marking this as a generic mini
+      // notation argument would also capture template literals.
       signatures: [
         {
           label: 'scale(scale: string)',

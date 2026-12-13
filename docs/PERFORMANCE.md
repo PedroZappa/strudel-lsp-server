@@ -91,7 +91,7 @@ ADR-141 upgraded the working-tree parser pin to 2.1.0 and reran `npm run benchma
 
 ## Results and targets
 
-The following values are the committed Phase 24 baseline in milliseconds, except for `formatting-medium`, whose baseline and warning thresholds were regenerated under ADR-139 after the working tree switched from indentation-only edits to delegation to `strudel-formatter@0.1.0`. Targets are warning thresholds, not correctness assertions; the standard 2/2.5/3 regression factors were kept, so the higher numbers describe the new workload rather than a relaxed policy. The advisory benchmark job remains `continue-on-error` in CI because of hardware variability.
+The following values are the committed Phase 24 baseline in milliseconds, except for `formatting-medium`, whose baseline and warning thresholds were regenerated under ADR-139 after the working tree switched from indentation-only edits to delegation to `strudel-formatter@0.1.0`, and `completion-medium`, whose baseline and thresholds were deliberately re-established under ADR-159 after the Pattern-method inventory grew from 341 to roughly 1,100 candidates. Profiling identified `offsetsToRange` called once per candidate and full-list `localeCompare`; caching immutable documentation and method records, computing the replacement range once and sorting only matching candidates reduced the unoptimised 2.601/2.971/4.694 ms to 0.391/0.422/0.430 ms p50/p95/p99 on Linux x64 with Node `26.14.0`. All other workload values remain historical evidence and were not changed. Targets are warning thresholds, not correctness assertions; the standard 2/2.5/3 regression factors were kept, so the higher numbers describe the new workload rather than a relaxed policy. The advisory benchmark job remains `continue-on-error` in CI because of hardware variability.
 
 | Workload                       | Baseline p50 | Baseline p95 | Baseline p99 | Target p50 | Target p95 | Target p99 |
 | ------------------------------ | -----------: | -----------: | -----------: | ---------: | ---------: | ---------: |
@@ -102,7 +102,7 @@ The following values are the committed Phase 24 baseline in milliseconds, except
 | `incremental-edit-large`       |        6.532 |        6.668 |        6.918 |     13.064 |     16.670 |     20.754 |
 | `diagnostics-small`            |        0.004 |        0.005 |        0.005 |      0.050 |      0.050 |      0.050 |
 | `diagnostics-incomplete`       |        0.001 |        0.001 |        0.001 |      0.050 |      0.050 |      0.050 |
-| `completion-medium`            |        0.148 |        0.181 |        0.202 |      0.296 |      0.453 |      0.606 |
+| `completion-medium`            |        0.391 |        0.422 |        0.430 |      0.782 |      1.055 |      1.290 |
 | `hover-large`                  |        0.002 |        0.003 |        0.005 |      0.050 |      0.050 |      0.050 |
 | `definition-large`             |        0.001 |        0.002 |        0.005 |      0.050 |      0.050 |      0.050 |
 | `signature-help-medium`        |        0.004 |        0.012 |        0.023 |      0.050 |      0.050 |      0.069 |

@@ -98,17 +98,17 @@ void test('Phase 18 records the accepted pins and dependency-update policy', () 
 void test('Phase 18 pins and Phase 28 records the current corpus baseline', () => {
   assert.equal(corpusReport.source.version, '1.2.2');
   assert.equal(corpusReport.layers.parser, '2.1.1');
-  assert.match(corpusReport.layers.catalog, /^strudel-1\.2\.6:ab3e49ab$/);
+  assert.match(corpusReport.layers.catalog, /^strudel-1\.2\.6:49c5ecf8$/);
   assert.ok(Object.values(corpusReport.checks).every(Boolean));
   assert.equal(corpusReport.corpus.examples, 484);
   assert.equal(corpusReport.totals.cleanParses, 482);
   assert.equal(corpusReport.totals.parsesWithErrors, 2);
   assert.equal(corpusReport.totals.errorNodes, 2);
   assert.equal(corpusReport.totals.missingNodes, 0);
-  assert.equal(corpusReport.totals.symbols, 1563);
+  assert.equal(corpusReport.totals.symbols, 1646);
   assert.equal(corpusReport.totals.references, 2031);
-  assert.equal(corpusReport.totals.unresolvedReferences, 416);
-  assert.equal(corpusReport.totals.miniNotationArguments, 472);
+  assert.equal(corpusReport.totals.unresolvedReferences, 328);
+  assert.equal(corpusReport.totals.miniNotationArguments, 473);
   assert.equal(corpusReport.parserGaps.length, 2);
   assert.deepEqual(corpusReport.parserGaps.map((gap) => gap.name).sort(), [
     'filterHaps',
@@ -137,7 +137,7 @@ void test('ADR-122 records the 2.0.3 parser revisit and remaining upstream gaps'
   assert.match(validationReadme, /ADR-122/);
   assert.match(lspFeatures, /ADR-122/);
   assert.equal(packageJson.dependencies['tree-sitter-strudel'], '2.1.1');
-  assert.equal(packageJson.version, '1.4.0');
+  assert.equal(packageJson.version, '1.5.0');
   assert.deepEqual(corpusReport.parserGaps.map((gap) => gap.name).sort(), [
     'filterHaps',
     'register',
@@ -190,8 +190,8 @@ void test('Phase 21 records additive mini-notation AST coverage', () => {
   assert.match(semanticEngine, /recovery-oriented AST/);
   assert.match(lspFeatures, /Mini-notation policy/);
   assert.match(lspFeatures, /recovery-oriented syntax tree/);
-  assert.equal(corpusReport.totals.miniNotationArguments, 472);
-  assert.equal(corpusReport.totals.miniNotationAstNodes, 2384);
+  assert.equal(corpusReport.totals.miniNotationArguments, 473);
+  assert.equal(corpusReport.totals.miniNotationAstNodes, 2386);
 
   const start = roadmapArchive.indexOf('### Phase 21 — Mini-notation recovery and structured AST');
   assert.notEqual(start, -1);

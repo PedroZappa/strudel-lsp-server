@@ -1,4 +1,8 @@
-export { createDefaultLanguageDatabase, createLanguageDatabase } from './database.js';
+export {
+  createDefaultLanguageDatabase,
+  createLanguageDatabase,
+  isPatternMethod,
+} from './database.js';
 export {
   findHydraChainFact,
   findHydraGlobalFact,
@@ -28,5 +32,6 @@ export type {
   MetadataReturn,
   MetadataScope,
   MetadataSource,
+  PatternMethodFactTier,
   RuntimeSymbolMetadata,
 } from './types.js';

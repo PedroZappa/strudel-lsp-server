@@ -53,8 +53,12 @@ void test('generated snapshot records authoritative provenance', () => {
   assert.equal(snapshot.version, 'strudel-1.2.6');
   assert.equal(snapshot.generated.schemaVersion, 1);
   assert.equal(snapshot.generated.strudelVersion, '1.2.6');
-  assert.equal(snapshot.generated.sources.length, 4);
-  assert.equal(snapshot.generated.symbols.length, 576);
+  assert.equal(snapshot.generated.sources.length, 16);
+  assert.equal(snapshot.generated.symbols.length, 1242);
+  assert.equal(
+    snapshot.generated.sources.filter((source) => source.role === 'pattern-method-input').length,
+    12,
+  );
 
   const referenceSource = snapshot.generated.sources.find(
     (source) => source.packageName === '@strudel/reference',
@@ -278,6 +282,60 @@ void test('indexes runtime-registered globals as pattern methods and globals', (
     assert.ok(database.getMethodRecord(name) !== undefined, `${name} missing as a method`);
   }
   assert.equal(database.getMethodRecord('sine'), undefined);
+});
+
+void test('indexes the complete pinned runtime Pattern method inventory', () => {
+  const database = createDefaultLanguageDatabase();
+
+  // Documented instance doclets were excluded by the static-only rule.
+  for (const name of ['struct', 'mask', 'reset', 'restart', 'hush', 'choose', 'midi', 'fmap']) {
+    assert.ok(database.getMethodRecord(name) !== undefined, `${name} missing as a method`);
+  }
+
+  // Documented globals registered by packages the generator did not import.
+  for (const name of [
+    'spectrum',
+    'scope',
+    'fscope',
+    'pianoroll',
+    'pick',
+    'scale',
+    'voicing',
+    'csoundm',
+  ]) {
+    assert.ok(database.getMethodRecord(name) !== undefined, `${name} missing as a method`);
+  }
+
+  // Public inline widgets and other runtime facts with no reference JSDoc.
+  for (const name of [
+    '_spectrum',
+    '_scope',
+    '_pianoroll',
+    '_punchcard',
+    '_spiral',
+    '_pitchwheel',
+    '_add',
+    '_mul',
+    'fft',
+    'analyze',
+    'play',
+    'soundfont',
+  ]) {
+    assert.ok(database.getMethodRecord(name) !== undefined, `${name} missing as a method`);
+  }
+
+  const inlineSpectrum = database.getMethodRecord('_spectrum');
+  assert.ok(inlineSpectrum !== undefined);
+  assert.match(inlineSpectrum.description ?? '', /Inline variant/);
+
+  const plainAdd = database.getMethodRecord('_add');
+  assert.ok(plainAdd !== undefined);
+  assert.match(plainAdd.description ?? '', /plain-value variant/);
+
+  // These names do not exist on the pinned Pattern.prototype.
+  for (const name of ['_fscope', '_tscope', '_sound', '_lpf', '_gain']) {
+    assert.equal(database.getMethodRecord(name), undefined, `${name} must not be invented`);
+  }
 });
 
 void test('indexes unambiguous generated synonyms and curated signatures', () => {
