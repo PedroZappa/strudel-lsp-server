@@ -154,7 +154,7 @@ Acceptance is recorded in ADR-169. The additive MINOR was published from the exa
 
 ### Phase 35 — Upgrade pinned Strudel metadata to the 1.3.0/1.4.0 family (accepted, candidate prepared)
 
-**Status: accepted with recorded evidence; `1.6.0` candidate prepared but not published.** ADR-177 records phase acceptance, ADR-176 the original authorization and ADR-175 the implementation decision. ADR-178 selects exact `1.6.0` / `v1.6.0` / `pedrozappa` for a candidate whose tag is deliberately not pushed in this repository state.
+**Status: accepted with recorded evidence; `1.6.0` publication authorized and pending.** ADR-177 records phase acceptance, ADR-176 the original authorization and ADR-175 the implementation decision. ADR-178 selects exact `1.6.0` / `v1.6.0` / `pedrozappa`; ADR-179 authorizes the controlled publication after a dev-only client lockfile remediation.
 
 Problem: registry releases after the \`1.2.6\` pins split \`Pattern\` into \`@strudel/pattern@1.3.0\` and produced a mixed core \`1.3.0\` / audio-web \`1.4.0\` family; \`@strudel/reference\` remains \`1.2.2\`.
 
@@ -171,7 +171,7 @@ Exit criteria (verified):
 - [x] Corpus \`strudel-1.3.0:e760e616\`: 1,645 symbols, 2,031 references (329 unresolved), 473 mini-notation arguments, unchanged parser facts and invariants.
 - [x] Frozen capability, configuration, diagnostic-code and protocol contracts unchanged; no Strudel runtime import in the published server.
 
-Acceptance is recorded in ADR-177. The additive MINOR release candidate is authorized in ADR-178; publication and release acceptance remain separate decisions performed outside this repository state.
+Acceptance is recorded in ADR-177. The additive MINOR release candidate is selected in ADR-178 and its exact controlled publication is authorized by ADR-179 after a dev-only client lockfile remediation; registry acceptance remains a separate decision after publication.
 
 ## Future MINOR candidates (proposals, not committed)
 
