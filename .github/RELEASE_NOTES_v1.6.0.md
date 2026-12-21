@@ -1,4 +1,4 @@
-Release notes candidate for `strudel-lsp-server@1.6.0`, prepared for tag `v1.6.0` with `pedrozappa` as operator under ADR-177 and ADR-178. This is an additive MINOR on top of published `1.5.0` under ADR-063. The candidate is **not published** by this repository state: no `v1.6.0` tag is pushed and publication is performed separately on the machine holding npm credentials. Published `1.5.0` and earlier releases remain immutable and unchanged.
+Published `strudel-lsp-server@1.6.0` from tag `v1.6.0` at commit `ed0e61f1a669b863ac3842e87422189833259b7d` with `pedrozappa` as operator under ADR-177, ADR-178 and ADR-179. This is an additive MINOR on top of published `1.5.0` under ADR-063. Publication used the controlled OIDC workflow in `.github/workflows/release.yml`; exact registry, provenance and smoke evidence are in ADR-180. Published `1.5.0` and earlier releases remain immutable and unchanged.
 
 ## Requirements and pinned versions
 
@@ -23,7 +23,7 @@ Published `1.5.0` capabilities are not removed or made incompatible. The adverti
 
 ## Install and launch
 
-Install after publication:
+Install:
 
 ```bash
 npm install --global strudel-lsp-server@1.6.0
@@ -48,7 +48,7 @@ Configure the LSP client to launch `strudel-lsp-server` over stdio. For a source
 
 ## Verification
 
-The candidate gate is recorded in `docs/TESTING_STRATEGY.md`: strict TypeScript, ESLint, Prettier, API-documentation check, 337 tests, corpus validation, package-contents verification and advisory benchmarks. On Linux x64 with Node `26.15.1`, `NO_COLOR=1 make check`, `npm run validate:corpus`, `npm run benchmark:check` and `npm run verify:contents` passed. No baseline was rewritten. ADR-177 accepts Phase 35 and ADR-178 authorizes the exact release identity. `verify:release`, tag creation and publication are deliberately left to the machine that holds the npm credentials.
+The release gate is recorded in `docs/TESTING_STRATEGY.md`: strict TypeScript, ESLint, Prettier, API-documentation check, 337 tests, corpus validation, package-contents verification and advisory benchmarks. `NO_COLOR=1 make ci`, `npm run validate:corpus`, `npm run benchmark:check` and `npm run verify:contents` passed on the exact release commit with Node `v26.8.2`; no baseline was rewritten. ADR-177 accepts Phase 35, ADR-178 selects the exact release identity and ADR-179 authorizes publication. `RELEASE_TAG=v1.6.0 RELEASE_OPERATOR=pedrozappa npm run verify:release` passed pack/publish dry-run parity, and ADR-180 records the published artifact, provenance and clean-install evidence.
 
 ## Corrections and rollback
 

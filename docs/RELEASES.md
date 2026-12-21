@@ -20,14 +20,21 @@ Published versions are immutable. Corrections use a new version through the same
 | `1.3.0` | 2026-12-04 | [Release notes](../.github/RELEASE_NOTES_v1.3.0.md)                                            | Runtime-registered Pattern-method resolution; parser pin `2.1.1`.                                                                                            |
 | `1.4.0` | 2026-12-04 | [Release notes](../.github/RELEASE_NOTES_v1.4.0.md)                                            | Offline Hydra and Strudel runtime facts; authoritative Pattern return types and registered globals.                                                          |
 | `1.5.0` | 2026-12-13 | [Release notes](../.github/RELEASE_NOTES_v1.5.0.md)                                            | Complete pinned Strudel 1.2.6 Pattern method inventory across all fifteen method-registering packages; no contract change.                                   |
+| `1.6.0` | 2026-12-21 | [Release notes](../.github/RELEASE_NOTES_v1.6.0.md)                                            | Strudel 1.3.0/1.4.0 metadata upgrade with 62 added Pattern methods; no contract change.                                                                      |
 
-The latest published release is `1.5.0`. Pin an exact version for reproducible installs.
+The latest published release is `1.6.0`. Pin an exact version for reproducible installs.
 
-A `1.6.0` additive MINOR candidate is prepared in the working tree under ADR-177 and ADR-178, with CHANGELOG and candidate notes in `.github/RELEASE_NOTES_v1.6.0.md`. It carries the Strudel 1.3.0/1.4.0 metadata upgrade from ADR-175. It is **not published**, no `v1.6.0` tag is pushed, and publication is performed separately on the machine holding npm credentials. Published `1.5.0` continues to describe the `strudel-1.2.6:49c5ecf8` catalog.
+`1.6.0` was published on 2026-12-21 from the immutable `v1.6.0` tag under ADR-177, ADR-178 and ADR-179, with notes in `.github/RELEASE_NOTES_v1.6.0.md`. It carries the Strudel 1.3.0/1.4.0 metadata upgrade from ADR-175 and the `strudel-1.3.0:e760e616` catalog; ADR-180 records the exact publication evidence. Published `1.5.0` continues to describe the `strudel-1.2.6:49c5ecf8` catalog.
 
 `1.5.0` was published on 2026-12-13 from the immutable `v1.5.0` tag under ADR-170 and ADR-171; ADR-172 records the exact tag audit and ADR-173 records the publication evidence. The earlier candidate-only statements were reconciled after publication and do not affect the immutable tarball.
 
 ## Migration notes
+
+### To `1.6.0` from `1.5.x`
+
+- Metadata pins move to the Strudel 1.3.0 core family and 1.4.0 audio/web family, adding 62 Pattern methods and removing methods no longer present in the runtime. `@strudel/reference@1.2.2` remains the JSDoc source, so some new methods have provenance-only hover text.
+- Hydra facts move to `@strudel/hydra@1.3.0` with no fact-surface change; Strudel runtime facts move to repl/web `1.4.0` and add `_print`.
+- No capability, trigger character, diagnostic code, severity, configuration key, supported platform or parser pin changed. Published `1.5.x` artifacts remain immutable.
 
 ### To `1.5.0` from `1.4.x`
 

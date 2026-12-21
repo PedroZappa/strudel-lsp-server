@@ -2,20 +2,42 @@
   "package": "strudel-lsp-server",
   "version": "1.6.0",
   "tag": "v1.6.0",
+  "commit": "ed0e61f1a669b863ac3842e87422189833259b7d",
   "operator": "pedrozappa",
-  "status": "candidate-prepared",
-  "published": false,
-  "tagPushed": false,
-  "workflowRun": null,
-  "candidateCommit": null,
+  "status": "published",
+  "published": true,
+  "tagPushed": true,
+  "workflowRun": "50811334902",
+  "publishedAt": "2026-12-21T13:39:06.522Z",
   "registry": {
-    "latest": "1.5.0",
-    "verified": false
+    "latest": "1.6.0",
+    "verified": true,
+    "gitHead": "ed0e61f1a669b863ac3842e87422189833259b7d",
+    "shasum": "f0a3f499de80b57d87302ca6dcecf31d1d83a8c0",
+    "integrity": "sha512-xC/FP2pzMYWrBwplp2u0uI40RWUwShDtiKSXWi2lyMyT2qqRsQKCiT1IuwdKUjgWbZjfZrzj/cAd98oVM5ZImA==",
+    "fileCount": 186,
+    "licence": "AGPL-3.0-or-later"
   },
   "provenance": {
-    "checked": false,
-    "ref": null,
+    "checked": true,
+    "ref": "refs/tags/v1.6.0",
     "repository": "https://github.com/PedroZappa/strudel-lsp-server",
-    "path": ".github/workflows/release.yml"
+    "path": ".github/workflows/release.yml",
+    "subjectSha512": "c42fc53f6a733185ab070a65a76bb4b88e344565304a10ed88a4975a2da5c8cc93daaa91b10282893d48bb074a5238166d98df66bce3fdc01df7ca1533964898",
+    "signaturesVerified": 12,
+    "attestationsVerified": 3
+  },
+  "workflow": {
+    "validate": "success",
+    "publish": "published, visibility wait failed",
+    "visibility": "registry 404 during 12 workflow polls; independently confirmed visible after additional bounded polling",
+    "githubRelease": "https://github.com/PedroZappa/strudel-lsp-server/releases/tag/v1.6.0"
+  },
+  "verification": {
+    "localCi": "NO_COLOR=1 make ci passed",
+    "releaseVerifier": "RELEASE_TAG=v1.6.0 RELEASE_OPERATOR=pedrozappa npm run verify:release passed",
+    "clientAudit": "npm audit --prefix client: 0 vulnerabilities after dev-only lockfile remediation",
+    "publishedTarball": "shasum and integrity match registry metadata",
+    "cleanInstall": "installed from public registry with --ignore-scripts; 12 verified signatures and 3 verified attestations"
   }
 }

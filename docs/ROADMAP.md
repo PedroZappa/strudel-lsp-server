@@ -1,6 +1,6 @@
 # Roadmap
 
-Status: `v1.5.0` is the latest published release under ADR-173; it carries the complete pinned Strudel 1.2.6 Pattern method inventory (ADR-167). `v1.4.0` published offline Hydra and Strudel runtime facts and authoritative Pattern return types (ADR-160/163) under ADR-164/165/166; `v1.3.0` corrected runtime-registered Pattern-method resolution (ADR-150) and pins `tree-sitter-strudel@2.1.1` (ADR-152); `v1.2.1` was a documentation-only PATCH recorded in ADR-148 and `v1.2.0` introduced formatter-backed formatting. All earlier phases and their evidence are archived in [ROADMAP_ARCHIVE.md](ROADMAP_ARCHIVE.md), including accepted Phases 28–31 and the full live roadmap as of 2026-12-02. This document carries forward planning from `v1.2.1` onward, including Phases 32–35. Phases 32–34 were accepted as additive MINOR increments and published in `v1.4.0` and `v1.5.0`. ADR-171 records the one-off dispatch publication exception for a newly surfaced prototype-client advisory; the ordinary release policy is unchanged. Phase 35 upgraded pinned metadata to the Strudel 1.3.0 core family and 1.4.0 audio/web family (ADR-175), was accepted by ADR-177, and prepared an unpublished `1.6.0` candidate under ADR-178.
+Status: `v1.6.0` is the latest published release under ADR-180; it carries the complete pinned Strudel 1.2.6 Pattern method inventory (ADR-167). `v1.4.0` published offline Hydra and Strudel runtime facts and authoritative Pattern return types (ADR-160/163) under ADR-164/165/166; `v1.3.0` corrected runtime-registered Pattern-method resolution (ADR-150) and pins `tree-sitter-strudel@2.1.1` (ADR-152); `v1.2.1` was a documentation-only PATCH recorded in ADR-148 and `v1.2.0` introduced formatter-backed formatting. All earlier phases and their evidence are archived in [ROADMAP_ARCHIVE.md](ROADMAP_ARCHIVE.md), including accepted Phases 28–31 and the full live roadmap as of 2026-12-02. This document carries forward planning from `v1.2.1` onward, including Phases 32–35. Phases 32–34 were accepted as additive MINOR increments and published in `v1.4.0` and `v1.5.0`. ADR-171 records the one-off dispatch publication exception for a newly surfaced prototype-client advisory; the ordinary release policy is unchanged. Phase 35 upgraded pinned metadata to the Strudel 1.3.0 core family and 1.4.0 audio/web family (ADR-175), was accepted by ADR-177, and published the `1.6.0` additive MINOR under ADR-179, with evidence in ADR-180.
 
 Authority: `AGENTS.md` sections 2–18, the specifications under `docs/`, and the decisions in [DECISIONS.md](DECISIONS.md).
 
@@ -152,9 +152,9 @@ Exit criteria (verified):
 
 Acceptance is recorded in ADR-169. The additive MINOR was published from the exact `v1.5.0` tag under ADR-170/171, with tag evidence in ADR-172 and publication evidence in ADR-173. The prototype-client audit exception was scoped to that single publication.
 
-### Phase 35 — Upgrade pinned Strudel metadata to the 1.3.0/1.4.0 family (accepted, candidate prepared)
+### Phase 35 — Upgrade pinned Strudel metadata to the 1.3.0/1.4.0 family (accepted, published)
 
-**Status: accepted with recorded evidence; `1.6.0` publication authorized and pending.** ADR-177 records phase acceptance, ADR-176 the original authorization and ADR-175 the implementation decision. ADR-178 selects exact `1.6.0` / `v1.6.0` / `pedrozappa`; ADR-179 authorizes the controlled publication after a dev-only client lockfile remediation.
+**Status: accepted with recorded evidence; `1.6.0` published on 2026-12-21.** ADR-177 records phase acceptance, ADR-176 the original authorization and ADR-175 the implementation decision. ADR-178 selected exact `1.6.0` / `v1.6.0` / `pedrozappa`; ADR-179 authorized the controlled publication after a dev-only client lockfile remediation and ADR-180 records the publication evidence.
 
 Problem: registry releases after the \`1.2.6\` pins split \`Pattern\` into \`@strudel/pattern@1.3.0\` and produced a mixed core \`1.3.0\` / audio-web \`1.4.0\` family; \`@strudel/reference\` remains \`1.2.2\`.
 
@@ -171,7 +171,7 @@ Exit criteria (verified):
 - [x] Corpus \`strudel-1.3.0:e760e616\`: 1,645 symbols, 2,031 references (329 unresolved), 473 mini-notation arguments, unchanged parser facts and invariants.
 - [x] Frozen capability, configuration, diagnostic-code and protocol contracts unchanged; no Strudel runtime import in the published server.
 
-Acceptance is recorded in ADR-177. The additive MINOR release candidate is selected in ADR-178 and its exact controlled publication is authorized by ADR-179 after a dev-only client lockfile remediation; registry acceptance remains a separate decision after publication.
+Acceptance is recorded in ADR-177. The additive MINOR was selected in ADR-178, authorized by ADR-179 after a dev-only client lockfile remediation, and published from the immutable `v1.6.0` tag with evidence in ADR-180.
 
 ## Future MINOR candidates (proposals, not committed)
 

@@ -15,7 +15,7 @@ Analysis is conservative by design. During live coding, incomplete expressions a
 - Node.js 24 or 26.
 - npm 11.x.
 - Validated platforms: Linux x64 with glibc, macOS arm64 and Windows x64. Parser prebuilds also exist for Linux arm64, macOS x64 and Windows arm64; those targets are best-effort, not part of the supported matrix.
-- Supported Strudel snapshot in published `1.5.0`: `1.2.6`, with `@strudel/reference@1.2.2` supplying JSDoc metadata; it is not a second language version. The prepared `1.6.0` candidate under ADR-175/ADR-178 moves core/pattern/mini/transpiler to `1.3.0` and audio/web packages to `1.4.0`. Strudel version selection is not exposed as a setting.
+- Supported Strudel snapshot in published `1.6.0`: core/pattern/mini/transpiler at `1.3.0` and audio/web packages at `1.4.0`, with `@strudel/reference@1.2.2` supplying JSDoc metadata; it is not a second language version. Published `1.5.0` used `1.2.6` (ADR-175/ADR-179/ADR-180). Strudel version selection is not exposed as a setting.
 
 ## 3. Installation
 
@@ -25,7 +25,7 @@ Analysis is conservative by design. During live coding, incomplete expressions a
 npm install --global strudel-lsp-server
 ```
 
-The latest published version is `1.5.0`. Pin a version for reproducible setups:
+The latest published version is `1.6.0`. Pin a version for reproducible setups:
 
 ```bash
 npm install --global strudel-lsp-server@1.5.0

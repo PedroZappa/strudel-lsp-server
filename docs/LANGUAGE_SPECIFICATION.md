@@ -2,7 +2,7 @@
 
 Status: host-language constructs are preliminary; mini-notation token and additive AST rules below were verified against the pinned Strudel source on 2026-11-27.
 
-Published `1.5.0` uses the `strudel-1.2.6:49c5ecf8` catalog. The following pins describe the prepared `1.6.0` candidate under ADR-175/ADR-178: supported Strudel snapshot `1.3.0`, through `@strudel/core@1.3.0`, `@strudel/pattern@1.3.0`, `@strudel/mini@1.3.0` and `@strudel/transpiler@1.3.0`; audio/web packages are pinned at `1.4.0`. `@strudel/reference@1.2.2` supplies pinned JSDoc metadata and is not a second language target; ADR-065 records the dependency-update policy.
+Published `1.5.0` uses the `strudel-1.2.6:49c5ecf8` catalog; published `1.6.0` uses `strudel-1.3.0:e760e616` under ADR-175/ADR-179/ADR-180. The following pins describe published `1.6.0`: supported Strudel snapshot `1.3.0`, through `@strudel/core@1.3.0`, `@strudel/pattern@1.3.0`, `@strudel/mini@1.3.0` and `@strudel/transpiler@1.3.0`; audio/web packages are pinned at `1.4.0`. `@strudel/reference@1.2.2` supplies pinned JSDoc metadata and is not a second language target; ADR-065 records the dependency-update policy.
 
 ## Scope
 

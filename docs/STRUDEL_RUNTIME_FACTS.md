@@ -1,6 +1,6 @@
 # Strudel Runtime Facts
 
-This document records the Phase 33 fact layer implemented under ADR-161 and ADR-162. Phase 33 was accepted by ADR-163 as an additive MINOR and published in `1.4.0` under ADR-164/165/166; the latest published release is `1.5.0` under ADR-173, which preserves this fact layer. These facts are offline metadata in this server, not a second server, package, transport, filetype or runtime dependency. The version identities below describe the prepared `1.6.0` candidate fact layer from ADR-175; published `1.5.0` still uses core `1.2.6`, repl/web `1.3.0`, no `_print` fact and the `s_polymeter` alias at its 1.3.0 source line.
+This document records the Phase 33 fact layer implemented under ADR-161 and ADR-162. Phase 33 was accepted by ADR-163 as an additive MINOR and published in `1.4.0` under ADR-164/165/166; the latest published release is `1.6.0` under ADR-180, which preserves this fact layer. These facts are offline metadata in this server, not a second server, package, transport, filetype or runtime dependency. The version identities below describe the published `1.6.0` fact layer from ADR-175/ADR-179/ADR-180; published `1.5.0` used core `1.2.6`, repl/web `1.3.0`, no `_print` fact and the `s_polymeter` alias at its 1.3.0 source line.
 
 ## Version relationship
 
