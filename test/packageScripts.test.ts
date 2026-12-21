@@ -235,7 +235,7 @@ void test('editor-client smoke evidence is separate from the published package',
 void test('package metadata describes the published server', () => {
   assert.equal(packageJson.name, 'strudel-lsp-server');
   assert.match(packageJson.version, /^\d+\.\d+\.\d+$/);
-  assert.equal(packageJson.license, 'AGPL-3.0-only');
+  assert.equal(packageJson.license, 'AGPL-3.0-or-later');
   assert.equal(packageJson.repository.type, 'git');
   assert.equal(packageJson.repository.url, 'https://github.com/PedroZappa/strudel-lsp-server.git');
   assert.equal(packageJson.homepage, 'https://github.com/PedroZappa/strudel-lsp-server#readme');

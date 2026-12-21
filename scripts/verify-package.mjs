@@ -30,10 +30,10 @@ async function verifyInstallMode(mode, tarball) {
 
   const installedRoot = join(installDir, 'node_modules', 'strudel-lsp-server');
   const installedManifest = JSON.parse(await readFile(join(installedRoot, 'package.json'), 'utf8'));
-  assert.equal(installedManifest.license, 'AGPL-3.0-only');
+  assert.equal(installedManifest.license, 'AGPL-3.0-or-later');
   const installedLicense = await readFile(join(installedRoot, 'LICENSE'), 'utf8');
   assert.match(installedLicense, /GNU AFFERO GENERAL PUBLIC LICENSE/);
-  assert.match(installedLicense, /version 3 only/);
+  assert.match(installedLicense, /any later version/);
 
   await checkParserBinding(installDir, scriptsEnabled);
 

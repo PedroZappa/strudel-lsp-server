@@ -6,7 +6,7 @@ Release notes for `strudel-lsp-server@0.2.0`: a consolidation update to the edit
 - Validated platforms: Linux x64 with glibc, macOS arm64 and Windows x64. Linux arm64, macOS x64 and Windows arm64 have parser prebuilds but remain best-effort until validated.
 - Language database: `@strudel/core@1.2.6`, `@strudel/mini@1.2.6` and `@strudel/transpiler@1.2.6`, with `@strudel/reference@1.2.2` for JSDoc metadata. Strudel version selection is not exposed.
 - Parser: `tree-sitter-strudel@2.0.2` with `tree-sitter@0.25.1`. No grammar, generated parser or binding source is copied into the package.
-- Licence: AGPL-3.0-only, consistent with the pinned parser. See the bundled `LICENSE`.
+- Licence: AGPL-3.0-or-later, consistent with the pinned parser and formatter. See the bundled `LICENSE`.
 
 ## What changed
 

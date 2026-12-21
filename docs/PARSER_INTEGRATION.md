@@ -41,7 +41,7 @@ Historical facts (2026-11-25): the repository named in `AGENTS.md` had an AGPL-3
 
 The user initially decided that **MIT was authoritative** for the 1.1.8-era plan and intended an owner-owned correction to the original `PedroZappa/tree-sitter-strdl` repository. No issue or pull request was opened, and no action was taken against the fork. That plan is retained for provenance in ADR-003 but is superseded.
 
-Current resolution (2026-12-04): the working-tree `tree-sitter-strudel@2.1.1` package declares `AGPL-3.0-only` in `package.json` and bundles a matching AGPL-3.0 `LICENSE`, as did 2.0.2 and 2.0.3. Strudel itself uses AGPL-3.0, while the Tree-sitter runtime is MIT. By explicit user decision in ADR-032, this project is now `AGPL-3.0-only`, so no MIT-corrected parser release is required. Publication of `0.2.0` was completed under ADR-060 and ADR-061; future releases still require separate explicit authorization.
+Current resolution (2026-12-04): the working-tree `tree-sitter-strudel@2.1.1` package declares `AGPL-3.0-or-later` in `package.json` and bundles a matching AGPL `LICENSE`; the published 2.0.2 and 2.0.3 declared `AGPL-3.0-only`. Strudel itself uses AGPL-3.0, while the Tree-sitter runtime is MIT. By explicit user decision in ADR-032, this project is now `AGPL-3.0-or-later`, so no MIT-corrected parser release is required. Publication of `0.2.0` was completed under ADR-060 and ADR-061; future releases still require separate explicit authorization.
 
 ## Adopted versions and provenance (updated 2026-12-04)
 
@@ -52,7 +52,7 @@ Current resolution (2026-12-04): the working-tree `tree-sitter-strudel@2.1.1` pa
 | Parser tarball          | `https://registry.npmjs.org/tree-sitter-strudel/-/tree-sitter-strudel-2.1.1.tgz`                  |
 | Parser integrity        | `sha512-PLN6Y7qcLQGF2ROPW8BCiflJzzIYvXYghjHAVJSGTM7Cp0s+Fdk7VOXgMBVeYRNLWm4XJdODkK387uNGB8+41w==` |
 | Parser SHA-1            | `d65d1c2187eef0d961e8821318e9bd7c97e0b7c7`                                                        |
-| Parser declared licence | `AGPL-3.0-only` in `package.json`; AGPL-3.0 `LICENSE` file — consistent                           |
+| Parser declared licence | `AGPL-3.0-or-later` in `package.json`; AGPL `LICENSE` file — consistent                           |
 | Tree-sitter runtime     | `tree-sitter@0.25.1`                                                                              |
 | Runtime integrity       | `sha512-mrcEdkYtHfrK1A6fs3O6FxkBo0Qig5XUXqHhxUOQu0bmPo00QF4XaSx4edpazdHwxnSCjlGKGgIqWdaN4dvTLA==` |
 | Runtime peer range      | `tree-sitter@^0.25.0` — accurate for the 0.25 runtime family                                      |
@@ -65,12 +65,12 @@ The user directed the upgrade to `tree-sitter-strudel@2.0.2` on 2026-11-26. This
 
 The 2.0.2 package resolves two earlier concerns:
 
-- **Licence metadata is now consistent**: both `package.json` (`AGPL-3.0-only`) and the bundled `LICENSE` file declare AGPL-3.0. The previous 1.1.8 contradiction between MIT metadata and an AGPL licence file no longer applies to the adopted version.
+- **Licence metadata is now consistent**: both `package.json` (`AGPL-3.0-or-later`) and the bundled `LICENSE` file declare AGPL. The previous 1.1.8 contradiction between MIT metadata and an AGPL licence file no longer applies to the adopted version.
 - **Peer range is now accurate**: 2.0.2 declares `tree-sitter ^0.25.0`, matching the pinned `tree-sitter@0.25.1`. The stale-peer workaround is no longer needed for this parser.
 
 ### Upgrade from 2.0.2 to 2.0.3 (2026-11-29, ADR-122)
 
-With explicit user approval, the exact parser pin was upgraded to `tree-sitter-strudel@2.0.3`, published 2026-11-28. Upstream raised string and template character token precedence so `//` and `/*` inside literal content cannot be lexed as comments while template substitutions still parse. The grammar, generated parser and bindings remain an external npm dependency; no parser source was copied, patched or vendored. The node-kind set consumed by `kinds.ts` did not change, and the `tree-sitter@0.25.1` peer range and AGPL-3.0-only licence metadata remained compatible.
+With explicit user approval, the exact parser pin was upgraded to `tree-sitter-strudel@2.0.3`, published 2026-11-28. Upstream raised string and template character token precedence so `//` and `/*` inside literal content cannot be lexed as comments while template substitutions still parse. The grammar, generated parser and bindings remain an external npm dependency; no parser source was copied, patched or vendored. The node-kind set consumed by `kinds.ts` did not change, and the `tree-sitter@0.25.1` peer range and AGPL-3.0-or-later licence metadata remained compatible.
 
 The parser suite, full corpus, compatibility contract and benchmark regression check were rerun for this pin. `%` modulo remains unsupported upstream; `??` nullish coalescing was isolated from the previously grouped 2.0.2 gap evidence. Both remain conservative parser limitations with no local workaround. See the evidence section below and ADR-122.
 

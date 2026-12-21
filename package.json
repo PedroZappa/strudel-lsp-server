@@ -2,7 +2,7 @@
   "name": "strudel-lsp-server",
   "description": "Editor-agnostic Language Server Protocol implementation for Strudel",
   "author": "Zedro",
-  "license": "AGPL-3.0-only",
+  "license": "AGPL-3.0-or-later",
   "version": "1.5.0",
   "type": "module",
   "engines": {

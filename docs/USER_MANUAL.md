@@ -283,7 +283,7 @@ Unclosed groups, trailing operators and unsupported characters are intentionally
 | JSDoc metadata source        | `@strudel/reference@1.2.2`                                                                         |
 | Parser                       | `tree-sitter-strudel@2.1.1` with `tree-sitter@0.25.1` (published in `1.3.0`; `1.2.x` uses `2.1.0`) |
 | Formatter                    | `strudel-formatter@0.1.0`                                                                          |
-| Licence                      | AGPL-3.0-only                                                                                      |
+| Licence                      | AGPL-3.0-or-later                                                                                  |
 
 ## 18. Frequently asked questions
 

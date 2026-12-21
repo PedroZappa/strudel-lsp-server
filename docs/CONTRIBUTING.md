@@ -88,4 +88,4 @@ The generated snapshot is reproducible from pinned `@strudel/reference`, `@strud
 
 ## 8. Licence
 
-AGPL-3.0-only. Preserve copyright and attribution notices, and verify dependency licences before adopting new packages.
+AGPL-3.0-or-later. Preserve copyright and attribution notices, and verify dependency licences before adopting new packages.

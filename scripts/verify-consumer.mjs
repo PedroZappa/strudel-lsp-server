@@ -47,7 +47,7 @@ async function verifyConsumerMode(mode, tarball, env, expectedVersion) {
   const installedManifest = JSON.parse(await readFile(join(installedRoot, 'package.json'), 'utf8'));
   assert.equal(installedManifest.name, 'strudel-lsp-server');
   assert.equal(installedManifest.version, expectedVersion);
-  assert.equal(installedManifest.license, 'AGPL-3.0-only');
+  assert.equal(installedManifest.license, 'AGPL-3.0-or-later');
   assert.deepEqual(installedManifest.bin, { 'strudel-lsp-server': './dist/src/server.js' });
   assert.deepEqual(installedManifest.engines, {
     node: '^24.0.0 || ^26.0.0',
@@ -56,7 +56,7 @@ async function verifyConsumerMode(mode, tarball, env, expectedVersion) {
 
   const installedLicense = await readFile(join(installedRoot, 'LICENSE'), 'utf8');
   assert.match(installedLicense, /GNU AFFERO GENERAL PUBLIC LICENSE/);
-  assert.match(installedLicense, /version 3 only/);
+  assert.match(installedLicense, /any later version/);
 
   await checkParserBinding(installDir, scriptsEnabled);
 

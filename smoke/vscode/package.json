@@ -4,7 +4,7 @@
   "private": true,
   "version": "0.0.0",
   "publisher": "local",
-  "license": "AGPL-3.0-only",
+  "license": "AGPL-3.0-or-later",
   "engines": {
     "vscode": "^1.100.0"
   },

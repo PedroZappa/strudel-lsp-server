@@ -3,7 +3,7 @@
 	"description": "Strudel Language Server",
 	"version": "1.0.0",
 	"author": "Zedro",
-	"license": "MIT",
+	"license": "AGPL-3.0-or-later",
 	"engines": {
 		"node": "*"
 	},

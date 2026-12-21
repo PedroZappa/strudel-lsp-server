@@ -116,4 +116,4 @@ Redact tokens, passwords, OTP or recovery codes, private keys, internal URLs, pr
 
 ## License
 
-AGPL-3.0-only. See `LICENSE`. The pinned parser and formatter are also AGPL-3.0-only, Strudel packages are AGPL-3.0-or-later, and the Tree-sitter runtime is MIT. Dependency provenance is documented in [PARSER_INTEGRATION.md](docs/PARSER_INTEGRATION.md) and [DECISIONS.md](docs/DECISIONS.md).
+AGPL-3.0-or-later. See `LICENSE`. The pinned parser and formatter are also AGPL-3.0-or-later, as are the Strudel packages; the Tree-sitter runtime is MIT. Dependency provenance is documented in [PARSER_INTEGRATION.md](docs/PARSER_INTEGRATION.md) and [DECISIONS.md](docs/DECISIONS.md).

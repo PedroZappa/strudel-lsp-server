@@ -2,7 +2,7 @@
 	"name": "strudel-lsp-client",
 	"description": "VSCode part of a language server",
 	"author": "Zedro",
-	"license": "MIT",
+	"license": "AGPL-3.0-or-later",
 	"version": "0.0.1",
 	"publisher": "Zedro",
 	"repository": {

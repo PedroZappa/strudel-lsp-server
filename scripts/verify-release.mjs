@@ -60,7 +60,7 @@ function assertPublishedIdentity(pack, published, expectedVersion, head) {
   const expected = {
     name: packageName,
     version: expectedVersion,
-    license: 'AGPL-3.0-only',
+    license: 'AGPL-3.0-or-later',
     gitHead: head,
     shasum: pack.shasum,
     integrity: pack.integrity,
@@ -123,7 +123,7 @@ function assertManifest(expectedVersion) {
   if (manifestVersion !== expectedVersion) {
     throw new Error(`manifest version ${manifestVersion} does not match ${expectedVersion}`);
   }
-  if (packageJson.license !== 'AGPL-3.0-only') {
+  if (packageJson.license !== 'AGPL-3.0-or-later') {
     throw new Error(`unexpected licence: ${packageJson.license}`);
   }
   if (packageJson.repository?.url !== 'https://github.com/PedroZappa/strudel-lsp-server.git') {
@@ -281,7 +281,7 @@ function main() {
   console.log(`Release commit: ${gitState.head}`);
   console.log(`npm CLI: ${npmVersion}`);
   console.log(`Manifest: name, version, licence, source URLs, bin and file allowlist verified`);
-  console.log('Licence: AGPL-3.0-only notice and full AGPL text present in LICENSE');
+  console.log('Licence: AGPL-3.0-or-later notice and full AGPL text present in LICENSE');
   console.log(
     `Executable: dist/src/server.js with node shebang (${packedSizes.get('dist/src/server.js')} bytes)`,
   );
