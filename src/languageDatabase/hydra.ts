@@ -37,15 +37,15 @@ export interface HydraPackageProvenance {
 }
 
 const HYDRA_SYNTH_SOURCE = 'hydra-synth@1.4.0';
-const STRUDEL_HYDRA_SOURCE = '@strudel/hydra@1.2.6';
+const STRUDEL_HYDRA_SOURCE = '@strudel/hydra@1.3.0';
 
 export const HYDRA_PROVENANCE = Object.freeze({
   strudelHydra: Object.freeze({
     packageName: '@strudel/hydra',
-    version: '1.2.6',
-    tarball: 'https://registry.npmjs.org/@strudel/hydra/-/hydra-1.2.6.tgz',
+    version: '1.3.0',
+    tarball: 'https://registry.npmjs.org/@strudel/hydra/-/hydra-1.3.0.tgz',
     integrity:
-      'sha512-8eBNHLffyj7G5b5L5bXP9ZjUzYll+SdRVZleIauOt5OOD4/0ezzqiEnqt4jQG/qlbQw9Jcwvzqvm0JWMEGVSuQ==',
+      'sha512-STKU05mvAppH+esVHCSrPp7/AMD4cdvrPNbccV98ROb8nziNAkGeoG2PUjok7zCGdH7sYIcTfOyxTK9S1Q2kbA==',
     license: 'AGPL-3.0-or-later',
     repository: 'git+https://codeberg.org/uzu/strudel.git',
   }),

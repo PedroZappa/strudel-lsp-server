@@ -2,7 +2,7 @@
 
 Status: host-language constructs are preliminary; mini-notation token and additive AST rules below were verified against the pinned Strudel source on 2026-11-27.
 
-Supported Strudel snapshot: `1.2.6`, through `@strudel/core@1.2.6`, `@strudel/mini@1.2.6` and `@strudel/transpiler@1.2.6`. `@strudel/reference@1.2.2` supplies pinned JSDoc metadata and is not a second language target; ADR-065 records the dependency-update policy.
+Published `1.5.0` uses the `strudel-1.2.6:49c5ecf8` catalog. The following pins describe the prepared `1.6.0` candidate under ADR-175/ADR-178: supported Strudel snapshot `1.3.0`, through `@strudel/core@1.3.0`, `@strudel/pattern@1.3.0`, `@strudel/mini@1.3.0` and `@strudel/transpiler@1.3.0`; audio/web packages are pinned at `1.4.0`. `@strudel/reference@1.2.2` supplies pinned JSDoc metadata and is not a second language target; ADR-065 records the dependency-update policy.
 
 ## Scope
 
@@ -27,7 +27,7 @@ $: s('bd*4');
 
 Constructs to model:
 
-- Dollar-labelled expression statements (`$: expr`) as static active-pattern declarations. Strudel 1.2.6 transpiles them to `expr.p('$')`; the label is a registration key, not a JavaScript binding, and editor hints must not infer playback or scheduler state. See ADR-087.
+- Dollar-labelled expression statements (`$: expr`) as static active-pattern declarations. Strudel 1.3.0 transpiles them to `expr.p('$')`; the label is a registration key, not a JavaScript binding, and editor hints must not infer playback or scheduler state. See ADR-087.
 - Variable declarations and user-defined functions.
 - Calls to pattern-producing functions such as `s`, `sound`, `n`, `note` and `stack`.
 - Chainable pattern methods such as `.fast`.
@@ -39,7 +39,7 @@ The parser project README states that its injected mini-notation functions inclu
 
 ## Mini-notation
 
-Mini-notation is a compact rhythm/pattern language embedded in strings. Verified rules from the official documentation and pinned 1.2.6 sources:
+Mini-notation is a compact rhythm/pattern language embedded in strings. Verified rules from the official documentation and pinned 1.3.0 sources:
 
 - Double-quoted literals and template literals are converted to mini notation by the pinned transpiler; single-quoted literals remain ordinary strings. ADR-092 recommends analyzing only substitution-free backticks in a future bounded extension; `${...}` substitutions remain ordinary JavaScript and are not mini lexed. ADR-093 implements that bounded seam: untagged templates without substitutions receive the same lexical analysis between backticks, while substituted templates remain silent.
 - Space-separated events form a sequence inside one cycle.
@@ -57,7 +57,7 @@ Mini-notation is a compact rhythm/pattern language embedded in strings. Verified
 - `^` marks the first step of a sequence; `a . b c` is feet syntax equivalent to `a [b c]`, while `a.b` is one atom.
 - `note()` accepts a letter a–g/A–G, optional `b`/`#` accidentals and an optional possibly negative octave, or a MIDI number; `n()` accepts a zero-based number or sample index. `scale()` turns numbers into scale degrees or quantizes note strings to the nearest scale note, but it transforms values after the pattern is written rather than restricting the literal token vocabulary. The pinned `scale` metadata also documents the `C:major` root/type form and alternations such as `C:<major minor>/2` (ADR-090).
 
-The authoritative grammar is `node_modules/@strudel/mini/krill.pegjs` from the pinned `@strudel/mini@1.2.6`. The generated `krill-parser.js` and `@strudel/mini/test/mini.test.mjs` confirm token boundaries and defaults; `@strudel/core@1.2.6` JSDoc documents `*` as `.fast()`, `/` as `.slow()`, `~` as silence, `:` as sample parameters and Euclidean calls. `@strudel/reference@1.2.2` is the pinned JSDoc metadata source and is one minor version behind mini/core, so grammar evidence takes precedence when the two conflict.
+The authoritative grammar is `node_modules/@strudel/mini/krill.pegjs` from the pinned `@strudel/mini@1.3.0`. The generated `krill-parser.js` and `@strudel/mini/test/mini.test.mjs` confirm token boundaries and defaults; `@strudel/pattern@1.3.0` JSDoc documents `*` as `.fast()` (`pattern.mjs:2421`), `/` as `.slow()` (`pattern.mjs:2447`), `~` as silence (`pattern.mjs:1600`), `:` as sample parameters and Euclidean calls (`euclid.mjs:68`). `@strudel/reference@1.2.2` is the pinned JSDoc metadata source and is one generation behind the pinned 1.3.0/1.4.0 sources, so grammar evidence takes precedence when the two conflict.
 
 Example from the official documentation:
 

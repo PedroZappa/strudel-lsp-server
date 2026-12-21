@@ -1,6 +1,6 @@
 # Roadmap
 
-Status: `v1.5.0` is the latest published release under ADR-173; it carries the complete pinned Strudel 1.2.6 Pattern method inventory (ADR-167). `v1.4.0` published offline Hydra and Strudel runtime facts and authoritative Pattern return types (ADR-160/163) under ADR-164/165/166; `v1.3.0` corrected runtime-registered Pattern-method resolution (ADR-150) and pins `tree-sitter-strudel@2.1.1` (ADR-152); `v1.2.1` was a documentation-only PATCH recorded in ADR-148 and `v1.2.0` introduced formatter-backed formatting. All earlier phases and their evidence are archived in [ROADMAP_ARCHIVE.md](ROADMAP_ARCHIVE.md), including accepted Phases 28–31 and the full live roadmap as of 2026-12-02. This document contains future planning after `v1.2.1`. Phases 32–34 were accepted as additive MINOR increments and published in `v1.4.0` and `v1.5.0`. ADR-171 records the one-off dispatch publication exception for a newly surfaced prototype-client advisory; the ordinary release policy is unchanged.
+Status: `v1.5.0` is the latest published release under ADR-173; it carries the complete pinned Strudel 1.2.6 Pattern method inventory (ADR-167). `v1.4.0` published offline Hydra and Strudel runtime facts and authoritative Pattern return types (ADR-160/163) under ADR-164/165/166; `v1.3.0` corrected runtime-registered Pattern-method resolution (ADR-150) and pins `tree-sitter-strudel@2.1.1` (ADR-152); `v1.2.1` was a documentation-only PATCH recorded in ADR-148 and `v1.2.0` introduced formatter-backed formatting. All earlier phases and their evidence are archived in [ROADMAP_ARCHIVE.md](ROADMAP_ARCHIVE.md), including accepted Phases 28–31 and the full live roadmap as of 2026-12-02. This document carries forward planning from `v1.2.1` onward, including Phases 32–35. Phases 32–34 were accepted as additive MINOR increments and published in `v1.4.0` and `v1.5.0`. ADR-171 records the one-off dispatch publication exception for a newly surfaced prototype-client advisory; the ordinary release policy is unchanged. Phase 35 upgraded pinned metadata to the Strudel 1.3.0 core family and 1.4.0 audio/web family (ADR-175), was accepted by ADR-177, and prepared an unpublished `1.6.0` candidate under ADR-178.
 
 Authority: `AGENTS.md` sections 2–18, the specifications under `docs/`, and the decisions in [DECISIONS.md](DECISIONS.md).
 
@@ -151,6 +151,27 @@ Exit criteria (verified):
 - [x] Frozen capability, configuration, diagnostic-code and protocol contracts remain unchanged; no Hydra fact enters the Strudel snapshot.
 
 Acceptance is recorded in ADR-169. The additive MINOR was published from the exact `v1.5.0` tag under ADR-170/171, with tag evidence in ADR-172 and publication evidence in ADR-173. The prototype-client audit exception was scoped to that single publication.
+
+### Phase 35 — Upgrade pinned Strudel metadata to the 1.3.0/1.4.0 family (accepted, candidate prepared)
+
+**Status: accepted with recorded evidence; `1.6.0` candidate prepared but not published.** ADR-177 records phase acceptance, ADR-176 the original authorization and ADR-175 the implementation decision. ADR-178 selects exact `1.6.0` / `v1.6.0` / `pedrozappa` for a candidate whose tag is deliberately not pushed in this repository state.
+
+Problem: registry releases after the \`1.2.6\` pins split \`Pattern\` into \`@strudel/pattern@1.3.0\` and produced a mixed core \`1.3.0\` / audio-web \`1.4.0\` family; \`@strudel/reference\` remains \`1.2.2\`.
+
+Tasks (implemented in the working tree):
+
+- [x] Pin the coherent 1.3.0/1.4.0 family and verify all 19 metadata sources against lockfile integrity, licences and provenance.
+- [x] Extend the build-time extractor for the \`@strudel/pattern\` source split, optional \`@kabelsalat/web\` rewriting and source-line fallback for browser-only modules.
+- [x] Regenerate \`generated.ts\` as \`strudel-1.3.0\` with the new method inventory and re-derive the Hydra and Strudel runtime fact provenance.
+- [x] Regenerate the corpus report deliberately and update tests, current-state documentation and ADRs.
+
+Exit criteria (verified):
+
+- [x] Full local gate passes: typecheck, lint, formatting, API documentation check and all 337 tests.
+- [x] Corpus \`strudel-1.3.0:e760e616\`: 1,645 symbols, 2,031 references (329 unresolved), 473 mini-notation arguments, unchanged parser facts and invariants.
+- [x] Frozen capability, configuration, diagnostic-code and protocol contracts unchanged; no Strudel runtime import in the published server.
+
+Acceptance is recorded in ADR-177. The additive MINOR release candidate is authorized in ADR-178; publication and release acceptance remain separate decisions performed outside this repository state.
 
 ## Future MINOR candidates (proposals, not committed)
 

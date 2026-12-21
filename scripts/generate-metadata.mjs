@@ -21,84 +21,132 @@ const expectedSources = [
   },
   {
     packageName: '@strudel/core',
-    version: '1.2.6',
-    tarball: 'https://registry.npmjs.org/@strudel/core/-/core-1.2.6.tgz',
+    version: '1.3.0',
+    tarball: 'https://registry.npmjs.org/@strudel/core/-/core-1.3.0.tgz',
     integrity:
-      'sha512-FA5Kxv3U+UhNRLIeuEpXck2o2J5AjHZbkAdSAK9Q2N3Az1G9Vnc+bXXfgDFyY3yRH9mXXQvTerz8jr876pGGng==',
+      'sha512-9uNAgK2JDLotOQ/wdGpe0ubjQDNW4eHmxentBEAD4o2NP8Mkskkk5/KTnqV/ihDIzxEmizvB46u1k3YsJmMjEQ==',
     role: 'integrity-input',
   },
   {
     packageName: '@strudel/mini',
-    version: '1.2.6',
-    tarball: 'https://registry.npmjs.org/@strudel/mini/-/mini-1.2.6.tgz',
+    version: '1.3.0',
+    tarball: 'https://registry.npmjs.org/@strudel/mini/-/mini-1.3.0.tgz',
     integrity:
-      'sha512-I5GFPLHI3TPcJuD2RdDcurA+lTogaSQ0TB+EimKTgEtSAbU6ZMEkSUOXZIFO5eaAcJcMucgKaBcmTKpD4oZjPA==',
+      'sha512-/TtGoAQjQCpqBjH+dEb73RFYL3xhCgIe+tsy1YD8q/InktuwxUTHOSNrMQ8lxtkEjq6rSGldPybNmcvNPqH1vg==',
     role: 'integrity-input',
   },
   {
     packageName: '@strudel/transpiler',
-    version: '1.2.6',
-    tarball: 'https://registry.npmjs.org/@strudel/transpiler/-/transpiler-1.2.6.tgz',
+    version: '1.3.0',
+    tarball: 'https://registry.npmjs.org/@strudel/transpiler/-/transpiler-1.3.0.tgz',
     integrity:
-      'sha512-NzmyQDS4BqjafOPzHGFowxILDx3ZRAPD47YszxNaPB7PggMA2rMo9t3rLz80G0GxA0ZAyMbVMR3px9jDWnJ5hg==',
+      'sha512-AUWPFER3Gn5xJZwRFBsa5G5Mjl1xkH52Kf0VqrugOElZVIAzDm0Me1XXcgorCMe1Drpq7WuMQoEsjXGkp09NpQ==',
     role: 'integrity-input',
   },
-  ...[
-    [
-      'tonal',
-      'sha512-I2ev0IJFmqvDt/vFkL8vIDXNanK5EZF+MNhlio3nHt1d6ngZZJyCNzC1OxoaiQKxZNN7+mpGIC3Cx/zcBC3weQ==',
-    ],
-    [
-      'xen',
-      'sha512-eIeejbfm98KyVeejOMlS5oCV1tPA9n+OVpeuKkER+RiuESxVMsE1IBrr8lS4Eq4XA0fZVD6NX1Oj0StIO/KxPA==',
-    ],
-    [
-      'draw',
-      'sha512-7UPJ4xgDi2bt12KWSVAEt4rZjcOajxhHBJikvNA3LQT5IA/FTfD+TRSNu0CSB7zhmFM0Njgq6t7ttgsC8fdKCg==',
-    ],
-    [
-      'webaudio',
-      'sha512-4LnyNvyeAXYNmXQGGw2f0chIkDr9Rbwo+SK6Y0p8C3W8juDiOfKq2ihSVph95yaBBPRYFJ5Kttj1kLknRHYsog==',
-    ],
-    [
-      'midi',
-      'sha512-H3heSKnfjrAfWZB7zoFdq3fsA4pepxYWHTRmSy4/vsukyvXxK/NoOyRRKS0dIysu/n8dvdX8D+j3IIIGrAiQQg==',
-    ],
-    [
-      'osc',
-      'sha512-IBXOzS31T8z7XN6d7LtsH8v8TAFGpue/pPV5NW9iYM8W0k5mLHA6bRHi5VmrC7r/gDsyzA5XOCXOnF/iDL+Ikg==',
-    ],
-    [
-      'mqtt',
-      'sha512-hCeZtvFEk0aZyAK1IPy54lkETwjMa/orTxzljlCAtO2IJBgOvmEkEt6MvRiU2q2GcgLZHma1ujjR2QwOwGhPhg==',
-    ],
-    [
-      'serial',
-      'sha512-vaTkuMvIedBryfPOMLzM3lG1r0RfDDuA4fL8S6Ocsu/B2q6CDs7S96n/4XC++YDqvqqa8sfjOUwRd84M05qVbQ==',
-    ],
-    [
-      'soundfonts',
-      'sha512-F7eBhohkCXCMo8WiufSAhD3JCfL5GTgCh9RlOJVT+1swiFeIss1vUAWJR3WjonB6moL8BiuNpcYOqO6i6cFy4A==',
-    ],
-    [
-      'csound',
-      'sha512-R01zVcguT6DY6ixlk5hqkN+iKgVTS7IBi0xLtZWTM/2Zw/TpU3HZDREptVyhrtvtOqx60lGLwVNcnfeZGdlBOQ==',
-    ],
-    [
-      'codemirror',
-      'sha512-zjKbnbnOY40dlIAQu1poq28rcngYliLsuDwXXVnJsaXzCZSVuXEOMq91LqY4IGz/2QUOIDGm663ziz6Nb4IXeg==',
-    ],
-    [
-      'web',
-      'sha512-e6VltuX90zZz8JVe1FtN23DCaXA9p8zGDakp5OuUb5kZ5hC6cySFkkOsHdGC6dJ0EAsZSCKXMihRxgk9GhBwKA==',
-    ],
-  ].map(([packageName, integrity]) => ({
-    packageName: `@strudel/${packageName}`,
-    version: '1.2.6',
-    tarball: `https://registry.npmjs.org/@strudel/${packageName}/-/${packageName}-1.2.6.tgz`,
-    integrity,
+  {
+    packageName: '@strudel/pattern',
+    version: '1.3.0',
+    tarball: 'https://registry.npmjs.org/@strudel/pattern/-/pattern-1.3.0.tgz',
+    integrity:
+      'sha512-OnY+4s4hBK5CQl5xff0JaHKe7lfqr8AvAPS2uoE+YONizS/jqol7tLwuSS8FsJDj9tu4ZdFBy0wZSCcKyCAbAg==',
+    role: 'integrity-input',
+  },
+  {
+    packageName: '@strudel/tonal',
+    version: '1.3.0',
+    tarball: 'https://registry.npmjs.org/@strudel/tonal/-/tonal-1.3.0.tgz',
+    integrity:
+      'sha512-2GFLdfI2z/PvFO1lGWeAUqp517j8M3f1kJApGI0zjpTpGlAfKr38tcx6ItSPF7BrZFPH389X2v2Qu8SCPnWiRQ==',
     role: 'pattern-method-input',
-  })),
+  },
+  {
+    packageName: '@strudel/xen',
+    version: '1.3.0',
+    tarball: 'https://registry.npmjs.org/@strudel/xen/-/xen-1.3.0.tgz',
+    integrity:
+      'sha512-uVC0G/1ERehdkthsDVFCkj1RKgp9zWfxopkGsc56P4QukTQEeDUCUUXUsv7ecD1V7C6xp3/ogE3+vabzUnof4g==',
+    role: 'pattern-method-input',
+  },
+  {
+    packageName: '@strudel/draw',
+    version: '1.3.0',
+    tarball: 'https://registry.npmjs.org/@strudel/draw/-/draw-1.3.0.tgz',
+    integrity:
+      'sha512-SVss0aQXRgNzn1T1cGaaNVmyoaO4gtjjrKHCz4RccFLw1tP4wtskGdqaVKZxqCoNmCIn/bPAqTxxa5r97tU7ng==',
+    role: 'pattern-method-input',
+  },
+  {
+    packageName: '@strudel/webaudio',
+    version: '1.4.0',
+    tarball: 'https://registry.npmjs.org/@strudel/webaudio/-/webaudio-1.4.0.tgz',
+    integrity:
+      'sha512-kpg5AvyN9JQDpl8GdI0gr15Pg6WKL0i+UneebT61UdxLVaFWnTw9CmIN8x6pushG06bEn7NSE52GVcliM8JCHw==',
+    role: 'pattern-method-input',
+  },
+  {
+    packageName: '@strudel/midi',
+    version: '1.4.0',
+    tarball: 'https://registry.npmjs.org/@strudel/midi/-/midi-1.4.0.tgz',
+    integrity:
+      'sha512-ael+ipS4rhoTb+Sz82P63YQAwJWi+KfEyAVx7Mmq+81NHsqPsKnAHBN93VGA0Zon7GpZBBOkCPKFy5Eg09hCww==',
+    role: 'pattern-method-input',
+  },
+  {
+    packageName: '@strudel/osc',
+    version: '1.4.0',
+    tarball: 'https://registry.npmjs.org/@strudel/osc/-/osc-1.4.0.tgz',
+    integrity:
+      'sha512-LiwWieiKVyUcweuG7WvF3WUonjYKIisbpxeNOMveI103zRX/XGZ/nCutjPn/oM0HfoBh1/cGjWFCFwnZNG92Ow==',
+    role: 'pattern-method-input',
+  },
+  {
+    packageName: '@strudel/mqtt',
+    version: '1.3.0',
+    tarball: 'https://registry.npmjs.org/@strudel/mqtt/-/mqtt-1.3.0.tgz',
+    integrity:
+      'sha512-tEZB4wh/7oKeeY+eAFwA2buJfC8laH5E6mHTYJ8Vxj+3ysY/ZTAiUjFGDhB0ynrbjoDKwZLvX08n6dOas7hQNw==',
+    role: 'pattern-method-input',
+  },
+  {
+    packageName: '@strudel/serial',
+    version: '1.3.0',
+    tarball: 'https://registry.npmjs.org/@strudel/serial/-/serial-1.3.0.tgz',
+    integrity:
+      'sha512-yiXAhY99dQ0LjwqznxAsUeG2mX9t9AFY1dEUc77pwTpz8YXoAdJzcaxML9FQRZdTzsZM8IjtpvA5fu6+eeIQ0w==',
+    role: 'pattern-method-input',
+  },
+  {
+    packageName: '@strudel/soundfonts',
+    version: '1.4.0',
+    tarball: 'https://registry.npmjs.org/@strudel/soundfonts/-/soundfonts-1.4.0.tgz',
+    integrity:
+      'sha512-j0+kMnO7HPULDXbDDGbCCYXWOXrmGMblihP8OAwU3gB0iKJPmh4gCgKu+Wj0/0dIj/RUaoXYFxz91DmQIA9wog==',
+    role: 'pattern-method-input',
+  },
+  {
+    packageName: '@strudel/csound',
+    version: '1.4.0',
+    tarball: 'https://registry.npmjs.org/@strudel/csound/-/csound-1.4.0.tgz',
+    integrity:
+      'sha512-U/WYAcG6hOW9zOVvH+9K75C2SW6OV8w9EuOBxUh+DOBjqUWEDMTZQ8MtyYh1ksHfVyf/jiY/TpvuAZUvQEoBZQ==',
+    role: 'pattern-method-input',
+  },
+  {
+    packageName: '@strudel/codemirror',
+    version: '1.4.0',
+    tarball: 'https://registry.npmjs.org/@strudel/codemirror/-/codemirror-1.4.0.tgz',
+    integrity:
+      'sha512-soshvbHnzvWt6xpAo10sm1j3ZKkL59TNHObwb+t/LthrKjpZGXOPcqClO4I2WXWl1+WgWIxjBRs6ZKvf7+84WA==',
+    role: 'pattern-method-input',
+  },
+  {
+    packageName: '@strudel/web',
+    version: '1.4.0',
+    tarball: 'https://registry.npmjs.org/@strudel/web/-/web-1.4.0.tgz',
+    integrity:
+      'sha512-M4beBfJibOzBs8boXICAJ5JUH91M6GT08tweCRVCi528c48oyYnUVTEBz4f/3wsKnBKaUA30OHBWnk5KXSK/0A==',
+    role: 'pattern-method-input',
+  },
 ];
 
 function parseOutputPath(argv) {
@@ -279,13 +327,11 @@ function inferReturnType(doc) {
  * child process so package output cannot reach the LSP stdio transport (ADR-167).
  */
 async function collectRuntimeFacts(extractedMethods) {
-  const coreRoot = join(repositoryRoot, 'node_modules', '@strudel', 'core');
-  const patternModule = pathToFileURL(join(coreRoot, 'pattern.mjs')).href;
-  const controlsModule = pathToFileURL(join(coreRoot, 'controls.mjs')).href;
-  const evaluateModule = pathToFileURL(join(coreRoot, 'evaluate.mjs')).href;
-  const { Pattern } = await import(patternModule);
+  const nodeModules = join(repositoryRoot, 'node_modules', '@strudel');
+  const patternModule = pathToFileURL(join(nodeModules, 'pattern', 'pattern.mjs')).href;
+  const controlsModule = pathToFileURL(join(nodeModules, 'core', 'controls.mjs')).href;
+  const { Pattern, strudelScope } = await import(patternModule);
   const { isControlName } = await import(controlsModule);
-  const { strudelScope } = await import(evaluateModule);
   const prototypeNames = Object.getOwnPropertyNames(Pattern.prototype);
   const extractedNames = Object.keys(extractedMethods);
   const registeredScopeNames = new Set(Object.keys(strudelScope));
@@ -305,8 +351,9 @@ async function collectRuntimeFacts(extractedMethods) {
 }
 
 /**
- * Child-process extraction of Pattern registrations from every pinned
- * `@strudel@1.2.6` package (ADR-167). The child applies the ADR-124 hook path.
+ * Child-process extraction of Pattern registrations from every pinned Strudel
+ * package (ADR-167). The child applies the ADR-124 hook path, extended for the
+ * `@strudel/pattern@1.3.0` split.
  */
 function extractPatternMethods() {
   const extractor = join(scriptDirectory, 'extract-pattern-methods.mjs');
@@ -324,7 +371,7 @@ function extractPatternMethods() {
     throw new Error('Pattern method extractor produced no result');
   }
   const result = JSON.parse(line.slice(prefix.length));
-  if (result.schemaVersion !== 1 || result.extractorRevision !== 1) {
+  if (result.schemaVersion !== 1 || result.extractorRevision !== 2) {
     throw new Error(`Unsupported pattern method extractor result: ${JSON.stringify(result)}`);
   }
   if (Object.keys(result.methods).length < 1000) {
@@ -548,8 +595,8 @@ function createSnapshot(sources, runtime, methodOrigins) {
 
   return {
     schemaVersion: 1,
-    id: 'strudel-1.2.6',
-    strudelVersion: '1.2.6',
+    id: 'strudel-1.3.0',
+    strudelVersion: '1.3.0',
     sources,
     symbols,
   };

@@ -22,7 +22,7 @@ Published `0.1.0` and `0.2.0` support Node.js 24 and 26 with npm 11.x, recorded 
 
 ## Target language version
 
-The target remains the latest stable Strudel release; the supported snapshot for the current release is Strudel `1.2.6`, and ADR-065 records its dependency-update policy. The 2026-11-25 latest-release observation was `@strudel/core@1.2.6` (published 2026-01-17). Metadata generation must pin authoritative source versions, and the metadata design must permit future support for multiple Strudel versions. ADR-121 records that design, including its unexposed compatibility-setting shape and conservative fallbacks; the published language snapshot remains `1.2.6`. ADR-124 records a build-time-only Node resolution path for corroborating authoritative runtime facts without duplicating definitions or relying on browser-IIFE packaging; no runtime import or extractor is part of the published server.
+The target remains the latest stable Strudel release; the supported snapshot for the current working tree is Strudel `1.3.0` with audio/web packages at `1.4.0` (ADR-175), and ADR-065 records its dependency-update policy. The 2026-11-25 latest-release observation was `@strudel/core@1.2.6` (published 2026-01-17). Metadata generation must pin authoritative source versions, and the metadata design must permit future support for multiple Strudel versions. ADR-121 records that design, including its unexposed compatibility-setting shape and conservative fallbacks; the current working-tree language snapshot is `1.3.0`. ADR-124 records a build-time-only Node resolution path for corroborating authoritative runtime facts without duplicating definitions or relying on browser-IIFE packaging; no runtime import or extractor is part of the published server.
 
 Source: <https://registry.npmjs.org/@strudel/core>
 
@@ -69,7 +69,7 @@ Repository identity, Git history, ownership information and licensing obligation
 The user approved installation of the pinned root dependencies on 2026-11-25:
 
 - Runtime: `tree-sitter@0.25.1`, `tree-sitter-strudel@2.1.1` for the `1.3.0` candidate (upgraded from 1.1.8 on 2026-11-26, from 2.0.2 on 2026-11-29 under ADR-122, from 2.0.3 on 2026-12-02 under ADR-141 and from 2.1.0 on 2026-12-04 under ADR-152; published `1.2.x` retains `2.1.0`), `vscode-languageserver@11.0.1`, `vscode-languageserver-textdocument@1.0.16`
-- Development: `@eslint/js@9.33.0`, `@strudel/core@1.2.6`, `@strudel/mini@1.2.6`, `@strudel/reference@1.2.2`, `@strudel/transpiler@1.2.6`, `@stylistic/eslint-plugin@2.13.0`, `@types/node@26.6.10`, `eslint@9.33.0`, `prettier@3.10.1`, `typescript@6.0.3`, `typescript-eslint@8.74.0`
+- Development: `@eslint/js@9.33.0`, `@strudel/core@1.3.0`, `@strudel/pattern@1.3.0`, `@strudel/mini@1.3.0`, `@strudel/reference@1.2.2`, `@strudel/transpiler@1.3.0`, `@stylistic/eslint-plugin@2.13.0`, `@types/node@26.6.10`, `eslint@9.33.0`, `prettier@3.10.1`, `typescript@6.0.3`, `typescript-eslint@8.74.0`
 
 The repository `.npmrc` was removed on 2026-11-27 after clean consumer and development installs were verified with `legacy-peer-deps=false`. The original setting covered `tree-sitter-strudel@1.1.8`'s stale `tree-sitter ^0.22.4` peer range; 2.0.2 and 2.0.3 declare an accurate `^0.25.0` peer. See `docs/DECISIONS.md`, `docs/PARSER_INTEGRATION.md` and `docs/TESTING_STRATEGY.md`.
 
@@ -80,9 +80,9 @@ The language database generation inputs are pinned to the following exact packag
 | Package               | Version | Purpose                                                                 |
 | --------------------- | ------- | ----------------------------------------------------------------------- |
 | `@strudel/reference`  | 1.2.2   | Generated JSDoc records for documented functions (metadata source only) |
-| `@strudel/core`       | 1.2.6   | Core pattern semantics and export names                                 |
-| `@strudel/mini`       | 1.2.6   | Mini-notation semantics                                                 |
-| `@strudel/transpiler` | 1.2.6   | Strudel source transformation behaviour                                 |
+| `@strudel/core`       | 1.3.0   | Core pattern semantics and export names                                 |
+| `@strudel/mini`       | 1.3.0   | Mini-notation semantics                                                 |
+| `@strudel/transpiler` | 1.3.0   | Strudel source transformation behaviour                                 |
 
 All four packages come from `git+https://codeberg.org/uzu/strudel.git` and declare `AGPL-3.0-or-later`. Generated metadata must record package names, versions, tarball integrity and this licence provenance.
 
@@ -98,7 +98,7 @@ All four packages come from `git+https://codeberg.org/uzu/strudel.git` and decla
 | Exact parser npm version, provenance and compatibility | Resolved: `tree-sitter-strudel@2.1.1` with `tree-sitter@0.25.1` for the candidate; published `1.2.x` uses `2.1.0` (ADR-152)             | `docs/PARSER_INTEGRATION.md`, `docs/DECISIONS.md` |
 | Missing `AGENTS.md` section 9                          | Resolved: complete section approved                                                                                                     | `docs/DECISIONS.md`, `docs/TESTING_STRATEGY.md`   |
 | Test tooling                                           | Accepted and installed: `node:test` over compiled TypeScript output                                                                     | `docs/TESTING_STRATEGY.md`                        |
-| Metadata source packages and pinned versions           | Resolved: reference 1.2.2 and core/mini/transpiler 1.2.6                                                                                | `docs/DECISIONS.md`, `docs/PROJECT_SPEC.md`       |
+| Metadata source packages and pinned versions           | Resolved: reference 1.2.2 and core/pattern/mini/transpiler 1.3.0                                                                        | `docs/DECISIONS.md`, `docs/PROJECT_SPEC.md`       |
 | Generated metadata snapshot and offline lookup         | Resolved: Phase 5 generator, committed snapshot and database adapter                                                                    | `docs/ARCHITECTURE.md`, `docs/DECISIONS.md`       |
 | Development-only npm audit advisories                  | Resolved: patched transitively; full audit reports zero vulnerabilities                                                                 | `docs/DECISIONS.md`, `docs/TESTING_STRATEGY.md`   |
 | Repository licence metadata mismatch                   | Resolved: AGPL-3.0-or-later, `Copyright (c) 2025-present Zedro`                                                                         | `docs/DECISIONS.md`, `LICENSE`                    |

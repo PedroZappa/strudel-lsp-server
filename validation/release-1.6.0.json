@@ -1,0 +1,21 @@
+{
+  "package": "strudel-lsp-server",
+  "version": "1.6.0",
+  "tag": "v1.6.0",
+  "operator": "pedrozappa",
+  "status": "candidate-prepared",
+  "published": false,
+  "tagPushed": false,
+  "workflowRun": null,
+  "candidateCommit": null,
+  "registry": {
+    "latest": "1.5.0",
+    "verified": false
+  },
+  "provenance": {
+    "checked": false,
+    "ref": null,
+    "repository": "https://github.com/PedroZappa/strudel-lsp-server",
+    "path": ".github/workflows/release.yml"
+  }
+}

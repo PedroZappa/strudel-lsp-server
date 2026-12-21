@@ -21,7 +21,7 @@ Published `1.5.0` (ADR-169/ADR-170/ADR-173) covers the complete pinned Strudel 1
 
 - Node.js 24 or 26 with npm 11.x.
 - Validated platforms: Linux x64 with glibc, macOS arm64 and Windows x64. Other parser prebuild targets are best-effort.
-- Supported Strudel snapshot: `1.2.6`. `@strudel/reference@1.2.2` is the pinned JSDoc metadata source, not a second language version. Strudel version selection is not exposed.
+- Supported Strudel snapshot in published `1.5.0`: `1.2.6`; `@strudel/reference@1.2.2` is the pinned JSDoc metadata source, not a second language version. The prepared `1.6.0` candidate under ADR-175/ADR-178 moves core/pattern/mini/transpiler to `1.3.0` and audio/web packages to `1.4.0`. Strudel version selection is not exposed.
 
 ## Quick start
 

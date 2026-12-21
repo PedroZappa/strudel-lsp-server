@@ -15,29 +15,29 @@ import { generatedMetadata } from '../../src/languageDatabase/generated.js';
 
 const repositoryRoot = resolve(dirname(fileURLToPath(import.meta.url)), '..', '..', '..');
 
-void test('runtime facts carry exact 1.3.0 provenance and licence evidence', () => {
+void test('runtime facts carry exact 1.4.0 provenance and licence evidence', () => {
   assert.deepEqual(STRUDEL_RUNTIME_PROVENANCE.repl, {
     packageName: '@strudel/repl',
-    version: '1.3.0',
-    tarball: 'https://registry.npmjs.org/@strudel/repl/-/repl-1.3.0.tgz',
+    version: '1.4.0',
+    tarball: 'https://registry.npmjs.org/@strudel/repl/-/repl-1.4.0.tgz',
     integrity:
-      'sha512-haeqq/aIjh6WJrKpyl++d6mP2+8P+YF1wxOrD/8ikFVqRKBmKlo/9Ar6DP/d59YRx2VazkrvHG5CL9d1xIgULQ==',
+      'sha512-7JlJHEf9wnFE/fJg10gAlvhsSrMkqaXz349EKx25Nz6Np8LjSBrUlmrj1FWpiFohgZErdQ81YDHRW+wNrHk2Mg==',
     license: 'AGPL-3.0-or-later',
     repository: 'git+https://codeberg.org/uzu/strudel.git',
   });
   assert.deepEqual(STRUDEL_RUNTIME_PROVENANCE.web, {
     packageName: '@strudel/web',
-    version: '1.3.0',
-    tarball: 'https://registry.npmjs.org/@strudel/web/-/web-1.3.0.tgz',
+    version: '1.4.0',
+    tarball: 'https://registry.npmjs.org/@strudel/web/-/web-1.4.0.tgz',
     integrity:
-      'sha512-iob9+OrZMM5oMQmDNQAXc6+CYnzKaOUeARs8fcRRxDDSvCxewmZf/ancwyqVSCJsVzgCgw+I9PkpFyhSpLS3FQ==',
+      'sha512-M4beBfJibOzBs8boXICAJ5JUH91M6GT08tweCRVCi528c48oyYnUVTEBz4f/3wsKnBKaUA30OHBWnk5KXSK/0A==',
     license: 'AGPL-3.0-or-later',
     repository: 'git+https://codeberg.org/uzu/strudel.git',
   });
   for (const fact of STRUDEL_RUNTIME_FACTS) {
     assert.match(
       fact.description ?? '',
-      /@strudel\/(repl|web)@1\.3\.0|@strudel\/reference@1\.2\.2/,
+      /@strudel\/(repl|web)@1\.4\.0|@strudel\/reference@1\.2\.2/,
     );
   }
 });
@@ -70,7 +70,7 @@ void test('runtime facts add methods and signals without vendoring runtime packa
   assert.equal(database.getMethodRecord('s_polymeter')?.returnType, 'Pattern');
   assert.equal(database.getMethodRecord('scale')?.origin, 'runtime');
   assert.deepEqual(database.getMethodRecord('add')?.receiverKinds, ['String']);
-  for (const name of ['_pianoroll', '_punchcard', '_scope', '_pitchwheel']) {
+  for (const name of ['_pianoroll', '_punchcard', '_scope', '_pitchwheel', '_print']) {
     assert.equal(database.getMethodRecord(name)?.origin, 'runtime', `${name} is missing`);
   }
 
@@ -78,12 +78,11 @@ void test('runtime facts add methods and signals without vendoring runtime packa
     readonly dependencies: Record<string, string>;
     readonly devDependencies: Record<string, string>;
   };
-  const dependencyNames = [
-    ...Object.keys(manifest.dependencies),
-    ...Object.keys(manifest.devDependencies),
-  ];
+  // Strudel packages are build-time metadata inputs, never runtime dependencies.
   assert.deepEqual(
-    dependencyNames.filter((name) => name === 'hydra-synth' || name === '@strudel/repl'),
+    Object.keys(manifest.dependencies).filter((name) => name.startsWith('@strudel/')),
     [],
   );
+  assert.equal(manifest.devDependencies['@strudel/repl'], '1.4.0');
+  assert.equal(manifest.devDependencies['@strudel/web'], '1.4.0');
 });

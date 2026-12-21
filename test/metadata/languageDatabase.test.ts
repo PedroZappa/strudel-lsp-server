@@ -50,11 +50,11 @@ void test('metadata generation is reproducible from pinned inputs', () => {
 void test('generated snapshot records authoritative provenance', () => {
   const snapshot = createDefaultLanguageDatabase().getSnapshot();
 
-  assert.equal(snapshot.version, 'strudel-1.2.6');
+  assert.equal(snapshot.version, 'strudel-1.3.0');
   assert.equal(snapshot.generated.schemaVersion, 1);
-  assert.equal(snapshot.generated.strudelVersion, '1.2.6');
-  assert.equal(snapshot.generated.sources.length, 16);
-  assert.equal(snapshot.generated.symbols.length, 1242);
+  assert.equal(snapshot.generated.strudelVersion, '1.3.0');
+  assert.equal(snapshot.generated.sources.length, 17);
+  assert.equal(snapshot.generated.symbols.length, 1301);
   assert.equal(
     snapshot.generated.sources.filter((source) => source.role === 'pattern-method-input').length,
     12,
@@ -147,7 +147,7 @@ void test('language database serves offline global and pattern method metadata',
   const database = createDefaultLanguageDatabase();
   const catalog = createCatalogFromLanguageDatabase(database);
 
-  assert.match(catalog.version, /^strudel-1\.2\.6:/);
+  assert.match(catalog.version, /^strudel-1\.3\.0:/);
 
   const globalEntry = catalog.getGlobal('s');
   assert.ok(globalEntry !== undefined);
@@ -192,7 +192,7 @@ void test('version selection and runtime-derived entries are explicit', () => {
   });
   const catalog = createCatalogFromLanguageDatabase(database);
 
-  assert.deepEqual(database.listVersions(), ['strudel-1.2.6', 'strudel-test']);
+  assert.deepEqual(database.listVersions(), ['strudel-1.3.0', 'strudel-test']);
   assert.equal(database.getSnapshot('strudel-test').generated.strudelVersion, 'test');
   assert.throws(() => database.getSnapshot('missing'), /Unknown Strudel metadata version/);
   assert.throws(

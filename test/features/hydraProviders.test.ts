@@ -35,7 +35,7 @@ void test('Hydra completion serves bare facts and leaves member collisions with 
   );
   assert.match(
     initializer.find((candidate) => candidate.label === 'initHydra')?.documentation ?? '',
-    /@strudel\/hydra@1\.2\.6/,
+    /@strudel\/hydra@1\.3\.0/,
   );
   const teardown = provideCompletion(createFeatureHarness('c').context, 1);
   assert.equal(
@@ -152,7 +152,7 @@ void test('Hydra hover resolves by call form and never reuses Strudel Pattern do
     const hover = provideHover(createFeatureHarness(text, offset).context, offset);
     assert.ok(hover !== undefined);
     assert.match(hover.contents, expected);
-    assert.match(hover.contents, /@strudel\/hydra@1\.2\.6/);
+    assert.match(hover.contents, /@strudel\/hydra@1\.3\.0/);
   }
 
   const shadowed = 'const osc = 5\nosc(1)';

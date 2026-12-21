@@ -68,9 +68,9 @@ void test('Phase 18 records the accepted pins and dependency-update policy', () 
     'vscode-languageserver': '11.0.1',
     'vscode-languageserver-textdocument': '1.0.16',
   });
-  assert.equal(packageJson.devDependencies['@strudel/core'], '1.2.6');
-  assert.equal(packageJson.devDependencies['@strudel/mini'], '1.2.6');
-  assert.equal(packageJson.devDependencies['@strudel/transpiler'], '1.2.6');
+  assert.equal(packageJson.devDependencies['@strudel/core'], '1.3.0');
+  assert.equal(packageJson.devDependencies['@strudel/mini'], '1.3.0');
+  assert.equal(packageJson.devDependencies['@strudel/transpiler'], '1.3.0');
   assert.equal(packageJson.devDependencies['@strudel/reference'], '1.2.2');
   assert.equal(
     packageJson.scripts['validate:corpus'],
@@ -90,24 +90,31 @@ void test('Phase 18 records the accepted pins and dependency-update policy', () 
   assert.match(adr, /Corpus validation must be rerun/);
   assert.match(adr, /Compatibility validation must be rerun/);
 
-  assert.match(languageSpecification, /Supported Strudel snapshot: `1\.2\.6`/);
-  assert.match(readme, /Supported Strudel snapshot: `1\.2\.6`/);
+  assert.match(
+    languageSpecification,
+    /Published `1\.5\.0` uses the `strudel-1\.2\.6:49c5ecf8` catalog/,
+  );
+  assert.match(
+    languageSpecification,
+    /prepared `1\.6\.0` candidate under ADR-175\/ADR-178: supported Strudel snapshot `1\.3\.0`/,
+  );
+  assert.match(readme, /Supported Strudel snapshot in published `1\.5\.0`: `1\.2\.6`/);
   assert.match(readme, /Strudel version selection is not exposed/);
 });
 
 void test('Phase 18 pins and Phase 28 records the current corpus baseline', () => {
   assert.equal(corpusReport.source.version, '1.2.2');
   assert.equal(corpusReport.layers.parser, '2.1.1');
-  assert.match(corpusReport.layers.catalog, /^strudel-1\.2\.6:49c5ecf8$/);
+  assert.match(corpusReport.layers.catalog, /^strudel-1\.3\.0:e760e616$/);
   assert.ok(Object.values(corpusReport.checks).every(Boolean));
   assert.equal(corpusReport.corpus.examples, 484);
   assert.equal(corpusReport.totals.cleanParses, 482);
   assert.equal(corpusReport.totals.parsesWithErrors, 2);
   assert.equal(corpusReport.totals.errorNodes, 2);
   assert.equal(corpusReport.totals.missingNodes, 0);
-  assert.equal(corpusReport.totals.symbols, 1646);
+  assert.equal(corpusReport.totals.symbols, 1645);
   assert.equal(corpusReport.totals.references, 2031);
-  assert.equal(corpusReport.totals.unresolvedReferences, 328);
+  assert.equal(corpusReport.totals.unresolvedReferences, 329);
   assert.equal(corpusReport.totals.miniNotationArguments, 473);
   assert.equal(corpusReport.parserGaps.length, 2);
   assert.deepEqual(corpusReport.parserGaps.map((gap) => gap.name).sort(), [
@@ -137,7 +144,7 @@ void test('ADR-122 records the 2.0.3 parser revisit and remaining upstream gaps'
   assert.match(validationReadme, /ADR-122/);
   assert.match(lspFeatures, /ADR-122/);
   assert.equal(packageJson.dependencies['tree-sitter-strudel'], '2.1.1');
-  assert.equal(packageJson.version, '1.5.0');
+  assert.equal(packageJson.version, '1.6.0');
   assert.deepEqual(corpusReport.parserGaps.map((gap) => gap.name).sort(), [
     'filterHaps',
     'register',

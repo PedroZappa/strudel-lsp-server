@@ -24,10 +24,10 @@ const repositoryRoot = resolve(dirname(fileURLToPath(import.meta.url)), '..', '.
 void test('Hydra facts carry pinned provenance with the licence discrepancy preserved', () => {
   assert.deepEqual(HYDRA_PROVENANCE.strudelHydra, {
     packageName: '@strudel/hydra',
-    version: '1.2.6',
-    tarball: 'https://registry.npmjs.org/@strudel/hydra/-/hydra-1.2.6.tgz',
+    version: '1.3.0',
+    tarball: 'https://registry.npmjs.org/@strudel/hydra/-/hydra-1.3.0.tgz',
     integrity:
-      'sha512-8eBNHLffyj7G5b5L5bXP9ZjUzYll+SdRVZleIauOt5OOD4/0ezzqiEnqt4jQG/qlbQw9Jcwvzqvm0JWMEGVSuQ==',
+      'sha512-STKU05mvAppH+esVHCSrPp7/AMD4cdvrPNbccV98ROb8nziNAkGeoG2PUjok7zCGdH7sYIcTfOyxTK9S1Q2kbA==',
     license: 'AGPL-3.0-or-later',
     repository: 'git+https://codeberg.org/uzu/strudel.git',
   });
@@ -47,7 +47,7 @@ void test('Hydra facts carry pinned provenance with the licence discrepancy pres
   assert.match(HYDRA_PROVENANCE.hydraSynth.licenseDiscrepancy ?? '', /version 3/);
 
   for (const fact of [...HYDRA_GLOBAL_FACTS, ...HYDRA_CHAIN_FACTS]) {
-    assert.match(fact.source, /@strudel\/hydra@1\.2\.6|hydra-synth@1\.4\.0/);
+    assert.match(fact.source, /@strudel\/hydra@1\.3\.0|hydra-synth@1\.4\.0/);
   }
 });
 
@@ -133,14 +133,13 @@ void test('no Hydra package or Hydra source is vendored into the repository or p
     readonly devDependencies: Record<string, string>;
     readonly files: readonly string[];
   };
-  const dependencyNames = [
-    ...Object.keys(manifest.dependencies),
-    ...Object.keys(manifest.devDependencies),
-  ];
+  // @strudel/hydra is a pinned build-time metadata input; no Hydra package is
+  // a runtime dependency or is imported by the published server.
   assert.deepEqual(
-    dependencyNames.filter((name) => name.includes('hydra')),
+    Object.keys(manifest.dependencies).filter((name) => name.includes('hydra')),
     [],
   );
+  assert.equal(manifest.devDependencies['@strudel/hydra'], '1.3.0');
   assert.deepEqual([...manifest.files], ['dist/src', 'LICENSE']);
 
   const vendored = globSync('{src,dist}/**/{glsl-functions.js,hydra.mjs,hydra-synth.js}', {

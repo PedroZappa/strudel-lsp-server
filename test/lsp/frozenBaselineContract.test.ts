@@ -113,7 +113,7 @@ void test('frozen configuration schema accepts only documented keys and values',
       strudelLsp: {
         diagnostics: { enabled: true, severity: FROZEN_SEVERITY_MAP },
         inlayHints: { enabled: true },
-        strudelVersion: '1.2.6',
+        strudelVersion: '1.3.0',
         parser: { executable: 'untrusted' },
         trace: 'verbose',
         internalEngineTuning: { maxIterations: 1 },

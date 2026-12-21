@@ -315,7 +315,7 @@ void test('signature help selects overloads, rest parameters and user signatures
   const generated: GeneratedMetadataSnapshot = {
     schemaVersion: 1,
     id: 'fixture-overloads',
-    strudelVersion: '1.2.6',
+    strudelVersion: '1.3.0',
     sources: [],
     symbols: [
       {
@@ -441,7 +441,7 @@ void test('generated overloads use optional/rest markers and yield to curated si
   const generated: GeneratedMetadataSnapshot = {
     schemaVersion: 1,
     id: 'fixture-generated-signatures',
-    strudelVersion: '1.2.6',
+    strudelVersion: '1.3.0',
     sources: [],
     symbols: [
       {

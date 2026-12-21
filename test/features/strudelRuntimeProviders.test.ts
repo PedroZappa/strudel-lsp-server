@@ -51,7 +51,7 @@ void test('runtime facts appear in completion, hover and signature help', () => 
     createFeatureHarness(setCpsText, setCpsOffset).context,
     setCpsOffset,
   );
-  assert.match(setCpsHover?.contents ?? '', /Strudel runtime source: `@strudel\/repl@1\.3\.0/);
+  assert.match(setCpsHover?.contents ?? '', /Strudel runtime source: `@strudel\/repl@1\.4\.0/);
 
   const chainText = 'osc(10).out(o0)._pianoroll()';
   const pianoOffset = chainText.indexOf('_pianoroll');
@@ -59,7 +59,7 @@ void test('runtime facts appear in completion, hover and signature help', () => 
     createFeatureHarness(chainText, pianoOffset).context,
     pianoOffset,
   );
-  assert.match(pianoHover?.contents ?? '', /Strudel runtime source: `@strudel\/repl@1\.3\.0/);
+  assert.match(pianoHover?.contents ?? '', /Strudel runtime source: `@strudel\/repl@1\.4\.0/);
 
   const signatureText = 'setCps(100)';
   const signatureOffset = signatureText.indexOf('100');
@@ -82,7 +82,7 @@ void test('mini-notation string methods and runtime chains keep their types', ()
     createFeatureHarness(scaleText, scaleOffset).context,
     scaleOffset,
   );
-  assert.match(scaleHover?.contents ?? '', /1\.3\.0 REPL bundle/);
+  assert.match(scaleHover?.contents ?? '', /1\.4\.0 REPL bundle/);
 });
 
 void test('runtime facts add no declarations or navigation', () => {

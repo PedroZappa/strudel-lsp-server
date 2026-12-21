@@ -32,7 +32,7 @@ void test('completion resolve details curated overloads without promoting genera
   const generated: GeneratedMetadataSnapshot = {
     schemaVersion: 1,
     id: 'fixture-resolve-signatures',
-    strudelVersion: '1.2.6',
+    strudelVersion: '1.3.0',
     sources: [],
     symbols: [
       {

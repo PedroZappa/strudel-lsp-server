@@ -107,7 +107,7 @@ void test('catalog samples are appended with pinned provenance and local keys wi
   const candidates = provideCompletion(harness.context, offset);
 
   assert.equal(candidates[0]?.label, 'bd');
-  assert.match(candidates[0]?.detail ?? '', /strudel-1\.2\.6:/);
+  assert.match(candidates[0]?.detail ?? '', /strudel-1\.3\.0:/);
   assert.match(candidates[0]?.documentation ?? '', /Pinned catalog kick sample\./);
   assert.ok(
     candidates.slice(1).every((candidate) => candidate.detail === 'documented sound example'),
@@ -329,7 +329,7 @@ void test('documented sound examples follow local keys and catalog samples with 
     ['alpha', 'amber', 'aqua', 'arg'],
   );
   assert.equal(candidates[0]?.detail, 'sample key');
-  assert.match(candidates[1]?.detail ?? '', /strudel-1\.2\.6:/);
+  assert.match(candidates[1]?.detail ?? '', /strudel-1\.3\.0:/);
   assert.ok(
     candidates.slice(2).every((candidate) => candidate.detail === 'documented sound example'),
   );
@@ -338,7 +338,7 @@ void test('documented sound examples follow local keys and catalog samples with 
   assert.ok(documented !== undefined);
   assert.match(documented.documentation ?? '', /pinned official example for `s`/);
   assert.match(documented.documentation ?? '', /docs\.mjs:42/);
-  assert.match(documented.documentation ?? '', /Catalog version: `strudel-1\.2\.6:/);
+  assert.match(documented.documentation ?? '', /Catalog version: `strudel-1\.3\.0:/);
   assert.match(documented.documentation ?? '', /not a complete catalog/);
 });
 

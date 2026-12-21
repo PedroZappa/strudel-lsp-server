@@ -15,7 +15,7 @@ Analysis is conservative by design. During live coding, incomplete expressions a
 - Node.js 24 or 26.
 - npm 11.x.
 - Validated platforms: Linux x64 with glibc, macOS arm64 and Windows x64. Parser prebuilds also exist for Linux arm64, macOS x64 and Windows arm64; those targets are best-effort, not part of the supported matrix.
-- Supported Strudel snapshot: `1.2.6` (`@strudel/core`, `@strudel/mini` and `@strudel/transpiler`). `@strudel/reference@1.2.2` supplies JSDoc metadata; it is not a second language version. Strudel version selection is not exposed as a setting.
+- Supported Strudel snapshot in published `1.5.0`: `1.2.6`, with `@strudel/reference@1.2.2` supplying JSDoc metadata; it is not a second language version. The prepared `1.6.0` candidate under ADR-175/ADR-178 moves core/pattern/mini/transpiler to `1.3.0` and audio/web packages to `1.4.0`. Strudel version selection is not exposed as a setting.
 
 ## 3. Installation
 
@@ -279,7 +279,7 @@ Unclosed groups, trailing operators and unsupported characters are intentionally
 | npm                          | `>=11 <12`                                                                                         |
 | Validated platforms          | Linux x64 (glibc), macOS arm64, Windows x64                                                        |
 | Best-effort parser prebuilds | Linux arm64, macOS x64, Windows arm64                                                              |
-| Strudel snapshot             | `1.2.6`                                                                                            |
+| Strudel snapshot             | `1.3.0`                                                                                            |
 | JSDoc metadata source        | `@strudel/reference@1.2.2`                                                                         |
 | Parser                       | `tree-sitter-strudel@2.1.1` with `tree-sitter@0.25.1` (published in `1.3.0`; `1.2.x` uses `2.1.0`) |
 | Formatter                    | `strudel-formatter@0.1.0`                                                                          |

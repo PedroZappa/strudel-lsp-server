@@ -5,30 +5,30 @@
  * ADR-161. They are metadata: no Strudel package is imported or executed at
  * runtime, no source is vendored and no declaration or navigation target is
  * created. The generated Strudel snapshot stays pinned to core 1.2.6 and
- * reference 1.2.2; the 1.3.0 bundles are the authority for the names below.
+ * reference 1.2.2; the 1.4.0 bundles are the authority for the names below.
  */
 
 import type { RuntimeSymbolMetadata } from './types.js';
 
-const REPL_SOURCE = '@strudel/repl@1.3.0';
-const WEB_SOURCE = '@strudel/web@1.3.0';
+const REPL_SOURCE = '@strudel/repl@1.4.0';
+const WEB_SOURCE = '@strudel/web@1.4.0';
 
 export const STRUDEL_RUNTIME_PROVENANCE = Object.freeze({
   repl: Object.freeze({
     packageName: '@strudel/repl',
-    version: '1.3.0',
-    tarball: 'https://registry.npmjs.org/@strudel/repl/-/repl-1.3.0.tgz',
+    version: '1.4.0',
+    tarball: 'https://registry.npmjs.org/@strudel/repl/-/repl-1.4.0.tgz',
     integrity:
-      'sha512-haeqq/aIjh6WJrKpyl++d6mP2+8P+YF1wxOrD/8ikFVqRKBmKlo/9Ar6DP/d59YRx2VazkrvHG5CL9d1xIgULQ==',
+      'sha512-7JlJHEf9wnFE/fJg10gAlvhsSrMkqaXz349EKx25Nz6Np8LjSBrUlmrj1FWpiFohgZErdQ81YDHRW+wNrHk2Mg==',
     license: 'AGPL-3.0-or-later',
     repository: 'git+https://codeberg.org/uzu/strudel.git',
   }),
   web: Object.freeze({
     packageName: '@strudel/web',
-    version: '1.3.0',
-    tarball: 'https://registry.npmjs.org/@strudel/web/-/web-1.3.0.tgz',
+    version: '1.4.0',
+    tarball: 'https://registry.npmjs.org/@strudel/web/-/web-1.4.0.tgz',
     integrity:
-      'sha512-iob9+OrZMM5oMQmDNQAXc6+CYnzKaOUeARs8fcRRxDDSvCxewmZf/ancwyqVSCJsVzgCgw+I9PkpFyhSpLS3FQ==',
+      'sha512-M4beBfJibOzBs8boXICAJ5JUH91M6GT08tweCRVCi528c48oyYnUVTEBz4f/3wsKnBKaUA30OHBWnk5KXSK/0A==',
     license: 'AGPL-3.0-or-later',
     repository: 'git+https://codeberg.org/uzu/strudel.git',
   }),
@@ -83,12 +83,12 @@ export const STRUDEL_RUNTIME_FACTS: readonly RuntimeSymbolMetadata[] = Object.fr
     returnType: 'Pattern',
     description: [
       'Polyrhythmic layering helper exported by the Strudel REPL bundle. The bundle aliases the `polymeter` Pattern method to this name.',
-      note(`${WEB_SOURCE} dist/index.mjs:2496`),
+      note(`${WEB_SOURCE} dist/index.mjs:2826`),
     ].join('\n\n'),
     signatures: signature(
       's_polymeter(...patterns: Pattern[])',
       ['...patterns: Pattern[]'],
-      `${WEB_SOURCE} dist/index.mjs:2496`,
+      `${WEB_SOURCE} dist/index.mjs:2826`,
     ),
   },
   {
@@ -97,12 +97,12 @@ export const STRUDEL_RUNTIME_FACTS: readonly RuntimeSymbolMetadata[] = Object.fr
     returnType: 'Pattern',
     description: [
       'Pattern-method alias of `polymeter` installed by the Strudel REPL bundle.',
-      note(`${WEB_SOURCE} dist/index.mjs:2496`),
+      note(`${WEB_SOURCE} dist/index.mjs:2826`),
     ].join('\n\n'),
     signatures: signature(
       's_polymeter(...patterns: Pattern[])',
       ['...patterns: Pattern[]'],
-      `${WEB_SOURCE} dist/index.mjs:2496`,
+      `${WEB_SOURCE} dist/index.mjs:2826`,
     ),
   },
   {
@@ -110,13 +110,13 @@ export const STRUDEL_RUNTIME_FACTS: readonly RuntimeSymbolMetadata[] = Object.fr
     kind: 'method',
     returnType: 'Pattern',
     description: [
-      'Scales pattern values using a scale name. The 1.3.0 REPL bundle registers this global as a Pattern method; the 1.2.6 core metadata does not.',
+      'Scales pattern values using a scale name. The 1.4.0 REPL bundle registers this global as a Pattern method; the generated core metadata does not.',
       note(`${REPL_SOURCE} dist/index.js register("scale")`),
     ].join('\n\n'),
     signatures: signature(
       'scale(scale: string)',
       ['scale: string'],
-      '@strudel/reference@1.2.2 tonal.mjs JSDoc; @strudel/repl@1.3.0 dist/index.js register("scale")',
+      `@strudel/reference@1.2.2 tonal.mjs JSDoc; ${REPL_SOURCE} dist/index.js register("scale")`,
     ),
   },
   {
@@ -191,6 +191,21 @@ export const STRUDEL_RUNTIME_FACTS: readonly RuntimeSymbolMetadata[] = Object.fr
     signatures: signature(
       '_pitchwheel(options?)',
       ['options?'],
+      `${REPL_SOURCE} dist/index.js registerWidget`,
+    ),
+  },
+  {
+    name: '_print',
+    kind: 'method',
+    returnType: 'Pattern',
+    receiverKinds: ['Pattern', 'Unknown'],
+    description: [
+      'Registers the pattern as an inline print widget in the Strudel REPL. This name is new in the pinned 1.4.0 REPL bundle.',
+      note(`${REPL_SOURCE} dist/index.js registerWidget`),
+    ].join('\n\n'),
+    signatures: signature(
+      '_print(id?, options?)',
+      ['id?', 'options?'],
       `${REPL_SOURCE} dist/index.js registerWidget`,
     ),
   },

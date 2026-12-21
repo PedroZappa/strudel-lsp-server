@@ -1,6 +1,6 @@
 # Hydra Language Facts
 
-This document records the Phase 32 Hydra fact layer implemented in the working tree under ADR-156, ADR-157, ADR-158, ADR-159 and ADR-160. Phase 32 is accepted as an additive MINOR increment and published in `1.4.0` under ADR-164/165/166; the latest published release is `1.5.0` under ADR-173, which preserves this fact layer. The facts are offline metadata in this server, not a second server, package, transport, filetype or runtime dependency.
+This document records the Phase 32 Hydra fact layer implemented under ADR-156, ADR-157, ADR-158, ADR-159 and ADR-160. Phase 32 is accepted as an additive MINOR increment and published in `1.4.0` under ADR-164/165/166; the latest published release is `1.5.0` under ADR-173, which preserves this fact layer. The facts are offline metadata in this server, not a second server, package, transport, filetype or runtime dependency. Published `1.5.0` pins `@strudel/hydra@1.2.6`; the `@strudel/hydra@1.3.0` identity below belongs to the prepared `1.6.0` candidate under ADR-175/ADR-178.
 
 ## What editor users gain
 
@@ -31,13 +31,13 @@ Input sources (`s0`–`s3`), audio helpers, custom transforms, runtime options b
 
 | Package          | Version | Role                                                 | Licence declaration                                                                             |
 | ---------------- | ------- | ---------------------------------------------------- | ----------------------------------------------------------------------------------------------- |
-| `@strudel/hydra` | `1.2.6` | `initHydra`, `clearHydra`, `H`                       | Manifest `AGPL-3.0-or-later`; repository `git+https://codeberg.org/uzu/strudel.git`             |
+| `@strudel/hydra` | `1.3.0` | `initHydra`, `clearHydra`, `H`                       | Manifest `AGPL-3.0-or-later`; repository `git+https://codeberg.org/uzu/strudel.git`             |
 | `hydra-synth`    | `1.4.0` | Generators, outputs and GLSL chain-method signatures | Manifest `AGPL`; bundled `LICENSE` is the full GNU Affero General Public License version 3 text |
 
-- `@strudel/hydra@1.2.6` tarball: `https://registry.npmjs.org/@strudel/hydra/-/hydra-1.2.6.tgz`, integrity `sha512-8eBNHLffyj7G5b5L5bXP9ZjUzYll+SdRVZleIauOt5OOD4/0ezzqiEnqt4jQG/qlbQw9Jcwvzqvm0JWMEGVSuQ==`.
+- `@strudel/hydra@1.3.0` tarball: `https://registry.npmjs.org/@strudel/hydra/-/hydra-1.3.0.tgz`, integrity `sha512-STKU05mvAppH+esVHCSrPp7/AMD4cdvrPNbccV98ROb8nziNAkGeoG2PUjok7zCGdH7sYIcTfOyxTK9S1Q2kbA==`.
 - `hydra-synth@1.4.0` tarball: `https://registry.npmjs.org/hydra-synth/-/hydra-synth-1.4.0.tgz`, integrity `sha512-suKn8wjx5Kqvj5Ev0aTByNzpT+7PTX2Qu83h9mIp7CArFn14VVNxlm6hBS0T/O4GG2E9P9SHvhyN2Ue0f1jH5A==`.
 - Licence discrepancy: `hydra-synth@1.4.0` declares the generic value `AGPL` in its manifest while its bundled licence file is the full AGPL-3.0 text. Both values are recorded without being silently normalised.
-- No Hydra source, generated bundle, GLSL file or Hydra `node_modules` directory is vendored into this repository or the published package. No Hydra package is a runtime, development or build dependency here; the pins above come from the `strdl.nvim` `runtime-helper/package-lock.json` evidence in ADR-156.
+- No Hydra source, generated bundle, GLSL file or Hydra `node_modules` directory is vendored into this repository or the published package. `@strudel/hydra@1.3.0` is an exact-pinned development dependency used only as a build-time metadata input; no Hydra package is a runtime dependency, and no Hydra source is imported by the published server. The original evidence is recorded in ADR-156.
 
 The facts are recorded manually from the pinned sources in `src/languageDatabase/hydra.ts`. Each fact carries a short source identity such as `hydra-synth@1.4.0 src/glsl/glsl-functions.js:145`, shown in completion and hover. The server imports no Hydra code and needs no network access.
 
