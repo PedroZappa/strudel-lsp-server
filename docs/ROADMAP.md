@@ -1,6 +1,6 @@
 # Roadmap
 
-Status: `v1.6.0` is the latest published release under ADR-180; it carries the Strudel 1.3.0/1.4.0 metadata upgrade and 62 added Pattern methods (ADR-175/177/179). Phase 36 upgraded the parser pin to `tree-sitter-strudel@2.2.1` (ADR-181/182) and prepared an unpublished `1.7.0` candidate under ADR-183. `v1.4.0` published offline Hydra and Strudel runtime facts and authoritative Pattern return types (ADR-160/163) under ADR-164/165/166; `v1.3.0` corrected runtime-registered Pattern-method resolution (ADR-150) and pins `tree-sitter-strudel@2.1.1` (ADR-152); `v1.2.1` was a documentation-only PATCH recorded in ADR-148 and `v1.2.0` introduced formatter-backed formatting. All earlier phases and their evidence are archived in [ROADMAP_ARCHIVE.md](ROADMAP_ARCHIVE.md), including accepted Phases 28–31 and the full live roadmap as of 2026-12-02. This document carries forward planning from `v1.2.1` onward, including Phases 32–35. Phases 32–35 were accepted as additive MINOR increments and published in `v1.4.0`, `v1.5.0` and `v1.6.0`. ADR-171 records the one-off dispatch publication exception for a newly surfaced prototype-client advisory; the ordinary release policy is unchanged. Phase 35 upgraded pinned metadata to the Strudel 1.3.0 core family and 1.4.0 audio/web family (ADR-175), was accepted by ADR-177, and published the `1.6.0` additive MINOR under ADR-179, with evidence in ADR-180.
+Status: `v1.7.0` is the latest published release under ADR-185; it upgrades the parser pin to `tree-sitter-strudel@2.2.1` (ADR-181/182/184). `v1.6.0` was published under ADR-180; it carries the Strudel 1.3.0/1.4.0 metadata upgrade and 62 added Pattern methods (ADR-175/177/179). Phase 36 upgraded the parser pin to `tree-sitter-strudel@2.2.1` (ADR-181/182) and published `1.7.0` under ADR-183/185; ADR-184 fixed the post-publish visibility-wait timeout. `v1.4.0` published offline Hydra and Strudel runtime facts and authoritative Pattern return types (ADR-160/163) under ADR-164/165/166; `v1.3.0` corrected runtime-registered Pattern-method resolution (ADR-150) and pins `tree-sitter-strudel@2.1.1` (ADR-152); `v1.2.1` was a documentation-only PATCH recorded in ADR-148 and `v1.2.0` introduced formatter-backed formatting. All earlier phases and their evidence are archived in [ROADMAP_ARCHIVE.md](ROADMAP_ARCHIVE.md), including accepted Phases 28–31 and the full live roadmap as of 2026-12-02. This document carries forward planning from `v1.2.1` onward, including Phases 32–36. Phases 32–36 were accepted as additive MINOR increments and published in `v1.4.0`, `v1.5.0`, `v1.6.0` and `v1.7.0`. ADR-171 records the one-off dispatch publication exception for a newly surfaced prototype-client advisory; the ordinary release policy is unchanged. Phase 35 upgraded pinned metadata to the Strudel 1.3.0 core family and 1.4.0 audio/web family (ADR-175), was accepted by ADR-177, and published the `1.6.0` additive MINOR under ADR-179, with evidence in ADR-180.
 
 Authority: `AGENTS.md` sections 2–18, the specifications under `docs/`, and the decisions in [DECISIONS.md](DECISIONS.md).
 
@@ -15,6 +15,8 @@ Authority: `AGENTS.md` sections 2–18, the specifications under `docs/`, and th
 | `1.3.0` | 2026-12-04 | Runtime-registered Pattern-method resolution and parser pin `2.1.1`; additive MINOR with no capability, configuration or diagnostic-code change (ADR-150/152/155).        |
 | `1.4.0` | 2026-12-04 | Offline Hydra and Strudel runtime facts, authoritative Pattern return types and registered globals; additive MINOR with no contract change (ADR-163/164/166).             |
 | `1.5.0` | 2026-12-13 | Complete pinned Pattern method inventory across all fifteen registering packages and tier-tagged runtime facts; additive MINOR with no contract change (ADR-167/170/173). |
+| `1.6.0` | 2026-12-21 | Strudel 1.3.0/1.4.0 metadata upgrade with 62 added Pattern methods; additive MINOR with no contract change (ADR-177/179/180).                                             |
+| `1.7.0` | 2026-12-22 | Parser pin upgraded to `tree-sitter-strudel@2.2.1` with sequenced Euclidean support; additive MINOR with no contract change (ADR-182/183/185, visibility fix ADR-184).    |
 
 Published versions remain immutable; corrections require a new version through the same tag-gated workflow.
 
@@ -173,9 +175,9 @@ Exit criteria (verified):
 
 Acceptance is recorded in ADR-177. The additive MINOR was selected in ADR-178, authorized by ADR-179 after a dev-only client lockfile remediation, and published from the immutable `v1.6.0` tag with evidence in ADR-180.
 
-### Phase 36 — Parser pin 2.2.1 upgrade (accepted, candidate prepared)
+### Phase 36 — Parser pin 2.2.1 upgrade (accepted, published)
 
-**Status: accepted with recorded evidence; `1.7.0` candidate prepared but not published.** ADR-182 records phase acceptance, ADR-181 the parser decision and evidence, and ADR-183 selects exact `1.7.0` / `v1.7.0` / `pedrozappa` without pushing a tag or publishing.
+**Status: accepted and published on 2026-12-22.** ADR-182 records phase acceptance, ADR-181 the parser decision and evidence, ADR-183 selected exact `1.7.0` / `v1.7.0` / `pedrozappa`, and ADR-185 records the publication evidence. ADR-184 fixed the visibility-wait timeout observed during publication.
 
 Problem: `tree-sitter-strudel@2.2.1` added sequenced Euclidean mini-notation support and corrected its licence declaration to `AGPL-3.0-or-later`; the repository pinned `2.1.1`.
 
@@ -186,7 +188,7 @@ Tasks and exit criteria (verified):
 - [x] Deliberately regenerate `validation/real-corpus.json` under `2.2.1`: catalog `strudel-1.3.0:e760e616`, 484 examples, 482 clean parses, same two gaps, two error nodes and zero invariant failures.
 - [x] Pass `NO_COLOR=1 make check` (339 tests), `npm run benchmark:check`, `npm run docs:api:check`, `npm run verify:contents` and `npm run verify:package`.
 
-Acceptance is recorded in ADR-182. The additive MINOR release candidate is authorized in ADR-183; publication and release acceptance remain separate decisions.
+Acceptance is recorded in ADR-182 and publication in ADR-185.
 
 ## Future MINOR candidates (proposals, not committed)
 

@@ -21,14 +21,21 @@ Published versions are immutable. Corrections use a new version through the same
 | `1.4.0` | 2026-12-04 | [Release notes](../.github/RELEASE_NOTES_v1.4.0.md)                                            | Offline Hydra and Strudel runtime facts; authoritative Pattern return types and registered globals.                                                          |
 | `1.5.0` | 2026-12-13 | [Release notes](../.github/RELEASE_NOTES_v1.5.0.md)                                            | Complete pinned Strudel 1.2.6 Pattern method inventory across all fifteen method-registering packages; no contract change.                                   |
 | `1.6.0` | 2026-12-21 | [Release notes](../.github/RELEASE_NOTES_v1.6.0.md)                                            | Strudel 1.3.0/1.4.0 metadata upgrade with 62 added Pattern methods; no contract change.                                                                      |
+| `1.7.0` | 2026-12-22 | [Release notes](../.github/RELEASE_NOTES_v1.7.0.md)                                            | Parser pin upgraded to `tree-sitter-strudel@2.2.1` with sequenced Euclidean support; no contract change.                                                     |
 
-The latest published release is `1.6.0`. Pin an exact version for reproducible installs.
+The latest published release is `1.7.0`. Pin an exact version for reproducible installs.
 
-`1.6.0` was published on 2026-12-21 from the immutable `v1.6.0` tag under ADR-177, ADR-178 and ADR-179, with notes in `.github/RELEASE_NOTES_v1.6.0.md`. It carries the Strudel 1.3.0/1.4.0 metadata upgrade from ADR-175 and the `strudel-1.3.0:e760e616` catalog; ADR-180 records the exact publication evidence. Published `1.5.0` continues to describe the `strudel-1.2.6:49c5ecf8` catalog. A `1.7.0` additive MINOR candidate is prepared in the working tree under ADR-182 and ADR-183, carrying the `tree-sitter-strudel@2.2.1` parser pin from ADR-181 with candidate notes in `.github/RELEASE_NOTES_v1.7.0.md`. It is **not published** and no `v1.7.0` tag is pushed.
+`1.6.0` was published on 2026-12-21 from the immutable `v1.6.0` tag under ADR-177, ADR-178 and ADR-179, with notes in `.github/RELEASE_NOTES_v1.6.0.md`. It carries the Strudel 1.3.0/1.4.0 metadata upgrade from ADR-175 and the `strudel-1.3.0:e760e616` catalog; ADR-180 records the exact publication evidence. Published `1.5.0` continues to describe the `strudel-1.2.6:49c5ecf8` catalog. `1.7.0` was published on 2026-12-22 from the immutable `v1.7.0` tag under ADR-182, ADR-183 and ADR-185, carrying the `tree-sitter-strudel@2.2.1` parser pin from ADR-181. ADR-184 corrected the post-publish visibility-wait timeout in the release workflow.
 
 `1.5.0` was published on 2026-12-13 from the immutable `v1.5.0` tag under ADR-170 and ADR-171; ADR-172 records the exact tag audit and ADR-173 records the publication evidence. The earlier candidate-only statements were reconciled after publication and do not affect the immutable tarball.
 
 ## Migration notes
+
+### To `1.7.0` from `1.6.x`
+
+- The runtime parser pin moves from `tree-sitter-strudel@2.1.1` to `2.2.1`, accepting sequenced Euclidean mini-notation such as `s("bd(3 5,8 16)")`. Public node types, query captures and the stable syntax contract are unchanged; `%` and `??` remain accepted upstream gaps.
+- The parser licence declaration now matches its bundled AGPL-3.0 text and this project's `AGPL-3.0-or-later` licence.
+- No capability, trigger character, diagnostic code, severity, configuration key, supported platform or Strudel snapshot changed. Published `1.6.x` artifacts remain immutable.
 
 ### To `1.6.0` from `1.5.x`
 

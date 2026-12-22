@@ -1,4 +1,4 @@
-Release notes candidate for `strudel-lsp-server@1.7.0`, prepared for tag `v1.7.0` with `pedrozappa` as operator under ADR-182 and ADR-183. This is an additive MINOR on top of published `1.6.0` under ADR-063/ADR-065. The candidate is **not published** by this repository state: no `v1.7.0` tag is pushed and publication is performed separately on the machine holding npm credentials. Published `1.6.0` and earlier releases remain immutable and unchanged.
+Published `strudel-lsp-server@1.7.0` on 2026-12-22 from exact tag `v1.7.0` at commit `88bc8cabc4c11479818038b15ed9b31872977e36` under ADR-182, ADR-183 and ADR-185 with `pedrozappa` as operator. This is an additive MINOR on top of published `1.6.0` under ADR-063/ADR-065. Published `1.6.0` and earlier releases remain immutable and unchanged.
 
 ## Requirements and pinned versions
 
@@ -46,11 +46,15 @@ Configure the LSP client to launch `strudel-lsp-server` over stdio. For a source
 
 ## Verification
 
-The candidate gate is recorded in `docs/TESTING_STRATEGY.md`: strict TypeScript, ESLint, Prettier, API-documentation check, 339 tests, corpus validation, clean package install and native prebuild load, package-contents verification and advisory benchmarks. On Linux x64 with Node `26.15.1` and `tree-sitter@0.25.1`, `NO_COLOR=1 make check`, `npm run validate:corpus`, `npm run benchmark:check`, `npm run docs:api:check`, `npm run verify:contents` and `npm run verify:package` passed. No baseline was rewritten. ADR-182 accepts the parser pin upgrade and ADR-183 authorizes the exact release identity. `verify:release`, tag creation and publication are deliberately left to the machine that holds the npm credentials.
+The candidate gate is recorded in `docs/TESTING_STRATEGY.md`: strict TypeScript, ESLint, Prettier, API-documentation check, 340 tests, corpus validation, clean package install and native prebuild load, package-contents verification and advisory benchmarks. On Linux x64 with Node `26.15.1` and `tree-sitter@0.25.1`, `NO_COLOR=1 make ci`, `npm run validate:corpus`, `npm run benchmark:check`, `npm run docs:api:check`, `npm run verify:contents` and `npm run verify:package` passed. No baseline was rewritten. ADR-182 accepts the parser pin upgrade, ADR-183 authorizes the exact release identity and ADR-185 records the publication evidence.
 
 ## Corrections and rollback
 
 npm versions are immutable. If a defect is found after publication, the fix will use a new version through the same tag-gated workflow; the published version will not be replaced. A known-bad version may be deprecated with an npm warning naming the replacement version. Unpublishing is reserved for exceptional security, legal or policy cases because it is irreversible and does not free the version number; it requires explicit operator authorization. See ADR-045 in `docs/DECISIONS.md`.
+
+## Publication record
+
+Published on 2026-12-22 from tag `v1.7.0` at commit `88bc8cabc4c11479818038b15ed9b31872977e36` through `.github/workflows/release.yml` under the `npm-release` environment with OIDC trusted publishing and `pedrozappa` as operator. Controlled workflow run `51039891759` attempt 2 passed every validation job and `npm publish --access public` with shasum `8913f69a83585c26a7b8ad39421fc52c8fd346c0`, then failed only the bounded visibility wait after 12 polls; independent confirmation found the version visible at `2026-12-22T11:17:07.278Z` with the same shasum. ADR-184 corrected that workflow wait so future publications do not fail on registry propagation timing. `dist-tags.latest` is `1.7.0`, `gitHead` is `88bc8cabc4c11479818038b15ed9b31872977e36`, the licence is `AGPL-3.0-or-later`, the tarball has 186 files, shasum `8913f69a83585c26a7b8ad39421fc52c8fd346c0` and integrity `sha512-Et82XDdRUgdXsv94AyT/VeqKlYDUHk9niMzW+zG5/2du8kKZu/t7aF4MfdiNXagZJBqBMPVm6cAWvEOmb4mlvg==`. A clean public-registry install reported 12 verified signatures and 3 verified attestations; the SLSA v1 provenance subject digest is `12df365c3751520757b2ff780324ff55ea8a9580d41e4f6788ccd6fb31b9ff676ef24299bbfb7b685e0c7dd88d5da819241a8130f566e9c016bc43a66f89a5be` for ref `refs/tags/v1.7.0`, repository `https://github.com/PedroZappa/strudel-lsp-server` and path `.github/workflows/release.yml`. No local npm publish, republish, deprecation, unpublish, retag or manual dist-tag change was performed.
 
 ## Links
 

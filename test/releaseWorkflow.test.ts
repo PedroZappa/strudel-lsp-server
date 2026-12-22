@@ -1820,7 +1820,7 @@ void test('ADR-144 records the completed v1.2.0 publication and visibility race'
   assert.match(decisions, /`1\.2\.0` is the latest published release/);
   assert.match(testingStrategy, /^## `v1\.2\.0` publication evidence \(ADR-144\)$/m);
   assert.match(changelog, /Published on 2026-12-02 from tag `v1\.2\.0`/);
-  assert.match(readme, /`1\.6\.0` is the latest published release/);
+  assert.match(readme, /`1\.7\.0` is the latest published release/);
   assert.match(publishedNotes, /Published by operator `pedrozappa`/);
   assert.match(publishedNotes, /visibility wait exhausted its 12 attempts/);
   assert.equal(packageJson.version, '1.7.0');
@@ -1876,7 +1876,7 @@ void test('ADR-148 records the completed v1.2.1 publication', () => {
   );
   assert.match(testingStrategy, /^## `v1\.2\.1` publication evidence \(ADR-148\)$/m);
   assert.match(changelog, /^## \[1\.2\.1\] - 2026-12-02$/m);
-  assert.match(readme, /`1\.6\.0` is the latest published release/);
+  assert.match(readme, /`1\.7\.0` is the latest published release/);
   assert.match(decisions, /`1\.2\.1` remains the latest published release/);
 });
 
@@ -2171,7 +2171,7 @@ void test('user manual and development notes split user guidance from process de
   assert.match(userManual, /\[Known issues\]\(KNOWN_ISSUES\.md\)/);
 
   assert.match(currentRoadmap, /^# Roadmap$/m);
-  assert.match(currentRoadmap, /`v1\.6\.0` is the latest published release/);
+  assert.match(currentRoadmap, /`v1\.7\.0` is the latest published release/);
   assert.match(currentRoadmap, /documentation-only PATCH recorded in ADR-148/);
   assert.match(currentRoadmap, /^## Dependency coverage check$/m);
   assert.match(currentRoadmap, /smallestSafeEnclosingRegion/);
@@ -2216,12 +2216,21 @@ void test('post-publish verification waits for registry visibility', () => {
   const install = 'npm install --prefix "$check_dir"';
 
   assert.ok(workflow.includes(waitStep), 'workflow omits registry visibility wait');
-  assert.match(workflow, /npm view "\$\{package_name\}@\$\{version\}" version --prefer-online/);
-  assert.match(workflow, /for \(\(attempt = 1; attempt <= 12; attempt\+\+\)\)/);
+  assert.match(
+    workflow,
+    /npm view "\$\{package_name\}@\$\{version\}" version --prefer-online --cache "\$cache_dir"/,
+  );
+  assert.match(workflow, /for \(\(attempt = 1; attempt <= 40; attempt\+\+\)\)/);
   assert.match(workflow, /sleep 15/);
+  assert.match(workflow, /::warning::\$\{package_name\}@\$\{version\} did not become visible/);
+  assert.match(workflow, /if: steps\.visibility\.outputs\.visible == 'true'/);
   assert.ok(workflow.indexOf(waitStep) < workflow.indexOf(install));
   assert.match(workflow, /npm install [^\n]*--prefer-online/);
   assert.match(decisions, /^## ADR-070 — Bounded registry visibility wait after publish$/m);
+  assert.match(
+    decisions,
+    /^## ADR-184 — Make post-publish registry visibility wait non-blocking on timeout$/m,
+  );
   assert.match(testingStrategy, /^### Release workflow registry visibility wait/m);
 });
 
@@ -2342,12 +2351,14 @@ void test('changelog and current release notes match the release manifest', () =
   assert.match(currentReleaseNotes, /^## Explicit limitations and known issues$/m);
   assert.match(currentReleaseNotes, /^## Verification$/m);
   assert.match(currentReleaseNotes, /^## Corrections and rollback$/m);
-  assert.doesNotMatch(currentReleaseNotes, /^## Publication record$/m);
-  assert.match(currentReleaseNotes, /not published/);
-  assert.match(currentReleaseNotes, /no `v1\.7\.0` tag is pushed/);
-  assert.match(currentReleaseNotes, /ADR-182 and ADR-183/);
+  assert.match(currentReleaseNotes, /^## Publication record$/m);
+  assert.match(currentReleaseNotes, /^Published `strudel-lsp-server@1\.7\.0`/m);
+  assert.match(currentReleaseNotes, /ADR-182, ADR-183 and ADR-185/);
   assert.match(releaseReport, /"version": "1\.7\.0"/);
-  assert.match(releaseReport, /"published": false/);
+  assert.match(releaseReport, /"published": true/);
+  assert.match(releaseReport, /"workflowRun": "51039891759"/);
+  assert.match(releaseReport, /"shasum": "8913f69a83585c26a7b8ad39421fc52c8fd346c0"/);
+  assert.match(releaseReport, /"ref": "refs\/tags\/v1\.7\.0"/);
 });
 
 void test('ADR-177 accepts Phase 35 and ADR-178 authorizes the exact v1.6.0 candidate', () => {
@@ -2397,11 +2408,29 @@ void test('ADR-182 accepts Phase 36 and ADR-183 authorizes the exact v1.7.0 cand
   assert.match(decisions, /Do not create a local tag, push a tag/);
   assert.match(
     currentRoadmap,
-    /### Phase 36 — Parser pin 2\.2\.1 upgrade \(accepted, candidate prepared\)/m,
+    /### Phase 36 — Parser pin 2\.2\.1 upgrade \(accepted, published\)/m,
   );
   assert.match(changelog, /^## \[1\.7\.0\] - 2026-12-22$/m);
   assert.ok(existsSync(currentReleaseReportPath));
   assert.equal(packageJson.version, '1.7.0');
+});
+
+void test('ADR-185 records the exact v1.7.0 publication and ADR-184 visibility fix', () => {
+  assert.match(
+    decisions,
+    /^## ADR-185 — `v1\.7\.0` publication evidence and visibility-wait correction$/m,
+  );
+  assert.match(decisions, /tag object `74684e0fc554f45bdfa053ab0fe1392f4e5b595d`/);
+  assert.match(decisions, /workflow run `51039891759`/);
+  assert.match(decisions, /tag-type policy `72109611`/);
+  assert.match(
+    decisions,
+    /subject digest is `12df365c3751520757b2ff780324ff55ea8a9580d41e4f6788ccd6fb31b9ff676ef24299bbfb7b685e0c7dd88d5da819241a8130f566e9c016bc43a66f89a5be`/,
+  );
+  assert.match(testingStrategy, /^## `v1\.7\.0` publication evidence \(ADR-185\)$/m);
+  assert.match(releaseReport, /"signaturesVerified": 12/);
+  assert.match(releaseReport, /"attestationsVerified": 3/);
+  assert.match(currentReleaseNotes, /^Published `strudel-lsp-server@1\.7\.0`/m);
 });
 
 void test('Phase 26 prepares candidate-only v1 changelog and release notes', () => {

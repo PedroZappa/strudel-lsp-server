@@ -10,7 +10,7 @@ No changes are recorded here yet.
 
 ## [1.7.0] - 2026-12-22
 
-Candidate prepared for tag `v1.7.0` with `pedrozappa` as operator under ADR-182 and ADR-183. The parser pin upgrade is accepted under ADR-182. This is an additive MINOR on top of published `1.6.0`: the advertised capability matrix, configuration keys and defaults, diagnostic codes and supported platform floor are unchanged. The candidate is not published in this working tree, no `v1.7.0` tag is pushed, and publication is performed separately on the machine holding npm credentials. Full user-facing candidate notes are in `.github/RELEASE_NOTES_v1.7.0.md`. Published `1.6.0` and earlier releases remain immutable on `tree-sitter-strudel@2.1.1`.
+Published on 2026-12-22 from tag `v1.7.0` at commit `88bc8cabc4c11479818038b15ed9b31872977e36` under ADR-182, ADR-183 and ADR-185 with `pedrozappa` as operator. Phase 36 accepted the parser pin upgrade under ADR-182. This is an additive MINOR on top of published `1.6.0`: the advertised capability matrix, configuration keys and defaults, diagnostic codes and supported platform floor are unchanged. Full user-facing notes are in `.github/RELEASE_NOTES_v1.7.0.md`. Published `1.6.0` and earlier releases remain immutable on `tree-sitter-strudel@2.1.1`.
 
 ### Changed
 

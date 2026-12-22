@@ -142,7 +142,7 @@ jobs:
     needs: validate
     if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v') && github.ref_name != 'v0.1.0'
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 30
     environment:
       name: npm-release
       url: https://www.npmjs.com/package/strudel-lsp-server
@@ -178,24 +178,32 @@ jobs:
       - name: Publish with trusted publishing
         run: npm publish --access public
 
+      # ADR-184: registry propagation can exceed a short bounded wait. Use a
+      # fresh npm cache per poll so cached 404s cannot mask visibility, and
+      # treat an exhausted wait as a warning rather than a publish failure;
+      # `npm publish` itself has already succeeded.
       - name: Wait for published version to become visible
+        id: visibility
         env:
           RELEASE_TAG: ${{ github.ref_name }}
         run: |
           version="${RELEASE_TAG#v}"
           package_name="strudel-lsp-server"
-          for ((attempt = 1; attempt <= 12; attempt++)); do
-            if npm view "${package_name}@${version}" version --prefer-online >/dev/null 2>&1; then
+          cache_dir="$(mktemp -d)"
+          for ((attempt = 1; attempt <= 40; attempt++)); do
+            if npm view "${package_name}@${version}" version --prefer-online --cache "$cache_dir" >/dev/null 2>&1; then
               echo "${package_name}@${version} visible (attempt ${attempt})"
+              echo "visible=true" >> "$GITHUB_OUTPUT"
               exit 0
             fi
-            echo "not visible yet (attempt ${attempt}/12); retrying in 15s"
+            echo "not visible yet (attempt ${attempt}/40); retrying in 15s"
             sleep 15
           done
-          echo "${package_name}@${version} never became visible" >&2
-          exit 1
+          echo "::warning::${package_name}@${version} did not become visible within the bounded 10-minute window; verify signatures when the registry propagates."
+          echo "visible=false" >> "$GITHUB_OUTPUT"
 
       - name: Verify published signatures and attestations
+        if: steps.visibility.outputs.visible == 'true'
         env:
           RELEASE_TAG: ${{ github.ref_name }}
         run: |
@@ -214,7 +222,7 @@ jobs:
       github.event_name == 'workflow_dispatch' &&
       inputs.version == '1.5.0' && inputs.ref == 'v1.5.0'
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 30
     environment:
       name: npm-release
       url: https://www.npmjs.com/package/strudel-lsp-server
@@ -249,24 +257,30 @@ jobs:
       - name: Publish with trusted publishing
         run: npm publish --access public
 
+      # ADR-184: bounded 10-minute wait with a fresh cache; propagate timeout
+      # as a warning rather than a publish failure.
       - name: Wait for published version to become visible
+        id: visibility
         env:
           RELEASE_TAG: ${{ inputs.ref }}
         run: |
           version="${RELEASE_TAG#v}"
           package_name="strudel-lsp-server"
-          for ((attempt = 1; attempt <= 12; attempt++)); do
-            if npm view "${package_name}@${version}" version --prefer-online >/dev/null 2>&1; then
+          cache_dir="$(mktemp -d)"
+          for ((attempt = 1; attempt <= 40; attempt++)); do
+            if npm view "${package_name}@${version}" version --prefer-online --cache "$cache_dir" >/dev/null 2>&1; then
               echo "${package_name}@${version} visible (attempt ${attempt})"
+              echo "visible=true" >> "$GITHUB_OUTPUT"
               exit 0
             fi
-            echo "not visible yet (attempt ${attempt}/12); retrying in 15s"
+            echo "not visible yet (attempt ${attempt}/40); retrying in 15s"
             sleep 15
           done
-          echo "${package_name}@${version} never became visible" >&2
-          exit 1
+          echo "::warning::${package_name}@${version} did not become visible within the bounded 10-minute window; verify signatures when the registry propagates."
+          echo "visible=false" >> "$GITHUB_OUTPUT"
 
       - name: Verify published signatures and attestations
+        if: steps.visibility.outputs.visible == 'true'
         env:
           RELEASE_TAG: ${{ inputs.ref }}
         run: |

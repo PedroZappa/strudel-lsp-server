@@ -1,6 +1,6 @@
 # Strudel LSP Server
 
-An editor-agnostic Language Server Protocol implementation for [Strudel](https://strudel.cc/). The npm package is `strudel-lsp-server`; `1.6.0` is the latest published release and earlier releases remain available. The server speaks LSP over stdio and has no editor-client dependency.
+An editor-agnostic Language Server Protocol implementation for [Strudel](https://strudel.cc/). The npm package is `strudel-lsp-server`; `1.7.0` is the latest published release and earlier releases remain available. The server speaks LSP over stdio and has no editor-client dependency.
 
 ## Features
 
@@ -15,13 +15,13 @@ An editor-agnostic Language Server Protocol implementation for [Strudel](https:/
 
 See the [user manual](docs/USER_MANUAL.md) for editor setup, everyday use and troubleshooting, [worked examples](docs/EXAMPLES.md) for concrete walks through common tasks, and the [documentation index](docs/README.md) for the full document map. The exact capability contract is in [LSP_FEATURES.md](docs/LSP_FEATURES.md).
 
-Published `1.5.0` (ADR-169/ADR-170/ADR-173) covers the complete pinned Strudel 1.2.6 Pattern method inventory, so valid chains such as `._spectrum()` resolve with hover documentation instead of spurious unknown-method findings. Published `1.4.0` adds offline Hydra and Strudel runtime facts and derives Pattern return types from pinned source; `1.3.0` indexes runtime-registered methods such as `s`, `gain` and `stack`. The published `1.6.0` parser pin is `tree-sitter-strudel@2.1.1` (ADR-152); the working tree upgrades it to `2.2.1` under ADR-181.
+Published `1.5.0` (ADR-169/ADR-170/ADR-173) covers the complete pinned Strudel 1.2.6 Pattern method inventory, so valid chains such as `._spectrum()` resolve with hover documentation instead of spurious unknown-method findings. Published `1.4.0` adds offline Hydra and Strudel runtime facts and derives Pattern return types from pinned source; `1.3.0` indexes runtime-registered methods such as `s`, `gain` and `stack`. Published `1.7.0` upgrades the parser pin to `tree-sitter-strudel@2.2.1` with sequenced Euclidean mini-notation support (ADR-181/182/185); published `1.6.0` retained `2.1.1` (ADR-152).
 
 ## Requirements
 
 - Node.js 24 or 26 with npm 11.x.
 - Validated platforms: Linux x64 with glibc, macOS arm64 and Windows x64. Other parser prebuild targets are best-effort.
-- Supported Strudel snapshot in published `1.6.0`: core/pattern/mini/transpiler at `1.3.0` and audio/web packages at `1.4.0`; `@strudel/reference@1.2.2` is the pinned JSDoc metadata source, not a second language version. Published `1.5.0` used `1.2.6` (ADR-175/ADR-179/ADR-180). Strudel version selection is not exposed.
+- Supported Strudel snapshot in published `1.7.0`: core/pattern/mini/transpiler at `1.3.0` and audio/web packages at `1.4.0`; `@strudel/reference@1.2.2` is the pinned JSDoc metadata source, not a second language version. Published `1.5.0` used `1.2.6` (ADR-175/ADR-179/ADR-180). Strudel version selection is not exposed.
 
 ## Quick start
 
