@@ -8,6 +8,15 @@ Version `0.3.0` was published on 2026-11-27 from tag `v0.3.0` at commit `b3451e2
 
 No changes are recorded here yet.
 
+## [1.7.0] - 2026-12-22
+
+Candidate prepared for tag `v1.7.0` with `pedrozappa` as operator under ADR-182 and ADR-183. The parser pin upgrade is accepted under ADR-182. This is an additive MINOR on top of published `1.6.0`: the advertised capability matrix, configuration keys and defaults, diagnostic codes and supported platform floor are unchanged. The candidate is not published in this working tree, no `v1.7.0` tag is pushed, and publication is performed separately on the machine holding npm credentials. Full user-facing candidate notes are in `.github/RELEASE_NOTES_v1.7.0.md`. Published `1.6.0` and earlier releases remain immutable on `tree-sitter-strudel@2.1.1`.
+
+### Changed
+
+- Upgraded the exact runtime parser pin from `tree-sitter-strudel@2.1.1` to `2.2.1` with `tree-sitter@0.25.1` unchanged. The `2.2.1` release declares `AGPL-3.0-or-later`, matching this project's licence, and keeps the `tree-sitter@^0.25.0` peer range.
+- Deliberately regenerated `validation/real-corpus.json` under `2.2.1` to `strudel-1.3.0:e760e616` with 484 examples, 482 clean parses, the same two upstream gaps and two error nodes, 1,645 symbols and 329 unresolved references; parser facts, semantic facts and all range/incremental invariants are unchanged.
+
 ## [1.6.0] - 2026-12-21
 
 Published on 2026-12-21 from tag `v1.6.0` at commit `ed0e61f1a669b863ac3842e87422189833259b7d` through the controlled OIDC workflow with `pedrozappa` as operator under ADR-177, ADR-178 and ADR-179. ADR-180 records the exact registry, provenance and smoke evidence. Phase 35 is accepted with the recorded evidence. This is an additive MINOR on top of published `1.5.0`: the advertised capability matrix, configuration keys and defaults, diagnostic codes and supported platform floor are unchanged. Full user-facing notes are in `.github/RELEASE_NOTES_v1.6.0.md`. Published `1.5.0` and earlier releases remain immutable.

@@ -1,6 +1,6 @@
 # Roadmap
 
-Status: `v1.6.0` is the latest published release under ADR-180; it carries the complete pinned Strudel 1.2.6 Pattern method inventory (ADR-167). `v1.4.0` published offline Hydra and Strudel runtime facts and authoritative Pattern return types (ADR-160/163) under ADR-164/165/166; `v1.3.0` corrected runtime-registered Pattern-method resolution (ADR-150) and pins `tree-sitter-strudel@2.1.1` (ADR-152); `v1.2.1` was a documentation-only PATCH recorded in ADR-148 and `v1.2.0` introduced formatter-backed formatting. All earlier phases and their evidence are archived in [ROADMAP_ARCHIVE.md](ROADMAP_ARCHIVE.md), including accepted Phases 28–31 and the full live roadmap as of 2026-12-02. This document carries forward planning from `v1.2.1` onward, including Phases 32–35. Phases 32–34 were accepted as additive MINOR increments and published in `v1.4.0` and `v1.5.0`. ADR-171 records the one-off dispatch publication exception for a newly surfaced prototype-client advisory; the ordinary release policy is unchanged. Phase 35 upgraded pinned metadata to the Strudel 1.3.0 core family and 1.4.0 audio/web family (ADR-175), was accepted by ADR-177, and published the `1.6.0` additive MINOR under ADR-179, with evidence in ADR-180.
+Status: `v1.6.0` is the latest published release under ADR-180; it carries the Strudel 1.3.0/1.4.0 metadata upgrade and 62 added Pattern methods (ADR-175/177/179). Phase 36 upgraded the parser pin to `tree-sitter-strudel@2.2.1` (ADR-181/182) and prepared an unpublished `1.7.0` candidate under ADR-183. `v1.4.0` published offline Hydra and Strudel runtime facts and authoritative Pattern return types (ADR-160/163) under ADR-164/165/166; `v1.3.0` corrected runtime-registered Pattern-method resolution (ADR-150) and pins `tree-sitter-strudel@2.1.1` (ADR-152); `v1.2.1` was a documentation-only PATCH recorded in ADR-148 and `v1.2.0` introduced formatter-backed formatting. All earlier phases and their evidence are archived in [ROADMAP_ARCHIVE.md](ROADMAP_ARCHIVE.md), including accepted Phases 28–31 and the full live roadmap as of 2026-12-02. This document carries forward planning from `v1.2.1` onward, including Phases 32–35. Phases 32–35 were accepted as additive MINOR increments and published in `v1.4.0`, `v1.5.0` and `v1.6.0`. ADR-171 records the one-off dispatch publication exception for a newly surfaced prototype-client advisory; the ordinary release policy is unchanged. Phase 35 upgraded pinned metadata to the Strudel 1.3.0 core family and 1.4.0 audio/web family (ADR-175), was accepted by ADR-177, and published the `1.6.0` additive MINOR under ADR-179, with evidence in ADR-180.
 
 Authority: `AGENTS.md` sections 2–18, the specifications under `docs/`, and the decisions in [DECISIONS.md](DECISIONS.md).
 
@@ -173,6 +173,21 @@ Exit criteria (verified):
 
 Acceptance is recorded in ADR-177. The additive MINOR was selected in ADR-178, authorized by ADR-179 after a dev-only client lockfile remediation, and published from the immutable `v1.6.0` tag with evidence in ADR-180.
 
+### Phase 36 — Parser pin 2.2.1 upgrade (accepted, candidate prepared)
+
+**Status: accepted with recorded evidence; `1.7.0` candidate prepared but not published.** ADR-182 records phase acceptance, ADR-181 the parser decision and evidence, and ADR-183 selects exact `1.7.0` / `v1.7.0` / `pedrozappa` without pushing a tag or publishing.
+
+Problem: `tree-sitter-strudel@2.2.1` added sequenced Euclidean mini-notation support and corrected its licence declaration to `AGPL-3.0-or-later`; the repository pinned `2.1.1`.
+
+Tasks and exit criteria (verified):
+
+- [x] Upgrade exact runtime pin to `tree-sitter-strudel@2.2.1`, keep `tree-sitter@0.25.1` and the ADR-141 stable `SyntaxKind` projection unchanged (ADR-181).
+- [x] Add parser regression for sequenced Euclidean forms while retaining the `%`/`??` upstream-gap assertions.
+- [x] Deliberately regenerate `validation/real-corpus.json` under `2.2.1`: catalog `strudel-1.3.0:e760e616`, 484 examples, 482 clean parses, same two gaps, two error nodes and zero invariant failures.
+- [x] Pass `NO_COLOR=1 make check` (339 tests), `npm run benchmark:check`, `npm run docs:api:check`, `npm run verify:contents` and `npm run verify:package`.
+
+Acceptance is recorded in ADR-182. The additive MINOR release candidate is authorized in ADR-183; publication and release acceptance remain separate decisions.
+
 ## Future MINOR candidates (proposals, not committed)
 
 All items below require a new ADR, phase-specific authorization, tests and documentation. Version numbers are provisional.
@@ -192,7 +207,7 @@ All items below require a new ADR, phase-specific authorization, tests and docum
 
 ### Mini-notation and diagnostics
 
-- [ ] Evaluate step semantic tokens only with pinned evidence, a frozen legend contract and no inferred sample identity or runtime pitch (ADR-117). `tree-sitter-strudel@2.1.1` already provides `mini_*` nodes and `@mini.*` query captures; the server currently projects them out under ADR-141, so future work must decide whether to consume upstream captures under a new contract rather than duplicate them.
+- [ ] Evaluate step semantic tokens only with pinned evidence, a frozen legend contract and no inferred sample identity or runtime pitch (ADR-117). `tree-sitter-strudel@2.2.1` already provides `mini_*` nodes and `@mini.*` query captures; the server currently projects them out under ADR-141, so future work must decide whether to consume upstream captures under a new contract rather than duplicate them.
 - [ ] Evaluate new mini-notation diagnostics only with exact ranges, pinned lexer evidence and live-edit suppression fixtures (ADR-091). The upstream grammar recognises more mini constructs but emits no diagnostics; do not repurpose formatter diagnostics as language diagnostics.
 - [ ] Evaluate causal diagnostic suppression and additional quick fixes only with before/after no-cascade fixtures (ADR-119).
 

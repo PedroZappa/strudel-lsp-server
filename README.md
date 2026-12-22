@@ -15,7 +15,7 @@ An editor-agnostic Language Server Protocol implementation for [Strudel](https:/
 
 See the [user manual](docs/USER_MANUAL.md) for editor setup, everyday use and troubleshooting, [worked examples](docs/EXAMPLES.md) for concrete walks through common tasks, and the [documentation index](docs/README.md) for the full document map. The exact capability contract is in [LSP_FEATURES.md](docs/LSP_FEATURES.md).
 
-Published `1.5.0` (ADR-169/ADR-170/ADR-173) covers the complete pinned Strudel 1.2.6 Pattern method inventory, so valid chains such as `._spectrum()` resolve with hover documentation instead of spurious unknown-method findings. Published `1.4.0` adds offline Hydra and Strudel runtime facts and derives Pattern return types from pinned source; `1.3.0` indexes runtime-registered methods such as `s`, `gain` and `stack`. The parser pin remains `tree-sitter-strudel@2.1.1` (ADR-152).
+Published `1.5.0` (ADR-169/ADR-170/ADR-173) covers the complete pinned Strudel 1.2.6 Pattern method inventory, so valid chains such as `._spectrum()` resolve with hover documentation instead of spurious unknown-method findings. Published `1.4.0` adds offline Hydra and Strudel runtime facts and derives Pattern return types from pinned source; `1.3.0` indexes runtime-registered methods such as `s`, `gain` and `stack`. The published `1.6.0` parser pin is `tree-sitter-strudel@2.1.1` (ADR-152); the working tree upgrades it to `2.2.1` under ADR-181.
 
 ## Requirements
 

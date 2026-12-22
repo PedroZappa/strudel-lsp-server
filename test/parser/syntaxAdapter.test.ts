@@ -209,6 +209,16 @@ void test('keeps comment markers inside quoted strings and templates literal', (
   }
 });
 
+void test('accepts sequenced Euclidean mini-notation added in parser 2.2.1', () => {
+  const adapter = createSyntaxAdapter();
+  const texts = ['s("bd(3 5,8 16)")', 's("bd(3<0 2>,8)")', 's("bd(3)")'];
+
+  for (const text of texts) {
+    const document = adapter.parse(snapshot(text));
+    assert.equal(document.hasErrors, false, text);
+  }
+});
+
 void test('keeps unsupported host operators as upstream parser gaps', () => {
   const adapter = createSyntaxAdapter();
   const texts = ['const x = 5 % 2;', 'const y = value ?? 1;'];

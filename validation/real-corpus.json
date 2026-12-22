@@ -17,8 +17,8 @@
     "corpusHash": "6b18d3a9967c018069ec927b8a65ffd22369e8225453244a7929665b3a5be252"
   },
   "layers": {
-    "parser": "2.1.1",
-    "parserIntegrity": "sha512-PLN6Y7qcLQGF2ROPW8BCiflJzzIYvXYghjHAVJSGTM7Cp0s+Fdk7VOXgMBVeYRNLWm4XJdODkK387uNGB8+41w==",
+    "parser": "2.2.1",
+    "parserIntegrity": "sha512-t1GhgoyQPShLK0emqig5SdhCXmnWBccZ1Zwuhh5Ol8k+B2i80oBmlzwcSfLVVEQAAf+uss2soo6y+0qbCvwTWA==",
     "catalog": "strudel-1.3.0:e760e616"
   },
   "checks": {

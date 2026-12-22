@@ -24,7 +24,7 @@ Published versions are immutable. Corrections use a new version through the same
 
 The latest published release is `1.6.0`. Pin an exact version for reproducible installs.
 
-`1.6.0` was published on 2026-12-21 from the immutable `v1.6.0` tag under ADR-177, ADR-178 and ADR-179, with notes in `.github/RELEASE_NOTES_v1.6.0.md`. It carries the Strudel 1.3.0/1.4.0 metadata upgrade from ADR-175 and the `strudel-1.3.0:e760e616` catalog; ADR-180 records the exact publication evidence. Published `1.5.0` continues to describe the `strudel-1.2.6:49c5ecf8` catalog.
+`1.6.0` was published on 2026-12-21 from the immutable `v1.6.0` tag under ADR-177, ADR-178 and ADR-179, with notes in `.github/RELEASE_NOTES_v1.6.0.md`. It carries the Strudel 1.3.0/1.4.0 metadata upgrade from ADR-175 and the `strudel-1.3.0:e760e616` catalog; ADR-180 records the exact publication evidence. Published `1.5.0` continues to describe the `strudel-1.2.6:49c5ecf8` catalog. A `1.7.0` additive MINOR candidate is prepared in the working tree under ADR-182 and ADR-183, carrying the `tree-sitter-strudel@2.2.1` parser pin from ADR-181 with candidate notes in `.github/RELEASE_NOTES_v1.7.0.md`. It is **not published** and no `v1.7.0` tag is pushed.
 
 `1.5.0` was published on 2026-12-13 from the immutable `v1.5.0` tag under ADR-170 and ADR-171; ADR-172 records the exact tag audit and ADR-173 records the publication evidence. The earlier candidate-only statements were reconciled after publication and do not affect the immutable tarball.
 

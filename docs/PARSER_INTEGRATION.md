@@ -1,6 +1,6 @@
 # Parser Integration
 
-Status: **version 2.1.0 published in `1.2.0`; version 2.1.1 pinned for the `1.3.0` candidate under ADR-152. Compatibility, adapter projection, real-corpus revalidation, resolved string-comment gap, remaining upstream operator gaps and AGPL licensing policy resolved. Version 2.0.3 evidence remains historical under ADR-122.**
+Status: **version 2.1.0 published in `1.2.0`; version 2.1.1 pinned for `1.3.0`–`1.6.0` under ADR-152; version 2.2.1 pinned in the working tree under ADR-181. Compatibility, adapter projection, real-corpus revalidation, resolved string-comment gap, remaining upstream operator gaps and AGPL licensing policy resolved. Version 2.0.3 evidence remains historical under ADR-122.**
 
 Authority: `AGENTS.md` section 3, "Tree-sitter integration".
 
@@ -41,17 +41,17 @@ Historical facts (2026-11-25): the repository named in `AGENTS.md` had an AGPL-3
 
 The user initially decided that **MIT was authoritative** for the 1.1.8-era plan and intended an owner-owned correction to the original `PedroZappa/tree-sitter-strdl` repository. No issue or pull request was opened, and no action was taken against the fork. That plan is retained for provenance in ADR-003 but is superseded.
 
-Current resolution (2026-12-04): the working-tree `tree-sitter-strudel@2.1.1` package declares `AGPL-3.0-or-later` in `package.json` and bundles a matching AGPL `LICENSE`; the published 2.0.2 and 2.0.3 declared `AGPL-3.0-only`. Strudel itself uses AGPL-3.0, while the Tree-sitter runtime is MIT. By explicit user decision in ADR-032, this project is now `AGPL-3.0-or-later`, so no MIT-corrected parser release is required. Publication of `0.2.0` was completed under ADR-060 and ADR-061; future releases still require separate explicit authorization.
+Current resolution (2026-12-22): `tree-sitter-strudel@2.2.1` declares `AGPL-3.0-or-later` in `package.json` and bundles a matching AGPL `LICENSE`; the earlier 2.0.2, 2.0.3 and 2.1.1 releases declared `AGPL-3.0-only`. Strudel itself uses AGPL-3.0, while the Tree-sitter runtime is MIT. By explicit user decision in ADR-032, this project is now `AGPL-3.0-or-later`, so no MIT-corrected parser release is required. Publication of `0.2.0` was completed under ADR-060 and ADR-061; future releases still require separate explicit authorization.
 
 ## Adopted versions and provenance (updated 2026-12-04)
 
 | Item                    | Value                                                                                             |
 | ----------------------- | ------------------------------------------------------------------------------------------------- |
-| Parser package          | `tree-sitter-strudel@2.1.1` (working tree; published `1.2.x` pins `2.1.0`)                        |
+| Parser package          | `tree-sitter-strudel@2.2.1` (working tree; published `1.6.0` pins `2.1.1`)                        |
 | Parser repository       | `git+https://github.com/pedrozappa/tree-sitter-strdl.git`                                         |
-| Parser tarball          | `https://registry.npmjs.org/tree-sitter-strudel/-/tree-sitter-strudel-2.1.1.tgz`                  |
-| Parser integrity        | `sha512-PLN6Y7qcLQGF2ROPW8BCiflJzzIYvXYghjHAVJSGTM7Cp0s+Fdk7VOXgMBVeYRNLWm4XJdODkK387uNGB8+41w==` |
-| Parser SHA-1            | `d65d1c2187eef0d961e8821318e9bd7c97e0b7c7`                                                        |
+| Parser tarball          | `https://registry.npmjs.org/tree-sitter-strudel/-/tree-sitter-strudel-2.2.1.tgz`                  |
+| Parser integrity        | `sha512-t1GhgoyQPShLK0emqig5SdhCXmnWBccZ1Zwuhh5Ol8k+B2i80oBmlzwcSfLVVEQAAf+uss2soo6y+0qbCvwTWA==` |
+| Parser SHA-1            | `f5e6b7188cc82b5d08c3a0bd3d84a4f443657025`                                                        |
 | Parser declared licence | `AGPL-3.0-or-later` in `package.json`; AGPL `LICENSE` file — consistent                           |
 | Tree-sitter runtime     | `tree-sitter@0.25.1`                                                                              |
 | Runtime integrity       | `sha512-mrcEdkYtHfrK1A6fs3O6FxkBo0Qig5XUXqHhxUOQu0bmPo00QF4XaSx4edpazdHwxnSCjlGKGgIqWdaN4dvTLA==` |
@@ -148,7 +148,7 @@ The temporary Phase 1 smoke script has been replaced by the persistent `test/par
 The syntax adapter lives in `src/syntax/` and implements the parser-independent `SyntaxAdapter` contract from `docs/ARCHITECTURE.md`:
 
 - `types.ts` defines `SyntaxDocument`, `SyntaxNode`, `SyntaxRange`, `SyntaxEdit`, `SyntaxKind` and `TextDocumentSnapshot` without Tree-sitter types. The `SyntaxKind` union reflects the 2.0.2 node set, which 2.0.3 preserves and 2.1.x preserves through the ADR-141 compatibility projection.
-- `kinds.ts` maps `tree-sitter-strudel@2.1.1` node names into stable `SyntaxKind` values and names the mini grammar node types omitted by the adapter. Parser node names appear only in this file.
+- `kinds.ts` maps `tree-sitter-strudel@2.2.1` node names into stable `SyntaxKind` values and names the mini grammar node types omitted by the adapter. Parser node names appear only in this file.
 - `textCoordinates.ts` converts parser indices into UTF-16 LSP positions, verified against non-ASCII source.
 - `treeSitterSyntaxAdapter.ts` retains the native Tree-sitter tree in a `WeakMap` keyed by `SyntaxDocument`, supports `parse`, `update` with incremental edits, and `nodeAt` lookup, and projects 2.1.x mini nodes and fragmented literal errors out of the stable tree.
 - `index.ts` is the public entry point for the syntax layer.
@@ -163,7 +163,7 @@ Corpus: 577 documentation records, 484 non-empty examples, 34,842 UTF-16 code un
 
 | Check                                                            | Result                                                        |
 | ---------------------------------------------------------------- | ------------------------------------------------------------- |
-| Pinned source and pinned parser version                          | Pass; `@strudel/reference@1.2.2`, `tree-sitter-strudel@2.1.1` |
+| Pinned source and pinned parser version                          | Pass; `@strudel/reference@1.2.2`, `tree-sitter-strudel@2.2.1` |
 | Parse without throwing                                           | 484/484                                                       |
 | Clean parses                                                     | 482/484                                                       |
 | Syntax node ranges and exact source text                         | 0 violations                                                  |
@@ -187,7 +187,9 @@ ADR-152 upgraded the working-tree pin to `tree-sitter-strudel@2.1.1` after CI de
 
 ADR-150 deliberately regenerated the report after adding runtime-registered Pattern-method metadata. Parser facts are unchanged: 484 examples, 482 clean parses, the same two gaps, two error nodes and zero invariant failures. Semantic facts changed because 266 registered globals now resolve as methods: 1,159 symbols, 2,031 references (844 unresolved) and 437 mini-notation arguments. Phase 33 regenerated the report again after adding authoritative Pattern return types, registered globals and offline runtime facts: 1,563 symbols, 2,031 references (416 unresolved), 472 mini-notation arguments and 2,384 mini-notation AST nodes, with the parser layer still unchanged. The earlier figures above remain historical phase evidence.
 
-ADR-167 extended method resolution to all pinned `@strudel@1.2.6` packages, and ADR-175 deliberately regenerated the report after upgrading the pins. Parser facts and invariants remain unchanged: 484 examples, 482 clean parses, the same two gaps and two error nodes. The catalog is `strudel-1.3.0:e760e616` with 1,645 symbols, 2,031 references (329 unresolved) and 473 mini-notation arguments. The `1.2.6`:`49c5ecf8` figures remain published in `1.5.0` under ADR-173; this working-tree evidence is not yet released.
+ADR-167 extended method resolution to all pinned `@strudel@1.2.6` packages, and ADR-175 deliberately regenerated the report after upgrading the pins. Parser facts and invariants remain unchanged: 484 examples, 482 clean parses, the same two gaps and two error nodes. The catalog is `strudel-1.3.0:e760e616` with 1,645 symbols, 2,031 references (329 unresolved) and 473 mini-notation arguments. The `1.2.6`:`49c5ecf8` figures remain published in `1.5.0` under ADR-173; `1.6.0` publishes the `1.3.0`:`e760e616` catalog under ADR-180 on parser `2.1.1`.
+
+ADR-181 upgraded the working-tree parser pin to `tree-sitter-strudel@2.2.1`. The 112 public node types, query captures and `%`/`??` gaps are unchanged; the grammar adds sequenced Euclidean mini-notation forms inside `mini_euclidean`, keeps `LANGUAGE_VERSION` 15 for `tree-sitter@0.25.1`, and declares `AGPL-3.0-or-later` matching its bundled licence. Deliberate regeneration under `2.2.1` produced identical corpus facts and invariants to `2.1.1` with catalog `strudel-1.3.0:e760e616`.
 
 The check runs as `npm run validate:corpus` or `make validate-corpus`, with deliberate regeneration through `npm run validate:corpus:write` or `make validate-corpus-write`. CI runs the check on Node 24 and 26; `validation/README.md` describes the evidence format.
 
