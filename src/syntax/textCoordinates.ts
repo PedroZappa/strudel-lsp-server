@@ -10,14 +10,33 @@ export interface TextLineIndex {
   readonly starts: readonly number[];
 }
 
+const MAX_CACHED_INDEXES = 8;
+const indexCache = new Map<string, TextLineIndex>();
+
 export function createTextLineIndex(text: string): TextLineIndex {
+  const cached = indexCache.get(text);
+  if (cached !== undefined) {
+    // Refresh recency so active documents stay in the bounded cache.
+    indexCache.delete(text);
+    indexCache.set(text, cached);
+    return cached;
+  }
+
   const starts = [0];
   for (let index = 0; index < text.length; index += 1) {
     if (text[index] === '\n') {
       starts.push(index + 1);
     }
   }
-  return { text, starts };
+  const index: TextLineIndex = { text, starts };
+  if (indexCache.size >= MAX_CACHED_INDEXES) {
+    const oldest = indexCache.keys().next().value;
+    if (oldest !== undefined) {
+      indexCache.delete(oldest);
+    }
+  }
+  indexCache.set(text, index);
+  return index;
 }
 
 function lineAt(index: TextLineIndex, target: number): number {
@@ -44,18 +63,7 @@ function lineAt(index: TextLineIndex, target: number): number {
  * from the document text instead of parser-specific point values.
  */
 export function offsetToPosition(text: string, offset: number): SyntaxPosition {
-  const target = clampOffset(offset, text.length);
-  let line = 0;
-  let lineStart = 0;
-
-  for (let index = 0; index < target; index += 1) {
-    if (text[index] === '\n') {
-      line += 1;
-      lineStart = index + 1;
-    }
-  }
-
-  return { line, character: target - lineStart };
+  return offsetToPositionWithIndex(createTextLineIndex(text), offset);
 }
 
 export function offsetToPositionWithIndex(index: TextLineIndex, offset: number): SyntaxPosition {
@@ -65,13 +73,7 @@ export function offsetToPositionWithIndex(index: TextLineIndex, offset: number):
 }
 
 export function positionToOffset(text: string, position: SyntaxPosition): number {
-  const starts = [0];
-  for (let index = 0; index < text.length; index += 1) {
-    if (text[index] === '\n') {
-      starts.push(index + 1);
-    }
-  }
-
+  const starts = createTextLineIndex(text).starts;
   const line = Math.max(0, Math.min(position.line, starts.length - 1));
   const lineStart = starts[line] ?? 0;
   const nextStart = starts[line + 1] ?? text.length + 1;

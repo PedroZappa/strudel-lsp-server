@@ -163,7 +163,7 @@ void test('language database serves offline global and pattern method metadata',
   assert.equal(methodEntry.type.returnType?.kind, 'Pattern');
 
   assert.equal(catalog.getMethod('fast', NUMBER_TYPE), undefined);
-  assert.equal(catalog.getSample('bd'), undefined);
+  assert.equal(catalog.getSample('bd')?.kind, 'sample');
 
   const sRecord = database.getGlobalRecord('s');
   assert.ok(sRecord !== undefined);
@@ -360,10 +360,11 @@ void test('indexes unambiguous generated synonyms and curated signatures', () =>
 
 void test('curated signatures record pinned source provenance', () => {
   const curated = manualSemanticSnapshot.entries.filter((entry) => entry.signatures !== undefined);
-  assert.equal(curated.length, 18);
+  // 18 pinned-signature entries plus 22 upstream web-REPL precision overrides (ADR-188).
+  assert.equal(curated.length, 40);
   assert.equal(
     curated.reduce((count, entry) => count + (entry.signatures?.length ?? 0), 0),
-    18,
+    40,
   );
 
   for (const entry of curated) {
@@ -374,7 +375,8 @@ void test('curated signatures record pinned source provenance', () => {
         signature.provenance.some(
           (record) =>
             record.startsWith('@strudel/core@1.2.6 ') ||
-            record.startsWith('@strudel/reference@1.2.2 '),
+            record.startsWith('@strudel/reference@1.2.2 ') ||
+            record.startsWith('23e2663873b3 packages/'),
         ),
         true,
         `${entry.longName} lacks a pinned source reference`,

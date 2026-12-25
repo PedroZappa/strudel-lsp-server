@@ -23,6 +23,7 @@ export interface WorkspaceScanOptions {
   readonly maxFiles?: number;
   readonly maxFileBytes?: number;
   readonly maxDepth?: number;
+  readonly maxDirectories?: number;
   readonly token?: WorkspaceScanToken;
   readonly fileSystem?: WorkspaceScanFileSystem;
 }
@@ -36,6 +37,7 @@ interface WorkspaceScanConfig {
   readonly maxFiles: number;
   readonly maxFileBytes: number;
   readonly maxDepth: number;
+  readonly maxDirectories: number;
   readonly token: WorkspaceScanToken | undefined;
   readonly fileSystem: WorkspaceScanFileSystem;
 }
@@ -48,6 +50,7 @@ interface DirectoryEntry {
 const DEFAULT_MAX_FILES = 500;
 const DEFAULT_MAX_FILE_BYTES = 1_000_000;
 const DEFAULT_MAX_DEPTH = 12;
+const DEFAULT_MAX_DIRECTORIES = 2_000;
 const FILE_EXTENSION = '.strudel';
 const IGNORED_DIRECTORIES = new Set([
   'node_modules',
@@ -74,6 +77,7 @@ function normalizeOptions(options: WorkspaceScanOptions): WorkspaceScanConfig {
     maxFiles: positiveInteger(options.maxFiles, DEFAULT_MAX_FILES),
     maxFileBytes: positiveInteger(options.maxFileBytes, DEFAULT_MAX_FILE_BYTES),
     maxDepth: positiveInteger(options.maxDepth, DEFAULT_MAX_DEPTH),
+    maxDirectories: positiveInteger(options.maxDirectories, DEFAULT_MAX_DIRECTORIES),
     token: options.token,
     fileSystem: options.fileSystem ?? NODE_FILE_SYSTEM,
   };
@@ -108,18 +112,26 @@ function isWithinRoot(rootPath: string, candidatePath: string): boolean {
 
 async function collectPaths(
   rootPath: string,
-  budget: { remaining: number },
+  budget: { remaining: number; directories: number },
   config: WorkspaceScanConfig,
 ): Promise<string[]> {
   const paths: string[] = [];
   const queue: DirectoryEntry[] = [{ path: rootPath, depth: 0 }];
+  let cursor = 0;
 
-  while (queue.length > 0 && budget.remaining > 0 && !isCancelled(config.token)) {
-    const current = queue.shift();
+  while (
+    cursor < queue.length &&
+    budget.remaining > 0 &&
+    budget.directories > 0 &&
+    !isCancelled(config.token)
+  ) {
+    const current = queue[cursor];
+    cursor += 1;
     if (current === undefined) {
       break;
     }
 
+    budget.directories -= 1;
     let entries: readonly WorkspaceScanDirent[];
     try {
       entries = await config.fileSystem.readdir(current.path);
@@ -181,7 +193,7 @@ export async function readWorkspaceFiles(
   options: WorkspaceScanOptions = {},
 ): Promise<readonly WorkspaceFile[]> {
   const config = normalizeOptions(options);
-  const budget = { remaining: config.maxFiles };
+  const budget = { remaining: config.maxFiles, directories: config.maxDirectories };
   const files: WorkspaceFile[] = [];
   const seenUris = new Set<string>();
 

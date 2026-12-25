@@ -30,6 +30,9 @@ export interface MutableScope {
   parentId?: string;
   symbolIds: string[];
   childIds: string[];
+  /** Optional O(1) membership/name indexes for the large global scope. */
+  symbolIdSet?: Set<string>;
+  symbolsByName?: Map<string, MutableSymbol>;
 }
 
 export interface MutableReference {

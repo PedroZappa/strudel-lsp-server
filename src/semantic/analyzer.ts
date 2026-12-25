@@ -148,11 +148,16 @@ function collectDeclarationPlans(
       return;
     }
 
-    const assignment = findNodes(target, 'assignmentExpression')[0];
-    if (assignment !== undefined) {
-      const left = namedChildren(assignment)[0];
+    // Only a top-level assignment expression declares a global binding;
+    // assignments nested in call arguments or callbacks stay local.
+    const topExpression =
+      target.kind === 'expressionStatement'
+        ? namedChildren(target).find((child) => !child.isMissing)
+        : undefined;
+    if (topExpression?.kind === 'assignmentExpression') {
+      const left = namedChildren(topExpression)[0];
       if (left?.kind === 'identifier') {
-        addPlan('assignment', left.text, left, assignment);
+        addPlan('assignment', left.text, left, topExpression);
       }
     }
   });
@@ -224,12 +229,22 @@ function finalizeDocument(
   }
 
   for (const symbol of mutableSymbols.values()) {
-    if (symbol.scopeId === GLOBAL_SCOPE_ID && !globalScope.symbolIds.includes(symbol.id)) {
+    if (symbol.scopeId === GLOBAL_SCOPE_ID && !globalScope.symbolIdSet?.has(symbol.id)) {
       globalScope.symbolIds.push(symbol.id);
+      globalScope.symbolIdSet?.add(symbol.id);
+    }
+  }
+  for (const symbol of mutableSymbols.values()) {
+    if (symbol.scopeId === GLOBAL_SCOPE_ID && !globalScope.symbolsByName?.has(symbol.name)) {
+      globalScope.symbolsByName?.set(symbol.name, symbol);
     }
   }
   for (const scope of mutableScopes.values()) {
-    if (scope.id !== GLOBAL_SCOPE_ID && scope.parentId === GLOBAL_SCOPE_ID) {
+    if (
+      scope.id !== GLOBAL_SCOPE_ID &&
+      scope.parentId === GLOBAL_SCOPE_ID &&
+      !globalScope.childIds.includes(scope.id)
+    ) {
       globalScope.childIds.push(scope.id);
     }
   }
@@ -367,6 +382,8 @@ export class SemanticEngine {
       range: toSemanticRange(syntax.text, syntax.root.range),
       symbolIds: [],
       childIds: [],
+      symbolIdSet: new Set(),
+      symbolsByName: new Map(),
     };
     const scopesById = new Map<string, MutableScope>([[GLOBAL_SCOPE_ID, globalScope]]);
     for (const analysis of analyses) {

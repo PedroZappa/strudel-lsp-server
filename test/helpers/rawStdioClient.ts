@@ -30,6 +30,7 @@ export class RawStdioClient {
 
   private readonly child: ChildProcessWithoutNullStreams;
   private readonly waiters: MessageWaiter[] = [];
+  private requestHandler?: (message: JsonRpcMessage) => void;
   private buffer = Buffer.alloc(0);
   private nextId = 1;
 
@@ -51,6 +52,10 @@ export class RawStdioClient {
 
   get pid(): number | undefined {
     return this.child.pid;
+  }
+
+  onServerRequest(handler: (message: JsonRpcMessage) => void): void {
+    this.requestHandler = handler;
   }
 
   get pendingStdoutBytes(): number {
@@ -226,6 +231,9 @@ export class RawStdioClient {
 
       const message = parsed as JsonRpcMessage;
       this.messages.push(message);
+      if (message.id !== undefined && message.method !== undefined) {
+        this.requestHandler?.(message);
+      }
       for (let index = this.waiters.length - 1; index >= 0; index -= 1) {
         const waiter = this.waiters[index];
         if (waiter?.predicate(message)) {

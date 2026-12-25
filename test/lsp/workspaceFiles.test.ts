@@ -255,3 +255,32 @@ void test('import-path completion consumes only files admitted by the guarded sc
     ['./nested/inside.strudel', './safe.strudel'],
   );
 });
+
+void test('workspace scan enforces a directory readdir budget', async () => {
+  const children: FakeEntry[] = [];
+  const tree = new Map<string, FakeNode>([[ROOT, directory(children)]]);
+  for (let index = 0; index < 30; index += 1) {
+    const name = `dir${index}`;
+    children.push(entry(name, directory([entry('nested.strudel', file('const x = 1;'))])));
+    tree.set(resolve(ROOT, name), directory([entry('nested.strudel', file('const x = 1;'))]));
+  }
+  const base = createFileSystem(tree);
+  let readdirCalls = 0;
+  const fileSystem: WorkspaceScanFileSystem = {
+    ...base,
+    readdir: (path) => {
+      readdirCalls += 1;
+      return base.readdir(path);
+    },
+  };
+
+  const limited = await readWorkspaceFiles([ROOT_URI], {
+    fileSystem,
+    maxDirectories: 3,
+  });
+  assert.equal(limited.length, 2);
+  assert.equal(readdirCalls, 3);
+
+  const full = await readWorkspaceFiles([ROOT_URI], { fileSystem });
+  assert.equal(full.length, 30);
+});

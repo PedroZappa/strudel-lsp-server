@@ -3,6 +3,8 @@ import type { SemanticSignature } from '../semantic/index.js';
 import { generatedMetadata } from './generated.js';
 import { manualSemanticSnapshot } from './manual.js';
 import { STRUDEL_RUNTIME_FACTS } from './strudelRuntime.js';
+import { STRUDEL_SAMPLE_FACTS } from './strudelSamples.js';
+import { STRUDEL_UPSTREAM_FACTS } from './strudelUpstream.js';
 import type {
   GeneratedSymbolMetadata,
   LanguageDatabase,
@@ -78,7 +80,7 @@ function generatedRecord(
     examples: symbol.examples,
     parameters: symbol.parameters,
     returns: symbol.returns,
-    ...(symbol.deprecated === true ? { deprecated: true } : {}),
+    ...((override?.deprecated ?? symbol.deprecated) === true ? { deprecated: true } : {}),
     sourceFile: symbol.sourceFile,
     sourceLine: symbol.sourceLine,
   };
@@ -291,7 +293,12 @@ export function createDefaultLanguageDatabase(
       {
         generated: generatedMetadata,
         manual: manualSemanticSnapshot,
-        runtime: [...STRUDEL_RUNTIME_FACTS, ...(options.runtime ?? [])],
+        runtime: [
+          ...STRUDEL_RUNTIME_FACTS,
+          ...STRUDEL_UPSTREAM_FACTS,
+          ...STRUDEL_SAMPLE_FACTS,
+          ...(options.runtime ?? []),
+        ],
       },
     ],
   });

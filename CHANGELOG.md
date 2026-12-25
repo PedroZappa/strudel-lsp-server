@@ -8,6 +8,22 @@ Version `0.3.0` was published on 2026-11-27 from tag `v0.3.0` at commit `b3451e2
 
 No changes are recorded here yet.
 
+## [1.8.0] - 2026-12-25
+
+Candidate prepared for tag `v1.8.0` with `pedrozappa` as the intended operator under ADR-192. Phases 37–41 are accepted as an additive MINOR on top of published `1.7.0`: the advertised capability matrix, configuration keys and defaults, diagnostic codes and supported platform floor are unchanged. The candidate is not published in this working tree, no `v1.8.0` tag is created, and publication requires separate authorization. Full user-facing candidate notes are in `.github/RELEASE_NOTES_v1.8.0.md`. Published `1.7.0` remains immutable on `strudel-formatter@0.1.0`.
+
+### Added
+
+- Completed a sweep of upstream Strudel and the web REPL's language facts (ADR-187). The Hydra layer now covers all 52 `hydra-synth@1.4.0` GLSL functions — including `gradient()` and `.thresh()` — plus `o0`–`o3` and `s0`–`s3`. A separate curated offline layer adds missing generators, signals, REPL globals, shortcut methods and upstream-commit stepwise/dough names without new dependencies.
+- Refined 22 shared signatures (arity extensions, options-object documentation and authoritative parameter names) and three upstream deprecations, plus single-argument Euclidean mini-notation documentation (ADR-188).
+- Added 1,059 curated offline sample-name spellings for mini-notation completion and hover from pinned AGPL synth/soundfont sources and commit-pinned web-REPL JSON maps, with provenance and no new diagnostic code (ADR-189).
+- Completed a full-repo audit remediation (ADR-190): fixed bare arrow-parameter body analysis, identifier initializers, skipped sub-expression inference, nested assignment planning, mid-word completion ranges, same-version `didChange` handling, a configuration-refresh crash path and unbounded stdin framing; removed measured quadratic offset-to-position hotspots; added workspace directory budgets, pinned sample-source digests with CI reproducibility check and advisory benchmark workloads.
+- Remediated all four development-only npm advisories with scoped overrides (`ws@8.23.4`, `@typescript-eslint/typescript-estree` → `minimatch@11.0.23`) without changing direct dependency pins; `npm audit` now reports 0 vulnerabilities (ADR-191).
+
+### Changed
+
+- Upgraded exact runtime dependency `strudel-formatter` from `0.1.0` to `0.2.0`, aligning it with `tree-sitter-strudel@2.2.1` and `AGPL-3.0-or-later` and removing the nested parser `2.0.3` from the installed tree. Formatter exports, config defaults, diagnostic codes and well-formed output are unchanged; no adapter source change was needed.
+
 ## [1.7.0] - 2026-12-22
 
 Published on 2026-12-22 from tag `v1.7.0` at commit `88bc8cabc4c11479818038b15ed9b31872977e36` under ADR-182, ADR-183 and ADR-185 with `pedrozappa` as operator. Phase 36 accepted the parser pin upgrade under ADR-182. This is an additive MINOR on top of published `1.6.0`: the advertised capability matrix, configuration keys and defaults, diagnostic codes and supported platform floor are unchanged. Full user-facing notes are in `.github/RELEASE_NOTES_v1.7.0.md`. Published `1.6.0` and earlier releases remain immutable on `tree-sitter-strudel@2.1.1`.

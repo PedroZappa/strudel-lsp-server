@@ -14,7 +14,7 @@ import type { SyntaxNode } from '../syntax/index.js';
 import { offsetsToRange } from '../syntax/textCoordinates.js';
 
 import { listDocumentedSounds, type DocumentedSound } from './documentedSounds.js';
-import { listSampleRecords, recordDocumentation } from './metadata.js';
+import { recordDocumentation } from './metadata.js';
 import type { CompletionCandidate, FeatureContext, HoverResult } from './types.js';
 
 export interface MiniNotationStepContext {
@@ -262,7 +262,20 @@ export function provideMiniNotationStepCompletion(
     }
 
     const snapshot = context.database.getSnapshot();
-    for (const record of listSampleRecords(context.database)) {
+    // Sample names now number in the thousands. Filter and sort by prefix
+    // before materialising documentation so completion stays responsive mid-edit.
+    const matchingSamples = [
+      ...new Set(
+        snapshot.runtime
+          .filter((entry) => entry.kind === 'sample' && matchesPrefix(entry.name, step.prefix))
+          .map((entry) => entry.name),
+      ),
+    ].sort((left, right) => left.localeCompare(right));
+    for (const name of matchingSamples) {
+      const record = context.database.getSampleRecord(name, snapshot.version);
+      if (record === undefined || candidates.has(record.name)) {
+        continue;
+      }
       add({
         label: record.name,
         kind: 'value',

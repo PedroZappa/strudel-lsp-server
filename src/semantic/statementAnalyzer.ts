@@ -217,6 +217,12 @@ function signatureForParameters(
   };
 }
 
+/** The value expression of a variableDeclarator is its second named child. */
+function variableInitializer(declarator: SyntaxNode): SyntaxNode | undefined {
+  const initializer = namedChildren(declarator)[1];
+  return initializer === undefined || initializer.isMissing ? undefined : initializer;
+}
+
 export class StatementAnalyzer {
   private readonly statement: SyntaxNode;
   private readonly key: string;
@@ -298,7 +304,7 @@ export class StatementAnalyzer {
       return;
     }
 
-    const initializer = namedChildren(plan.node).find((child) => child.kind !== 'identifier');
+    const initializer = variableInitializer(plan.node);
     symbol.type =
       initializer === undefined ? UNKNOWN_TYPE : this.inferExpression(initializer, GLOBAL_SCOPE_ID);
   }
@@ -477,7 +483,7 @@ export class StatementAnalyzer {
       if (name === undefined) {
         continue;
       }
-      const initializer = namedChildren(declarator).find((child) => child.kind !== 'identifier');
+      const initializer = variableInitializer(declarator);
       const type =
         initializer === undefined ? UNKNOWN_TYPE : this.inferExpression(initializer, scopeId);
       this.declare(name.text, 'variable', type, toSemanticRange(this.text, name.range), scopeId);
@@ -529,6 +535,12 @@ export class StatementAnalyzer {
     const scope = this.scopesById.get(scopeId);
     if (scope !== undefined) {
       scope.symbolIds.push(symbol.id);
+      if (scopeId === GLOBAL_SCOPE_ID) {
+        scope.symbolIdSet?.add(symbol.id);
+        if (!scope.symbolsByName?.has(symbol.name)) {
+          scope.symbolsByName?.set(symbol.name, symbol);
+        }
+      }
     }
     return symbol;
   }
@@ -536,10 +548,17 @@ export class StatementAnalyzer {
   private resolveName(name: string, scopeId: string): MutableSymbol | undefined {
     let scope = this.scopesById.get(scopeId);
     while (scope !== undefined) {
-      for (const symbolId of scope.symbolIds) {
-        const symbol = this.symbolsById.get(symbolId);
-        if (symbol?.name === name) {
-          return symbol;
+      if (scope.id === GLOBAL_SCOPE_ID && scope.symbolsByName !== undefined) {
+        const found = scope.symbolsByName.get(name);
+        if (found !== undefined) {
+          return found;
+        }
+      } else {
+        for (const symbolId of scope.symbolIds) {
+          const symbol = this.symbolsById.get(symbolId);
+          if (symbol?.name === name) {
+            return symbol;
+          }
         }
       }
       scope = scope.parentId === undefined ? undefined : this.scopesById.get(scope.parentId);
@@ -590,8 +609,12 @@ export class StatementAnalyzer {
     this.localCounter += 1;
     if (symbol?.scopeId === GLOBAL_SCOPE_ID) {
       const globalScope = this.scopesById.get(GLOBAL_SCOPE_ID);
-      if (globalScope !== undefined && !globalScope.symbolIds.includes(symbol.id)) {
+      if (globalScope !== undefined && !globalScope.symbolIdSet?.has(symbol.id)) {
         globalScope.symbolIds.push(symbol.id);
+        globalScope.symbolIdSet?.add(symbol.id);
+        if (!globalScope.symbolsByName?.has(symbol.name)) {
+          globalScope.symbolsByName?.set(symbol.name, symbol);
+        }
       }
     }
 
@@ -638,8 +661,12 @@ export class StatementAnalyzer {
         return OBJECT_TYPE;
       }
       case 'pair': {
-        const named = namedChildren(node);
-        const value = named[named.length - 1];
+        for (const child of namedChildren(node)) {
+          if (child.kind === 'computedPropertyName') {
+            this.inferExpression(child, scopeId);
+          }
+        }
+        const value = namedChildren(node).at(-1);
         return value === undefined ? UNKNOWN_TYPE : this.inferExpression(value, scopeId);
       }
       case 'callExpression':
@@ -650,6 +677,8 @@ export class StatementAnalyzer {
         for (const child of namedChildren(node)) {
           if (child.kind === 'arguments') {
             this.inferArguments(child, scopeId);
+          } else {
+            this.inferExpression(child, scopeId);
           }
         }
         return OBJECT_TYPE;
@@ -670,6 +699,10 @@ export class StatementAnalyzer {
       }
       case 'conditionalExpression': {
         const branches = namedChildren(node);
+        const condition = branches[0];
+        if (condition !== undefined) {
+          this.inferExpression(condition, scopeId);
+        }
         const thenType = branches[1];
         const elseType = branches[2];
         if (thenType === undefined || elseType === undefined) {
@@ -690,10 +723,8 @@ export class StatementAnalyzer {
         return value === undefined ? UNKNOWN_TYPE : this.inferExpression(value, scopeId);
       }
       case 'subscriptExpression': {
-        const children = namedChildren(node);
-        const object = children[0];
-        if (object !== undefined) {
-          this.inferExpression(object, scopeId);
+        for (const child of namedChildren(node)) {
+          this.inferExpression(child, scopeId);
         }
         return UNKNOWN_TYPE;
       }
@@ -877,9 +908,45 @@ export class StatementAnalyzer {
       'arrow',
     );
 
-    const parameters = namedChildren(node).find((child) => child.kind === 'formalParameters');
-    const body = namedChildren(node).find((child) => child.kind !== 'formalParameters');
-    const descriptors = parameters === undefined ? [] : parameterDescriptors(parameters);
+    // The grammar inlines `_arrow_parameters` as a bare identifier or array
+    // pattern, so the named children are [parameters, body], not
+    // [formalParameters, body].
+    const named = namedChildren(node);
+    const first = named[0];
+    const parameterNode =
+      first !== undefined &&
+      (first.kind === 'formalParameters' ||
+        first.kind === 'identifier' ||
+        first.kind === 'arrayPattern')
+        ? first
+        : undefined;
+    const body = named.find(
+      (child) => child !== parameterNode && !child.isMissing && child.kind !== 'formalParameters',
+    );
+    let descriptors: readonly ParameterDescriptor[];
+    if (parameterNode === undefined) {
+      descriptors = [];
+    } else if (parameterNode.kind === 'formalParameters') {
+      descriptors = parameterDescriptors(parameterNode);
+    } else if (parameterNode.kind === 'identifier') {
+      descriptors = [
+        {
+          node: parameterNode,
+          nameNode: parameterNode,
+          name: parameterNode.text,
+          optional: false,
+          rest: false,
+        },
+      ];
+    } else {
+      descriptors = findNodes(parameterNode, 'identifier').map((identifier) => ({
+        node: identifier,
+        nameNode: identifier,
+        name: identifier.text,
+        optional: false,
+        rest: false,
+      }));
+    }
     const inferredTypes = this.inferParameterTypesFromUsage(
       body,
       descriptors.map((descriptor) => descriptor.name),

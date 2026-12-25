@@ -156,6 +156,16 @@ export function provideHover(context: FeatureContext, offset: number): HoverResu
     return undefined;
   }
 
+  // Curated sample-name facts also create builtin sample symbols for mini-notation
+  // steps. Keep mini-notation hover authoritative there so literal `samples({...})`
+  // keys and documented examples still take precedence over the catalog spelling.
+  if (symbol.kind === 'sample') {
+    const mini = provideMiniNotationHover(context, offset);
+    if (mini !== undefined) {
+      return mini;
+    }
+  }
+
   const sections = [
     `**${symbol.name}** — ${symbolLabel(symbol.kind)}`,
     `Type: \`${formatStrudelType(symbol.type)}\``,

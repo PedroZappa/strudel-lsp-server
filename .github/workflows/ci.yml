@@ -81,6 +81,9 @@ jobs:
       - name: Validate real Strudel documentation corpus
         run: npm run validate:corpus
 
+      - name: Verify pinned sample-name snapshot reproducibility
+        run: npm run generate:samples -- --check
+
       - name: Build package
         run: npm run build
 

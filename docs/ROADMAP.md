@@ -190,6 +190,51 @@ Tasks and exit criteria (verified):
 
 Acceptance is recorded in ADR-182 and publication in ADR-185.
 
+### Phase 37 — Formatter pin 0.2.0 upgrade (complete, accepted, unreleased)
+
+**Status: accepted (ADR-192); candidate `1.8.0` prepared, not published.** ADR-186 records the decision and evidence. ADR-192 selects the exact `1.8.0` candidate; commit, tag, push and publication require separate authorization.
+
+Problem: `strudel-formatter@0.1.0` declared `AGPL-3.0-only` and pulled an older nested `tree-sitter-strudel@2.0.3`; `0.2.0` aligns the licence and parser with the server's `2.2.1` pin.
+
+Tasks and exit criteria (verified):
+
+- [x] Upgrade exact runtime pin to `strudel-formatter@0.2.0` with verified integrity, SLSA attestation, `AGPL-3.0-or-later` licence and single `tree-sitter-strudel@2.2.1` resolution.
+- [x] Update formatter pin assertions and current-state documentation without rewriting historical ADR-139/140/144 evidence.
+- [x] Pass `NO_COLOR=1 make check` (341 tests), `npm run benchmark:check` and differential formatting probes showing no change on well-formed code.
+
+Accepted by ADR-192 as an additive MINOR; publication requires separate authorization.
+
+### Phase 38 — Web-REPL language-fact sweep (complete, accepted, unreleased)
+
+**Status: accepted (ADR-192); candidate `1.8.0` prepared, not published.** ADR-187 and ADR-188 record the decisions and evidence. ADR-192 selects the exact `1.8.0` candidate; commit, tag, push and publication require separate authorization.
+
+Problem: `gradient()` and `.thresh()` did not resolve in the LSP although they work in the web REPL. They belong to the `hydra-synth@1.4.0` surface omitted by ADR-159's bounded subset; a sweep of upstream `main` and the web REPL docs also uncovered missing pinned-package names and four upstream-only stepwise methods.
+
+Tasks and exit criteria (verified):
+
+- [x] Expand `src/languageDatabase/hydra.ts` to all 52 `hydra-synth@1.4.0` GLSL functions (8 global generators, 44 chain methods), `out`, `o0`–`o3`, `s0`–`s3`, `initHydra`, `clearHydra` and `H`; verify authoritative parameters, defaults and source lines against the pinned file.
+- [x] Add `src/languageDatabase/strudelUpstream.ts` with provenance-tagged offline facts for pinned-package and upstream-commit (`23e2663873b3`) web-REPL names; keep `generated.ts` and all 17 pinned sources unchanged, with no new dependencies.
+- [x] Add regression tests for `gradient()`, `.thresh()`, the full Hydra surface and curated upstream facts; update the two tests that asserted the earlier bounded surface.
+- [x] Add upstream-commit signature and deprecation precision overrides for 24 shared names plus the single-argument Euclidean mini-notation documentation (ADR-188).
+- [x] Pass `npm run check` (349 tests), `npm run validate:corpus` (catalog `strudel-1.3.0:4eb150ae`, zero invariant failures) and `npm run benchmark:check` (20/20 advisory workloads within thresholds).
+
+Accepted by ADR-192 as an additive MINOR; publication requires separate authorization.
+
+### Phase 39 — Offline curated sample-name facts (complete, accepted, unreleased)
+
+**Status: accepted (ADR-192); candidate `1.8.0` prepared, not published.** ADR-189 records the decision and evidence. ADR-192 selects the exact `1.8.0` candidate; commit, tag, push and publication require separate authorization.
+
+Problem: web-REPL `s("...")` completions include code-defined synth/soundfont names and remote JSON sample maps that the LSP did not know.
+
+Tasks and exit criteria (verified):
+
+- [x] Add `scripts/generate-sample-names.mjs` (`npm run generate:samples`, `make generate-samples`) verifying pinned AGPL packages and fetching commit-pinned remote JSON maps with SHA-256 digests; emit 1,059 deduplicated, sorted names in `src/languageDatabase/sampleNames.ts`.
+- [x] Add `STRUDEL_SAMPLE_FACTS` / `STRUDEL_SAMPLE_PROVENANCE` as offline `kind: 'sample'` runtime facts with explicit name-only, non-availability wording; keep mini-notation hover authoritative for literal keys and documented examples, and filter/sort sample candidates by prefix for responsiveness.
+- [x] Add provenance and provider regressions in `test/metadata/strudelSamples.test.ts`; update mini-notation candidate assertions to include the catalog-sample tier.
+- [x] Pass `npm run check` (352 tests), `npm run validate:corpus` (catalog `strudel-1.3.0:ab7c1e9e`, zero invariant failures) and `npm run benchmark:check` (20/20 advisory workloads within thresholds).
+
+Accepted by ADR-192 as an additive MINOR; publication requires separate authorization.
+
 ## Future MINOR candidates (proposals, not committed)
 
 All items below require a new ADR, phase-specific authorization, tests and documentation. Version numbers are provisional.
@@ -218,9 +263,20 @@ All items below require a new ADR, phase-specific authorization, tests and docum
 - [ ] Evaluate multi-snapshot Strudel version selection from the ADR-121 design, with setting shape, snapshot identity, token invalidation and offline evidence before exposure.
 - [ ] Reopen deferred providers only with a concrete usefulness-and-safety case: declaration, type definition, implementation, document links, color, code lens, linked editing, inline values, monikers, on-type formatting, expression reflow and new completion triggers (ADR-098).
 
+### Audit hardening and language depth (post-1.8.0 proposals)
+
+- [ ] Enforce global quotas on open documents, pending document-update tasks and cached semantic-token result IDs, with bounded RSS evidence under rapid multi-URI edits (ADR-190 residual risk).
+- [ ] Convert recursive `descendants` traversal in `src/features/importPathCompletion.ts`, `src/lsp/workspaceNavigation.ts` and `src/features/refactorings.ts` to an iterative bounded walk, collecting import declarations in a single pass (ADR-190 residual risk).
+- [ ] Harden workspace reads against the symlink TOCTOU window with `lstat` plus `O_NOFOLLOW` / `realpath` containment and an injected race test (ADR-190 residual risk).
+- [ ] Evaluate alias-variable mini-notation parameter-position propagation (for example `const p = s; p("bd")`), with a closed-world safety contract and incremental invalidation evidence; current alias symbols propagate type but not mini-notation argument positions (ADR-190).
+- [ ] Run the full test gate on at least one non-Linux supported OS in CI, in addition to the existing Linux gate and macOS/Windows build-and-package checks.
+
 ## Future PATCH candidates
 
 - [ ] Dependency and tooling upgrades that stay inside declared ranges and pass licence, audit and compatibility review (ADR-065).
+- [ ] Refresh `validation/client-smoke.json` with `npm run smoke:clients` when local VS Code and Neovim clients are available (historical evidence dates from `0.2.0`).
+- [ ] CI checkout hardening (`persist-credentials: false` in `ci.yml`, `compatibility.yml` and `platform-advisory.yml`) and an explicit `inputs.operator` versus `github.actor` check on dispatch paths without broadening release authority.
+- [ ] Declare `hydra-synth@1.4.0` as an explicit devDependency so `test/metadata/hydraFacts.test.ts` does not depend on a transitive install.
 - [ ] Workflow reliability improvements, including a more tolerant registry-visibility wait after the `1.2.0` race, without broadening deployment authority.
 - [ ] Advisory platform evidence and documentation corrections that do not change the frozen contract.
 - [ ] Benchmark methodology or advisory workload updates measured with p50/p95/p99.
@@ -232,6 +288,7 @@ All items below require a new ADR, phase-specific authorization, tests and docum
 - New authoritative Strudel source versions: deliberate metadata regeneration, corpus rerun and SemVer assessment before changing the supported snapshot.
 - npm trusted-publishing, protected-environment and dist-tag policy changes; no workflow or registry mutation without explicit authorization.
 - Dependabot alert #73: local `npm audit` is clean after the ADR-145 lockfile fix; GitHub may close the cached alert on its next scan.
+- Future `@strudel/reference` / `@strudel/*` releases: regenerate the generated snapshot from authoritative versioned packages and replace the ADR-187 curated upstream-commit facts once those names are published; do not change the pinned snapshot without a deliberate corpus rerun and SemVer assessment.
 
 ## Standing non-goals
 
@@ -241,3 +298,17 @@ All items below require a new ADR, phase-specific authorization, tests and docum
 - Runtime execution, eval/hush commands or production telemetry in the server core.
 - Persistent workspace index or file watcher as a prerequisite for navigation.
 - Vendored grammar, generated parser source or TCP transport.
+
+### Phase 40 — Full-repo audit remediation (complete, accepted, unreleased)
+
+**Status: accepted (ADR-192); candidate `1.8.0` prepared, not published.** ADR-190 records the findings, decisions and evidence; ADR-191 records the scoped dev-dependency advisory remediation. ADR-192 selects the exact `1.8.0` candidate; commit, tag, push and publication require separate authorization.
+
+Tasks and exit criteria (verified):
+
+- [x] Fix bare arrow-parameter body analysis, identifier initializers, skipped expression sub-positions, nested assignment planning, duplicate global scope child IDs and same-version `didChange` handling with regression tests.
+- [x] Fix mid-identifier completion and import-path `textEdit` ranges; cache `TextLineIndex` for all offset→position callers, hoist completion replacement ranges, cache global records, index global scope symbols and gate parse literal-fragment scans; add four advisory benchmark workloads.
+- [x] Guard `refreshConfiguration` rejections, bound stdin `Content-Length` framing, cap workspace directory/root budgets, and pin exact sample-source digests with `--check` in CI.
+- [x] Tighten mini-notation candidate and metadata provenance assertions; add bounded-stdin, configuration-error and directory-budget tests.
+- [x] Pass `npm run check` (362 tests), `npm run validate:corpus` (catalog `strudel-1.3.0:ab7c1e9e`, zero invariant failures), `npm run benchmark:check` (20/20 baseline workloads and 6 advisory workloads), `npm run generate:samples -- --check` and `npm run verify:contents`.
+
+Acceptance and release remain separate decisions. Provisional classification is a correctness/performance/security MINOR under ADR-063.

@@ -13,7 +13,7 @@ import { generatedMetadata } from '../../src/languageDatabase/generated.js';
 
 import { provideCompletion, provideDiagnostics, provideHover } from '../../src/features/index.js';
 
-import { createFeatureHarness } from './helpers.js';
+import { createFeatureHarness, isMiniNotationSoundCandidate } from './helpers.js';
 
 function documentedExampleDatabase(): ReturnType<typeof createLanguageDatabase> {
   const generated: GeneratedMetadataSnapshot = {
@@ -63,7 +63,13 @@ void test('step completion and hover use literal samples keys before catalog sam
   assert.equal(candidates[0]?.detail, 'sample key');
   assert.equal(candidates.filter((candidate) => candidate.label === 'bd').length, 1);
   assert.ok(
-    candidates.slice(1).every((candidate) => candidate.detail === 'documented sound example'),
+    candidates.some((candidate) => candidate.detail === 'documented sound example'),
+    'documented sound examples must remain in completion',
+  );
+  assert.ok(
+    candidates
+      .slice(1)
+      .every((candidate) => isMiniNotationSoundCandidate(candidate, { allowSampleKeys: true })),
   );
   assert.match(candidates[0]?.documentation ?? '', /literal .*samples\(\{\.\.\.\}\)/);
   assert.deepEqual(
@@ -106,12 +112,11 @@ void test('catalog samples are appended with pinned provenance and local keys wi
   const harness = createFeatureHarness(text, offset, { database });
   const candidates = provideCompletion(harness.context, offset);
 
-  assert.equal(candidates[0]?.label, 'bd');
-  assert.match(candidates[0]?.detail ?? '', /strudel-1\.3\.0:/);
-  assert.match(candidates[0]?.documentation ?? '', /Pinned catalog kick sample\./);
-  assert.ok(
-    candidates.slice(1).every((candidate) => candidate.detail === 'documented sound example'),
-  );
+  const pinnedSample = candidates.find((candidate) => candidate.label === 'bd');
+  assert.ok(pinnedSample !== undefined, 'pinned catalog bd sample is missing');
+  assert.match(pinnedSample.detail ?? '', /^catalog sample · strudel-1\.3\.0:/);
+  assert.match(pinnedSample.documentation ?? '', /Pinned catalog kick sample\./);
+  assert.ok(candidates.every((candidate) => isMiniNotationSoundCandidate(candidate)));
 
   const localText = 'samples({ bd: "local.wav" })\ns("b")';
   const localOffset = localText.length - 2;
@@ -120,7 +125,9 @@ void test('catalog samples are appended with pinned provenance and local keys wi
   assert.equal(localCandidates[0]?.label, 'bd');
   assert.equal(localCandidates[0]?.detail, 'sample key');
   assert.ok(
-    localCandidates.slice(1).every((candidate) => candidate.detail === 'documented sound example'),
+    localCandidates
+      .slice(1)
+      .every((candidate) => isMiniNotationSoundCandidate(candidate, { allowSampleKeys: true })),
   );
 });
 
@@ -277,7 +284,9 @@ void test('literal sample completion stays safe during an incomplete live-coding
   assert.equal(candidates[0]?.label, 'bd');
   assert.equal(candidates[0]?.detail, 'sample key');
   assert.ok(
-    candidates.slice(1).every((candidate) => candidate.detail === 'documented sound example'),
+    candidates
+      .slice(1)
+      .every((candidate) => isMiniNotationSoundCandidate(candidate, { allowSampleKeys: true })),
   );
   assert.equal(
     provideDiagnostics(harness.context).some((diagnostic) => diagnostic.severity === 'error'),
@@ -298,7 +307,7 @@ void test('dynamic sample keys produce no candidates or unknown-sample diagnosti
     candidates.some((candidate) => candidate.detail === 'sample key'),
     false,
   );
-  assert.ok(candidates.every((candidate) => candidate.detail === 'documented sound example'));
+  assert.ok(candidates.every((candidate) => isMiniNotationSoundCandidate(candidate)));
   const diagnostics = provideDiagnostics(harness.context);
   assert.equal(
     diagnostics.some(
@@ -330,9 +339,7 @@ void test('documented sound examples follow local keys and catalog samples with 
   );
   assert.equal(candidates[0]?.detail, 'sample key');
   assert.match(candidates[1]?.detail ?? '', /strudel-1\.3\.0:/);
-  assert.ok(
-    candidates.slice(2).every((candidate) => candidate.detail === 'documented sound example'),
-  );
+  assert.ok(candidates.slice(2).every((candidate) => isMiniNotationSoundCandidate(candidate)));
 
   const documented = candidates[2];
   assert.ok(documented !== undefined);

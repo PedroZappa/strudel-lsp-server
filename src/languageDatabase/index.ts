@@ -16,6 +16,8 @@ export {
 export type { HydraFact, HydraFactForm, HydraPackageProvenance, HydraParameter } from './hydra.js';
 export { createCatalogFromLanguageDatabase } from './semanticCatalog.js';
 export { STRUDEL_RUNTIME_FACTS, STRUDEL_RUNTIME_PROVENANCE } from './strudelRuntime.js';
+export { STRUDEL_UPSTREAM_FACTS, STRUDEL_UPSTREAM_PROVENANCE } from './strudelUpstream.js';
+export { STRUDEL_SAMPLE_FACTS, STRUDEL_SAMPLE_PROVENANCE } from './strudelSamples.js';
 export type {
   GeneratedMetadataSnapshot,
   GeneratedSymbolMetadata,

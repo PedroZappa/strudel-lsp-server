@@ -269,6 +269,17 @@ const importUri = `${workspaceRootUri}/main.strudel`;
 const importContext = contextFor(importSpecifierText, importOffset, importUri);
 const refactorContext = contextFor(smallText);
 const formattingContext = contextFor(unformattedMediumText);
+const bareCompletionText = `${largeText}\npat`;
+const bareCompletionContext = contextFor(bareCompletionText, bareCompletionText.length);
+const sampleCompletionText = 's("bd casio")';
+const sampleCompletionOffset = sampleCompletionText.length - 2;
+const sampleCompletionContext = contextFor(sampleCompletionText, sampleCompletionOffset);
+const hydraText = 'await initHydra()\ngradient(0.5).thresh(0.5, 0.04).out(o0)\nsrc(s0)';
+const hydraContext = contextFor(hydraText, hydraText.indexOf('thresh') + 1);
+const scalingText = Array.from(
+  { length: 200 },
+  (_, index) => `const p${index} = s("bd sd [hh hh]*4");`,
+).join('\n');
 assert.ok(
   provideCompletion(importContext, importOffset, { workspaceFileUris }).some(
     (candidate) => candidate.kind === 'file',
@@ -508,6 +519,41 @@ const workloads = [
       }
       return resultCount;
     },
+  },
+  {
+    id: 'completion-bare-large',
+    description: 'Bare completion with a prefix on a multi-kilobyte live-coding buffer',
+    fixture: 'large-pattern-set.strudel + "pat"',
+    advisory: true,
+    run: () => provideCompletion(bareCompletionContext, bareCompletionText.length),
+  },
+  {
+    id: 'completion-sample-names',
+    description: 'Mini-notation step completion over the curated sample-name catalog',
+    fixture: 's("bd casio")',
+    advisory: true,
+    run: () => provideCompletion(sampleCompletionContext, sampleCompletionOffset),
+  },
+  {
+    id: 'hydra-language-facts',
+    description: 'Diagnostics, hover and member completion on a Hydra-heavy buffer',
+    fixture: 'gradient().thresh().out() + src(s0)',
+    advisory: true,
+    run: () => {
+      provideDiagnostics(hydraContext);
+      provideHover(hydraContext, hydraText.indexOf('thresh') + 1);
+      return provideCompletion(hydraContext, hydraText.indexOf('thresh') + 7);
+    },
+  },
+  {
+    id: 'parse-analyze-scaling',
+    description: 'Parse and semantic analysis of 200 statements (~8 KB)',
+    fixture: 'generated 200-statement pattern set',
+    advisory: true,
+    run: () =>
+      engine.analyze(
+        adapter.parse({ uri: 'file:///benchmark/scaling.strudel', version: 1, text: scalingText }),
+      ),
   },
 ];
 

@@ -37,4 +37,15 @@ Input sources beyond this list, audio helpers, custom transforms, REPL execution
 
 The facts live in `src/languageDatabase/strudelRuntime.ts`. Each carries a source identity shown in completion and hover. The server imports no Strudel code and needs no network access.
 
-See [DECISIONS.md](DECISIONS.md) for ADR-161 and ADR-162, and [ROADMAP.md](ROADMAP.md) for the accepted Phase 33 gates and the authorized Phase 35 upgrade.
+## Web-REPL fact sweep (working tree, ADR-187)
+
+`src/languageDatabase/strudelUpstream.ts` adds a separate curated offline layer merged after the runtime facts in `createDefaultLanguageDatabase`. It covers names that work in the web REPL but are absent from `@strudel/reference@1.2.2`:
+
+- Pinned npm sources already in the lockfile: generators and signals `signal`, `steady`, `base`, `chooseIn`, `setDefaultJoin`, `isquare`, `isquare2`, `nothing`, `secondsPer`, `sper`, `open`, `close` (`@strudel/pattern@1.3.0`), scale helpers `edo` (`@strudel/xen@1.3.0`) and `edoScale` (`@strudel/edo@0.2.0`), REPL globals `all`, `setcpm`, `setcps`, `backgroundImage`, `cleanupUi` (`@strudel/core@1.3.0`), `piano` (`@strudel/repl@1.4.0`) and the Pattern shortcut methods `p`, `q`, `p1`–`p9`, `d1`–`d9`, `q1`–`q9`.
+- Upstream `main` commit `23e2663873b34a554453d562d0e5c685e52e040f` (the source the web REPL deploys): stepwise methods `fairShare`, `stepearly`, `steplate`, `withStep` and the web-REPL dough controls `dough`, `initDough`, `group`, `voices`, `glide`, `groupmod`, `gmod`.
+
+Every fact records its pinned package source or upstream commit path and line in its description. No dependency, runtime import, setting, capability, diagnostic code or protocol change is introduced; published `1.7.0` is unchanged.
+
+A further working-tree layer (`src/languageDatabase/strudelSamples.ts`, ADR-189) adds 1,059 name-only offline sample spellings from pinned AGPL packages and commit-pinned web-REPL JSON maps for mini-notation completion and hover; it makes no runtime availability claim and adds no diagnostic code.
+
+See [DECISIONS.md](DECISIONS.md) for ADR-161, ADR-162 and ADR-187, and [ROADMAP.md](ROADMAP.md) for the accepted Phase 33 gates and the authorized Phase 35 upgrade.

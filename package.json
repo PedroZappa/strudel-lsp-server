@@ -3,7 +3,7 @@
   "description": "Editor-agnostic Language Server Protocol implementation for Strudel",
   "author": "Zedro",
   "license": "AGPL-3.0-or-later",
-  "version": "1.7.0",
+  "version": "1.8.0",
   "type": "module",
   "engines": {
     "node": "^24.0.0 || ^26.0.0",
@@ -51,6 +51,7 @@
     "validate:corpus": "npm run build && node scripts/validate-corpus.mjs",
     "validate:corpus:write": "npm run build && node scripts/validate-corpus.mjs --write-report",
     "generate:metadata": "node scripts/generate-metadata.mjs",
+    "generate:samples": "node scripts/generate-sample-names.mjs",
     "benchmark": "npm run build && node scripts/benchmark.mjs",
     "benchmark:check": "npm run build && node scripts/benchmark.mjs --check",
     "benchmark:baseline": "npm run build && node scripts/benchmark.mjs --write-baseline",
@@ -69,8 +70,14 @@
     "release": "node scripts/publish-release.mjs",
     "check": "npm run typecheck && npm run lint && npm run format:check && npm run docs:api:check && npm test"
   },
+  "overrides": {
+    "ws": "8.23.4",
+    "@typescript-eslint/typescript-estree": {
+      "minimatch": "11.0.23"
+    }
+  },
   "dependencies": {
-    "strudel-formatter": "0.1.0",
+    "strudel-formatter": "0.2.0",
     "tree-sitter": "0.25.1",
     "tree-sitter-strudel": "2.2.1",
     "vscode-languageserver": "11.0.1",

@@ -61,7 +61,21 @@ void test('Hydra completion serves bare facts and leaves member collisions with 
   const chains = provideCompletion(createFeatureHarness('osc(1).mod').context, 10);
   assert.deepEqual(
     chains.map((candidate) => candidate.label),
-    ['mod', 'mode', 'modulate', 'modulateScale'],
+    [
+      'mod',
+      'mode',
+      'modulate',
+      'modulateHue',
+      'modulateKaleid',
+      'modulatePixelate',
+      'modulateRepeat',
+      'modulateRepeatX',
+      'modulateRepeatY',
+      'modulateRotate',
+      'modulateScale',
+      'modulateScrollX',
+      'modulateScrollY',
+    ],
   );
   assert.ok(chains.every((candidate) => candidate.kind === 'method'));
 
@@ -163,6 +177,49 @@ void test('Hydra hover resolves by call form and never reuses Strudel Pattern do
   );
   assert.match(shadowHover?.contents ?? '', /Variable/);
   assert.doesNotMatch(shadowHover?.contents ?? '', /Hydra/);
+});
+
+void test('gradient() and .thresh() resolve across completion, hover, signature help and diagnostics', () => {
+  const gradientText = 'gradient(0.5)';
+  const gradientOffset = gradientText.indexOf('gradient');
+  const gradientCompletion = provideCompletion(createFeatureHarness('grad').context, 4).find(
+    (candidate) => candidate.label === 'gradient',
+  );
+  assert.equal(gradientCompletion?.detail, 'gradient(speed)');
+  assert.match(gradientCompletion?.documentation ?? '', /hydra-synth@1\.4\.0/);
+  const gradientHover = provideHover(
+    createFeatureHarness(gradientText, gradientOffset).context,
+    gradientOffset,
+  );
+  assert.match(gradientHover?.contents ?? '', /\*\*gradient\*\* — Hydra global generator/);
+  assert.match(gradientHover?.contents ?? '', /glsl-functions\.js:200/);
+
+  const threshText = 'osc(10).thresh(0.5, 0.04)';
+  const threshOffset = threshText.indexOf('.thresh') + 1;
+  const threshCompletion = provideCompletion(createFeatureHarness('osc(1).thr').context, 10).find(
+    (candidate) => candidate.label === 'thresh',
+  );
+  assert.equal(threshCompletion?.detail, 'thresh(threshold, tolerance)');
+  const threshHover = provideHover(
+    createFeatureHarness(threshText, threshOffset).context,
+    threshOffset,
+  );
+  assert.match(threshHover?.contents ?? '', /\*\*thresh\*\* — Hydra chain method/);
+  assert.match(threshHover?.contents ?? '', /glsl-functions\.js:910/);
+
+  const threshSignature = provideSignatureHelp(
+    createFeatureHarness(threshText, threshText.lastIndexOf('0.04')).context,
+    threshText.lastIndexOf('0.04'),
+  );
+  assert.equal(threshSignature?.signatures[0]?.label, 'thresh(threshold, tolerance)');
+  assert.equal(threshSignature?.signatures[0]?.parameters[0]?.documentation, 'Default: `0.5`');
+  assert.equal(threshSignature?.signatures[0]?.parameters[1]?.documentation, 'Default: `0.04`');
+
+  const source = 'await initHydra()\ngradient(0.5).thresh(0.5, 0.04).out(o0)\nsrc(s0)';
+  assert.deepEqual(
+    provideDiagnostics(createFeatureHarness(source).context).map((diagnostic) => diagnostic.code),
+    [],
+  );
 });
 
 void test('Hydra signature help uses pinned parameter names and defaults only', () => {

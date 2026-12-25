@@ -33,6 +33,8 @@ import type {
 interface Prefix {
   readonly text: string;
   readonly startOffset: number;
+  /** End of the full identifier token, including characters after the cursor. */
+  readonly endOffset: number;
   readonly member: boolean;
 }
 
@@ -139,9 +141,14 @@ function findPrefix(text: string, offset: number): Prefix | undefined {
       cursor -= 1;
     }
     if (cursor >= 0 && text[cursor] === '.') {
-      return { text: '', startOffset: clampedOffset, member: true };
+      return { text: '', startOffset: clampedOffset, endOffset: clampedOffset, member: true };
     }
     return undefined;
+  }
+
+  let endOffset = clampedOffset;
+  while (endOffset < text.length && isIdentifierCharacter(text[endOffset])) {
+    endOffset += 1;
   }
 
   let cursor = startOffset - 1;
@@ -152,6 +159,7 @@ function findPrefix(text: string, offset: number): Prefix | undefined {
   return {
     text: text.slice(startOffset, clampedOffset),
     startOffset,
+    endOffset,
     member: cursor >= 0 && text[cursor] === '.',
   };
 }
@@ -221,7 +229,7 @@ export function provideCompletion(
   }
 
   const metadataVersion = context.database.getSnapshot().catalogVersion;
-  const replacementRange = offsetsToRange(context.text, prefix.startOffset, offset);
+  const replacementRange = offsetsToRange(context.text, prefix.startOffset, prefix.endOffset);
   const candidates = new Map<string, CompletionCandidate>();
   const add = (candidate: CompletionCandidate): void => {
     if (!candidates.has(candidate.label)) {
@@ -273,7 +281,7 @@ export function provideCompletion(
           label: symbol.name,
           kind: symbol.kind === 'function' ? 'function' : 'variable',
           detail: formatStrudelType(symbol.type),
-          replacementRange: offsetsToRange(context.text, prefix.startOffset, offset),
+          replacementRange,
         });
       }
     }
@@ -285,13 +293,7 @@ export function provideCompletion(
     if (!matches(fact.name, prefix.text)) {
       continue;
     }
-    add(
-      hydraCompletionCandidate(
-        fact,
-        'bare',
-        offsetsToRange(context.text, prefix.startOffset, offset),
-      ),
-    );
+    add(hydraCompletionCandidate(fact, 'bare', replacementRange));
   }
 
   for (const record of listGlobalRecords(context.database)) {
@@ -309,7 +311,9 @@ export function provideCompletion(
     });
   }
 
-  return [...candidates.values()].sort((left, right) => left.label.localeCompare(right.label));
+  return [...candidates.values()].sort((left, right) =>
+    left.label < right.label ? -1 : left.label > right.label ? 1 : 0,
+  );
 }
 
 function completionData(

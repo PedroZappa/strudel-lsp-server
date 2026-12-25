@@ -165,16 +165,21 @@ class TreeSitterSyntaxAdapter implements SyntaxAdapter {
   private projectChildren(node: NativeNode, lineIndex: TextLineIndex): SyntaxNode[] {
     const miniContentHost = node.type === 'string' || node.type === 'template_string';
 
+    const children = node.children;
+    const hasErrorChild = children.some((child) => child.isError);
+
     // 2.1.0 can split an opaque string literal into host-operator and ERROR
     // children. Restore one opaque string node wherever a fragmented literal
     // overlaps direct error children, preserving the v1 syntax contract.
-    const fragments = findLiteralSpans(node.text, node.startIndex).filter((span) =>
-      node.children.some(
-        (child) => child.isError && child.startIndex < span.end && child.endIndex > span.start,
-      ),
-    );
+    const fragments = hasErrorChild
+      ? findLiteralSpans(node.text, node.startIndex).filter((span) =>
+          children.some(
+            (child) => child.isError && child.startIndex < span.end && child.endIndex > span.start,
+          ),
+        )
+      : [];
 
-    const projected = node.children
+    const projected = children
       .filter(
         (child) =>
           !fragments.some((span) => child.startIndex < span.end && child.endIndex > span.start) &&
@@ -199,6 +204,9 @@ class TreeSitterSyntaxAdapter implements SyntaxAdapter {
       };
     });
 
+    if (restored.length === 0) {
+      return projected;
+    }
     return [...projected, ...restored].sort(
       (left, right) =>
         left.range.startOffset - right.range.startOffset ||

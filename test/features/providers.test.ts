@@ -23,7 +23,7 @@ import {
   provideSignatureHelp,
 } from '../../src/features/index.js';
 
-import { createFeatureHarness } from './helpers.js';
+import { createFeatureHarness, isMiniNotationSoundCandidate } from './helpers.js';
 
 void test('diagnostics stay quiet for valid source and report unknown calls conservatively', () => {
   const valid = createFeatureHarness('const pat = s("bd sd").fast(2)\npat');
@@ -186,7 +186,7 @@ void test('completion is position-aware for globals, locals and pattern methods'
     false,
   );
   assert.equal(
-    stringCandidates.every((candidate) => candidate.detail === 'documented sound example'),
+    stringCandidates.every((candidate) => isMiniNotationSoundCandidate(candidate)),
     true,
   );
 });
@@ -718,7 +718,7 @@ void test('ADR-093 attaches substitution-free templates and keeps substitutions 
     false,
   );
   assert.equal(
-    stepCandidates.every((candidate) => candidate.detail === 'documented sound example'),
+    stepCandidates.every((candidate) => isMiniNotationSoundCandidate(candidate)),
     true,
   );
 
@@ -787,7 +787,7 @@ void test('completion suggests pinned mini operators without entering JavaScript
     false,
   );
   assert.equal(
-    stepCandidates.every((candidate) => candidate.detail === 'documented sound example'),
+    stepCandidates.every((candidate) => isMiniNotationSoundCandidate(candidate)),
     true,
   );
 });

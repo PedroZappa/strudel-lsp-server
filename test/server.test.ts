@@ -1265,7 +1265,7 @@ void test('stdio server resolves cross-file imports within the workspace boundar
   })) as { uri: string }[];
   assert.deepEqual(
     references.map((reference) => reference.uri),
-    [pathToFileURL(join(root, 'lib.strudel')).href],
+    [mainUri, pathToFileURL(join(root, 'lib.strudel')).href],
   );
 
   assert.equal(await client.request('shutdown'), null);

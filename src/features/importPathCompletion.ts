@@ -11,6 +11,8 @@ export interface ImportPathCompletionTarget {
   /** Verbatim text between the opening quote and the request offset. */
   readonly prefix: string;
   readonly contentStartOffset: number;
+  /** End of the full specifier content, including characters after the cursor. */
+  readonly contentEndOffset: number;
 }
 
 function clampOffset(text: string, offset: number): number {
@@ -142,6 +144,7 @@ export function findImportPathCompletion(
       return {
         prefix: context.text.slice(contentStartOffset, cursor),
         contentStartOffset,
+        contentEndOffset,
       };
     }
   }
@@ -174,7 +177,7 @@ export function provideImportPathCompletion(
   const replacementRange: SemanticRange = offsetsToRange(
     context.text,
     target.contentStartOffset,
-    target.contentStartOffset + target.prefix.length,
+    target.contentEndOffset,
   );
   return [...labels]
     .sort(

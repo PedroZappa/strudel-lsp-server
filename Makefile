@@ -60,7 +60,7 @@ _INFO    = [$(BLU)INFO$(D)]
 
 .DEFAULT_GOAL := help
 
-.PHONY: help install install-dev build typecheck lint format format-check test test-parser test-semantic test-metadata test-configuration test-lsp test-features test-mini test-protocol test-formatting test-soak smoke-clients smoke-clients-write smoke-vscode smoke-nvim validate-corpus validate-corpus-write generate-metadata benchmark benchmark-check benchmark-baseline benchmark-e2e benchmark-e2e-write benchmark-semantic-tokens benchmark-timing pack-check verify-package verify-consumer verify-release release check verify verify-all ci check-static audit audit-client clean docs docs-open docs-api docs-api-check
+.PHONY: help install install-dev build typecheck lint format format-check test test-parser test-semantic test-metadata test-configuration test-lsp test-features test-mini test-protocol test-formatting test-soak smoke-clients smoke-clients-write smoke-vscode smoke-nvim validate-corpus validate-corpus-write generate-metadata generate-samples benchmark benchmark-check benchmark-baseline benchmark-e2e benchmark-e2e-write benchmark-semantic-tokens benchmark-timing pack-check verify-package verify-consumer verify-release release check verify verify-all ci check-static audit audit-client clean docs docs-open docs-api docs-api-check
 
 #==============================================================================#
 #                                  RULES                                       #
@@ -194,6 +194,11 @@ generate-metadata:	## Regenerate the pinned Strudel language database snapshot
 	@echo "$(YEL)Generating language database...$(D)"
 	@$(NPM) run generate:metadata
 	@echo "$(YEL)* $(_SUCCESS) Language database generated$(D)"
+
+generate-samples:	## Regenerate pinned code-defined and web-REPL sample-name snapshot
+	@echo "$(YEL)Generating sample-name snapshot...$(D)"
+	@$(NPM) run generate:samples
+	@echo "$(YEL)* $(_SUCCESS) Sample-name snapshot generated$(D)"
 
 benchmark:	## Build and run representative benchmark workloads
 	@echo "$(YEL)Running benchmarks...$(D)"

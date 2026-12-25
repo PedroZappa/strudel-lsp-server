@@ -21,7 +21,13 @@ function sortedRecords(
     .filter((record): record is LanguageMetadataRecord => record !== undefined);
 }
 
+const globalRecordsCache = new WeakMap<LanguageDatabase, readonly LanguageMetadataRecord[]>();
+
 export function listGlobalRecords(database: LanguageDatabase): readonly LanguageMetadataRecord[] {
+  const cached = globalRecordsCache.get(database);
+  if (cached !== undefined) {
+    return cached;
+  }
   const snapshot = database.getSnapshot();
   const names = new Set<string>();
 
@@ -41,7 +47,9 @@ export function listGlobalRecords(database: LanguageDatabase): readonly Language
     }
   }
 
-  return sortedRecords(names, (name) => database.getGlobalRecord(name, snapshot.version));
+  const records = sortedRecords(names, (name) => database.getGlobalRecord(name, snapshot.version));
+  globalRecordsCache.set(database, records);
+  return records;
 }
 
 const patternMethodRecordsCache = new WeakMap<

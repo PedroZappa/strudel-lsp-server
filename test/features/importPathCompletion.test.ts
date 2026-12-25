@@ -3,7 +3,7 @@ import { test } from 'node:test';
 import { pathToFileURL } from 'node:url';
 
 import { provideCompletion } from '../../src/features/index.js';
-import { createFeatureHarness } from './helpers.js';
+import { createFeatureHarness, isMiniNotationSoundCandidate } from './helpers.js';
 
 function fileUri(path: string): string {
   return pathToFileURL(`/workspace/${path}`).href;
@@ -84,7 +84,7 @@ void test('import-path completion is scoped to relative import strings', () => {
     false,
     'import-path candidates must not leak into mini notation',
   );
-  assert.ok(stringCandidates.every((candidate) => candidate.detail === 'documented sound example'));
+  assert.ok(stringCandidates.every((candidate) => isMiniNotationSoundCandidate(candidate)));
 
   const localText = 'const kick = 1\nki';
   const localHarness = createFeatureHarness(localText, localText.length, {

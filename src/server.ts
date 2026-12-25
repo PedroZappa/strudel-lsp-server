@@ -131,6 +131,7 @@ import {
   SemanticTokenResultCache,
   type AnalyzedDocument,
 } from './lsp/index.js';
+import { createBoundedStdin } from './lsp/boundedStdio.js';
 import { createSemanticEngine, type SemanticRange } from './semantic/index.js';
 import { createSyntaxAdapter } from './syntax/index.js';
 
@@ -157,7 +158,11 @@ type StrudelServerFeatures = ServerFeatures<
 // `ProposedFeatures.all` is deliberately typed with erased feature shapes even
 // though the connection installs the full default language feature set.
 const strudelFeatures = ProposedFeatures.all as StrudelServerFeatures;
-const connection = createConnection(strudelFeatures, process.stdin, process.stdout);
+const connection = createConnection(
+  strudelFeatures,
+  createBoundedStdin(process.stdin),
+  process.stdout,
+);
 const database = createDefaultLanguageDatabase();
 const catalog = createCatalogFromLanguageDatabase(database);
 const adapter = createSyntaxAdapter();
@@ -220,7 +225,7 @@ async function guardAsync<T>(fallback: T, operation: () => Promise<T>): Promise<
 
 function scheduleDocumentUpdate(uri: string, version: number, update: () => void): void {
   const latestVersion = latestVersions.get(uri);
-  if (latestVersion !== undefined && version < latestVersion) {
+  if (latestVersion !== undefined && version <= latestVersion) {
     return;
   }
   latestVersions.set(uri, version);
@@ -275,27 +280,36 @@ function cancelDocumentAnalysis(uri: string): void {
 }
 
 async function refreshConfiguration(params?: DidChangeConfigurationParams): Promise<void> {
-  const value: unknown = configurationSupported
-    ? await connection.workspace.getConfiguration('strudelLsp')
-    : params?.settings;
-  const previousInlayHints = inlayHintsConfiguration;
-  const [diagnostics, inlayHints] = await Promise.all([
-    guardAsync(diagnosticsConfiguration, () =>
-      Promise.resolve(parseDiagnosticsConfiguration(value)),
-    ),
-    guardAsync(inlayHintsConfiguration, () => Promise.resolve(parseInlayHintsConfiguration(value))),
-  ]);
-  diagnosticsConfiguration = diagnostics;
-  inlayHintsConfiguration = inlayHints;
-  await Promise.all([...pendingAnalyses.values()]);
-  for (const analyzed of documents.all()) {
-    publishDiagnostics(analyzed);
-  }
-  if (inlayHints.enabled !== previousInlayHints.enabled && inlayHintRefreshSupported) {
-    void connection.languages.inlayHint.refresh().catch((error: unknown) => {
-      const message = error instanceof Error ? error.message : String(error);
-      connection.console.error(`Strudel inlay hint refresh failed: ${message}`);
-    });
+  try {
+    const value: unknown = configurationSupported
+      ? await connection.workspace.getConfiguration('strudelLsp')
+      : params?.settings;
+    const previousInlayHints = inlayHintsConfiguration;
+    const [diagnostics, inlayHints] = await Promise.all([
+      guardAsync(diagnosticsConfiguration, () =>
+        Promise.resolve(parseDiagnosticsConfiguration(value)),
+      ),
+      guardAsync(inlayHintsConfiguration, () =>
+        Promise.resolve(parseInlayHintsConfiguration(value)),
+      ),
+    ]);
+    diagnosticsConfiguration = diagnostics;
+    inlayHintsConfiguration = inlayHints;
+    await Promise.all([...pendingAnalyses.values()]);
+    for (const analyzed of documents.all()) {
+      publishDiagnostics(analyzed);
+    }
+    if (inlayHints.enabled !== previousInlayHints.enabled && inlayHintRefreshSupported) {
+      void connection.languages.inlayHint.refresh().catch((error: unknown) => {
+        const message = error instanceof Error ? error.message : String(error);
+        connection.console.error(`Strudel inlay hint refresh failed: ${message}`);
+      });
+    }
+  } catch (error) {
+    // A non-conforming client may reject workspace/configuration or drop the
+    // connection mid-request. Keep the previous configuration and stay alive.
+    const message = error instanceof Error ? error.message : String(error);
+    connection.console.error(`Strudel configuration refresh failed: ${message}`);
   }
 }
 
@@ -410,12 +424,14 @@ function toLspWorkspaceSymbol(symbol: WorkspaceSymbolResult): WorkspaceSymbol {
   };
 }
 
+const MAX_WORKSPACE_ROOT_URIS = 32;
+
 function normalizeWorkspaceRootUris(uris: readonly unknown[]): readonly string[] {
   return [
     ...new Set(
       uris.flatMap((uri) => (typeof uri === 'string' && uri.startsWith('file:') ? [uri] : [])),
     ),
-  ];
+  ].slice(0, MAX_WORKSPACE_ROOT_URIS);
 }
 
 function rememberWorkspaceRoots(params: InitializeParams | undefined): void {

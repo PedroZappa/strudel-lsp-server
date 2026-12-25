@@ -34,6 +34,7 @@ void test('workspace references merge only verified import edges', () => {
     fromImport.map((location) => [location.uri, location.range.startOffset]),
     [
       [MAIN_URI, MAIN_TEXT.indexOf('kick')],
+      [MAIN_URI, MAIN_TEXT.lastIndexOf('kick')],
       [LIB_URI, LIB_TEXT.indexOf('kick')],
       [LIB_URI, LIB_TEXT.lastIndexOf('kick')],
     ],
@@ -42,14 +43,14 @@ void test('workspace references merge only verified import edges', () => {
     provideWorkspaceReferences(main.context, contexts, mainOffset, false).map(
       (location) => location.uri,
     ),
-    [LIB_URI],
+    [MAIN_URI, LIB_URI],
   );
 
   const { lib, libOffset } = harnesses();
   const fromExport = provideWorkspaceReferences(lib.context, contexts, libOffset, true);
   assert.deepEqual(
     fromExport.map((location) => location.uri),
-    [LIB_URI, LIB_URI, MAIN_URI],
+    [LIB_URI, LIB_URI, MAIN_URI, MAIN_URI],
   );
 });
 
@@ -110,6 +111,6 @@ void test('workspace navigation does not merge unrelated same-name symbols', () 
     provideWorkspaceReferences(main.context, [main.context, target.context], mainOffset, true).map(
       (location) => location.uri,
     ),
-    [MAIN_URI],
+    [MAIN_URI, MAIN_URI],
   );
 });

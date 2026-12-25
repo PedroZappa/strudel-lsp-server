@@ -49,7 +49,7 @@ npm run build
 node dist/src/server.js
 ```
 
-The server resolves `strudel-formatter@0.1.0` from npm as a normal runtime dependency; no sibling checkout is required.
+The server resolves `strudel-formatter@0.2.0` from npm as a normal runtime dependency; no sibling checkout is required.
 
 ## 4. Editor setup
 
@@ -111,7 +111,7 @@ Send an LSP `initialize` request with an empty capabilities object. The response
 | Document and workspace symbols | Outline the current file or search workspace files. Workspace symbol ranges are revealed only when the client supports partial-result resolution.                                                                                                                                                                                                         |
 | Rename                         | Document-scoped rename for user symbols. It does not rename across files.                                                                                                                                                                                                                                                                                 |
 | Code actions                   | Quick fixes for supported mini-notation issues, plus conservative inline-constant and extract refactorings.                                                                                                                                                                                                                                               |
-| Formatting                     | Whole-document and range formatting are delegated to `strudel-formatter@0.1.0`.                                                                                                                                                                                                                                                                           |
+| Formatting                     | Whole-document and range formatting are delegated to `strudel-formatter@0.2.0`.                                                                                                                                                                                                                                                                           |
 | Semantic tokens                | Syntax and resolved-symbol highlighting for functions, methods, variables, parameters, numbers and operators.                                                                                                                                                                                                                                             |
 | Folding and selection ranges   | Derived from the syntax tree; malformed documents receive conservative results.                                                                                                                                                                                                                                                                           |
 | Inlay hints                    | Opt-in type hints for resolved symbols with known Strudel types.                                                                                                                                                                                                                                                                                          |
@@ -282,7 +282,7 @@ Unclosed groups, trailing operators and unsupported characters are intentionally
 | Strudel snapshot             | `1.3.0`                                                                                            |
 | JSDoc metadata source        | `@strudel/reference@1.2.2`                                                                         |
 | Parser                       | `tree-sitter-strudel@2.1.1` with `tree-sitter@0.25.1` (published in `1.3.0`; `1.2.x` uses `2.1.0`) |
-| Formatter                    | `strudel-formatter@0.1.0`                                                                          |
+| Formatter                    | `strudel-formatter@0.2.0`                                                                          |
 | Licence                      | AGPL-3.0-or-later                                                                                  |
 
 ## 18. Frequently asked questions

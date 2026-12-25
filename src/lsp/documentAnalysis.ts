@@ -78,7 +78,7 @@ export class DocumentAnalysisService {
   change(params: DidChangeTextDocumentParams): AnalyzedDocument {
     const { uri, version } = params.textDocument;
     const previous = this.entries.get(uri);
-    if (previous !== undefined && version < previous.document.version) {
+    if (previous !== undefined && version <= previous.document.version) {
       return previous;
     }
 

@@ -18,7 +18,7 @@ const packageJson = JSON.parse(readFileSync(join(repositoryRoot, 'package.json')
   scripts: Record<string, string>;
   dependencies: Record<string, string>;
   devDependencies: Record<string, string>;
-  overrides?: Record<string, Record<string, string>>;
+  overrides?: Record<string, unknown>;
   optionalDependencies?: Record<string, string>;
   peerDependencies?: Record<string, string>;
 };
@@ -349,7 +349,6 @@ void test('ADR-131 removes the TypeDoc minimatch backport', () => {
     packages: Record<string, { version: string }>;
   };
 
-  assert.equal(packageJson.overrides, undefined);
   assert.equal(packageJson.scripts['predocs:api'], undefined);
   assert.equal(packageJson.scripts['predocs:api:check'], undefined);
   assert.equal(existsSync(join(repositoryRoot, 'typedoc.json')), false);

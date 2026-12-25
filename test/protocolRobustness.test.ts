@@ -438,3 +438,38 @@ void test('exit without shutdown returns a non-zero code', async (t) => {
   client.notify('exit', {});
   assert.equal(await client.waitForExit(), 1);
 });
+
+void test('configuration request errors do not crash the server', async (t) => {
+  const client = new RawStdioClient();
+  t.after(async () => {
+    await client.terminate();
+  });
+
+  client.onServerRequest((message) => {
+    if (message.method === 'workspace/configuration' && message.id !== undefined) {
+      client.sendRawBody(
+        JSON.stringify({
+          jsonrpc: '2.0',
+          id: message.id,
+          error: { code: -32800, message: 'configuration cancelled' },
+        }),
+      );
+    }
+  });
+
+  await client.initialize({ capabilities: { workspace: { configuration: true } } });
+  const uri = 'file:///test/config-error.strudel';
+  const text = 'const keep = 1\nkeep';
+  client.notify('textDocument/didOpen', {
+    textDocument: { uri, languageId: 'strudel', version: 1, text },
+  });
+  client.notify('workspace/didChangeConfiguration', { settings: {} });
+
+  const response = await client.request('textDocument/documentSymbol', {
+    textDocument: { uri },
+  });
+  assert.equal(response.error, undefined);
+  assert.deepEqual(symbolNames(response.result), ['keep']);
+  assertCleanTransport(client);
+  assert.equal(await client.shutdownAndExit(), 0);
+});

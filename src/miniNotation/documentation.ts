@@ -1,8 +1,10 @@
 import type { MiniNotationTokenKind } from './types.js';
 
 /**
- * Descriptions are derived from the pinned 1.2.6 grammar and JSDoc. `!` is
- * replication, not velocity; velocity is supplied by `.gain()`/`.velocity()`.
+ * Descriptions are derived from the pinned 1.2.6 grammar and JSDoc, with the
+ * single-argument Euclidean form added from upstream commit 23e2663873b3
+ * (ADR-188). `!` is replication, not velocity; velocity is supplied by
+ * `.gain()`/`.velocity()`.
  */
 export const TOKEN_DESCRIPTIONS: Readonly<Record<MiniNotationTokenKind, string>> = {
   step: 'A step in the sequence. Whitespace-separated steps play in succession.',
@@ -21,7 +23,8 @@ export const TOKEN_DESCRIPTIONS: Readonly<Record<MiniNotationTokenKind, string>>
   subsequence: 'Sub-sequence: `[a b]` groups steps so they share one step of the outer sequence.',
   alternation: 'Slow alternation: `<a b>` plays one alternative per cycle.',
   polymeter: 'Polymeter: `{a b, c d e}` layers different lengths; `%n` sets steps per cycle.',
-  euclid: 'Euclidean rhythm: `a(3,8)` spreads 3 pulses over 8 steps; a third value rotates it.',
+  euclid:
+    'Euclidean rhythm: `a(3,8)` spreads 3 pulses over 8 steps; a third value rotates it. A single value `a(3)` segments the sequence into 3 steps.',
   stepMarker: 'Step marker: `^[a b]` marks the first step of a sequence.',
   whitespace: 'Whitespace separates steps. Whitespace around `.` changes its meaning.',
   unknown:

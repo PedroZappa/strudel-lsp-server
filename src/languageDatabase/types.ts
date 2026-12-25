@@ -71,12 +71,45 @@ export interface ManualSemanticEntry {
   readonly returnType: StrudelTypeKind;
   readonly miniNotationArguments?: readonly number[];
   readonly signatures?: readonly SemanticSignature[];
+  /** Curated deprecation override; `false` clears a stale generated flag. */
+  readonly deprecated?: boolean;
   readonly evidence: readonly string[];
 }
 
 export interface ManualSemanticSnapshot {
   readonly schemaVersion: 1;
   readonly entries: readonly ManualSemanticEntry[];
+}
+
+export interface GeneratedSampleNameSource {
+  readonly id: string;
+  readonly repo: string;
+  readonly commit: string;
+  readonly path: string;
+  readonly url: string;
+  readonly digest: string;
+  readonly origin: string;
+  readonly licenseNote: string;
+  readonly count: number;
+}
+
+export interface GeneratedSampleNameEntry {
+  readonly name: string;
+  readonly origin: string;
+  readonly source: string;
+}
+
+export interface GeneratedSampleNameSnapshot {
+  readonly schemaVersion: 1;
+  readonly id: string;
+  readonly packages: readonly {
+    readonly packageName: string;
+    readonly version: string;
+    readonly integrity: string;
+    readonly license: string;
+  }[];
+  readonly sources: readonly GeneratedSampleNameSource[];
+  readonly names: readonly GeneratedSampleNameEntry[];
 }
 
 export interface RuntimeSymbolMetadata {

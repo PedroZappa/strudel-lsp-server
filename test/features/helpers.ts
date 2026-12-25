@@ -6,6 +6,7 @@ import {
   createDefaultLanguageDatabase,
   type LanguageDatabase,
 } from '../../src/languageDatabase/index.js';
+import { generatedSampleNames } from '../../src/languageDatabase/sampleNames.js';
 import { createSemanticEngine, type SemanticCatalog } from '../../src/semantic/index.js';
 import { createSyntaxAdapter } from '../../src/syntax/index.js';
 
@@ -24,6 +25,28 @@ const defaultDatabase = createDefaultLanguageDatabase();
 const defaultCatalog = createCatalogFromLanguageDatabase(defaultDatabase);
 const defaultEngine = createSemanticEngine(defaultCatalog);
 const adapter = createSyntaxAdapter();
+
+const SAMPLE_NAME_SET = new Set(generatedSampleNames.names.map((entry) => entry.name));
+
+/**
+ * Mini-notation string candidates must be literal keys (only when the document
+ * declares them), names in the pinned sample snapshot, or documented examples.
+ */
+export function isMiniNotationSoundCandidate(
+  candidate: { readonly label?: string; readonly detail?: string },
+  options: { readonly allowSampleKeys?: boolean } = {},
+): boolean {
+  if (candidate.detail === 'documented sound example') {
+    return true;
+  }
+  if (candidate.detail === 'sample key') {
+    return options.allowSampleKeys === true;
+  }
+  if (candidate.detail?.startsWith('catalog sample · ') === true) {
+    return candidate.label !== undefined && SAMPLE_NAME_SET.has(candidate.label);
+  }
+  return false;
+}
 
 export function createFeatureHarness(
   text: string,
