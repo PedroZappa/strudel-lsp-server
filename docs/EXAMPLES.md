@@ -71,7 +71,7 @@ function f() {
 }
 ```
 
-Formatting is delegated to `strudel-formatter@0.2.0` in the working tree (published `1.7.0` used `0.1.0`). The client's `tabSize` and `insertSpaces` decide whether the indent is spaces or tabs. A range-formatting request maps the selected UTF-16 range and returns a valid whole-document edit; a narrower edit is not claimed yet. Empty, already formatted and incomplete documents produce no edits.
+Formatting is delegated to `strudel-formatter@0.2.0` (published since `1.8.0`, ADR-186; `1.7.0` used `0.1.0`). The client's `tabSize` and `insertSpaces` decide whether the indent is spaces or tabs. A range-formatting request maps the selected UTF-16 range and returns a valid whole-document edit; a narrower edit is not claimed yet. Empty, already formatted and incomplete documents produce no edits.
 
 ## 4. Multi-file navigation
 

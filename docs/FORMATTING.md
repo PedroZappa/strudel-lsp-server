@@ -1,6 +1,6 @@
 # Formatting Guide
 
-Formatting behaviour in the working tree is delegated to `strudel-formatter@0.2.0` (published `1.2.0`–`1.7.0` used `0.1.0`, ADR-186). The server owns only the LSP boundary: option mapping, edit conversion, version checks, cancellation and error handling. It contains no formatting rules of its own.
+Formatting behaviour is delegated to `strudel-formatter@0.2.0` (published in `1.8.0`, ADR-186; `1.2.0`–`1.7.0` used `0.1.0`). The server owns only the LSP boundary: option mapping, edit conversion, version checks, cancellation and error handling. It contains no formatting rules of its own.
 
 For user setup, see [USER_MANUAL.md](USER_MANUAL.md#7-formatting). For the exact contract, see [LSP_FEATURES.md](LSP_FEATURES.md#formatting-policy).
 

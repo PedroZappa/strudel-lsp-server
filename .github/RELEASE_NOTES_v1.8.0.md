@@ -1,6 +1,6 @@
-# strudel-lsp-server 1.8.0 (candidate)
+# strudel-lsp-server 1.8.0
 
-Candidate prepared on 2026-12-25 for exact tag `v1.8.0` with `pedrozappa` as the intended operator under ADR-192. Publication is **not** authorized by the candidate decision; this is an additive MINOR on top of published `1.7.0` under ADR-063/ADR-065. Published `1.7.0` and earlier releases remain immutable.
+Published on 2026-12-25 from exact tag `v1.8.0` at commit `d48196197769f265a9e62fd25dc070c765de51e3` under ADR-192, ADR-193 and ADR-194 with `pedrozappa` as operator. This is an additive MINOR on top of published `1.7.0` under ADR-063/ADR-065. Published `1.7.0` and earlier releases remain immutable.
 
 ## Requirements and pinned versions
 
@@ -49,8 +49,8 @@ Candidate gates executed on Linux x64 with Node `26.15.1` and npm `11.21.3`: `np
 
 ## Corrections and rollback
 
-`1.8.0` is a candidate only; no tag or publication has occurred under ADR-192. Corrections before publication are made in the working tree and revalidated. After publication, published versions are immutable and corrections require a new version through the same tag-gated workflow.
+`1.8.0` is published from immutable tag `v1.8.0`. Published versions are immutable and corrections require a new version through the same tag-gated workflow; see ADR-045 for the rollback and correction policy.
 
 ## Publication record
 
-Not published. ADR-192 selects the exact `1.8.0` / `v1.8.0` candidate with `pedrozappa` as the intended operator; publication requires a separate explicit authorization naming the exact version, tag, commit and operator, followed by the controlled OIDC workflow and post-publication verification.
+Published on 2026-12-25 from exact tag `v1.8.0` at commit `d48196197769f265a9e62fd25dc070c765de51e3` with `pedrozappa` as operator via controlled workflow run `51780736997` (publish job `160080863549`) using OIDC trusted publishing in the protected `npm-release` environment. Registry: 198 files, shasum `f967fd4c5ceb13fc200494726f90cab1ac82222b`, integrity `sha512-hopMUTjgLQOTTXsv0/wKuKadFXJRjbXYIDRiMmTicZ5dQXMqRyjppGhRL6ZA7E35Pb5DO4RGsgcn+e/Grx90hQ==`. A clean public-registry install verified 11 signatures and 4 attestations; the SLSA v1 subject digest is `868a4c5138e02d03934d7b2fd3fc0ab8a69d1572518db5d82034623264e2719e5d41732a4728e9a468512fa640ec4df93dbe433b8446b20727f9efc6af1f7485`. ADR-194 records the tag-policy preflight (`72589183`) and full evidence.

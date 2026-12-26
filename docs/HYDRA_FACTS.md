@@ -1,6 +1,6 @@
 # Hydra Language Facts
 
-This document records the Phase 32 Hydra fact layer implemented under ADR-156, ADR-157, ADR-158, ADR-159 and ADR-160, expanded to the full `hydra-synth@1.4.0` surface in the working tree under ADR-187. Phase 32 is accepted as an additive MINOR increment and published in `1.4.0` under ADR-164/165/166; the latest published release is `1.7.0` under ADR-185, which preserves the Phase 32 fact layer. The facts are offline metadata in this server, not a second server, package, transport, filetype or runtime dependency. Published `1.7.0` pins `@strudel/hydra@1.3.0` under ADR-175/ADR-179/ADR-180; published `1.5.0` used `1.2.6`. The expanded working-tree surface is not yet released.
+This document records the Phase 32 Hydra fact layer implemented under ADR-156, ADR-157, ADR-158, ADR-159 and ADR-160, expanded to the full `hydra-synth@1.4.0` surface in the working tree under ADR-187. Phase 32 is accepted as an additive MINOR increment and published in `1.4.0` under ADR-164/165/166; the latest published release is `1.8.0` under ADR-194, which publishes the expanded fact surface. The facts are offline metadata in this server, not a second server, package, transport, filetype or runtime dependency. Published `1.7.0` pins `@strudel/hydra@1.3.0` under ADR-175/ADR-179/ADR-180; published `1.5.0` used `1.2.6`. The expanded surface is published in `1.8.0`.
 
 ## What editor users gain
 

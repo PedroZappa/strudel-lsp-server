@@ -98,7 +98,7 @@ void test('Phase 18 records the accepted pins and dependency-update policy', () 
     languageSpecification,
     /uses `strudel-1\.3\.0:e760e616` under ADR-175\/ADR-179\/ADR-180\. The following pins describe published `1\.6\.0`: supported Strudel snapshot `1\.3\.0`/,
   );
-  assert.match(readme, /Supported Strudel snapshot in published `1\.7\.0`/);
+  assert.match(readme, /Supported Strudel snapshot in published `1\.8\.0`/);
   assert.match(readme, /Published `1\.5\.0` used `1\.2\.6`/);
   assert.match(readme, /Strudel version selection is not exposed/);
 });
@@ -171,7 +171,7 @@ void test('Phase 20 records conservative semantic depth and additive signatures'
   assert.match(adr, /No package version bump, tag, publication/);
 
   assert.match(semanticEngine, /unambiguous generated aliases/);
-  assert.match(semanticEngine, /explicit sample catalog metadata/);
+  assert.match(semanticEngine, /name-only curated sample facts/);
   assert.match(semanticEngine, /receiver of a known Pattern method/);
   assert.match(lspFeatures, /overload-capable curated signatures/);
 

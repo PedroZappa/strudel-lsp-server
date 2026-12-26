@@ -44,7 +44,7 @@ The facts live in `src/languageDatabase/strudelRuntime.ts`. Each carries a sourc
 - Pinned npm sources already in the lockfile: generators and signals `signal`, `steady`, `base`, `chooseIn`, `setDefaultJoin`, `isquare`, `isquare2`, `nothing`, `secondsPer`, `sper`, `open`, `close` (`@strudel/pattern@1.3.0`), scale helpers `edo` (`@strudel/xen@1.3.0`) and `edoScale` (`@strudel/edo@0.2.0`), REPL globals `all`, `setcpm`, `setcps`, `backgroundImage`, `cleanupUi` (`@strudel/core@1.3.0`), `piano` (`@strudel/repl@1.4.0`) and the Pattern shortcut methods `p`, `q`, `p1`–`p9`, `d1`–`d9`, `q1`–`q9`.
 - Upstream `main` commit `23e2663873b34a554453d562d0e5c685e52e040f` (the source the web REPL deploys): stepwise methods `fairShare`, `stepearly`, `steplate`, `withStep` and the web-REPL dough controls `dough`, `initDough`, `group`, `voices`, `glide`, `groupmod`, `gmod`.
 
-Every fact records its pinned package source or upstream commit path and line in its description. No dependency, runtime import, setting, capability, diagnostic code or protocol change is introduced; published `1.7.0` is unchanged.
+Every fact records its pinned package source or upstream commit path and line in its description. No dependency, runtime import, setting, capability, diagnostic code or protocol change is introduced; published `1.8.0` carries both layers, while `1.7.0` is unchanged.
 
 A further working-tree layer (`src/languageDatabase/strudelSamples.ts`, ADR-189) adds 1,059 name-only offline sample spellings from pinned AGPL packages and commit-pinned web-REPL JSON maps for mini-notation completion and hover; it makes no runtime availability claim and adds no diagnostic code.
 

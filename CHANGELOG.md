@@ -10,7 +10,7 @@ No changes are recorded here yet.
 
 ## [1.8.0] - 2026-12-25
 
-Candidate prepared for tag `v1.8.0` with `pedrozappa` as the intended operator under ADR-192. Phases 37–41 are accepted as an additive MINOR on top of published `1.7.0`: the advertised capability matrix, configuration keys and defaults, diagnostic codes and supported platform floor are unchanged. The candidate is not published in this working tree, no `v1.8.0` tag is created, and publication requires separate authorization. Full user-facing candidate notes are in `.github/RELEASE_NOTES_v1.8.0.md`. Published `1.7.0` remains immutable on `strudel-formatter@0.1.0`.
+Published on 2026-12-25 from tag `v1.8.0` at commit `d48196197769f265a9e62fd25dc070c765de51e3` under ADR-192, ADR-193 and ADR-194 with `pedrozappa` as operator. Phases 37–41 are accepted as an additive MINOR on top of published `1.7.0`: the advertised capability matrix, configuration keys and defaults, diagnostic codes and supported platform floor are unchanged. Full user-facing notes are in `.github/RELEASE_NOTES_v1.8.0.md`. Published `1.7.0` and earlier releases remain immutable on `strudel-formatter@0.1.0`.
 
 ### Added
 

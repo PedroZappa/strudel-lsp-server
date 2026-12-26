@@ -22,14 +22,22 @@ Published versions are immutable. Corrections use a new version through the same
 | `1.5.0` | 2026-12-13 | [Release notes](../.github/RELEASE_NOTES_v1.5.0.md)                                            | Complete pinned Strudel 1.2.6 Pattern method inventory across all fifteen method-registering packages; no contract change.                                   |
 | `1.6.0` | 2026-12-21 | [Release notes](../.github/RELEASE_NOTES_v1.6.0.md)                                            | Strudel 1.3.0/1.4.0 metadata upgrade with 62 added Pattern methods; no contract change.                                                                      |
 | `1.7.0` | 2026-12-22 | [Release notes](../.github/RELEASE_NOTES_v1.7.0.md)                                            | Parser pin upgraded to `tree-sitter-strudel@2.2.1` with sequenced Euclidean support; no contract change.                                                     |
+| `1.8.0` | 2026-12-25 | [Release notes](../.github/RELEASE_NOTES_v1.8.0.md)                                            | Full web-REPL Hydra/Strudel facts, curated sample names, formatter `0.2.0`, audit remediation; no contract change.                                           |
 
-The latest published release is `1.7.0`. Pin an exact version for reproducible installs.
+The latest published release is `1.8.0`. Pin an exact version for reproducible installs.
 
-`1.6.0` was published on 2026-12-21 from the immutable `v1.6.0` tag under ADR-177, ADR-178 and ADR-179, with notes in `.github/RELEASE_NOTES_v1.6.0.md`. It carries the Strudel 1.3.0/1.4.0 metadata upgrade from ADR-175 and the `strudel-1.3.0:e760e616` catalog; ADR-180 records the exact publication evidence. Published `1.5.0` continues to describe the `strudel-1.2.6:49c5ecf8` catalog. `1.7.0` was published on 2026-12-22 from the immutable `v1.7.0` tag under ADR-182, ADR-183 and ADR-185, carrying the `tree-sitter-strudel@2.2.1` parser pin from ADR-181. ADR-184 corrected the post-publish visibility-wait timeout in the release workflow.
+`1.6.0` was published on 2026-12-21 from the immutable `v1.6.0` tag under ADR-177, ADR-178 and ADR-179, with notes in `.github/RELEASE_NOTES_v1.6.0.md`. It carries the Strudel 1.3.0/1.4.0 metadata upgrade from ADR-175 and the `strudel-1.3.0:e760e616` catalog; ADR-180 records the exact publication evidence. Published `1.5.0` continues to describe the `strudel-1.2.6:49c5ecf8` catalog. `1.7.0` was published on 2026-12-22 from the immutable `v1.7.0` tag under ADR-182, ADR-183 and ADR-185, carrying the `tree-sitter-strudel@2.2.1` parser pin from ADR-181. ADR-184 corrected the post-publish visibility-wait timeout in the release workflow. `1.8.0` was published on 2026-12-25 from the immutable `v1.8.0` tag under ADR-192, ADR-193 and ADR-194, with ADR-125 exact tag-policy preflight id `72589183`; it carries the full web-REPL fact sweep, curated sample-name layer, formatter `0.2.0`, audit fixes and scoped dev overrides.
 
 `1.5.0` was published on 2026-12-13 from the immutable `v1.5.0` tag under ADR-170 and ADR-171; ADR-172 records the exact tag audit and ADR-173 records the publication evidence. The earlier candidate-only statements were reconciled after publication and do not affect the immutable tarball.
 
 ## Migration notes
+
+### To `1.8.0` from `1.7.x`
+
+- The runtime formatter pin moves from `strudel-formatter@0.1.0` to `0.2.0`, aligning with `tree-sitter-strudel@2.2.1` and `AGPL-3.0-or-later`; well-formed formatting output, formatter options and diagnostic codes are unchanged.
+- Offline language facts expand to the full `hydra-synth@1.4.0` surface (`gradient()`, `.thresh()`, `s0`–`s3`), missing web-REPL names and 1,059 name-only curated sample spellings for mini-notation completion and hover. No `unknown-sample` diagnostic is introduced; curated sample names are spelling suggestions, not runtime availability claims.
+- Semantic analysis and completion latency improve through cached line indexes, global scope indexes and hoisted completion ranges; stdin framing, workspace directory budgets and configuration-refresh rejection handling are hardened.
+- Scoped development-only `overrides` clear all npm advisories without changing runtime dependencies or direct pins. No capability, trigger character, diagnostic code, severity, configuration key, supported platform or Strudel snapshot changed. Published `1.7.x` artifacts remain immutable.
 
 ### To `1.7.0` from `1.6.x`
 

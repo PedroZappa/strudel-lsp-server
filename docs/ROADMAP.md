@@ -1,22 +1,23 @@
 # Roadmap
 
-Status: `v1.7.0` is the latest published release under ADR-185; it upgrades the parser pin to `tree-sitter-strudel@2.2.1` (ADR-181/182/184). `v1.6.0` was published under ADR-180; it carries the Strudel 1.3.0/1.4.0 metadata upgrade and 62 added Pattern methods (ADR-175/177/179). Phase 36 upgraded the parser pin to `tree-sitter-strudel@2.2.1` (ADR-181/182) and published `1.7.0` under ADR-183/185; ADR-184 fixed the post-publish visibility-wait timeout. `v1.4.0` published offline Hydra and Strudel runtime facts and authoritative Pattern return types (ADR-160/163) under ADR-164/165/166; `v1.3.0` corrected runtime-registered Pattern-method resolution (ADR-150) and pins `tree-sitter-strudel@2.1.1` (ADR-152); `v1.2.1` was a documentation-only PATCH recorded in ADR-148 and `v1.2.0` introduced formatter-backed formatting. All earlier phases and their evidence are archived in [ROADMAP_ARCHIVE.md](ROADMAP_ARCHIVE.md), including accepted Phases 28–31 and the full live roadmap as of 2026-12-02. This document carries forward planning from `v1.2.1` onward, including Phases 32–36. Phases 32–36 were accepted as additive MINOR increments and published in `v1.4.0`, `v1.5.0`, `v1.6.0` and `v1.7.0`. ADR-171 records the one-off dispatch publication exception for a newly surfaced prototype-client advisory; the ordinary release policy is unchanged. Phase 35 upgraded pinned metadata to the Strudel 1.3.0 core family and 1.4.0 audio/web family (ADR-175), was accepted by ADR-177, and published the `1.6.0` additive MINOR under ADR-179, with evidence in ADR-180.
+Status: `v1.8.0` is the latest published release under ADR-194; it carries the full web-REPL fact sweep, curated offline sample-name facts, formatter `0.2.0` and audit remediation (ADR-186–192) on the `tree-sitter-strudel@2.2.1` parser pin (ADR-181/182/184). `v1.6.0` was published under ADR-180; it carries the Strudel 1.3.0/1.4.0 metadata upgrade and 62 added Pattern methods (ADR-175/177/179). Phase 36 upgraded the parser pin to `tree-sitter-strudel@2.2.1` (ADR-181/182) and published `1.7.0` under ADR-183/185; ADR-184 fixed the post-publish visibility-wait timeout. `v1.4.0` published offline Hydra and Strudel runtime facts and authoritative Pattern return types (ADR-160/163) under ADR-164/165/166; `v1.3.0` corrected runtime-registered Pattern-method resolution (ADR-150) and pins `tree-sitter-strudel@2.1.1` (ADR-152); `v1.2.1` was a documentation-only PATCH recorded in ADR-148 and `v1.2.0` introduced formatter-backed formatting. All earlier phases and their evidence are archived in [ROADMAP_ARCHIVE.md](ROADMAP_ARCHIVE.md), including accepted Phases 28–31 and the full live roadmap as of 2026-12-02. This document carries forward planning from `v1.2.1` onward, including Phases 32–36. Phases 32–36 were accepted as additive MINOR increments and published in `v1.4.0`, `v1.5.0`, `v1.6.0` and `v1.7.0`. ADR-171 records the one-off dispatch publication exception for a newly surfaced prototype-client advisory; the ordinary release policy is unchanged. Phase 35 upgraded pinned metadata to the Strudel 1.3.0 core family and 1.4.0 audio/web family (ADR-175), was accepted by ADR-177, and published the `1.6.0` additive MINOR under ADR-179, with evidence in ADR-180.
 
 Authority: `AGENTS.md` sections 2–18, the specifications under `docs/`, and the decisions in [DECISIONS.md](DECISIONS.md).
 
 ## Published baseline
 
-| Version | Published  | Contract impact                                                                                                                                                           |
-| ------- | ---------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `1.0.0` | 2026-11-28 | Frozen v1 capability and configuration contract (ADR-082, ADR-085).                                                                                                       |
-| `1.1.0` | 2026-11-29 | Additive negotiated pull diagnostics, semantic-token range/delta and signature-help response range (ADR-138).                                                             |
-| `1.2.0` | 2026-12-02 | Formatter-backed whole-document and range formatting; parser pin `2.1.0`; no capability, configuration, diagnostic-code, platform or Strudel-snapshot change (ADR-144).   |
-| `1.2.1` | 2026-12-02 | Documentation-only PATCH; no contract or runtime-dependency change (ADR-148).                                                                                             |
-| `1.3.0` | 2026-12-04 | Runtime-registered Pattern-method resolution and parser pin `2.1.1`; additive MINOR with no capability, configuration or diagnostic-code change (ADR-150/152/155).        |
-| `1.4.0` | 2026-12-04 | Offline Hydra and Strudel runtime facts, authoritative Pattern return types and registered globals; additive MINOR with no contract change (ADR-163/164/166).             |
-| `1.5.0` | 2026-12-13 | Complete pinned Pattern method inventory across all fifteen registering packages and tier-tagged runtime facts; additive MINOR with no contract change (ADR-167/170/173). |
-| `1.6.0` | 2026-12-21 | Strudel 1.3.0/1.4.0 metadata upgrade with 62 added Pattern methods; additive MINOR with no contract change (ADR-177/179/180).                                             |
-| `1.7.0` | 2026-12-22 | Parser pin upgraded to `tree-sitter-strudel@2.2.1` with sequenced Euclidean support; additive MINOR with no contract change (ADR-182/183/185, visibility fix ADR-184).    |
+| Version | Published  | Contract impact                                                                                                                                                               |
+| ------- | ---------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `1.0.0` | 2026-11-28 | Frozen v1 capability and configuration contract (ADR-082, ADR-085).                                                                                                           |
+| `1.1.0` | 2026-11-29 | Additive negotiated pull diagnostics, semantic-token range/delta and signature-help response range (ADR-138).                                                                 |
+| `1.2.0` | 2026-12-02 | Formatter-backed whole-document and range formatting; parser pin `2.1.0`; no capability, configuration, diagnostic-code, platform or Strudel-snapshot change (ADR-144).       |
+| `1.2.1` | 2026-12-02 | Documentation-only PATCH; no contract or runtime-dependency change (ADR-148).                                                                                                 |
+| `1.3.0` | 2026-12-04 | Runtime-registered Pattern-method resolution and parser pin `2.1.1`; additive MINOR with no capability, configuration or diagnostic-code change (ADR-150/152/155).            |
+| `1.4.0` | 2026-12-04 | Offline Hydra and Strudel runtime facts, authoritative Pattern return types and registered globals; additive MINOR with no contract change (ADR-163/164/166).                 |
+| `1.5.0` | 2026-12-13 | Complete pinned Pattern method inventory across all fifteen registering packages and tier-tagged runtime facts; additive MINOR with no contract change (ADR-167/170/173).     |
+| `1.6.0` | 2026-12-21 | Strudel 1.3.0/1.4.0 metadata upgrade with 62 added Pattern methods; additive MINOR with no contract change (ADR-177/179/180).                                                 |
+| `1.7.0` | 2026-12-22 | Parser pin upgraded to `tree-sitter-strudel@2.2.1` with sequenced Euclidean support; additive MINOR with no contract change (ADR-182/183/185, visibility fix ADR-184).        |
+| `1.8.0` | 2026-12-25 | Full web-REPL language facts, curated sample-name facts, formatter `0.2.0`, audit remediation and scoped dev overrides; additive MINOR with no contract change (ADR-186–194). |
 
 Published versions remain immutable; corrections require a new version through the same tag-gated workflow.
 
@@ -192,7 +193,7 @@ Acceptance is recorded in ADR-182 and publication in ADR-185.
 
 ### Phase 37 — Formatter pin 0.2.0 upgrade (complete, accepted, unreleased)
 
-**Status: accepted (ADR-192); candidate `1.8.0` prepared, not published.** ADR-186 records the decision and evidence. ADR-192 selects the exact `1.8.0` candidate; commit, tag, push and publication require separate authorization.
+**Status: accepted (ADR-192) and published in `1.8.0` under ADR-194.** ADR-186 records the decision and evidence. ADR-193 authorized the exact candidate commit and branch push; ADR-194 records the controlled publication from tag `v1.8.0`.
 
 Problem: `strudel-formatter@0.1.0` declared `AGPL-3.0-only` and pulled an older nested `tree-sitter-strudel@2.0.3`; `0.2.0` aligns the licence and parser with the server's `2.2.1` pin.
 
@@ -206,7 +207,7 @@ Accepted by ADR-192 as an additive MINOR; publication requires separate authoriz
 
 ### Phase 38 — Web-REPL language-fact sweep (complete, accepted, unreleased)
 
-**Status: accepted (ADR-192); candidate `1.8.0` prepared, not published.** ADR-187 and ADR-188 record the decisions and evidence. ADR-192 selects the exact `1.8.0` candidate; commit, tag, push and publication require separate authorization.
+**Status: accepted (ADR-192) and published in `1.8.0` under ADR-194.** ADR-187 and ADR-188 record the decisions and evidence. ADR-193 authorized the exact candidate commit and branch push; ADR-194 records the controlled publication from tag `v1.8.0`.
 
 Problem: `gradient()` and `.thresh()` did not resolve in the LSP although they work in the web REPL. They belong to the `hydra-synth@1.4.0` surface omitted by ADR-159's bounded subset; a sweep of upstream `main` and the web REPL docs also uncovered missing pinned-package names and four upstream-only stepwise methods.
 
@@ -222,7 +223,7 @@ Accepted by ADR-192 as an additive MINOR; publication requires separate authoriz
 
 ### Phase 39 — Offline curated sample-name facts (complete, accepted, unreleased)
 
-**Status: accepted (ADR-192); candidate `1.8.0` prepared, not published.** ADR-189 records the decision and evidence. ADR-192 selects the exact `1.8.0` candidate; commit, tag, push and publication require separate authorization.
+**Status: accepted (ADR-192) and published in `1.8.0` under ADR-194.** ADR-189 records the decision and evidence. ADR-193 authorized the exact candidate commit and branch push; ADR-194 records the controlled publication from tag `v1.8.0`.
 
 Problem: web-REPL `s("...")` completions include code-defined synth/soundfont names and remote JSON sample maps that the LSP did not know.
 
@@ -301,7 +302,7 @@ All items below require a new ADR, phase-specific authorization, tests and docum
 
 ### Phase 40 — Full-repo audit remediation (complete, accepted, unreleased)
 
-**Status: accepted (ADR-192); candidate `1.8.0` prepared, not published.** ADR-190 records the findings, decisions and evidence; ADR-191 records the scoped dev-dependency advisory remediation. ADR-192 selects the exact `1.8.0` candidate; commit, tag, push and publication require separate authorization.
+**Status: accepted (ADR-192) and published in `1.8.0` under ADR-194.** ADR-190 records the findings, decisions and evidence; ADR-191 records the scoped dev-dependency advisory remediation. ADR-193 authorized the exact candidate commit and branch push; ADR-194 records the controlled publication from tag `v1.8.0`.
 
 Tasks and exit criteria (verified):
 
