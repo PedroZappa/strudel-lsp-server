@@ -40,11 +40,11 @@ gates above. The current-state evidence is the published `v1.8.0` record
   [`LSP_FEATURES.md`](LSP_FEATURES.md). Conservative stale wording and metadata
   count discrepancies in the consumer docs are recorded as non-blocking notes
   for their owners in ADR-198; neither downstream repo was modified.
-- **A-5 (P2): non-Linux test gate (CI change applied in ADR-199; passing run
-  outstanding).** `ci.yml` `verify` now runs the full gate on `macos-15` as
-  well as `ubuntu-latest` across Node 24 and 26. Exit criterion still pending:
-  a passing GitHub Actions run recorded after operator-approved commit and
-  branch push.
+- **A-5 (P2): non-Linux test gate (complete, ADR-199).** `ci.yml` `verify` now
+  runs the full gate on `macos-15` as well as `ubuntu-latest` across Node 24
+  and 26. CI run `52289821107` on commit `7412c8e` recorded a passing
+  `Verify (macos-15, Node 24)` full gate; the `macos-15` Node 26 job did not
+  acquire a hosted runner and needs a rerun when capacity is available.
 
 ## Published baseline
 

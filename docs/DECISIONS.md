@@ -5032,3 +5032,14 @@ Consequences:
 
 - Linux x64 and macOS arm64 now share the required full correctness gate on Node 24 and 26.
 - A-5 is complete only after an operator-authorized push produces a recorded passing `verify` run on `macos-15`; until then it is a prepared CI change with unverified remote execution.
+
+### Recorded CI run (2026-12-28)
+
+Commit `7412c8e` was pushed to `origin/main` with operator approval. CI run `52289821107` (`https://github.com/PedroZappa/strudel-lsp-server/actions/runs/52289821107`) recorded:
+
+- **Passed full correctness gate on macOS arm64:** `Verify (macos-15, Node 24)` (job `161710329762`) completed in 2m0s, including typecheck, lint, format, API docs, all test suites, corpus validation, sample snapshot check, build, contents/package/consumer verification.
+- **Passed full correctness gate on Linux x64:** `Verify (ubuntu-latest, Node 24)` and `Verify (ubuntu-latest, Node 26)` plus `Dependency audit` all passed.
+- **Runner-capacity failure (not a code failure):** `Verify (macos-15, Node 26)` (job `161710329321`) failed after 15m2s with "The job was not acquired by Runner of type hosted even after multiple attempts" plus macOS arm64 capacity warnings. The macOS arm64 non-Linux gate evidence is therefore on Node 24 only; Node 26 on macOS remains unverified remotely due to GitHub runner availability.
+- **Advisory step:** `Advisory benchmark check` (job `161710329765`) reported a step exit code 1 under `continue-on-error: true` on GitHub-hosted hardware; local `npm run benchmark:check` passed 20/20 baseline workloads. Per ADR-074/065 this is advisory and non-blocking.
+
+A-5's exit criterion is met by the passing `macos-15` Node 24 full gate; the Node 26 macOS job needs a rerun when runner capacity is available. No tag, GitHub release or npm publication was triggered by the branch push.
