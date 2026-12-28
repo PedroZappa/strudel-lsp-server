@@ -194,7 +194,7 @@ Cross-file definition and references require an explicit relative import ending 
 - Incomplete expressions, partial chains and unfinished mini notation are generally ignored rather than reported. This protects a live performance from misleading cascades.
 - Unresolved runtime globals and sample names are not treated as errors because they may be injected outside the document.
 - Pattern evaluation is out of scope. No provider claims playback, scheduler, mute or runtime state.
-- The working-tree `1.9.0` candidate pins `tree-sitter-strudel@3.0.2`, so `%` modulo, `??` nullish coalescing, `&&`, `||`, `?.`, compound assignments and non-ASCII JavaScript identifiers parse cleanly (ADR-204). Published `1.8.0` still pins `2.2.1`, where `%` and `??` remain accepted upstream gaps while semantic analysis continues for affected documents.
+- The working-tree `1.9.1` candidate pins `tree-sitter-strudel@3.0.2`, so `%` modulo, `??` nullish coalescing, `&&`, `||`, `?.`, compound assignments and non-ASCII JavaScript identifiers parse cleanly (ADR-204). Published `1.8.0` still pins `2.2.1`, where `%` and `??` remain accepted upstream gaps while semantic analysis continues for affected documents.
 - Only stdio transport is provided; there is no TCP mode in the published server.
 - Performance reports are advisory measurements, not editor-latency guarantees. See [PERFORMANCE.md](PERFORMANCE.md).
 
@@ -274,7 +274,7 @@ Unclosed groups, trailing operators and unsupported characters are intentionally
 
 | Component                    | Version or target                                                                            |
 | ---------------------------- | -------------------------------------------------------------------------------------------- |
-| Package                      | `strudel-lsp-server@1.9.0` (working-tree candidate; `1.8.0` is the latest published release) |
+| Package                      | `strudel-lsp-server@1.9.1` (working-tree candidate; `1.8.0` is the latest published release) |
 | Node.js                      | `^24.0.0 \|\| ^26.0.0`                                                                       |
 | npm                          | `>=11 <12`                                                                                   |
 | Validated platforms          | Linux x64 (glibc), macOS arm64, Windows x64                                                  |

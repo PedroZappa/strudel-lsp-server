@@ -1,6 +1,6 @@
 # Known Issues and Boundaries
 
-A consolidated list of current limitations in the working-tree `1.9.0` candidate, with published `1.8.0` boundaries noted where they differ. Some are intentional live-coding policies and some are advisory operational notes. Detailed rationale lives in the linked documents and in [DECISIONS.md](DECISIONS.md).
+A consolidated list of current limitations in the working-tree `1.9.1` candidate, with published `1.8.0` boundaries noted where they differ. Some are intentional live-coding policies and some are advisory operational notes. Detailed rationale lives in the linked documents and in [DECISIONS.md](DECISIONS.md).
 
 ## Behaviour by design
 
@@ -29,7 +29,7 @@ The working tree pins `tree-sitter-strudel@3.0.2` (ADR-204), which closes the pr
 
 Published `1.8.0` still pins `tree-sitter-strudel@2.2.1` and retains those operator and identifier gaps, with two accepted corpus gaps (`filterHaps` and `register`). The grammar remains an external npm dependency and is not vendored or patched; no frozen diagnostic code, capability or configuration key changed under ADR-204. See [PARSER_INTEGRATION.md](PARSER_INTEGRATION.md).
 
-**Upstream packaging blocker:** unlike `2.2.1`, the `tree-sitter-strudel@3.0.2` tarball ships no platform prebuilds. Installs with scripts enabled compile the native binding with `node-gyp-build`, but `npm run verify:package` and `npm run verify:consumer` fail in `--ignore-scripts` mode because their prebuild gate cannot find `prebuilds/<platform>-<arch>/tree-sitter-strudel.node`. The gate is deliberately not weakened; a new upstream parser release with prebuilds is needed before publishing `1.9.0`.
+**Upstream packaging blocker:** unlike `2.2.1`, the `tree-sitter-strudel@3.0.2` tarball ships no platform prebuilds. Installs with scripts enabled compile the native binding with `node-gyp-build`, but `npm run verify:package` and `npm run verify:consumer` fail in `--ignore-scripts` mode because their prebuild gate cannot find `prebuilds/<platform>-<arch>/tree-sitter-strudel.node`. The gate is deliberately not weakened; a new upstream parser release with prebuilds is needed before publishing `1.9.1`.
 
 ## Platform and support boundaries
 
@@ -44,7 +44,7 @@ The server deliberately does not advertise declaration, type-definition, impleme
 
 ## Formatting availability
 
-Formatting capabilities are advertised only when `strudel-formatter@0.3.1` loads successfully in the working-tree `1.9.0` candidate (published `1.8.0` uses `0.2.0`). A load failure is logged through the LSP console and the two formatting capabilities are omitted from `initialize`. Formatter config, parser and internal errors produce no edits rather than crashing the server. See [FORMATTING.md](FORMATTING.md#4-when-no-edit-is-returned).
+Formatting capabilities are advertised only when `strudel-formatter@0.3.1` loads successfully in the working-tree `1.9.1` candidate (published `1.8.0` uses `0.2.0`). A load failure is logged through the LSP console and the two formatting capabilities are omitted from `initialize`. Formatter config, parser and internal errors produce no edits rather than crashing the server. See [FORMATTING.md](FORMATTING.md#4-when-no-edit-is-returned).
 
 ## Performance
 

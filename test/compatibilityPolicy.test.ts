@@ -150,7 +150,7 @@ void test('ADR-122 records the 2.0.3 parser revisit and remaining upstream gaps'
   assert.match(validationReadme, /ADR-122/);
   assert.match(lspFeatures, /ADR-122/);
   assert.equal(packageJson.dependencies['tree-sitter-strudel'], '3.0.2');
-  assert.equal(packageJson.version, '1.9.0');
+  assert.equal(packageJson.version, '1.9.1');
   assert.deepEqual(corpusReport.parserGaps, []);
 });
 
