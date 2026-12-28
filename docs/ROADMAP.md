@@ -1,6 +1,6 @@
 # Roadmap
 
-Status: `v1.8.0` is the latest published release under ADR-194; it carries the full web-REPL fact sweep, curated offline sample-name facts, formatter `0.2.0` and audit remediation (ADR-186–192) on the `tree-sitter-strudel@2.2.1` parser pin (ADR-181/182/184). `v1.6.0` was published under ADR-180; it carries the Strudel 1.3.0/1.4.0 metadata upgrade and 62 added Pattern methods (ADR-175/177/179). Phase 36 upgraded the parser pin to `tree-sitter-strudel@2.2.1` (ADR-181/182) and published `1.7.0` under ADR-183/185; ADR-184 fixed the post-publish visibility-wait timeout. `v1.4.0` published offline Hydra and Strudel runtime facts and authoritative Pattern return types (ADR-160/163) under ADR-164/165/166; `v1.3.0` corrected runtime-registered Pattern-method resolution (ADR-150) and pins `tree-sitter-strudel@2.1.1` (ADR-152); `v1.2.1` was a documentation-only PATCH recorded in ADR-148 and `v1.2.0` introduced formatter-backed formatting. All earlier phases and their evidence are archived in [ROADMAP_ARCHIVE.md](ROADMAP_ARCHIVE.md), including accepted Phases 28–31 and the full live roadmap as of 2026-12-02. This document carries forward planning from `v1.2.1` onward, including Phases 32–36. Phases 32–36 were accepted as additive MINOR increments and published in `v1.4.0`, `v1.5.0`, `v1.6.0` and `v1.7.0`. ADR-171 records the one-off dispatch publication exception for a newly surfaced prototype-client advisory; the ordinary release policy is unchanged. Phase 35 upgraded pinned metadata to the Strudel 1.3.0 core family and 1.4.0 audio/web family (ADR-175), was accepted by ADR-177, and published the `1.6.0` additive MINOR under ADR-179, with evidence in ADR-180.
+Status: `v1.8.0` is the latest published release under ADR-194; it carries the full web-REPL fact sweep, curated offline sample-name facts, formatter `0.2.0` and audit remediation (ADR-186–192) on the `tree-sitter-strudel@2.2.1` parser pin (ADR-181/182/184). The working tree prepares an unpublished `1.9.0` candidate that upgrades the exact pins to `tree-sitter-strudel@3.0.2` and `strudel-formatter@0.3.1` under ADR-204, closing all remaining upstream operator and identifier gaps with 484 clean corpus parses and zero parser gaps; no tag, release or publication is authorized. `v1.6.0` was published under ADR-180; it carries the Strudel 1.3.0/1.4.0 metadata upgrade and 62 added Pattern methods (ADR-175/177/179). Phase 36 upgraded the parser pin to `tree-sitter-strudel@2.2.1` (ADR-181/182) and published `1.7.0` under ADR-183/185; ADR-184 fixed the post-publish visibility-wait timeout. `v1.4.0` published offline Hydra and Strudel runtime facts and authoritative Pattern return types (ADR-160/163) under ADR-164/165/166; `v1.3.0` corrected runtime-registered Pattern-method resolution (ADR-150) and pins `tree-sitter-strudel@2.1.1` (ADR-152); `v1.2.1` was a documentation-only PATCH recorded in ADR-148 and `v1.2.0` introduced formatter-backed formatting. All earlier phases and their evidence are archived in [ROADMAP_ARCHIVE.md](ROADMAP_ARCHIVE.md), including accepted Phases 28–31 and the full live roadmap as of 2026-12-02. This document carries forward planning from `v1.2.1` onward, including Phases 32–36. Phases 32–36 were accepted as additive MINOR increments and published in `v1.4.0`, `v1.5.0`, `v1.6.0` and `v1.7.0`. ADR-171 records the one-off dispatch publication exception for a newly surfaced prototype-client advisory; the ordinary release policy is unchanged. Phase 35 upgraded pinned metadata to the Strudel 1.3.0 core family and 1.4.0 audio/web family (ADR-175), was accepted by ADR-177, and published the `1.6.0` additive MINOR under ADR-179, with evidence in ADR-180.
 
 Authority: `AGENTS.md` sections 2–18, the specifications under `docs/`, and the decisions in [DECISIONS.md](DECISIONS.md).
 
@@ -11,7 +11,7 @@ and completed on 2026-12-28 under ADR-195–199; the issue #3 items below were
 authorized and implemented on the same day under ADR-200–202. Any further
 proposal still needs a phase-specific decision under the planning gates above.
 The current-state evidence is the published `v1.8.0` record (ADR-194) plus
-ADR-195–202.
+ADR-195–204.
 
 - **A-1 (P1): narrow formatting edits at the server boundary (complete,
   accepted in ADR-196).** The server converted a safe formatter result into a
@@ -35,7 +35,9 @@ ADR-195–202.
   exactly one `tree-sitter-strudel@2.2.1` and `strudel-formatter@0.2.0`, both
   `AGPL-3.0-or-later`, with no nested duplicates, and that ADR-181/186/192–194
   cover both in the published `1.8.0` artifact. No registry lookup was
-  performed; evidence is recorded in ADR-195.
+  performed; evidence is recorded in ADR-195. ADR-204 subsequently upgraded
+  those exact pins in the working tree to `tree-sitter-strudel@3.0.2` and
+  `strudel-formatter@0.3.1` with the same single-resolution property.
 - **A-4 (P2): downstream contract check (complete, ADR-198).** Read-only check
   confirmed that `strdl-nvim` (pinned to `1.8.0`) and `strudel-mcp` name only
   capabilities listed as implemented at `1.8.0` in
@@ -121,8 +123,8 @@ ADR-151 selected the exact `1.3.0` candidate from tag `v1.3.0` with operator `pe
 
 Before treating any item below as new work, check what the pinned dependencies already provide:
 
-- `tree-sitter-strudel@2.1.1` provides syntax parsing, `mini_*` CST nodes and `@mini.*` highlight-query captures (ADR-152; published `1.2.x` uses `2.1.0`). It does not perform semantic analysis, evaluation, diagnostics, navigation or formatting. `%` modulo and `??` nullish coalescing remain rejected in host JavaScript expressions, as verified against the installed parser.
-- `strudel-formatter@0.1.0` already implements whole-document formatting, `formatRange` with `smallestSafeEnclosingRegion` selection, unsafe-region preservation and a wide configuration surface (`printWidth`, `quoteStyle`, `semi`, `trailingComma`, `bracketSpacing`, `bracketSameLine`, `arrowParens`, `endOfLine`, `chainStyle`, `multilineCalls`, `blankLines`, `errorPolicy`, `profile`). It preserves mini-notation content, strings and comments. It emits formatter diagnostics (`SYNTAX_ERROR`, `UNSAFE_REGION_PRESERVED`, `RANGE_NOT_SAFE`, and so on) but no language-server diagnostics, navigation or LSP transport.
+- `tree-sitter-strudel@3.0.2` provides syntax parsing, `mini_*` CST nodes and `@mini.*` highlight-query captures in the working tree (ADR-204; published `1.8.0` uses `2.2.1`, `1.3.0`–`1.6.0` use `2.1.1`). It does not perform semantic analysis, evaluation, diagnostics, navigation or formatting. Host `%`, `??`, `&&`, `||`, `?.`, compound assignments and Unicode identifiers now parse cleanly.
+- `strudel-formatter@0.3.1` in the working tree (ADR-204; published `1.8.0` uses `0.2.0`) already implements whole-document formatting, `formatRange` with `smallestSafeEnclosingRegion` selection, unsafe-region preservation and a wide configuration surface (`printWidth`, `quoteStyle`, `semi`, `trailingComma`, `bracketSpacing`, `bracketSameLine`, `arrowParens`, `endOfLine`, `chainStyle`, `multilineCalls`, `blankLines`, `errorPolicy`, `profile`). It preserves mini-notation content, strings and comments. It emits formatter diagnostics (`SYNTAX_ERROR`, `UNSAFE_REGION_PRESERVED`, `RANGE_NOT_SAFE`, and so on) but no language-server diagnostics, navigation or LSP transport.
 - The server currently exposes only `tabWidth` and `useTabs`, and converts a safe formatter result into a whole-document `TextEdit`. The useful future work is therefore at the server boundary, not reimplementing syntax, formatting rules or mini-notation recognition already present in these dependencies.
 
 ## `v1.2.1` — documentation patch (published)
@@ -329,7 +331,7 @@ All items below require a new ADR, phase-specific authorization, tests and docum
 
 ### Mini-notation and diagnostics
 
-- [ ] Evaluate step semantic tokens only with pinned evidence, a frozen legend contract and no inferred sample identity or runtime pitch (ADR-117). `tree-sitter-strudel@2.2.1` already provides `mini_*` nodes and `@mini.*` query captures; the server currently projects them out under ADR-141, so future work must decide whether to consume upstream captures under a new contract rather than duplicate them.
+- [ ] Evaluate step semantic tokens only with pinned evidence, a frozen legend contract and no inferred sample identity or runtime pitch (ADR-117). `tree-sitter-strudel@3.0.2` already provides `mini_*` nodes and `@mini.*` query captures; the server currently projects them out under ADR-141, so future work must decide whether to consume upstream captures under a new contract rather than duplicate them.
 - [ ] Evaluate new mini-notation diagnostics only with exact ranges, pinned lexer evidence and live-edit suppression fixtures (ADR-091). The upstream grammar recognises more mini constructs but emits no diagnostics; do not repurpose formatter diagnostics as language diagnostics.
 - [ ] Evaluate causal diagnostic suppression and additional quick fixes only with before/after no-cascade fixtures (ADR-119).
 
@@ -358,7 +360,7 @@ All items below require a new ADR, phase-specific authorization, tests and docum
 
 ## Watch items
 
-- Upstream fixes for `%` modulo and `??` nullish coalescing in a released `tree-sitter-strudel` version; revisit only with new evidence under a new ADR.
+- Resolved by ADR-204: `tree-sitter-strudel@3.0.2` fixed `%`, `??`, `&&`, `||`, `?.` and Unicode identifiers, closing the former upstream gap watch item; published `1.8.0` remains on `2.2.1` with those gaps accepted.
 - Future `strudel-formatter` releases: review licence, parser pins, API compatibility and formatting behaviour before any upgrade.
 - New authoritative Strudel source versions: deliberate metadata regeneration, corpus rerun and SemVer assessment before changing the supported snapshot.
 - npm trusted-publishing, protected-environment and dist-tag policy changes; no workflow or registry mutation without explicit authorization.

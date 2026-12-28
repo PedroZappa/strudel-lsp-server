@@ -219,15 +219,59 @@ void test('accepts sequenced Euclidean mini-notation added in parser 2.2.1', () 
   }
 });
 
-void test('keeps unsupported host operators as upstream parser gaps', () => {
+void test('parses previously unsupported host operators cleanly in parser 3.0.2', () => {
   const adapter = createSyntaxAdapter();
-  const texts = ['const x = 5 % 2;', 'const y = value ?? 1;'];
+  const texts = [
+    'const x = 5 % 2;',
+    'const y = value ?? 1;',
+    'const z = a && b || c;',
+    'const o = obj?.prop;',
+    'const u = obj?.prop ?? 1;',
+    'let n = 1; n += 2; n ??= 3;',
+  ];
 
   for (const text of texts) {
     const document = adapter.parse(snapshot(text));
-    assert.equal(document.hasErrors, true, text);
-    assert.ok(findNodes(document.root, 'error').length > 0, text);
+    assert.equal(document.hasErrors, false, text);
+    assert.equal(findNodes(document.root, 'error').length, 0, text);
   }
+});
+
+void test('parses non-ASCII JavaScript identifiers in declarations and template substitutions', () => {
+  const adapter = createSyntaxAdapter();
+  const texts = ['const café = "bd sd";', 's(`${café}`)'];
+
+  for (const text of texts) {
+    const document = adapter.parse(snapshot(text));
+    assert.equal(document.hasErrors, false, text);
+    assert.equal(findNodes(document.root, 'error').length, 0, text);
+  }
+
+  const declaration = adapter.parse(snapshot('const café = "bd sd";'));
+  assert.deepEqual(
+    findNodes(declaration.root, 'identifier').map((node) => node.text),
+    ['café'],
+  );
+  const template = adapter.parse(snapshot('s(`${café}`)'));
+  assert.deepEqual(
+    findNodes(template.root, 'identifier').map((node) => node.text),
+    ['s', 'café'],
+  );
+  assert.equal(findNodes(template.root, 'templateSubstitution').length, 1);
+});
+
+void test('exposes the assignment_expression operator as an anonymous child', () => {
+  const adapter = createSyntaxAdapter();
+  const document = adapter.parse(snapshot('let n = 1; n += 2;'));
+
+  assert.equal(document.hasErrors, false);
+  const assignments = findNodes(document.root, 'assignmentExpression');
+  assert.equal(assignments.length, 1);
+  assert.equal(assignments[0].text, 'n += 2');
+  const operators = assignments[0].children
+    .filter((child) => !child.named)
+    .map((child) => child.text);
+  assert.deepEqual(operators, ['+=']);
 });
 
 void test('projects 2.1.0 mini-notation nodes out of the stable syntax tree', () => {

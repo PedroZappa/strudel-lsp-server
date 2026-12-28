@@ -194,7 +194,7 @@ Cross-file definition and references require an explicit relative import ending 
 - Incomplete expressions, partial chains and unfinished mini notation are generally ignored rather than reported. This protects a live performance from misleading cascades.
 - Unresolved runtime globals and sample names are not treated as errors because they may be injected outside the document.
 - Pattern evaluation is out of scope. No provider claims playback, scheduler, mute or runtime state.
-- Two upstream parser gaps remain accepted: `%` modulo in JavaScript expressions and `??` nullish coalescing. Semantic analysis continues for affected documents.
+- The working-tree `1.9.0` candidate pins `tree-sitter-strudel@3.0.2`, so `%` modulo, `??` nullish coalescing, `&&`, `||`, `?.`, compound assignments and non-ASCII JavaScript identifiers parse cleanly (ADR-204). Published `1.8.0` still pins `2.2.1`, where `%` and `??` remain accepted upstream gaps while semantic analysis continues for affected documents.
 - Only stdio transport is provided; there is no TCP mode in the published server.
 - Performance reports are advisory measurements, not editor-latency guarantees. See [PERFORMANCE.md](PERFORMANCE.md).
 
@@ -207,7 +207,7 @@ Cross-file definition and references require an explicit relative import ending 
 | Diagnostics are missing      | Incomplete input is intentionally quiet. Check `diagnostics.enabled` and per-code severity overrides.                                                                 |
 | Cross-file navigation fails  | Ensure a workspace root is open and the import is an explicit relative `.strudel` path to an exported declaration.                                                    |
 | Inlay hints absent           | Set `strudelLsp.inlayHints.enabled` to `true` and ensure the symbol has a known Strudel type.                                                                         |
-| Parser errors on `%` or `??` | These are accepted upstream grammar gaps; the server still analyses the rest of the document.                                                                         |
+| Parser errors on `%` or `??` | Fixed in the working-tree `3.0.2` parser pin; on published `1.8.0` these are accepted upstream grammar gaps and the server still analyses the rest of the document.   |
 | Server exits immediately     | Verify Node 24 or 26 and npm 11.x, and run the executable directly to see stderr output.                                                                              |
 
 ## 12. Reporting problems
@@ -272,18 +272,18 @@ Unclosed groups, trailing operators and unsupported characters are intentionally
 
 ## 17. Compatibility matrix
 
-| Component                    | Version or target                                                                                  |
-| ---------------------------- | -------------------------------------------------------------------------------------------------- |
-| Package                      | `strudel-lsp-server@1.5.0`                                                                         |
-| Node.js                      | `^24.0.0 \|\| ^26.0.0`                                                                             |
-| npm                          | `>=11 <12`                                                                                         |
-| Validated platforms          | Linux x64 (glibc), macOS arm64, Windows x64                                                        |
-| Best-effort parser prebuilds | Linux arm64, macOS x64, Windows arm64                                                              |
-| Strudel snapshot             | `1.3.0`                                                                                            |
-| JSDoc metadata source        | `@strudel/reference@1.2.2`                                                                         |
-| Parser                       | `tree-sitter-strudel@2.1.1` with `tree-sitter@0.25.1` (published in `1.3.0`; `1.2.x` uses `2.1.0`) |
-| Formatter                    | `strudel-formatter@0.2.0`                                                                          |
-| Licence                      | AGPL-3.0-or-later                                                                                  |
+| Component                    | Version or target                                                                            |
+| ---------------------------- | -------------------------------------------------------------------------------------------- |
+| Package                      | `strudel-lsp-server@1.9.0` (working-tree candidate; `1.8.0` is the latest published release) |
+| Node.js                      | `^24.0.0 \|\| ^26.0.0`                                                                       |
+| npm                          | `>=11 <12`                                                                                   |
+| Validated platforms          | Linux x64 (glibc), macOS arm64, Windows x64                                                  |
+| Best-effort parser prebuilds | Linux arm64, macOS x64, Windows arm64                                                        |
+| Strudel snapshot             | `1.3.0`                                                                                      |
+| JSDoc metadata source        | `@strudel/reference@1.2.2`                                                                   |
+| Parser                       | `tree-sitter-strudel@3.0.2` with `tree-sitter@0.25.1` (published `1.8.0` uses `2.2.1`)       |
+| Formatter                    | `strudel-formatter@0.3.1` (published `1.8.0` uses `0.2.0`)                                   |
+| Licence                      | AGPL-3.0-or-later                                                                            |
 
 ## 18. Frequently asked questions
 

@@ -62,9 +62,9 @@ function adrSection(number: number): string {
 
 void test('Phase 18 records the accepted pins and dependency-update policy', () => {
   assert.deepEqual(packageJson.dependencies, {
-    'strudel-formatter': '0.2.0',
+    'strudel-formatter': '0.3.1',
     'tree-sitter': '0.25.1',
-    'tree-sitter-strudel': '2.2.1',
+    'tree-sitter-strudel': '3.0.2',
     'vscode-languageserver': '11.0.1',
     'vscode-languageserver-textdocument': '1.0.16',
   });
@@ -105,27 +105,28 @@ void test('Phase 18 records the accepted pins and dependency-update policy', () 
 
 void test('Phase 18 pins and Phase 28 records the current corpus baseline', () => {
   assert.equal(corpusReport.source.version, '1.2.2');
-  assert.equal(corpusReport.layers.parser, '2.2.1');
+  assert.equal(corpusReport.layers.parser, '3.0.2');
   // ADR-187/188/189 and ADR-201 deliberately refreshed the catalog hash after
   // adding the curated web-REPL, precision, sample-name and Kabelsalat fact
   // layers; parser facts and invariants are unchanged.
   assert.match(corpusReport.layers.catalog, /^strudel-1\.3\.0:983a9e82$/);
   assert.ok(Object.values(corpusReport.checks).every(Boolean));
   assert.equal(corpusReport.corpus.examples, 484);
-  assert.equal(corpusReport.totals.cleanParses, 482);
-  assert.equal(corpusReport.totals.parsesWithErrors, 2);
-  assert.equal(corpusReport.totals.errorNodes, 2);
+  // ADR-204 upgraded the parser to 3.0.2, closing the last two corpus gaps.
+  assert.equal(corpusReport.totals.cleanParses, 484);
+  assert.equal(corpusReport.totals.parsesWithErrors, 0);
+  assert.equal(corpusReport.totals.errorNodes, 0);
   assert.equal(corpusReport.totals.missingNodes, 0);
   // ADR-201 added the Kabelsalat `S` fact: +2 symbols and -3 unresolved references.
+  // ADR-204's clean parses of `filterHaps` and `register` add 5 references and
+  // 2 unresolved references from their previously rejected host expressions.
   assert.equal(corpusReport.totals.symbols, 1805);
-  assert.equal(corpusReport.totals.references, 2165);
-  assert.equal(corpusReport.totals.unresolvedReferences, 289);
+  assert.equal(corpusReport.totals.references, 2170);
+  assert.equal(corpusReport.totals.unresolvedReferences, 291);
   assert.equal(corpusReport.totals.miniNotationArguments, 485);
-  assert.equal(corpusReport.parserGaps.length, 2);
-  assert.deepEqual(corpusReport.parserGaps.map((gap) => gap.name).sort(), [
-    'filterHaps',
-    'register',
-  ]);
+  assert.equal(corpusReport.totals.miniNotationAstNodes, 2415);
+  assert.equal(corpusReport.parserGaps.length, 0);
+  assert.deepEqual(corpusReport.parserGaps, []);
 
   const phase18Adr = adrSection(65).split('## ADR-066')[0] ?? '';
   assert.match(phase18Adr, /1,308 unresolved references are an accepted conservative baseline/);
@@ -148,12 +149,18 @@ void test('ADR-122 records the 2.0.3 parser revisit and remaining upstream gaps'
   assert.match(developmentNotes, /ADR-122/);
   assert.match(validationReadme, /ADR-122/);
   assert.match(lspFeatures, /ADR-122/);
-  assert.equal(packageJson.dependencies['tree-sitter-strudel'], '2.2.1');
-  assert.equal(packageJson.version, '1.8.0');
-  assert.deepEqual(corpusReport.parserGaps.map((gap) => gap.name).sort(), [
-    'filterHaps',
-    'register',
-  ]);
+  assert.equal(packageJson.dependencies['tree-sitter-strudel'], '3.0.2');
+  assert.equal(packageJson.version, '1.9.0');
+  assert.deepEqual(corpusReport.parserGaps, []);
+});
+
+void test('ADR-204 records the parser 3.0.2 and formatter 0.3.1 upgrade', () => {
+  const adr = adrSection(204);
+  assert.match(adr, /^## ADR-204 — Upgrade parser to 3\.0\.2 and formatter to 0\.3\.1$/m);
+  assert.match(adr, /484 clean parses and zero parser gaps/);
+  assert.match(adr, /single `tree-sitter-strudel@3\.0\.2`/);
+  assert.match(parserIntegration, /Upgrade to 3\.0\.2 and 0\.3\.1 \(2026-12-28, ADR-204\)/);
+  assert.match(readme, /`tree-sitter-strudel@3\.0\.2`/);
 });
 
 void test('Phase 20 records conservative semantic depth and additive signatures', () => {

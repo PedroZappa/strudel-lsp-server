@@ -1,6 +1,6 @@
 # Parser Integration
 
-Status: **version 2.1.0 published in `1.2.0`; version 2.1.1 pinned for `1.3.0`–`1.6.0` under ADR-152; version 2.2.1 pinned in the working tree under ADR-181. Compatibility, adapter projection, real-corpus revalidation, resolved string-comment gap, remaining upstream operator gaps and AGPL licensing policy resolved. Version 2.0.3 evidence remains historical under ADR-122.**
+Status: **version 2.1.0 published in `1.2.0`; version 2.1.1 pinned for `1.3.0`–`1.6.0` under ADR-152; version 2.2.1 published in `1.7.0` and `1.8.0` under ADR-181/186; version 3.0.2 pinned in the working tree under ADR-204. Compatibility, adapter projection, real-corpus revalidation and AGPL licensing policy resolved; the former upstream operator and Unicode-identifier gaps are closed in the working tree while remaining historical for published releases. Version 2.0.3 evidence remains historical under ADR-122.**
 
 Authority: `AGENTS.md` section 3, "Tree-sitter integration".
 
@@ -45,17 +45,18 @@ Current resolution (2026-12-22): `tree-sitter-strudel@2.2.1` declares `AGPL-3.0-
 
 ## Adopted versions and provenance (updated 2026-12-04)
 
-| Item                    | Value                                                                                             |
-| ----------------------- | ------------------------------------------------------------------------------------------------- |
-| Parser package          | `tree-sitter-strudel@2.2.1` (working tree; published `1.6.0` pins `2.1.1`)                        |
-| Parser repository       | `git+https://github.com/pedrozappa/tree-sitter-strdl.git`                                         |
-| Parser tarball          | `https://registry.npmjs.org/tree-sitter-strudel/-/tree-sitter-strudel-2.2.1.tgz`                  |
-| Parser integrity        | `sha512-t1GhgoyQPShLK0emqig5SdhCXmnWBccZ1Zwuhh5Ol8k+B2i80oBmlzwcSfLVVEQAAf+uss2soo6y+0qbCvwTWA==` |
-| Parser SHA-1            | `f5e6b7188cc82b5d08c3a0bd3d84a4f443657025`                                                        |
-| Parser declared licence | `AGPL-3.0-or-later` in `package.json`; AGPL `LICENSE` file — consistent                           |
-| Tree-sitter runtime     | `tree-sitter@0.25.1`                                                                              |
-| Runtime integrity       | `sha512-mrcEdkYtHfrK1A6fs3O6FxkBo0Qig5XUXqHhxUOQu0bmPo00QF4XaSx4edpazdHwxnSCjlGKGgIqWdaN4dvTLA==` |
-| Runtime peer range      | `tree-sitter@^0.25.0` — accurate for the 0.25 runtime family                                      |
+| Item                    | Value                                                                                                                                                                              |
+| ----------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Parser package          | `tree-sitter-strudel@3.0.2` (working tree; published `1.8.0` pins `2.2.1`, `1.6.0` pins `2.1.1`)                                                                                   |
+| Parser repository       | `git+https://github.com/pedrozappa/tree-sitter-strdl.git`                                                                                                                          |
+| Parser tarball          | `https://registry.npmjs.org/tree-sitter-strudel/-/tree-sitter-strudel-3.0.2.tgz`                                                                                                   |
+| Parser integrity        | `sha512-L+fNFMHy+1GiYFQhXPCYQnNpdwcZUFkpIr9QpPC0YqQkEedCMzasC8dGTvyKEAwIz8CjnCufeg6ET/W7ew5DBA==`                                                                                  |
+| Parser SHA-1            | `fe0976e05936746e1c0c08107510d92085686502`                                                                                                                                         |
+| Formatter package       | `strudel-formatter@0.3.1` (`sha512-kfGYj32Or4n86RPmC9+ImXKA7kDn+/vMtehrOjtmF51flGzB7VwG6BMMv047we0kV4xADJIiHrigT4fipMoRqQ==`, `AGPL-3.0-or-later`; published `1.8.0` pins `0.2.0`) |
+| Parser declared licence | `AGPL-3.0-or-later` in `package.json`; AGPL `LICENSE` file — consistent                                                                                                            |
+| Tree-sitter runtime     | `tree-sitter@0.25.1`                                                                                                                                                               |
+| Runtime integrity       | `sha512-mrcEdkYtHfrK1A6fs3O6FxkBo0Qig5XUXqHhxUOQu0bmPo00QF4XaSx4edpazdHwxnSCjlGKGgIqWdaN4dvTLA==`                                                                                  |
+| Runtime peer range      | `tree-sitter@^0.25.0` — accurate for the 0.25 runtime family                                                                                                                       |
 
 Both versions are pinned exactly in `package.json` and recorded in `package-lock.json`.
 
@@ -202,3 +203,11 @@ The check runs as `npm run validate:corpus` or `make validate-corpus`, with deli
 - [x] Re-run compatibility validation deliberately on every parser upgrade.
 - [x] Revisit the accepted parser gaps only after an upstream release fixes them. ADR-122 records the 2.0.3 string-comment fix, the regenerated corpus evidence and the remaining `%` and `??` gaps without vendoring the grammar.
 - [x] Resolve AGPL-3.0 licensing implications of `tree-sitter-strudel@2.0.2` before redistributing the parser package. The 2.0.2 package declares AGPL-3.0-only consistently in both metadata and LICENSE, and ADR-032 aligns the published project with that identifier. The 2.0.3 metadata and bundled licence remain consistent.
+
+## Upgrade to 3.0.2 and 0.3.1 (2026-12-28, ADR-204)
+
+ADR-204 upgrades the working-tree pins to `tree-sitter-strudel@3.0.2` (integrity `sha512-L+fNFMHy+1GiYFQhXPCYQnNpdwcZUFkpIr9QpPC0YqQkEedCMzasC8dGTvyKEAwIz8CjnCufeg6ET/W7ew5DBA==`, `AGPL-3.0-or-later`) and `strudel-formatter@0.3.1` (integrity `sha512-kfGYj32Or4n86RPmC9+ImXKA7kDn+/vMtehrOjtmF51flGzB7VwG6BMMv047we0kV4xADJIiHrigT4fipMoRqQ==`, `AGPL-3.0-or-later`), keeping `tree-sitter@0.25.1` and resolving exactly one deduped parser in `package-lock.json`. No named node types were added; the ADR-141 stable `SyntaxKind` projection and `src/features/formatting.ts` adapter are unchanged.
+
+The grammar now requires `assignment_expression.operator` (supporting `=`, `+=`, `-=`, `*=`, `/=`, `%=`, `&&=`, `||=`, `??=`), widens `binary_expression.operator` with `%`, `&&`, `||` and `??`, supports `?.` optional chaining, and uses Unicode-aware identifier patterns. This closes the gaps formally accepted historically in ADR-065, ADR-122 and ADR-200/202 for the working tree; those ADRs and published `1.8.0` (`tree-sitter-strudel@2.2.1`) remain historical evidence.
+
+`scripts/validate-corpus.mjs` now expects `EXPECTED_PARSER_VERSION = '3.0.2'`, and `validation/real-corpus.json` was deliberately regenerated with `npm run validate:corpus:write`: catalog `strudel-1.3.0:983a9e82`, 484 examples, 484 clean parses, zero parser gaps, zero error and missing nodes, 1,805 symbols, 2,170 references, 291 unresolved references, 485 mini-notation arguments, 2,415 recovery AST nodes, 484 incremental clean parses and zero range/incremental invariant failures. The two former gap examples (`filterHaps` with `%` and `register` with `??`) now parse cleanly. `test/parser/syntaxAdapter.test.ts` replaces the former upstream-gap assertions with clean-parse coverage for `%`, `??`, `&&`, `||`, `?.`, compound assignments, Unicode identifiers and the anonymous `assignment_expression.operator` child. Known blocker: the `3.0.2` tarball contains 20 files and no `prebuilds/`, so `npm run verify:package` and `npm run verify:consumer` fail in `--ignore-scripts` mode at `checkParserBinding` (`ENOENT` for `prebuilds/linux-x64/tree-sitter-strudel.node`), while installs with scripts enabled compile via `node-gyp-build`. The prebuild verification contract was not weakened; a new upstream parser release with prebuilds is required before publication. No version tag, publication or registry mutation was performed.

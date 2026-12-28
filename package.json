@@ -3,7 +3,7 @@
   "description": "Editor-agnostic Language Server Protocol implementation for Strudel",
   "author": "Zedro",
   "license": "AGPL-3.0-or-later",
-  "version": "1.8.0",
+  "version": "1.9.0",
   "type": "module",
   "engines": {
     "node": "^24.0.0 || ^26.0.0",
@@ -77,9 +77,9 @@
     }
   },
   "dependencies": {
-    "strudel-formatter": "0.2.0",
+    "strudel-formatter": "0.3.1",
     "tree-sitter": "0.25.1",
-    "tree-sitter-strudel": "2.2.1",
+    "tree-sitter-strudel": "3.0.2",
     "vscode-languageserver": "11.0.1",
     "vscode-languageserver-textdocument": "1.0.16"
   },

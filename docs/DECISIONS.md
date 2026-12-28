@@ -5117,3 +5117,30 @@ Consequences:
 
 - `src/features/formatting.ts`, capability advertisement, configuration keys, and formatting behaviour are unchanged by this decision; ADR-196 remains authoritative for narrow edits.
 - `strudel-formatter` ADR-017 and roadmap F-5/F-6 record the matching decisions; published `1.8.0` remains immutable.
+
+## ADR-204 — Upgrade parser to 3.0.2 and formatter to 0.3.1
+
+Status: accepted on 2026-12-28 for the working-tree `1.9.0` candidate. This decision upgrades two exact runtime pins, regenerates real-corpus evidence and updates current-state documentation and tests. It does not authorize a Git tag, GitHub release, `npm publish`, deprecation, dist-tag change or any other registry mutation; `1.8.0` remains the latest published release.
+
+Problem: published `1.8.0` pinned `tree-sitter-strudel@2.2.1` and `strudel-formatter@0.2.0`. The host grammar rejected valid ES2022 `%` modulo, `??` nullish coalescing, `&&`, `||`, `?.` optional chaining and non-ASCII JavaScript identifiers, leaving two accepted corpus gaps (`filterHaps` with `%` and `register` with `??`) under ADR-065/122/200/202. Those gaps forced warning `syntax-error` diagnostics on valid Strudel compositions while semantic analysis continued for the rest of the document.
+
+Evidence:
+
+- `tree-sitter-strudel@3.0.2` is published with integrity `sha512-L+fNFMHy+1GiYFQhXPCYQnNpdwcZUFkpIr9QpPC0YqQkEedCMzasC8dGTvyKEAwIz8CjnCufeg6ET/W7ew5DBA==` and `AGPL-3.0-or-later`; `strudel-formatter@0.3.1` is published with integrity `sha512-kfGYj32Or4n86RPmC9+ImXKA7kDn+/vMtehrOjtmF51flGzB7VwG6BMMv047we0kV4xADJIiHrigT4fipMoRqQ==` and `AGPL-3.0-or-later`. `npm install --save-exact` and `npm ls` confirm a single `tree-sitter-strudel@3.0.2` resolution with no nested duplicate and `tree-sitter@0.25.1` unchanged.
+- `node_modules/tree-sitter-strudel/grammar.js` now requires `assignment_expression.operator` (`=`, `+=`, `-=`, `*=`, `/=`, `%=`, `&&=`, `||=`, `??=`), widens `binary_expression.operator` with `%`, `&&`, `||` and `??`, supports `?.`, and uses Unicode-aware `identifier` patterns (`/[\p{ID_Start}_$][\p{ID_Continue}$\u200c\u200d]*/u`). No named node types were added, so the ADR-141 `SyntaxKind` projection remains valid.
+- `test/parser/syntaxAdapter.test.ts` replaces the former upstream-gap assertions with clean-parse coverage for `%`, `??`, `&&`, `||`, `?.`, compound assignments, Unicode identifiers and the anonymous `assignment_expression.operator` child; `npm run test:parser` passes 18/18.
+- Deliberate regeneration with `npm run validate:corpus:write` under `EXPECTED_PARSER_VERSION = '3.0.2'` records catalog `strudel-1.3.0:983a9e82`, 484 examples, 484 clean parses and zero parser gaps, zero error and missing nodes, 1,805 symbols, 2,170 references (+5 from the formerly rejected host expressions), 291 unresolved references (+2), 485 mini-notation arguments, 2,415 recovery AST nodes, 484 incremental clean parses and zero range/incremental invariant failures. `npm run validate:corpus` reproduces the report byte-for-byte.
+
+Decision:
+
+1. Upgrade `package.json` and `package-lock.json` to `strudel-lsp-server@1.9.0`, `tree-sitter-strudel@3.0.2` and `strudel-formatter@0.3.1`, pinning all three exactly and keeping a single deduped parser.
+2. Set `EXPECTED_PARSER_VERSION = '3.0.2'` in `scripts/validate-corpus.mjs` and regenerate `validation/real-corpus.json` deliberately.
+3. Update current-state pins, gap wording, test assertions, `docs/RELEASES.md` and `CHANGELOG.md` for the working-tree `1.9.0` candidate while preserving historical ADR-065/122/141/181/186/200/202 text, published `1.8.0` evidence, release notes and immutable dated verification sections.
+4. Keep the grammar as an external dependency with no vendoring or patching, keep the ADR-141 stable syntax projection, the ADR-196 narrow-diff formatting boundary, the frozen capability matrix, configuration surface and seven diagnostic codes unchanged.
+
+Consequences:
+
+- The two former corpus gaps (`filterHaps` and `register`) now parse cleanly, and the accepted upstream operator/identifier gaps from ADR-065/122/200/202 are closed in the working tree while remaining historical for published `1.8.0`.
+- Current-state contract tests pin `1.9.0`, `3.0.2`, `0.3.1` and the new corpus totals; unpublished candidate status is asserted explicitly so no fabricated release notes or publication report are introduced.
+- `tree-sitter-strudel@3.0.2` ships native prebuilds (`prebuilds/linux-x64/` and `prebuilds/linux-arm64/`), so `npm run verify:package` and `npm run verify:consumer` pass in `--ignore-scripts` mode without weakening the verifier. Other platforms compile via `node-gyp-build` when install scripts are enabled.
+- No version tag, publication or registry mutation was performed; a future release still requires its own explicit authorization under ADR-063 and ADR-125.

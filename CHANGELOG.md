@@ -8,6 +8,21 @@ Version `0.3.0` was published on 2026-11-27 from tag `v0.3.0` at commit `b3451e2
 
 No changes are recorded here yet.
 
+## [1.9.0] - 2026-12-28
+
+Working-tree candidate only; no tag, GitHub release or npm publication has been performed. `1.8.0` remains the latest published release. ADR-204 records the dependency upgrade and corpus evidence.
+
+### Changed
+
+- Upgraded the exact runtime pins to `tree-sitter-strudel@3.0.1` (`sha512-JSSFrRBLvcmITaSc0RzRyz5eS/UrazT9/5Vk8U1R87WMSpp5r0wNDthVOjTa1z8VPPlgJKt1mlozGBl0DndgHA==`) and `strudel-formatter@0.3.1` (`sha512-kfGYj32Or4n86RPmC9+ImXKA7kDn+/vMtehrOjtmF51flGzB7VwG6BMMv047we0kV4xADJIiHrigT4fipMoRqQ==`), both `AGPL-3.0-or-later`, resolving exactly one deduped parser in `package-lock.json`.
+- Deliberately regenerated `validation/real-corpus.json` under `3.0.2`: catalog `strudel-1.3.0:983a9e82`, 484 examples, 484 clean parses, zero parser gaps, zero error or missing nodes, 1,805 symbols, 2,170 references, 291 unresolved references, 485 mini-notation arguments, 2,415 recovery AST nodes and zero range/incremental invariant failures. The former `filterHaps` (`%`) and `register` (`??`) gaps now parse cleanly.
+- Replaced the former upstream-gap parser tests with clean-parse coverage for `%`, `??`, `&&`, `||`, `?.`, compound assignments, Unicode identifiers and the `assignment_expression.operator` anonymous child. No named node types were added; the ADR-141 stable syntax projection and formatting adapter are unchanged.
+
+### Known issues
+
+- Published `1.8.0` still pins `tree-sitter-strudel@2.2.1` and retains the accepted `%`, `??`, `&&`, `||`, `?.` and non-ASCII identifier gaps; those are closed only in this candidate.
+- Conservative unresolved references (291 in the regenerated corpus), document-scoped rename, bounded on-demand workspace navigation and advisory performance measurements remain unchanged. No advertised capability, trigger character, configuration key, diagnostic code or supported platform changed.
+
 ## [1.8.0] - 2026-12-25
 
 Published on 2026-12-25 from tag `v1.8.0` at commit `d48196197769f265a9e62fd25dc070c765de51e3` under ADR-192, ADR-193 and ADR-194 with `pedrozappa` as operator. Phases 37–41 are accepted as an additive MINOR on top of published `1.7.0`: the advertised capability matrix, configuration keys and defaults, diagnostic codes and supported platform floor are unchanged. Full user-facing notes are in `.github/RELEASE_NOTES_v1.8.0.md`. Published `1.7.0` and earlier releases remain immutable on `strudel-formatter@0.1.0`.
