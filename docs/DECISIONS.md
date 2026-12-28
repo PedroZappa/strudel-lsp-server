@@ -5095,3 +5095,25 @@ Consequences:
 
 - Issue #3's actionable false positives (`setcps`, `S`) are resolved on HEAD; documentation ambiguity and undocumented grammar gaps are corrected; remaining items are explicit, justified boundaries rather than unresolved bugs in this server.
 - Published `1.8.0` remains immutable; no tag or publication is authorized by this decision.
+
+## ADR-203 — F-5/F-6 formatting boundary: server-side narrow diff and deferred option exposure
+
+Status: accepted on 2026-12-28 by operator decision following `strudel-formatter` F-5/F-6 and ADR-016. No capability, configuration key, diagnostic code, dependency pin, package version, tag or publication changes.
+
+Problem: `strudel-formatter` roadmap F-5 asks both projects to confirm whether the formatter should expose `smallestSafeEnclosingRegion` offsets or narrow-edit results directly, or keep the server-side minimal diff (ADR-196). F-6 asks the server to accept or defer exposing a subset of existing formatter options (`printWidth`, `chainStyle`) through LSP configuration, as evaluated in `strudel-formatter` ADR-016.
+
+Evidence:
+
+- ADR-196: the minimal UTF-16 prefix/suffix diff with surrogate-pair adjustment already produces a single narrow `TextEdit` equal to the formatter result, with CRLF and emoji fixtures and passing feature, stdio and LSP protocol tests. Region offsets remain internal in `strudel-formatter@0.2.0`; `FormatResult` exposes no range field.
+- ADR-034/052/063: the v1 capability and configuration contracts are frozen. Formatting maps only standard LSP `tabSize`/`insertSpaces` to `tabWidth`/`useTabs`, and no custom formatting setting exists.
+- `strudel-formatter` ADR-016 evaluated exposure and found `printWidth` and `chainStyle` to be safe existing candidates, but no demonstrated editor requirement currently justifies widening the frozen settings surface.
+
+Decision:
+
+1. F-5: keep ADR-196's server-side minimal diff as the agreed narrow-edit boundary. Do not request or depend on upstream region-offset exports; `strudel-formatter` keeps `smallestSafeEnclosingRegion` internal and makes no new export.
+2. F-6: defer exposure of additional formatter options through LSP configuration. If a concrete editor requirement arises later, introduce a narrow subset (`printWidth` and `chainStyle` first) through a separate additive-MINOR ADR under ADR-063, with configuration contract tests and documentation, without adding formatter options.
+
+Consequences:
+
+- `src/features/formatting.ts`, capability advertisement, configuration keys, and formatting behaviour are unchanged by this decision; ADR-196 remains authoritative for narrow edits.
+- `strudel-formatter` ADR-017 and roadmap F-5/F-6 record the matching decisions; published `1.8.0` remains immutable.
