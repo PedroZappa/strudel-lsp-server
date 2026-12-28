@@ -66,7 +66,7 @@ Formatting follows the client's standard `tabSize` and `insertSpaces` options; t
 
 The published capability matrix includes incremental sync, diagnostics, completion and resolution, hover, signature help, definition, references, document and workspace symbols, rename, code actions, whole-document and range formatting, semantic tokens, folding, selection ranges, inlay hints, call hierarchy and document highlight. Pull diagnostics and semantic-token range/delta are negotiated when the client supports them.
 
-Diagnostics remain conservative on incomplete input; unresolved runtime globals and sample names are not errors. Rename is document-scoped, workspace navigation uses a bounded on-demand scan rather than a persistent index, and only stdio transport is provided. `%` modulo and `??` nullish coalescing remain accepted upstream parser gaps. Full details are in [LSP_FEATURES.md](docs/LSP_FEATURES.md) and the [user manual](docs/USER_MANUAL.md#10-live-coding-guidance-and-limitations).
+Diagnostics remain conservative on incomplete input; unresolved runtime globals and sample names are not errors. Rename is document-scoped, workspace navigation uses a bounded on-demand scan rather than a persistent index, and only stdio transport is provided. `%` modulo, `??` nullish coalescing, `&&`, `||`, `?.` and non-ASCII JavaScript identifiers are known upstream parser gaps: Acorn accepts them, but the pinned grammar rejects them and emits `syntax-error` while semantic analysis continues for the rest of the document. Full details are in [LSP_FEATURES.md](docs/LSP_FEATURES.md), [KNOWN_ISSUES.md](docs/KNOWN_ISSUES.md) and the [user manual](docs/USER_MANUAL.md#10-live-coding-guidance-and-limitations).
 
 ## Development
 

@@ -14,6 +14,7 @@ import {
   HYDRA_CHAIN_FACTS,
   HYDRA_GLOBAL_FACTS,
   HYDRA_PROVENANCE,
+  STRUDEL_KABELSALAT_FACTS,
   STRUDEL_RUNTIME_FACTS,
   STRUDEL_SAMPLE_FACTS,
   STRUDEL_UPSTREAM_FACTS,
@@ -177,7 +178,12 @@ void test('Hydra facts never enter the Strudel snapshot or Pattern-method index'
       {
         generated: generatedMetadata,
         manual: manualSemanticSnapshot,
-        runtime: [...STRUDEL_RUNTIME_FACTS, ...STRUDEL_UPSTREAM_FACTS, ...STRUDEL_SAMPLE_FACTS],
+        runtime: [
+          ...STRUDEL_RUNTIME_FACTS,
+          ...STRUDEL_UPSTREAM_FACTS,
+          ...STRUDEL_KABELSALAT_FACTS,
+          ...STRUDEL_SAMPLE_FACTS,
+        ],
       },
     ],
   });

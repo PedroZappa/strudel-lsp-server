@@ -19,7 +19,7 @@
   "layers": {
     "parser": "2.2.1",
     "parserIntegrity": "sha512-t1GhgoyQPShLK0emqig5SdhCXmnWBccZ1Zwuhh5Ol8k+B2i80oBmlzwcSfLVVEQAAf+uss2soo6y+0qbCvwTWA==",
-    "catalog": "strudel-1.3.0:ab7c1e9e"
+    "catalog": "strudel-1.3.0:983a9e82"
   },
   "checks": {
     "pinnedSource": true,
@@ -38,9 +38,9 @@
     "parsesWithErrors": 2,
     "errorNodes": 2,
     "missingNodes": 0,
-    "symbols": 1803,
+    "symbols": 1805,
     "references": 2165,
-    "unresolvedReferences": 292,
+    "unresolvedReferences": 289,
     "miniNotationArguments": 485,
     "miniNotationAstNodes": 2415,
     "miniNotationIssues": {},

@@ -6,10 +6,12 @@ Authority: `AGENTS.md` sections 2–18, the specifications under `docs/`, and th
 
 ## Active work (opened 2026-12-28)
 
-Proposed from a cross-project status review. None of these items is authorized
-for implementation; each needs a phase-specific decision under the planning
-gates above. The current-state evidence is the published `v1.8.0` record
-(ADR-194) and the repository as checked out on 2026-12-28.
+Proposed from a cross-project status review. A-1 through A-5 were authorized
+and completed on 2026-12-28 under ADR-195–199; the issue #3 items below were
+authorized and implemented on the same day under ADR-200–202. Any further
+proposal still needs a phase-specific decision under the planning gates above.
+The current-state evidence is the published `v1.8.0` record (ADR-194) plus
+ADR-195–202.
 
 - **A-1 (P1): narrow formatting edits at the server boundary (complete,
   accepted in ADR-196).** The server converted a safe formatter result into a
@@ -45,6 +47,36 @@ gates above. The current-state evidence is the published `v1.8.0` record
   and 26. CI run `52289821107` on commit `7412c8e` recorded a passing
   `Verify (macos-15, Node 24)` full gate; the `macos-15` Node 26 job did not
   acquire a hosted runner and needs a rerun when capacity is available.
+
+### GitHub issue #3 — false diagnostics (triaged and implemented on HEAD)
+
+- **I-1 (P2): documentation PATCH (complete, ADR-200).** Clarified `README.md`
+  so `%` and `??` are explicitly described as known upstream parser gaps
+  rejected by the pinned grammar, enumerated `%`, `??`, `&&`, `||`, `?.` and
+  non-ASCII identifiers in `docs/KNOWN_ISSUES.md`, and documented editor-owned
+  markers such as `_animate`.
+- **I-2 (P1): Kabelsalat `S` fact layer (complete, ADR-201).** Added a
+  provenance-tagged offline fact for `S` from pinned `@strudel/core@1.3.0`
+  `Pattern.K` JSDoc (`src/languageDatabase/kabelsalat.ts`,
+  `docs/KABELSALAT_FACTS.md`), removing the false `unknown-global` on the
+  issue's `K(...)` snippet. Corpus deliberately regenerated to
+  `strudel-1.3.0:983a9e82`; 377/377 tests and benchmarks pass.
+- **I-3 (P2): accepted upstream/editor boundaries (ADR-202).** Host-grammar
+  `syntax-error` suppression is deferred pending upstream grammar support or a
+  dedicated ADR-063/091/119 gate; `_animate` remains an editor-owned marker
+  handled by client-side `strudelLsp.diagnostics.severity` remapping. A triage
+  comment was posted on issue #3.
+
+### Immediate follow-ups (needs operator decision)
+
+- [ ] Commit and push the uncommitted issue #3 remediation (ADR-200–202,
+      `kabelsalat.ts`, corpus refresh, documentation and tests), then decide
+      whether to close issue #3.
+- [ ] Rerun the `macos-15` Node 26 `verify` job when GitHub runner capacity
+      allows, to complete the full non-Linux Node matrix evidence (ADR-199).
+- [ ] Decide whether to prepare a release carrying A-1–A-5 and I-1–I-3; any
+      release requires a separate exact version, tag, commit and operator
+      authorization under ADR-063/065 and the ADR-125 tag-policy preflight.
 
 ## Published baseline
 
@@ -284,7 +316,7 @@ All items below require a new ADR, phase-specific authorization, tests and docum
 
 ### Formatting refinement
 
-- [ ] Map the formatter's existing `smallestSafeEnclosingRegion` result to a narrow `TextEdit` instead of `fullDocumentEdit`, with a before/after diff proof and Unicode/CRLF fixtures. The safe-region detection itself already exists upstream.
+- [x] Map the formatter's existing `smallestSafeEnclosingRegion` result to a narrow `TextEdit` instead of `fullDocumentEdit`, with a before/after diff proof and Unicode/CRLF fixtures. Implemented at the server boundary via a minimal UTF-16 diff (ADR-196) because `strudel-formatter@0.2.0` does not export the region; the formatter's F-2 narrow-edit contract is now documented and pinned upstream.
 - [ ] Evaluate exposing a subset of the formatter's existing options rather than inventing new ones, without changing the narrow server configuration contract.
 
 ### Cross-file and semantic depth
@@ -312,7 +344,7 @@ All items below require a new ADR, phase-specific authorization, tests and docum
 - [x] Convert recursive `descendants` traversal in `src/features/importPathCompletion.ts`, `src/lsp/workspaceNavigation.ts` and `src/features/refactorings.ts` to an iterative bounded walk, collecting import declarations in a single pass (ADR-197).
 - [x] Harden workspace reads against the symlink TOCTOU window with `lstat` plus `O_NOFOLLOW` / `realpath` containment and an injected race test (ADR-197).
 - [ ] Evaluate alias-variable mini-notation parameter-position propagation (for example `const p = s; p("bd")`), with a closed-world safety contract and incremental invalidation evidence; current alias symbols propagate type but not mini-notation argument positions (ADR-190).
-- [ ] Run the full test gate on at least one non-Linux supported OS in CI, in addition to the existing Linux gate and macOS/Windows build-and-package checks.
+- [x] Run the full test gate on at least one non-Linux supported OS in CI: `macos-15` Node 24 passed in run `52289821107` (ADR-199); Node 26 rerun pending runner capacity.
 
 ## Future PATCH candidates
 

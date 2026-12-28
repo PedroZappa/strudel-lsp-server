@@ -284,11 +284,11 @@ void test('ADR-094 refreshes corpus evidence without changing semantics', () => 
     join(repositoryRoot, 'test', 'compatibilityPolicy.test.ts'),
     'utf8',
   );
-  assert.match(compatibilityPolicy, /assert\.equal\(corpusReport\.totals\.symbols, 1803\);/);
+  assert.match(compatibilityPolicy, /assert\.equal\(corpusReport\.totals\.symbols, 1805\);/);
   assert.match(compatibilityPolicy, /assert\.equal\(corpusReport\.totals\.references, 2165\);/);
   assert.match(
     compatibilityPolicy,
-    /assert\.equal\(corpusReport\.totals\.unresolvedReferences, 292\);/,
+    /assert\.equal\(corpusReport\.totals\.unresolvedReferences, 289\);/,
   );
 
   const validationReadme = readFileSync(join(repositoryRoot, 'validation', 'README.md'), 'utf8');

@@ -14,6 +14,7 @@ export {
   HYDRA_PROVENANCE,
 } from './hydra.js';
 export type { HydraFact, HydraFactForm, HydraPackageProvenance, HydraParameter } from './hydra.js';
+export { STRUDEL_KABELSALAT_FACTS, STRUDEL_KABELSALAT_PROVENANCE } from './kabelsalat.js';
 export { createCatalogFromLanguageDatabase } from './semanticCatalog.js';
 export { STRUDEL_RUNTIME_FACTS, STRUDEL_RUNTIME_PROVENANCE } from './strudelRuntime.js';
 export { STRUDEL_UPSTREAM_FACTS, STRUDEL_UPSTREAM_PROVENANCE } from './strudelUpstream.js';

@@ -5043,3 +5043,55 @@ Commit `7412c8e` was pushed to `origin/main` with operator approval. CI run `522
 - **Advisory step:** `Advisory benchmark check` (job `161710329765`) reported a step exit code 1 under `continue-on-error: true` on GitHub-hosted hardware; local `npm run benchmark:check` passed 20/20 baseline workloads. Per ADR-074/065 this is advisory and non-blocking.
 
 A-5's exit criterion is met by the passing `macos-15` Node 24 full gate; the Node 26 macOS job needs a rerun when runner capacity is available. No tag, GitHub release or npm publication was triggered by the branch push.
+
+## ADR-200 — Issue #3 documentation PATCH for parser gaps and editor-owned markers
+
+Status: accepted on 2026-12-28. This decision records the first item of the issue #3 remediation as a documentation-only PATCH. No capability, configuration key, diagnostic code, severity, dependency pin, parser pin, package version, tag or publication is changed.
+
+Problem: issue #3 reported that `README.md:69` said "`%` modulo and `??` nullish coalescing remain accepted upstream parser gaps", which a reader could interpret as "accepted by the parser" rather than "formally accepted known gaps". It also reported valid ES2022 forms rejected by the pinned grammar (`&&`, `||`, `?.`, non-ASCII identifiers) and an informational `unknown-pattern-method` for `strdl.nvim`'s plugin-only `_animate` marker.
+
+Evidence: `node_modules/tree-sitter-strudel/grammar.js:212-250` restricts host binary operators to comparison, `+ -`, `* /` and ternary `?:` plus unary `! -`; `:384` restricts identifiers to `/[A-Za-z_$][\w$]*/`. Acorn in `@strudel/transpiler` accepts all reported forms. A raw stdio LSP reproduction on HEAD confirmed `syntax-error` warnings for `%`, `??`, `&&`, `||`, `?.` and `café`, and an `unknown-global` for `S` plus `unknown-pattern-method` for `_animate`; `setcps` no longer produces a diagnostic (fixed in `1.8.0` under ADR-188). `strdl.nvim` documents `_animate` as plugin-specific (ADR-0038) and already remaps both unknown-name codes to `hint` (`lua/strdl/config.lua:82-86`).
+
+Decision: clarify `README.md` so the accepted upstream gaps are described explicitly as known gaps rejected by the pinned grammar, enumerate `%`, `??`, `&&`, `||`, `?.` and non-ASCII identifiers in `docs/KNOWN_ISSUES.md` with grammar evidence, document editor-owned method markers and their existing severity remap, and refresh the `KNOWN_ISSUES.md` status line from `1.2.0` to `1.8.0`. Server-side suppression of these `syntax-error` findings is deferred pending an ADR-063/119 correctness decision and before/after no-cascade fixtures.
+
+Consequences: the documentation now states the exact host-grammar boundary; no runtime behaviour or frozen contract changed.
+
+## ADR-201 — Issue #3 Kabelsalat `S` fact layer
+
+Status: accepted on 2026-12-28 as the second item of the issue #3 remediation. This is an additive MINOR metadata change under ADR-063/065: it removes a false informational diagnostic and enriches completion, hover and signature help without changing any advertised capability, trigger character, configuration key, diagnostic code, severity, runtime dependency or published version.
+
+Problem: `S("0 1 2")` inside `K(...)` produced `unknown-global: Unknown Strudel function 'S'` on published `1.7.0` and `1.8.0`, even though the pinned `@strudel/core@1.3.0` `Pattern.K` JSDoc (`pattern.mjs:3788`, committed in `src/languageDatabase/generated.ts`) explicitly documents `S(..)` with examples `S("0 1 2")` and `S(rand.range(0, 0.05))`.
+
+Evidence:
+
+- Official pinned Strudel source documents `S` as the Kabelsalat helper for wrapping Strudel expressions; no runtime import or new package is needed to record this fact.
+- Raw stdio LSP reproduction before the change emitted `unknown-global` on the issue's `K(...)` snippet; after the change it emits no diagnostics while a genuinely unknown global still emits `unknown-global`, and member `.s(...)` is unaffected.
+- `test/metadata/kabelsalatFacts.test.ts` (3 tests) and `test/metadata/hydraFacts.test.ts` verify provenance, provider behaviour, no Hydra/Kabelsalat contamination of the generated snapshot, and collision safety.
+- `NO_COLOR=1 make check` (377/377), `npm run validate:corpus` and `npm run benchmark:check` (20/20 baseline workloads within thresholds) pass after deliberate corpus regeneration.
+
+Decision: add `src/languageDatabase/kabelsalat.ts` with `STRUDEL_KABELSALAT_PROVENANCE` and a single `S` global fact citing `@strudel/core@1.3.0 pattern.mjs:3788`, and include it in `createDefaultLanguageDatabase`. Keep the fact surface limited to what the pinned JSDoc documents; do not add speculative Kabelsalat DSP or runtime-availability claims. Defer editor-owned markers such as `_animate` (already downgraded to `hint` by `strdl.nvim`) and host-grammar `syntax-error` suppression to their own decisions.
+
+Consequences:
+
+- `validation/real-corpus.json` is deliberately refreshed to catalog `strudel-1.3.0:983a9e82`, 1,805 symbols, 2,165 references, 289 unresolved references (down from 292), unchanged parser facts and zero invariant failures. Current-state corpus assertions in `test/compatibilityPolicy.test.ts` and `test/releaseWorkflow.test.ts` are updated accordingly; historical ADRs and published `1.8.0` remain immutable.
+- `docs/KABELSALAT_FACTS.md` documents the layer and its provenance; `docs/LSP_FEATURES.md` links to it.
+- No version bump, tag or publication is authorized by this decision.
+
+## ADR-202 — Issue #3 disposition of upstream parser gaps and editor-owned markers
+
+Status: accepted on 2026-12-28 as the third and final item of the issue #3 triage. This decision records why the remaining reports in issue #3 are accepted as upstream-grammar or editor-owned boundaries rather than suppressed in the server core. No capability, configuration key, diagnostic code, severity, dependency or parser pin changes.
+
+Problem: issue #3 asks to suppress `syntax-error` for known upstream parser gaps (`%`, `??`, `&&`, `||`, `?.`, non-ASCII identifiers, mini-notation shorthands) and to add an allowlist mechanism for editor-owned method markers such as `strdl.nvim`'s `_animate`.
+
+Evidence:
+
+- `node_modules/tree-sitter-strudel/grammar.js:212-250` defines the host operator set (comparison, `+ -`, `* /`, ternary `?:`, unary `! -`) and `:384` restricts identifiers to ASCII `/[A-Za-z_$][\w$]*/`. These constructs are valid ES2022 accepted by Acorn in `@strudel/transpiler`, but the pinned grammar produces error nodes for them. Semantic analysis continues for the rest of the document with in-bounds ranges.
+- ADR-065/122/141 formally accept `%` and `??` as upstream parser gaps and prohibit vendoring, patching or replacing the external grammar with a local workaround. ADR-063 treats a change to when a frozen diagnostic code is reported as breaking unless authorized as a correctness fix, and ADR-091/119 require pinned evidence, stable ranges and before/after no-cascade fixtures before suppressing parser-driven diagnostics. No such fixture set or narrow, non-cascading predicate exists for arbitrary valid ES2022 constructs rejected by this grammar.
+- `_animate` is documented in `strdl.nvim` ADR-0038 as a plugin-specific inline widget marker stripped before evaluation. It is absent from all 17 pinned Strudel packages, so recognising it in this server's Strudel catalog would require non-authoritative editor-specific facts or a new configuration key, both outside the server-core editor-agnostic boundary (`AGENTS.md` section 3, ADR-063 frozen configuration surface). `strdl.nvim` already remaps `unknown-global` and `unknown-pattern-method` to `hint` by default (`lua/strdl/config.lua:82-86`), and any client can do the same via `strudelLsp.diagnostics.severity`.
+
+Decision: accept the remaining `syntax-error` findings as known upstream parser gaps and keep `_animate` as an editor-owned extension handled by client-side diagnostic severity remapping. ADR-200 documents the exact gap list and the README/KNOWN_ISSUES wording; ADR-201 removes the genuine `S` false positive; `setcps` is already fixed in published `1.8.0` under ADR-188. Revisit host-grammar suppression only after a released `tree-sitter-strudel` version supports those constructs, or after a separate ADR satisfies the ADR-063/091/119 gates with before/after no-cascade fixtures. Revisit an editor-owned allowlist only under a separate additive MINOR ADR that preserves the editor-agnostic server core.
+
+Consequences:
+
+- Issue #3's actionable false positives (`setcps`, `S`) are resolved on HEAD; documentation ambiguity and undocumented grammar gaps are corrected; remaining items are explicit, justified boundaries rather than unresolved bugs in this server.
+- Published `1.8.0` remains immutable; no tag or publication is authorized by this decision.

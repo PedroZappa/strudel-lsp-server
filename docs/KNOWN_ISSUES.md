@@ -1,6 +1,6 @@
 # Known Issues and Boundaries
 
-A consolidated list of current limitations in published `1.2.0`. Some are upstream parser gaps, some are intentional live-coding policies and some are advisory operational notes. Detailed rationale lives in the linked documents and in [DECISIONS.md](DECISIONS.md).
+A consolidated list of current limitations in published `1.8.0`. Some are upstream parser gaps, some are intentional live-coding policies and some are advisory operational notes. Detailed rationale lives in the linked documents and in [DECISIONS.md](DECISIONS.md).
 
 ## Behaviour by design
 
@@ -16,12 +16,18 @@ A consolidated list of current limitations in published `1.2.0`. Some are upstre
 | No on-type formatting or expression reflow               | These providers are unadvertised                                                                                                                                                                                                              | Use explicit format requests                                                                                                       |
 | Hydra globals have no go-to-definition target            | `gd` cannot follow runtime-injected names such as `initHydra`, `osc` or `H`, and never enters vendored Hydra bundles                                                                                                                          | Completion, hover and signature help describe Hydra facts; see [HYDRA_FACTS.md](HYDRA_FACTS.md)                                    |
 | Runtime-injected Strudel names have no definition target | `gd` cannot follow `setCps`, `s_polymeter` or widget methods, and never enters vendored Strudel bundles                                                                                                                                       | Completion, hover and signature help describe runtime facts; see [STRUDEL_RUNTIME_FACTS.md](STRUDEL_RUNTIME_FACTS.md)              |
+| Editor-owned method markers are informational            | Plugin-only methods such as `strdl.nvim`'s `_animate` are absent from the pinned Strudel catalog and produce an informational `unknown-pattern-method` finding for plain LSP clients                                                          | Remap or suppress `unknown-pattern-method` via `strudelLsp.diagnostics.severity`; `strdl.nvim` already downgrades it to `hint`     |
 
 ## Upstream parser gaps
 
-- `%` modulo in JavaScript expressions is rejected by the pinned `tree-sitter-strudel@2.1.1` grammar (working-tree candidate; published `1.2.x` uses `2.1.0`). Semantic analysis continues for the rest of the document.
-- `??` nullish coalescing is likewise unsupported upstream.
-- The grammar is an external npm dependency and is not vendored or patched. See [PARSER_INTEGRATION.md](PARSER_INTEGRATION.md).
+The pinned `tree-sitter-strudel@2.2.1` host grammar defines binary operators as comparison, `+ -`, `* /` and ternary `?:` plus unary `! -`, and restricts identifiers to `/[A-Za-z_$][\w$]*/` (`node_modules/tree-sitter-strudel/grammar.js:212-250,384`). Acorn in `@strudel/transpiler` accepts the following valid ES2022 forms, but the pinned grammar rejects them and the server emits a warning `syntax-error` while semantic analysis continues for the rest of the document:
+
+- `%` modulo in JavaScript expressions (formally accepted upstream gap under ADR-065/122).
+- `??` nullish coalescing (formally accepted upstream gap under ADR-122).
+- `&&` logical AND, `||` logical OR and `?.` optional chaining.
+- Non-ASCII JavaScript identifiers, such as `const café = ...` and `${café}` template substitutions.
+
+The grammar is an external npm dependency and is not vendored or patched. Suppressing these `syntax-error` findings would change when a frozen diagnostic code is reported and requires a separate ADR under ADR-063/119. See [PARSER_INTEGRATION.md](PARSER_INTEGRATION.md).
 
 ## Platform and support boundaries
 

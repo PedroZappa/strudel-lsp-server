@@ -106,18 +106,20 @@ void test('Phase 18 records the accepted pins and dependency-update policy', () 
 void test('Phase 18 pins and Phase 28 records the current corpus baseline', () => {
   assert.equal(corpusReport.source.version, '1.2.2');
   assert.equal(corpusReport.layers.parser, '2.2.1');
-  // ADR-187/188/189 deliberately refreshed the catalog hash after adding the
-  // curated web-REPL, precision and sample-name fact layers; invariants are unchanged.
-  assert.match(corpusReport.layers.catalog, /^strudel-1\.3\.0:ab7c1e9e$/);
+  // ADR-187/188/189 and ADR-201 deliberately refreshed the catalog hash after
+  // adding the curated web-REPL, precision, sample-name and Kabelsalat fact
+  // layers; parser facts and invariants are unchanged.
+  assert.match(corpusReport.layers.catalog, /^strudel-1\.3\.0:983a9e82$/);
   assert.ok(Object.values(corpusReport.checks).every(Boolean));
   assert.equal(corpusReport.corpus.examples, 484);
   assert.equal(corpusReport.totals.cleanParses, 482);
   assert.equal(corpusReport.totals.parsesWithErrors, 2);
   assert.equal(corpusReport.totals.errorNodes, 2);
   assert.equal(corpusReport.totals.missingNodes, 0);
-  assert.equal(corpusReport.totals.symbols, 1803);
+  // ADR-201 added the Kabelsalat `S` fact: +2 symbols and -3 unresolved references.
+  assert.equal(corpusReport.totals.symbols, 1805);
   assert.equal(corpusReport.totals.references, 2165);
-  assert.equal(corpusReport.totals.unresolvedReferences, 292);
+  assert.equal(corpusReport.totals.unresolvedReferences, 289);
   assert.equal(corpusReport.totals.miniNotationArguments, 485);
   assert.equal(corpusReport.parserGaps.length, 2);
   assert.deepEqual(corpusReport.parserGaps.map((gap) => gap.name).sort(), [

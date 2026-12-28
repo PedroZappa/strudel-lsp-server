@@ -265,6 +265,8 @@ The Phase 32 working tree enriches the existing completion, hover and signature-
 
 The Phase 33 working tree derives Pattern return types and registered-global membership from pinned Strudel source and serves runtime-injected names through the existing completion, hover and signature-help providers. It also understands mini-notation string methods such as `"0 2 4".add(...)`. Recognised names produce no unknown-name finding; genuinely unknown names still do. No capability entry, trigger character, setting, diagnostic code, severity, protocol version or second server is added; see [STRUDEL_RUNTIME_FACTS.md](STRUDEL_RUNTIME_FACTS.md). ADR-163 accepts Phases 32 and 33 together as an additive MINOR; both remain unreleased.
 
+The working tree also carries a provenance-tagged offline Kabelsalat fact layer for the documented `S` helper inside `K(...)` (ADR-201); see [KABELSALAT_FACTS.md](KABELSALAT_FACTS.md).
+
 Verification evidence:
 
 - `npm run test:features`: 89 provider tests cover the established diagnostics, quick-fix, completion, hover, signature, navigation, symbol, formatting, rename, semantic-token and mini-notation behaviour plus folding boundaries, leaf-to-root selection chains, opt-in type hints, conservative extract refactoring, validated completion/workspace-symbol resolution, call hierarchy, bounded cross-file navigation, ADR-077 step-context candidates, Phase 32 Hydra facts and Phase 33 runtime facts.

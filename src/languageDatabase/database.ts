@@ -1,6 +1,7 @@
 import type { SemanticSignature } from '../semantic/index.js';
 
 import { generatedMetadata } from './generated.js';
+import { STRUDEL_KABELSALAT_FACTS } from './kabelsalat.js';
 import { manualSemanticSnapshot } from './manual.js';
 import { STRUDEL_RUNTIME_FACTS } from './strudelRuntime.js';
 import { STRUDEL_SAMPLE_FACTS } from './strudelSamples.js';
@@ -296,6 +297,7 @@ export function createDefaultLanguageDatabase(
         runtime: [
           ...STRUDEL_RUNTIME_FACTS,
           ...STRUDEL_UPSTREAM_FACTS,
+          ...STRUDEL_KABELSALAT_FACTS,
           ...STRUDEL_SAMPLE_FACTS,
           ...(options.runtime ?? []),
         ],
