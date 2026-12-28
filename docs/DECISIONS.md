@@ -4925,3 +4925,110 @@ Consequences:
 - `1.8.0` is the latest published release; `1.7.0` and earlier artifacts remain immutable.
 - Exact ADR-125 tag-policy preflight remains mandatory before any future tag push; ADR-193's omission of this preflight caused the first rejected attempt.
 - Current-state documentation and contract tests are reconciled in a working-tree change after the immutable `v1.8.0` tag; the published tarball is unchanged.
+
+## ADR-195 — A-3 formatter and parser dependency-chain verification
+
+Status: accepted on 2026-12-28. This decision records the local read-only verification requested by roadmap item A-3. No registry lookup, dependency change, capability change, version bump, tag or publication is authorized or performed by this decision.
+
+Problem: the `v1.8.0` publication record (ADR-194) carries `strudel-formatter@0.2.0` and `tree-sitter-strudel@2.2.1`, but roadmap item A-3 asks for an explicit check that `package.json` and `package-lock.json` resolve exactly one copy of each dependency and that the publication record covers both, with the evidence recorded in an ADR.
+
+Evidence:
+
+- `package.json` `dependencies` pin `strudel-formatter: 0.2.0` and `tree-sitter-strudel: 2.2.1` exactly.
+- `package-lock.json` contains exactly one entry per package: `node_modules/strudel-formatter` at `0.2.0` (integrity `sha512-CrTaoBf1zgZp2npVRxslsY8T0OEBRdfWq988qfqMKsaHL4K2j2VdczhgDaSHUqHfOd3DS5QlHFOcuCJLYobIbg==`, `AGPL-3.0-or-later`, declaring `tree-sitter: 0.25.1` and `tree-sitter-strudel: 2.2.1`) and `node_modules/tree-sitter-strudel` at `2.2.1` (integrity `sha512-t1GhgoyQPShLK0emqig5SdhCXmnWBccZ1Zwuhh5Ol8k+B2i80oBmlzwcSfLVVEQAAf+uss2soo6y+0qbCvwTWA==`, `AGPL-3.0-or-later`). There are no nested or duplicate resolutions of either package.
+- The installed `node_modules` tree matches both lockfile versions and licences, and `test/compatibilityPolicy.test.ts` asserts the exact `package.json` dependency pins.
+- ADR-181 records the `2.2.1` integrity and licence evidence; ADR-186 records the `0.2.0` integrity, SLSA v1 attestation and AGPL-3.0-or-later licence evidence; ADR-192 selects the `1.8.0` candidate carrying Phases 37–41; ADR-193 authorizes the exact candidate commit `d48196197769f265a9e62fd25dc070c765de51e3`; ADR-194 records the controlled publication of that candidate with registry integrity and pack parity. The published `1.8.0` artifact therefore carries both exact pins.
+
+Decision: A-3 is complete on local read-only evidence. No registry lookup was performed and no dependency, contract or release state is changed.
+
+Consequences:
+
+- A single parser version (`2.2.1`) and a single formatter version (`0.2.0`) resolve across the server and formatter dependency chain under `AGPL-3.0-or-later`.
+- Any future registry-based verification of these digests requires separate operator approval before a network lookup.
+
+## ADR-196 — A-1 narrow formatting edits via minimal server-side diff
+
+Status: accepted on 2026-12-28. This decision authorizes and records the roadmap item A-1 implementation at the server boundary. It does not change the advertised capability matrix, configuration keys, diagnostic codes, dependency pins, package version, tag or publication state.
+
+Problem: `src/features/formatting.ts` converted every changed `FormatResult` into a full-document `TextEdit` with `fullDocumentEdit`. Even though `formatRange` preserves text outside its safe region, replacing the whole document can disturb cursor position and undo granularity during live editing. Roadmap A-1 proposed building the narrow edit from `strudel-formatter`'s `smallestSafeEnclosingRegion`, pending formatter task F-2.
+
+Evidence:
+
+- In installed `strudel-formatter@0.2.0`, `smallestSafeEnclosingRegion` exists only in the internal `.build/src/range/boundaries` module; it is not exported through `package.json` `exports`, and `formatRange` returns only `FormatResult` with no region offsets. Formatter task F-2 is also still open.
+- Any whole-document `TextEdit` can be reduced without loss to the minimal replacement span between the original source and `result.formatted`, computed on UTF-16 code units with surrogate-pair boundary adjustment. Applying that edit to the original source yields `result.formatted` byte-for-byte; the edit is narrower than or equal to the formatter's safe region.
+- Regression coverage added before the implementation change failed against the old full-document edit and passes after it: literal before/after diff (`const x=1\n` → `const x = 1\n` replaces `[7,8)` with `' = '`), CRLF plus emoji UTF-16 offsets, range formatting leaving outside lines untouched, Unicode/CRLF stdio protocol equivalence, and updates to the existing formatting protocol assertions (feature, stdio and LSP suites, 22/22 focused tests).
+
+Decision: narrow formatting edits with a minimal UTF-16 diff in `src/features/formatting.ts` instead of waiting for upstream `strudel-formatter` F-2 or reaching into internal formatter paths. This is a documented deviation from A-1's stated dependency; no formatter upgrade or cross-repo change is required. Capability advertisement, configuration keys, formatting rules and diagnostic behaviour remain unchanged.
+
+Consequences:
+
+- `textDocument/formatting` and `textDocument/rangeFormatting` return a single `TextEdit` whose range covers only the minimal changed span; `changed: false`, empty, malformed and unsafe-range requests still return no edits.
+- `docs/FORMATTING.md`, `docs/LSP_FEATURES.md` and `docs/KNOWN_ISSUES.md` reflect the narrowed edit.
+- Should `strudel-formatter` later expose the safe-region contract under F-2, consuming it would be a separate decision; the current minimal diff already avoids rewriting untouched source.
+
+## ADR-197 — A-2 remediation of the three ADR-190 residual risks
+
+Status: accepted on 2026-12-28. This decision resolves roadmap item A-2 by fixing all three residual risks recorded in ADR-190 rather than accepting them for single-user Neovim and MCP deployments. It adds no advertised capability, configuration key, diagnostic code, dependency, version bump, tag or publication.
+
+Problem: ADR-190 recorded three open hardening risks: unbounded open-document, pending-task and semantic-token result-ID state under hostile clients; recursive `descendants` traversal on adversarial deep nesting; and a theoretical TOCTOU symlink race between workspace enumeration and file reads. Roadmap A-2 requires a recorded fix-or-accept decision for each with regression tests that fail before the fix.
+
+Decision (fix all three):
+
+1. **Global resource quotas.** `DocumentAnalysisService` retains at most `MAX_OPEN_DOCUMENTS = 256` analyzed documents in a least-recently-used map (refreshed on `get`, `open` and `change`), evicting the oldest entry on overflow. `PendingDocumentUpdates` replaces the raw `pendingAnalyses`/`latestVersions` maps in `src/server.ts`, retaining at most `MAX_PENDING_DOCUMENT_UPDATES = 256` URIs with scheduled tasks and cancelling the oldest URI before accepting a new one; cancelled `setImmediate` callbacks exit via the version check. `SemanticTokenResultCache` adds `MAX_SEMANTIC_TOKEN_DOCUMENTS = 128` on top of its existing per-document limit of 16, bounding stored snapshots to 2,048 across at most 128 URIs. All three limits are injectable for deterministic tests and validated as positive integers.
+2. **Iterative bounded syntax traversal.** `src/syntax/traversal.ts` provides iterative pre-order `descendants` and `findNodes` with `MAX_TRAVERSAL_NODES = 50_000`; the three consumers (`src/features/importPathCompletion.ts`, `src/lsp/workspaceNavigation.ts`, `src/features/refactorings.ts`) no longer recurse over syntax-tree children. `collectImportDeclarations` in `workspaceNavigation.ts` collects import specifiers and their enclosing import declarations in a single bounded pass, and `refactorings.ts` converts `nodesContainingOffset`, `containsKind` and `exactNode` to bounded iterative stacks.
+3. **Symlink TOCTOU hardening.** `WorkspaceScanFileSystem` gains optional `lstat`, `realpath` and `readFileNoFollow` hooks; the Node implementation resolves and contains both root and file paths with `realpath`, checks `lstat` for non-symlink regular files after enumeration, and on POSIX opens the target with `O_RDONLY | O_NOFOLLOW` and reads through the descriptor (on Windows, where `O_NOFOLLOW` is unavailable, `lstat` plus `readFile` remains the guard). Existing injected file systems keep the fallback path.
+
+Rationale: the chosen bounds are consistent with the existing workspace scan limits (500 files, 2,000 directories, 32 roots, 16 token results per document) and leave ample headroom for normal editor and MCP workloads while capping hostile-client growth. LRU eviction avoids starving new documents, and explicit node/read budgets turn stack overflow or symlink escape into logged, bounded failures rather than crashes. POSIX `O_NOFOLLOW` plus descriptor reads eliminates the path re-resolution window; the Windows fallback is documented as platform-limited rather than claiming equivalent kernel enforcement.
+
+Evidence and verification:
+
+- Regression tests added before the corresponding changes: `test/lsp/documentAnalysisQuotas.test.ts`, `test/lsp/pendingUpdates.test.ts`, `test/lsp/semanticTokenResults.test.ts` (global document bound), `test/parser/traversal.test.ts` (12,000-deep chain and node-budget assertions), and `test/lsp/workspaceFilesSymlinkRace.test.ts` (injected symlink swap, realpath escape and no-follow read).
+- `NO_COLOR=1 make check` passed with 374/374 tests, `npm run benchmark:check` passed 20/20 baseline workloads with 6 advisory workloads reported without thresholds.
+- Capability advertisement, configuration schema, diagnostic codes, parser pin, metadata snapshot and published `1.8.0` artifact remain unchanged.
+
+Consequences:
+
+- Bounded memory and bounded traversal are enforced at the server boundary without changing the LSP contract.
+- `docs/ROADMAP.md` marks A-2 and its three future MINOR hardening bullets as complete under this decision; `docs/TESTING_STRATEGY.md` records the validation evidence.
+- No release, tag or publication is authorized by this decision.
+
+## ADR-198 — A-4 downstream consumer capability contract check
+
+Status: accepted on 2026-12-28. This decision records the read-only downstream contract check requested by roadmap item A-4. No downstream repository was modified and no capability, version, tag or release state changed.
+
+Problem: `strdl-nvim` pins `strudel-lsp-server@1.8.0` and `strudel-mcp` consumes diagnostics, hover, signature help, completion, symbols and code actions from this server. Roadmap A-4 requires evidence that consumer docs name only capabilities implemented at `1.8.0` in `docs/LSP_FEATURES.md`.
+
+Evidence (read-only check on 2026-12-28):
+
+- `strdl-nvim`: `README.md:25,88,128,181`, `AGENTS.md:20,93`, `SPEC.md:62-64,781-804`, `docs/USER_MANUAL.md:43,76,140,319-328,340-357`, `docs/ROADMAP.md:51-55,71-72` and `tests/harness/fake_lsp.lua:1,14-48` pin `1.8.0` and enumerate incremental sync, completion with `.` trigger and resolve, hover, signature help with `(` and `,` triggers, definition, references, document highlight, call hierarchy, document/workspace symbols with resolve, rename with prepare, formatting and range formatting, folding, selection ranges, opt-in inlay hints, semantic tokens, and code actions (`quickfix`, `refactor.inline`, `refactor.extract`). Every named capability appears in `docs/LSP_FEATURES.md:28-50,249-262` as implemented at `1.8.0`. No unimplemented capability is claimed.
+- `strudel-mcp`: `docs/integrations/strudel-lsp.md:14-26,40-60,96-131,148,171-194`, `docs/architecture/overview.md:40,108,135`, `docs/integrations/formatter.md:80-82` and `docs/integrations/mini-notation.md:12,44,82` pin `1.8.0` / `strudel-formatter@0.2.0` and name only implemented diagnostics, hover, completion, signature help, navigation, symbols, formatting, semantic tokens, folding, inlay hints and code actions. `strudel_parse_mini` and `strudel_pattern_structure` are explicitly documented as blocked by the current LSP surface rather than claimed as server capabilities.
+
+Non-blocking accuracy notes outside this repository (for downstream owners):
+
+- `strdl-nvim` describes pull diagnostics and semantic-token range/delta as post-v1 or unused (`SPEC.md:323-327,792-794`, `docs/USER_MANUAL.md:346-348`, `docs/ROADMAP.md:71-72`, `tests/harness/fake_lsp.lua:17-48`), although those behaviours were published additively in `1.1.0` (ADR-138) and are advertised only when the client requests them. This is conservative under-advertisement, not capability inflation.
+- `strudel-mcp` `docs/integrations/strudel-lsp.md:40,135-137` still cites the older `strudel-1.2.6:49c5ecf8` snapshot with 1,242 records, while the `1.8.0` tree records `strudel-1.3.0` with 1,301 symbols; `docs/integrations/mini-notation.md:12` cites 19 token kinds where 20 are defined. These are metadata-count discrepancies, not capability claims.
+
+Decision: A-4 passes its exit criterion. No changes to downstream repositories are authorized by this decision; the noted discrepancies are handed to their respective owners. Existing "working-tree" wording in this repository's `docs/LSP_FEATURES.md` is preserved because `test/releaseWorkflow.test.ts` pins it as point-in-time contract evidence.
+
+Consequences:
+
+- Consumer documentation at `1.8.0` does not advertise any capability unimplemented by this server.
+- Historical ADRs and published `1.8.0` artifacts remain immutable.
+
+## ADR-199 — A-5 non-Linux full test gate in CI
+
+Status: accepted on 2026-12-28 as an operator-requested CI change. The workflow edit is applied in the working tree; a passing GitHub Actions run on the non-Linux runner has **not** been recorded yet, so A-5 remains open until that evidence exists.
+
+Problem: roadmap A-5 requires running the full test gate on at least one non-Linux OS in CI. `ci.yml` `verify` ran only on `ubuntu-latest` across Node 24 and 26, while `compatibility.yml` and `platform-advisory.yml` ran only build plus `verify:package` on non-Linux runners.
+
+Decision: extend `ci.yml`'s `verify` job matrix to `os: ['ubuntu-latest', 'macos-15']` × `node-version: ['24', '26']`, with `runs-on: ${{ matrix.os }}`, job name including the OS, and `timeout-minutes: 20`. The full gate (typecheck, lint, format, API docs, all test suites, corpus validation, sample snapshot check, build, contents/package/consumer verification) now runs on macOS arm64 as well as Linux x64. Performance and audit jobs remain on `ubuntu-latest`; the supported platform matrix in ADR-065 is unchanged.
+
+Evidence and constraints:
+
+- `macos-15` is already used in `compatibility.yml` and is a supported arm64 runner; the existing `test/compatibilityPolicy.test.ts` assertions on `compatibility.yml` and `platform-advisory.yml` matrices are unaffected.
+- A passing CI run requires an explicit operator-approved commit and branch push to `origin` so GitHub Actions executes the updated workflow. No commit, tag, push, workflow run or publication was performed by this decision.
+
+Consequences:
+
+- Linux x64 and macOS arm64 now share the required full correctness gate on Node 24 and 26.
+- A-5 is complete only after an operator-authorized push produces a recorded passing `verify` run on `macos-15`; until then it is a prepared CI change with unverified remote execution.

@@ -125,6 +125,7 @@ import {
 import {
   computeSemanticTokenEdits,
   DocumentAnalysisService,
+  PendingDocumentUpdates,
   provideWorkspaceDefinition,
   provideWorkspaceReferences,
   readWorkspaceFiles,
@@ -169,8 +170,9 @@ const adapter = createSyntaxAdapter();
 const engine = createSemanticEngine(catalog);
 const documents = new DocumentAnalysisService(adapter, engine);
 setFormatterErrorLogger((message) => connection.console.error(message));
-const pendingAnalyses = new Map<string, Promise<void>>();
-const latestVersions = new Map<string, number>();
+const pendingUpdates = new PendingDocumentUpdates({
+  onError: (message) => connection.console.error(message),
+});
 let workspaceRootUris: readonly string[] = [];
 let workspaceRootsKnown = false;
 let workspaceRootsQuery: Promise<readonly string[]> | undefined;
@@ -224,59 +226,25 @@ async function guardAsync<T>(fallback: T, operation: () => Promise<T>): Promise<
 }
 
 function scheduleDocumentUpdate(uri: string, version: number, update: () => void): void {
-  const latestVersion = latestVersions.get(uri);
-  if (latestVersion !== undefined && version <= latestVersion) {
-    return;
-  }
-  latestVersions.set(uri, version);
-  const task = new Promise<void>((resolveTask) => {
-    setImmediate(() => {
-      try {
-        if (latestVersions.get(uri) !== version) {
-          return;
-        }
-        update();
-        const analyzed = documents.get(uri);
-        if (analyzed !== undefined) {
-          publishDiagnostics(analyzed);
-        }
-      } catch (error) {
-        const message = error instanceof Error ? error.message : String(error);
-        connection.console.error(`Strudel document analysis failed: ${message}`);
-      } finally {
-        resolveTask();
-      }
-    });
-  });
-
-  pendingAnalyses.set(uri, task);
-  void task.then(() => {
-    if (pendingAnalyses.get(uri) === task) {
-      pendingAnalyses.delete(uri);
+  pendingUpdates.schedule(uri, version, () => {
+    update();
+    const analyzed = documents.get(uri);
+    if (analyzed !== undefined) {
+      publishDiagnostics(analyzed);
     }
   });
 }
 
 async function awaitDocumentAnalysis(uri: string): Promise<void> {
-  const task = pendingAnalyses.get(uri);
-  if (task !== undefined) {
-    await task;
-  }
+  await pendingUpdates.awaitAnalysis(uri);
 }
 
 async function awaitStableDocumentAnalysis(uri: string, token: CancellationToken): Promise<void> {
-  while (!token.isCancellationRequested) {
-    const task = pendingAnalyses.get(uri);
-    if (task === undefined) {
-      return;
-    }
-    await task;
-  }
+  await pendingUpdates.awaitStable(uri, token);
 }
 
 function cancelDocumentAnalysis(uri: string): void {
-  latestVersions.delete(uri);
-  pendingAnalyses.delete(uri);
+  pendingUpdates.cancel(uri);
 }
 
 async function refreshConfiguration(params?: DidChangeConfigurationParams): Promise<void> {
@@ -295,7 +263,7 @@ async function refreshConfiguration(params?: DidChangeConfigurationParams): Prom
     ]);
     diagnosticsConfiguration = diagnostics;
     inlayHintsConfiguration = inlayHints;
-    await Promise.all([...pendingAnalyses.values()]);
+    await Promise.all(pendingUpdates.all());
     for (const analyzed of documents.all()) {
       publishDiagnostics(analyzed);
     }
@@ -559,7 +527,7 @@ async function encodedSemanticTokensFor(
   }
   return {
     data: encodeSemanticTokens(analyzed, requestedRange),
-    version: latestVersions.get(uri) ?? 0,
+    version: pendingUpdates.versionOf(uri) ?? 0,
   };
 }
 
@@ -629,7 +597,7 @@ function contextFor(analyzed: AnalyzedDocument, offset: number): FeatureContext 
 
 function workspaceContextsFor(token: CancellationToken): Promise<readonly FeatureContext[]> {
   return guardAsync([], async () => {
-    await Promise.all([...pendingAnalyses.values()]);
+    await Promise.all(pendingUpdates.all());
     const openDocuments = documents.all();
     const openUris = new Set(openDocuments.map((entry) => entry.document.uri));
     const contexts: FeatureContext[] = openDocuments.map((entry) => contextFor(entry, 0));
@@ -1157,11 +1125,11 @@ connection.onDocumentFormatting(
       if (!isFormatterAvailable() || token.isCancellationRequested) {
         return [];
       }
-      const version = latestVersions.get(params.textDocument.uri);
+      const version = pendingUpdates.versionOf(params.textDocument.uri);
       await awaitDocumentAnalysis(params.textDocument.uri);
       if (
         token.isCancellationRequested ||
-        latestVersions.get(params.textDocument.uri) !== version
+        pendingUpdates.versionOf(params.textDocument.uri) !== version
       ) {
         return [];
       }
@@ -1186,11 +1154,11 @@ connection.onDocumentRangeFormatting(
       if (!isFormatterAvailable() || token.isCancellationRequested) {
         return [];
       }
-      const version = latestVersions.get(params.textDocument.uri);
+      const version = pendingUpdates.versionOf(params.textDocument.uri);
       await awaitDocumentAnalysis(params.textDocument.uri);
       if (
         token.isCancellationRequested ||
-        latestVersions.get(params.textDocument.uri) !== version
+        pendingUpdates.versionOf(params.textDocument.uri) !== version
       ) {
         return [];
       }

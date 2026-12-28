@@ -5,7 +5,7 @@ import { test } from 'node:test';
 
 import {
   createFormatter,
-  fullDocumentEdit,
+  expectedNarrowEdit,
   rangeToSourceRange,
 } from '../helpers/formatterModule.js';
 
@@ -45,14 +45,46 @@ function asLspEdit(edit: {
   };
 }
 
-void test('formatting delegates to createFormatter and returns its full-document edit', () => {
+void test('formatting delegates to createFormatter and returns a narrow edit', () => {
   assert.equal(isFormatterAvailable(), true);
   const text = 'function f() {\n    return s("bd")\n  }';
   const { context } = createFeatureHarness(text);
-  const expected = fullDocumentEdit(text, createFormatter(SPACE_CONFIG).format(text, SPACE_CONFIG));
+  const result = createFormatter(SPACE_CONFIG).format(text, SPACE_CONFIG);
+  const expected = expectedNarrowEdit(text, result);
 
+  const [edit] = provideFormatting(context, SPACES).edits;
+  assert.deepEqual(edit === undefined ? [] : [asLspEdit(edit)], [expected]);
+  assert.ok(edit !== undefined);
+  assert.equal(
+    text.slice(0, edit.range.startOffset) + edit.newText + text.slice(edit.range.endOffset),
+    result.formatted,
+  );
+});
+
+void test('narrow formatting edits cover only the changed span', () => {
+  const text = 'const x=1\n';
+  const { context } = createFeatureHarness(text);
   const edits = provideFormatting(context, SPACES).edits.map(asLspEdit);
-  assert.deepEqual(edits, [expected]);
+  assert.deepEqual(edits, [
+    {
+      range: { start: { line: 0, character: 7 }, end: { line: 0, character: 8 } },
+      newText: ' = ',
+    },
+  ]);
+});
+
+void test('narrow formatting edits preserve CRLF and emoji UTF-16 offsets', () => {
+  const text = '$: note("c😀3")\r\n    note("e3")';
+  const { context } = createFeatureHarness(text);
+  const edits = provideFormatting(context, SPACES).edits.map(asLspEdit);
+  assert.deepEqual(edits, [
+    {
+      range: { start: { line: 1, character: 0 }, end: { line: 1, character: 4 } },
+      newText: '',
+    },
+  ]);
+  const result = createFormatter(SPACE_CONFIG).format(text, SPACE_CONFIG);
+  assert.equal(text.slice(0, 17) + edits[0].newText + text.slice(21), result.formatted);
 });
 
 void test('formatter options come from standard LSP tab preferences', () => {
@@ -62,7 +94,7 @@ void test('formatter options come from standard LSP tab preferences', () => {
   const edits = provideFormatting(context, { tabSize: 4, insertSpaces: false }).edits.map(
     asLspEdit,
   );
-  assert.deepEqual(edits, [fullDocumentEdit(text, createFormatter(tabs).format(text, tabs))]);
+  assert.deepEqual(edits, [expectedNarrowEdit(text, createFormatter(tabs).format(text, tabs))]);
   assert.match(edits[0]?.newText ?? '', /\treturn/);
 
   const fallback = { tabWidth: 2, useTabs: false };
@@ -70,7 +102,7 @@ void test('formatter options come from standard LSP tab preferences', () => {
     asLspEdit,
   );
   assert.deepEqual(invalid, [
-    fullDocumentEdit(text, createFormatter(fallback).format(text, fallback)),
+    expectedNarrowEdit(text, createFormatter(fallback).format(text, fallback)),
   ]);
 });
 
@@ -100,6 +132,7 @@ void test('range formatting converts LSP positions with the formatter adapter', 
   );
 
   const edits = provideRangeFormatting(context, SPACES, range).edits.map(asLspEdit);
-  assert.deepEqual(edits, [fullDocumentEdit(text, expected)]);
-  assert.equal(edits[0]?.newText.includes('const a=1;'), true);
+  assert.deepEqual(edits, [expectedNarrowEdit(text, expected)]);
+  assert.ok((edits[0]?.range.start.line ?? -1) >= 1);
+  assert.equal(edits[0]?.newText.includes('const a=1;'), false);
 });

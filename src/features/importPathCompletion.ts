@@ -2,7 +2,7 @@ import { dirname, isAbsolute, relative, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 import type { SemanticRange } from '../semantic/index.js';
-import type { SyntaxNode } from '../syntax/index.js';
+import { descendants } from '../syntax/index.js';
 import { offsetsToRange } from '../syntax/textCoordinates.js';
 
 import type { CompletionCandidate, FeatureContext } from './types.js';
@@ -21,14 +21,6 @@ function clampOffset(text: string, offset: number): number {
 
 function contains(range: SemanticRange, offset: number): boolean {
   return offset >= range.startOffset && offset <= range.endOffset;
-}
-
-function descendants(node: SyntaxNode): SyntaxNode[] {
-  const nodes: SyntaxNode[] = [node];
-  for (const child of node.children) {
-    nodes.push(...descendants(child));
-  }
-  return nodes;
 }
 
 function isSafeText(value: string): boolean {

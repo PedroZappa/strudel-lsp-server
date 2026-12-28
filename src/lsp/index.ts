@@ -2,6 +2,7 @@ export { DocumentAnalysisService, type AnalyzedDocument } from './documentAnalys
 export {
   readWorkspaceFiles,
   type WorkspaceFile,
+  type WorkspaceScanFileDetails,
   type WorkspaceScanDirent,
   type WorkspaceScanFileSystem,
   type WorkspaceScanOptions,
@@ -14,3 +15,8 @@ export {
   type SemanticTokenSnapshot,
 } from './semanticTokenResults.js';
 export { provideWorkspaceDefinition, provideWorkspaceReferences } from './workspaceNavigation.js';
+export {
+  PendingDocumentUpdates,
+  MAX_PENDING_DOCUMENT_UPDATES,
+  type PendingUpdatesOptions,
+} from './pendingUpdates.js';

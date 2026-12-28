@@ -1,4 +1,5 @@
-import { readdir, readFile, stat } from 'node:fs/promises';
+import { constants } from 'node:fs';
+import { lstat, open, readdir, readFile, realpath, stat } from 'node:fs/promises';
 import { isAbsolute, join, relative, resolve, sep } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
@@ -13,10 +14,23 @@ export interface WorkspaceScanDirent {
   isSymbolicLink(): boolean;
 }
 
+export interface WorkspaceScanFileDetails {
+  readonly size: number;
+  isFile(): boolean;
+  isDirectory(): boolean;
+  isSymbolicLink(): boolean;
+}
+
 export interface WorkspaceScanFileSystem {
   readdir(path: string): Promise<readonly WorkspaceScanDirent[]>;
   stat(path: string): Promise<{ readonly size: number }>;
   readFile(path: string): Promise<string>;
+  /** Non-following metadata check, used to close the enumeration-to-read race. */
+  lstat?(path: string): Promise<WorkspaceScanFileDetails>;
+  /** Canonical root/path check so symlink targets cannot escape the scan root. */
+  realpath?(path: string): Promise<string>;
+  /** Reads from a descriptor opened without following symlinks. */
+  readFileNoFollow?(path: string): Promise<string>;
 }
 
 export interface WorkspaceScanOptions {
@@ -66,6 +80,30 @@ const NODE_FILE_SYSTEM: WorkspaceScanFileSystem = {
   readdir: async (path) => readdir(path, { withFileTypes: true }),
   stat: async (path) => stat(path),
   readFile: async (path) => readFile(path, 'utf8'),
+  lstat: async (path) => lstat(path),
+  realpath: async (path) => realpath(path),
+  readFileNoFollow: async (path) => {
+    // Windows has no O_NOFOLLOW flag; lstat plus readFile is the closest
+    // available check there, while POSIX opens the descriptor without following
+    // symlinks and reads through the descriptor itself.
+    if (process.platform === 'win32' || constants.O_NOFOLLOW === undefined) {
+      const details = await lstat(path);
+      if (details.isSymbolicLink() || !details.isFile()) {
+        throw new Error('workspace entry is not a regular file');
+      }
+      return readFile(path, 'utf8');
+    }
+    const handle = await open(path, constants.O_RDONLY | constants.O_NOFOLLOW);
+    try {
+      const details = await handle.stat();
+      if (!details.isFile()) {
+        throw new Error('workspace entry is not a regular file');
+      }
+      return await handle.readFile({ encoding: 'utf8' });
+    } finally {
+      await handle.close();
+    }
+  },
 };
 
 function positiveInteger(value: number | undefined, fallback: number): number {
@@ -203,8 +241,13 @@ export async function readWorkspaceFiles(
     }
 
     let rootPath: string;
+    let safeRootPath: string;
     try {
       rootPath = resolve(fileURLToPath(rootUri));
+      safeRootPath =
+        config.fileSystem.realpath === undefined
+          ? rootPath
+          : await config.fileSystem.realpath(rootPath);
     } catch {
       continue;
     }
@@ -223,11 +266,27 @@ export async function readWorkspaceFiles(
 
       let text: string;
       try {
-        const details = await config.fileSystem.stat(path);
-        if (details.size > config.maxFileBytes) {
-          continue;
+        if (config.fileSystem.lstat === undefined) {
+          const details = await config.fileSystem.stat(path);
+          if (details.size > config.maxFileBytes) {
+            continue;
+          }
+        } else {
+          const details = await config.fileSystem.lstat(path);
+          if (details.size > config.maxFileBytes || !details.isFile() || details.isSymbolicLink()) {
+            continue;
+          }
         }
-        text = await config.fileSystem.readFile(path);
+        if (config.fileSystem.realpath !== undefined) {
+          const canonicalPath = await config.fileSystem.realpath(path);
+          if (!isWithinRoot(safeRootPath, canonicalPath)) {
+            continue;
+          }
+        }
+        text =
+          config.fileSystem.readFileNoFollow === undefined
+            ? await config.fileSystem.readFile(path)
+            : await config.fileSystem.readFileNoFollow(path);
       } catch {
         continue;
       }

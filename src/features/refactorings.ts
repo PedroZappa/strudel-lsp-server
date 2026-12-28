@@ -1,6 +1,6 @@
 import type { SemanticRange } from '../semantic/index.js';
+import { MAX_TRAVERSAL_NODES, type SyntaxNode } from '../syntax/index.js';
 import { offsetsToRange } from '../syntax/textCoordinates.js';
-import type { SyntaxNode } from '../syntax/index.js';
 
 import type { FeatureContext, RefactoringResult, TextEditResult } from './types.js';
 
@@ -29,25 +29,49 @@ function namedChildren(node: SyntaxNode): readonly SyntaxNode[] {
 
 function nodesContainingOffset(root: SyntaxNode, offset: number): SyntaxNode[] {
   const path: SyntaxNode[] = [];
-  const visit = (node: SyntaxNode): void => {
-    if (offset < node.range.startOffset || offset > node.range.endOffset) {
-      return;
+  const stack: SyntaxNode[] = [root];
+  while (stack.length > 0) {
+    const node = stack.pop();
+    if (node === undefined || offset < node.range.startOffset || offset > node.range.endOffset) {
+      continue;
+    }
+    if (path.length >= MAX_TRAVERSAL_NODES) {
+      throw new RangeError('Syntax traversal exceeded its node budget');
     }
     path.push(node);
-    for (const child of node.children) {
-      visit(child);
+    for (let index = node.children.length - 1; index >= 0; index -= 1) {
+      const child = node.children[index];
+      if (child !== undefined) {
+        stack.push(child);
+      }
     }
-  };
-
-  visit(root);
+  }
   return path;
 }
 
-function containsKind(node: SyntaxNode, kind: SyntaxNode['kind']): boolean {
-  if (node.kind === kind) {
-    return true;
+function containsKind(root: SyntaxNode, kind: SyntaxNode['kind']): boolean {
+  const stack: SyntaxNode[] = [root];
+  let visited = 0;
+  while (stack.length > 0) {
+    const node = stack.pop();
+    if (node === undefined) {
+      break;
+    }
+    if (visited >= MAX_TRAVERSAL_NODES) {
+      throw new RangeError('Syntax traversal exceeded its node budget');
+    }
+    visited += 1;
+    if (node.kind === kind) {
+      return true;
+    }
+    for (let index = node.children.length - 1; index >= 0; index -= 1) {
+      const child = node.children[index];
+      if (child !== undefined) {
+        stack.push(child);
+      }
+    }
   }
-  return node.children.some((child) => containsKind(child, kind));
+  return false;
 }
 
 function isInlineableInitializer(node: SyntaxNode | undefined): node is SyntaxNode {
@@ -79,7 +103,17 @@ function declarationRemovalRange(text: string, range: SemanticRange): SemanticRa
 }
 
 function exactNode(root: SyntaxNode, range: SemanticRange): SyntaxNode | undefined {
-  const visit = (node: SyntaxNode): SyntaxNode | undefined => {
+  const stack: SyntaxNode[] = [root];
+  let visited = 0;
+  while (stack.length > 0) {
+    const node = stack.pop();
+    if (node === undefined) {
+      break;
+    }
+    if (visited >= MAX_TRAVERSAL_NODES) {
+      throw new RangeError('Syntax traversal exceeded its node budget');
+    }
+    visited += 1;
     if (
       node.range.startOffset === range.startOffset &&
       node.range.endOffset === range.endOffset &&
@@ -87,15 +121,14 @@ function exactNode(root: SyntaxNode, range: SemanticRange): SyntaxNode | undefin
     ) {
       return node;
     }
-    for (const child of node.children) {
-      const found = visit(child);
-      if (found !== undefined) {
-        return found;
+    for (let index = node.children.length - 1; index >= 0; index -= 1) {
+      const child = node.children[index];
+      if (child !== undefined) {
+        stack.push(child);
       }
     }
-    return undefined;
-  };
-  return visit(root);
+  }
+  return undefined;
 }
 
 function unusedConstantName(context: FeatureContext): string | undefined {

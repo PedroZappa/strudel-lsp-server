@@ -20,7 +20,7 @@ interface FormatterCoreModule {
 }
 
 interface FormatterLspModule {
-  readonly fullDocumentEdit: (source: string, result: FormatResult) => LspTextEdit;
+  readonly offsetToPosition: (source: string, offset: number) => LspPosition;
   readonly positionToOffset: (source: string, position: LspPosition) => number;
   readonly rangeToSourceRange: (source: string, range: LspRange) => SourceRange;
 }
@@ -103,6 +103,68 @@ function toTextEditResult(source: string, edit: LspTextEdit): TextEditResult {
   };
 }
 
+/**
+ * Compute the minimal UTF-16 replacement span that turns `source` into
+ * `formatted`. Boundaries are adjusted so a surrogate pair is never split.
+ */
+function minimalDiffSpan(source: string, formatted: string): { start: number; end: number } {
+  const maxPrefix = Math.min(source.length, formatted.length);
+  let prefix = 0;
+  while (prefix < maxPrefix && source.charCodeAt(prefix) === formatted.charCodeAt(prefix)) {
+    prefix += 1;
+  }
+
+  const maxSuffix = Math.min(source.length - prefix, formatted.length - prefix);
+  let suffix = 0;
+  while (
+    suffix < maxSuffix &&
+    source.charCodeAt(source.length - 1 - suffix) ===
+      formatted.charCodeAt(formatted.length - 1 - suffix)
+  ) {
+    suffix += 1;
+  }
+
+  if (prefix > 0 && prefix < source.length) {
+    const before = source.charCodeAt(prefix - 1);
+    const at = source.charCodeAt(prefix);
+    if (before >= 0xd800 && before <= 0xdbff && at >= 0xdc00 && at <= 0xdfff) {
+      prefix -= 1;
+    }
+  }
+
+  const end = source.length - suffix;
+  if (end < source.length - 1) {
+    const at = source.charCodeAt(end);
+    const after = source.charCodeAt(end + 1);
+    if (at >= 0xd800 && at <= 0xdbff && after >= 0xdc00 && after <= 0xdfff) {
+      suffix -= 1;
+    }
+  }
+
+  return { start: prefix, end: source.length - suffix };
+}
+
+/**
+ * Narrow a formatter result to the smallest single `TextEdit` that produces
+ * it. `formatRange` already restricts changes to a safe region; this avoids
+ * rewriting the untouched prefix and suffix of the document, so cursor
+ * position and undo granularity are disturbed only where text actually changed.
+ */
+function narrowEdit(source: string, result: FormatResult): LspTextEdit {
+  if (runtime === undefined) {
+    throw new Error('Strudel formatter adapter is unavailable');
+  }
+  const { start, end } = minimalDiffSpan(source, result.formatted);
+  const suffix = source.length - end;
+  return {
+    range: {
+      start: runtime.lsp.offsetToPosition(source, start),
+      end: runtime.lsp.offsetToPosition(source, end),
+    },
+    newText: result.formatted.slice(start, result.formatted.length - suffix),
+  };
+}
+
 function formatWith(
   source: string,
   options: FormattingOptions,
@@ -119,7 +181,7 @@ function formatWith(
     if (!result.changed) {
       return { edits: [] };
     }
-    return { edits: [toTextEditResult(source, runtime.lsp.fullDocumentEdit(source, result))] };
+    return { edits: [toTextEditResult(source, narrowEdit(source, result))] };
   } catch (error) {
     if (
       error instanceof runtime.core.FormatterConfigError ||
@@ -135,8 +197,8 @@ function formatWith(
 
 /**
  * Whole-document formatting delegates entirely to `strudel-formatter`. The
- * server contributes only LSP option mapping and the full-document edit
- * adapter; it has no formatting or parser rules of its own.
+ * server contributes only LSP option mapping and a narrow `TextEdit` adapter;
+ * it has no formatting or parser rules of its own.
  */
 export function provideFormatting(
   context: FeatureContext,
@@ -149,9 +211,9 @@ export function provideFormatting(
 
 /**
  * Range formatting converts the LSP range with the formatter's UTF-16 helper
- * and delegates to `formatRange`. The returned whole-document edit is safe
- * because the formatter preserves every region outside its safe range; it can
- * be narrowed later only with a verified diff.
+ * and delegates to `formatRange`. The formatter preserves every region outside
+ * its safe range, and the returned edit is narrowed to the minimal diff so
+ * untouched text is not rewritten.
  */
 export function provideRangeFormatting(
   context: FeatureContext,

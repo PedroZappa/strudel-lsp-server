@@ -45,9 +45,9 @@ The formatter does not rewrite strings, template contents, comments or mini-nota
 
 ## 3. Range formatting
 
-`textDocument/rangeFormatting` maps the requested LSP range with `rangeToSourceRange(source, range)`, calls `formatter.formatRange(source, sourceRange, config)` and returns a valid whole-document `TextEdit`.
+`textDocument/rangeFormatting` maps the requested LSP range with `rangeToSourceRange(source, range)`, calls `formatter.formatRange(source, sourceRange, config)` and returns a narrow `TextEdit` covering only the changed span (ADR-196).
 
-A whole-document edit is valid LSP and preserves every region outside the formatter's safe range. Narrowing the edit to the selected region requires a verified diff and is not claimed in `1.2.0`. If the formatter marks the range unsafe, no edit is returned.
+The formatter preserves every region outside its safe range, and the server narrows its result to the minimal UTF-16 diff between source and formatted text. Untouched prefix and suffix text is never rewritten, so cursor position and undo granularity are disturbed only where text actually changed. Surrogate pairs are never split. If the formatter marks the range unsafe, no edit is returned.
 
 ## 4. When no edit is returned
 

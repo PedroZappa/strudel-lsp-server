@@ -60,16 +60,29 @@ export function computeSemanticTokenEdits(
   return [];
 }
 
+/** Upper bound on documents retained in the semantic-token result-id cache. */
+export const MAX_SEMANTIC_TOKEN_DOCUMENTS = 128;
+
 /** Bounded result-id store for semantic-token full and delta responses. */
 export class SemanticTokenResultCache {
   private readonly byId = new Map<string, SemanticTokenSnapshot>();
   private readonly idsByUri = new Map<string, string[]>();
   private nextResultId = 1;
 
-  constructor(private readonly maxResultsPerDocument = 16) {
+  constructor(
+    private readonly maxResultsPerDocument = 16,
+    private readonly maxDocuments = MAX_SEMANTIC_TOKEN_DOCUMENTS,
+  ) {
     if (!Number.isInteger(maxResultsPerDocument) || maxResultsPerDocument < 1) {
       throw new RangeError('maxResultsPerDocument must be a positive integer');
     }
+    if (!Number.isInteger(maxDocuments) || maxDocuments < 1) {
+      throw new RangeError('maxDocuments must be a positive integer');
+    }
+  }
+
+  get documentCount(): number {
+    return this.idsByUri.size;
   }
 
   store(uri: string, version: number, data: readonly number[]): string {
@@ -85,7 +98,15 @@ export class SemanticTokenResultCache {
         this.byId.delete(removed);
       }
     }
+    this.idsByUri.delete(uri);
     this.idsByUri.set(uri, ids);
+    while (this.idsByUri.size > this.maxDocuments) {
+      const oldest = this.idsByUri.keys().next().value;
+      if (oldest === undefined) {
+        break;
+      }
+      this.clear(oldest);
+    }
     return resultId;
   }
 

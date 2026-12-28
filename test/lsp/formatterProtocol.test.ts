@@ -5,7 +5,7 @@ import { test } from 'node:test';
 
 import {
   createFormatter,
-  fullDocumentEdit,
+  expectedNarrowEdit,
   offsetToPosition,
   positionToOffset,
   rangeToSourceRange,
@@ -170,7 +170,7 @@ void test('whole-document formatting matches createFormatter exactly', async (t)
 
   const expected = createFormatter(SPACE_CONFIG).format(text, SPACE_CONFIG);
   const edits = await format(client, uri);
-  assert.deepEqual(edits, [fullDocumentEdit(text, expected)]);
+  assert.deepEqual(edits, [expectedNarrowEdit(text, expected)]);
   assert.equal(applyEdits(text, edits), expected.formatted);
 
   assertCleanTransport(client);
@@ -190,12 +190,12 @@ void test('client tab preferences reach the formatter without custom settings', 
 
   const tabs: PartialFormatConfig = { tabWidth: 4, useTabs: true };
   const tabEdits = await format(client, uri, { tabSize: 4, insertSpaces: false });
-  assert.deepEqual(tabEdits, [fullDocumentEdit(text, createFormatter(tabs).format(text, tabs))]);
+  assert.deepEqual(tabEdits, [expectedNarrowEdit(text, createFormatter(tabs).format(text, tabs))]);
   assert.match(tabEdits[0]?.newText ?? '', /\treturn/);
 
   const fallbackEdits = await format(client, uri, { tabSize: 0, insertSpaces: true });
   assert.deepEqual(fallbackEdits, [
-    fullDocumentEdit(text, createFormatter(SPACE_CONFIG).format(text, SPACE_CONFIG)),
+    expectedNarrowEdit(text, createFormatter(SPACE_CONFIG).format(text, SPACE_CONFIG)),
   ]);
 
   assertCleanTransport(client);
@@ -223,7 +223,7 @@ void test('range formatting leaves source outside the requested range unchanged'
     SPACE_CONFIG,
   );
   const edits = await formatRange(client, uri, range);
-  assert.deepEqual(edits, [fullDocumentEdit(text, expected)]);
+  assert.deepEqual(edits, [expectedNarrowEdit(text, expected)]);
 
   const formatted = applyEdits(text, edits);
   assert.equal(formatted, expected.formatted);
@@ -249,8 +249,8 @@ void test('Unicode and CRLF positions use the formatter UTF-16 adapter', async (
 
   const expected = createFormatter(SPACE_CONFIG).format(text, SPACE_CONFIG);
   const edits = await format(client, uri);
-  assert.deepEqual(edits, [fullDocumentEdit(text, expected)]);
-  assert.deepEqual(edits[0]?.range.end, offsetToPosition(text, text.length));
+  assert.deepEqual(edits, [expectedNarrowEdit(text, expected)]);
+  assert.notDeepEqual(edits[0]?.range.end, offsetToPosition(text, text.length));
   assert.equal(applyEdits(text, edits), expected.formatted);
 
   const line = text.split('\n')[2] ?? '';
@@ -265,7 +265,7 @@ void test('Unicode and CRLF positions use the formatter UTF-16 adapter', async (
     SPACE_CONFIG,
   );
   const rangeEdits = await formatRange(client, uri, range);
-  assert.deepEqual(rangeEdits, [fullDocumentEdit(text, rangeExpected)]);
+  assert.deepEqual(rangeEdits, [expectedNarrowEdit(text, rangeExpected)]);
 
   assertCleanTransport(client);
   assert.equal(await client.shutdownAndExit(), 0);
@@ -342,7 +342,7 @@ void test('stale document versions never produce stale formatting', async (t) =>
   });
 
   const expected = createFormatter(SPACE_CONFIG).format(current, SPACE_CONFIG);
-  assert.deepEqual(await format(client, uri), [fullDocumentEdit(current, expected)]);
+  assert.deepEqual(await format(client, uri), [expectedNarrowEdit(current, expected)]);
 
   assertCleanTransport(client);
   assert.equal(await client.shutdownAndExit(), 0);
@@ -397,7 +397,7 @@ void test('concurrent formatting requests stay independent', async (t) => {
       index % 2 === 0 ? SPACE_CONFIG : { tabWidth: 4, useTabs: true };
     return format(client, uri, options, 600 + index).then((edits) => ({
       edits,
-      expected: fullDocumentEdit(text, createFormatter(config).format(text, config)),
+      expected: expectedNarrowEdit(text, createFormatter(config).format(text, config)),
     }));
   });
 
@@ -420,12 +420,12 @@ void test('document synchronization feeds the formatter the latest text', async 
   const original = 'const a=1;\nfunction f() {\n    return 1\n}';
   await openDocument(client, uri, original);
   const firstExpected = createFormatter(SPACE_CONFIG).format(original, SPACE_CONFIG);
-  assert.deepEqual(await format(client, uri), [fullDocumentEdit(original, firstExpected)]);
+  assert.deepEqual(await format(client, uri), [expectedNarrowEdit(original, firstExpected)]);
 
   const updated = 'const b = 2;\nfunction g() {\n      return s("sd")\n  }';
   await changeDocument(client, uri, updated, 2);
   const secondExpected = createFormatter(SPACE_CONFIG).format(updated, SPACE_CONFIG);
-  assert.deepEqual(await format(client, uri), [fullDocumentEdit(updated, secondExpected)]);
+  assert.deepEqual(await format(client, uri), [expectedNarrowEdit(updated, secondExpected)]);
 
   assertCleanTransport(client);
   assert.equal(await client.shutdownAndExit(), 0);

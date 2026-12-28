@@ -4,6 +4,48 @@ Status: `v1.8.0` is the latest published release under ADR-194; it carries the f
 
 Authority: `AGENTS.md` sections 2–18, the specifications under `docs/`, and the decisions in [DECISIONS.md](DECISIONS.md).
 
+## Active work (opened 2026-12-28)
+
+Proposed from a cross-project status review. None of these items is authorized
+for implementation; each needs a phase-specific decision under the planning
+gates above. The current-state evidence is the published `v1.8.0` record
+(ADR-194) and the repository as checked out on 2026-12-28.
+
+- **A-1 (P1): narrow formatting edits at the server boundary (complete,
+  accepted in ADR-196).** The server converted a safe formatter result into a
+  whole-document `TextEdit`, which could disturb cursor position and undo
+  during live editing. The formatter's `smallestSafeEnclosingRegion` is
+  internal to `strudel-formatter@0.2.0`, so ADR-196 implements the narrow edit
+  at the server boundary with a minimal UTF-16 diff instead of blocking on
+  `strudel-formatter` F-2. Exit criteria verified: literal before/after diff
+  proof, CRLF and emoji surrogate-pair fixtures, equivalence with the
+  formatter's result, and unchanged capability advertisement and configuration
+  keys.
+- **A-2 (P1): triage the ADR-190 residual risks (complete, fixed in ADR-197).**
+  All three risks — global quotas on open documents, pending tasks and
+  semantic-token result IDs; iterative bounded traversal of `descendants` and
+  refactoring walkers; symlink TOCTOU hardening for workspace reads — were
+  fixed rather than accepted. Exit criteria: decisions, bounds, rationale and
+  validation evidence are recorded in `docs/DECISIONS.md` (ADR-197), with
+  regression tests that failed before the fix.
+- **A-3 (P1): verify the formatter dependency chain (complete, ADR-195).**
+  Local read-only check confirmed `package.json` and `package-lock.json` resolve
+  exactly one `tree-sitter-strudel@2.2.1` and `strudel-formatter@0.2.0`, both
+  `AGPL-3.0-or-later`, with no nested duplicates, and that ADR-181/186/192–194
+  cover both in the published `1.8.0` artifact. No registry lookup was
+  performed; evidence is recorded in ADR-195.
+- **A-4 (P2): downstream contract check (complete, ADR-198).** Read-only check
+  confirmed that `strdl-nvim` (pinned to `1.8.0`) and `strudel-mcp` name only
+  capabilities listed as implemented at `1.8.0` in
+  [`LSP_FEATURES.md`](LSP_FEATURES.md). Conservative stale wording and metadata
+  count discrepancies in the consumer docs are recorded as non-blocking notes
+  for their owners in ADR-198; neither downstream repo was modified.
+- **A-5 (P2): non-Linux test gate (CI change applied in ADR-199; passing run
+  outstanding).** `ci.yml` `verify` now runs the full gate on `macos-15` as
+  well as `ubuntu-latest` across Node 24 and 26. Exit criterion still pending:
+  a passing GitHub Actions run recorded after operator-approved commit and
+  branch push.
+
 ## Published baseline
 
 | Version | Published  | Contract impact                                                                                                                                                               |
@@ -266,9 +308,9 @@ All items below require a new ADR, phase-specific authorization, tests and docum
 
 ### Audit hardening and language depth (post-1.8.0 proposals)
 
-- [ ] Enforce global quotas on open documents, pending document-update tasks and cached semantic-token result IDs, with bounded RSS evidence under rapid multi-URI edits (ADR-190 residual risk).
-- [ ] Convert recursive `descendants` traversal in `src/features/importPathCompletion.ts`, `src/lsp/workspaceNavigation.ts` and `src/features/refactorings.ts` to an iterative bounded walk, collecting import declarations in a single pass (ADR-190 residual risk).
-- [ ] Harden workspace reads against the symlink TOCTOU window with `lstat` plus `O_NOFOLLOW` / `realpath` containment and an injected race test (ADR-190 residual risk).
+- [x] Enforce global quotas on open documents, pending document-update tasks and cached semantic-token result IDs (ADR-197; soak RSS evidence recorded in the test output).
+- [x] Convert recursive `descendants` traversal in `src/features/importPathCompletion.ts`, `src/lsp/workspaceNavigation.ts` and `src/features/refactorings.ts` to an iterative bounded walk, collecting import declarations in a single pass (ADR-197).
+- [x] Harden workspace reads against the symlink TOCTOU window with `lstat` plus `O_NOFOLLOW` / `realpath` containment and an injected race test (ADR-197).
 - [ ] Evaluate alias-variable mini-notation parameter-position propagation (for example `const p = s; p("bd")`), with a closed-world safety contract and incremental invalidation evidence; current alias symbols propagate type but not mini-notation argument positions (ADR-190).
 - [ ] Run the full test gate on at least one non-Linux supported OS in CI, in addition to the existing Linux gate and macOS/Windows build-and-package checks.
 

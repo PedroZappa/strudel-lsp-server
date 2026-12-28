@@ -19,6 +19,23 @@ function editsOf(result: unknown): LspTextEdit[] {
   return result as LspTextEdit[];
 }
 
+function applyEdits(text: string, edits: readonly LspTextEdit[]): string {
+  const edit = edits[0];
+  if (edit === undefined) {
+    return text;
+  }
+  const offsetOf = (position: LspPosition): number => {
+    let offset = 0;
+    for (let line = 0; line < position.line; line += 1) {
+      offset = text.indexOf('\n', offset) + 1;
+    }
+    return offset + position.character;
+  };
+  return (
+    text.slice(0, offsetOf(edit.range.start)) + edit.newText + text.slice(offsetOf(edit.range.end))
+  );
+}
+
 function assertCleanTransport(client: RawStdioClient): void {
   assert.deepEqual(client.stdoutViolations, []);
   assert.equal(client.pendingStdoutBytes, 0);
@@ -52,8 +69,8 @@ void test('stdio formatting returns the external formatter edit for whole and ra
 
   const expected: LspTextEdit[] = [
     {
-      range: { start: { line: 0, character: 0 }, end: { line: 2, character: 3 } },
-      newText: 'function f() {\n  return s("bd")\n}',
+      range: { start: { line: 1, character: 2 }, end: { line: 2, character: 2 } },
+      newText: 'return s("bd")\n',
     },
   ];
   const whole = editsOf(
@@ -94,7 +111,7 @@ void test('stdio formatting maps client tab preferences to formatter options', a
       )
     ).result,
   );
-  assert.equal(fourSpaces[0]?.newText.includes('    return'), true);
+  assert.equal(applyEdits(text, fourSpaces).includes('    return'), true);
 
   const tabs = editsOf(
     (
@@ -104,7 +121,7 @@ void test('stdio formatting maps client tab preferences to formatter options', a
       )
     ).result,
   );
-  assert.equal(tabs[0]?.newText.includes('\treturn'), true);
+  assert.equal(applyEdits(text, tabs).includes('\treturn'), true);
 
   const invalidTabSize = editsOf(
     (
@@ -114,7 +131,7 @@ void test('stdio formatting maps client tab preferences to formatter options', a
       )
     ).result,
   );
-  assert.equal(invalidTabSize[0]?.newText.includes('  return'), true);
+  assert.equal(applyEdits(text, invalidTabSize).includes('  return'), true);
 
   assertCleanTransport(client);
   assert.equal(await client.shutdownAndExit(), 0);
@@ -134,8 +151,11 @@ void test('stdio formatting preserves UTF-16 content and CRLF line endings', asy
     (await client.request('textDocument/formatting', formattingParams(uri, SPACES))).result,
   );
   assert.equal(edits.length, 1);
-  assert.equal(edits[0]?.newText, '$: note("c😀3")\r\nnote("e3")');
-  assert.deepEqual(edits[0]?.range.end, { line: 1, character: 14 });
+  assert.equal(edits[0]?.newText, '');
+  assert.deepEqual(edits[0]?.range, {
+    start: { line: 1, character: 0 },
+    end: { line: 1, character: 4 },
+  });
 
   assertCleanTransport(client);
   assert.equal(await client.shutdownAndExit(), 0);
@@ -192,8 +212,8 @@ void test('formatting observes the latest document version after incremental edi
   );
   assert.deepEqual(edits, [
     {
-      range: { start: { line: 0, character: 0 }, end: { line: 2, character: 3 } },
-      newText: 'function g() {\n  return 2\n}',
+      range: { start: { line: 1, character: 2 }, end: { line: 2, character: 2 } },
+      newText: 'return 2\n',
     },
   ]);
 
@@ -227,8 +247,8 @@ void test('cancelled and concurrent formatting requests keep the transport consi
     assert.equal(response.error, undefined);
     assert.deepEqual(editsOf(response.result), [
       {
-        range: { start: { line: 0, character: 0 }, end: { line: 2, character: 3 } },
-        newText: 'function f() {\n  return 1\n}',
+        range: { start: { line: 1, character: 2 }, end: { line: 2, character: 2 } },
+        newText: 'return 1\n',
       },
     ]);
   }

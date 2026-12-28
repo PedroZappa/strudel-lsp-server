@@ -4,7 +4,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 import type { FeatureContext, WorkspaceLocationResult } from '../features/index.js';
 import { findSymbolAtOffset, provideReferences } from '../features/index.js';
 import type { SemanticRange, SemanticSymbol } from '../semantic/index.js';
-import type { SyntaxNode } from '../syntax/index.js';
+import { descendants, findNodes, MAX_TRAVERSAL_NODES, type SyntaxNode } from '../syntax/index.js';
 
 interface ImportBinding {
   readonly localName: string;
@@ -14,16 +14,46 @@ interface ImportBinding {
   readonly declaration: SemanticRange;
 }
 
-function descendants(node: SyntaxNode): SyntaxNode[] {
-  const nodes: SyntaxNode[] = [node];
-  for (const child of node.children) {
-    nodes.push(...descendants(child));
-  }
-  return nodes;
+interface ImportIndex {
+  readonly specifiers: readonly SyntaxNode[];
+  readonly declarationByNode: ReadonlyMap<SyntaxNode, SyntaxNode>;
 }
 
-function findNodes(root: SyntaxNode, kind: string): SyntaxNode[] {
-  return descendants(root).filter((node) => node.kind === kind);
+/**
+ * Collects import specifiers and their enclosing import declarations in a
+ * single bounded, iterative pass instead of repeatedly walking the tree.
+ */
+function collectImportDeclarations(root: SyntaxNode): ImportIndex {
+  const specifiers: SyntaxNode[] = [];
+  const declarationByNode = new Map<SyntaxNode, SyntaxNode>();
+  const stack: { node: SyntaxNode; declaration: SyntaxNode | undefined }[] = [
+    { node: root, declaration: undefined },
+  ];
+  let visited = 0;
+  while (stack.length > 0) {
+    const entry = stack.pop();
+    if (entry === undefined) {
+      break;
+    }
+    if (visited >= MAX_TRAVERSAL_NODES) {
+      throw new RangeError('Syntax traversal exceeded its node budget');
+    }
+    visited += 1;
+    const declaration = entry.node.kind === 'importDeclaration' ? entry.node : entry.declaration;
+    if (declaration !== undefined) {
+      declarationByNode.set(entry.node, declaration);
+    }
+    if (entry.node.kind === 'importSpecifier') {
+      specifiers.push(entry.node);
+    }
+    for (let index = entry.node.children.length - 1; index >= 0; index -= 1) {
+      const child = entry.node.children[index];
+      if (child !== undefined) {
+        stack.push({ node: child, declaration });
+      }
+    }
+  }
+  return { specifiers, declarationByNode };
 }
 
 function sameRange(left: SemanticRange, right: SemanticRange): boolean {
@@ -52,7 +82,8 @@ function resolveImportUri(fromUri: string, specifier: string): string | undefine
 
 function importBindings(context: FeatureContext): readonly ImportBinding[] {
   const bindings: ImportBinding[] = [];
-  for (const node of findNodes(context.syntax.root, 'importSpecifier')) {
+  const imports = collectImportDeclarations(context.syntax.root);
+  for (const node of imports.specifiers) {
     const identifiers = findNodes(node, 'identifier');
     const localNode = identifiers[identifiers.length - 1];
     if (localNode === undefined) {
@@ -70,9 +101,7 @@ function importBindings(context: FeatureContext): readonly ImportBinding[] {
         candidate.declaration !== undefined &&
         sameRange(candidate.declaration, declaration),
     );
-    const importDeclaration = findNodes(context.syntax.root, 'importDeclaration').find(
-      (candidate) => descendants(candidate).includes(node),
-    );
+    const importDeclaration = imports.declarationByNode.get(node);
     const specifierNode =
       importDeclaration === undefined ? undefined : findNodes(importDeclaration, 'string')[0];
     const specifierText = specifierNode?.text ?? '';

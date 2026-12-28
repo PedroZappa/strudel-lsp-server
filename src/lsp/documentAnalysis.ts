@@ -23,6 +23,13 @@ export interface AnalyzedDocument {
   readonly semantic: SemanticDocument;
 }
 
+/** Upper bound on retained analyzed documents under hostile or long-lived clients. */
+export const MAX_OPEN_DOCUMENTS = 256;
+
+export interface DocumentAnalysisOptions {
+  readonly maxDocuments?: number;
+}
+
 function snapshotOf(document: TextDocument): TextDocumentSnapshot {
   return {
     uri: document.uri,
@@ -58,11 +65,24 @@ function editsFor(
 export class DocumentAnalysisService {
   private readonly entries = new Map<string, AnalyzedDocument>();
 
+  private readonly maxDocuments: number;
+
   constructor(
     private readonly adapter: SyntaxAdapter,
     private readonly engine: SemanticEngine,
     private readonly timing?: LocalTimingRecorder,
-  ) {}
+    options: DocumentAnalysisOptions = {},
+  ) {
+    const maxDocuments = options.maxDocuments ?? MAX_OPEN_DOCUMENTS;
+    if (!Number.isInteger(maxDocuments) || maxDocuments < 1) {
+      throw new RangeError('maxDocuments must be a positive integer');
+    }
+    this.maxDocuments = maxDocuments;
+  }
+
+  get size(): number {
+    return this.entries.size;
+  }
 
   open(params: DidOpenTextDocumentParams): AnalyzedDocument {
     const { uri, languageId, version, text } = params.textDocument;
@@ -96,7 +116,12 @@ export class DocumentAnalysisService {
   }
 
   get(uri: string): AnalyzedDocument | undefined {
-    return this.entries.get(uri);
+    const entry = this.entries.get(uri);
+    if (entry !== undefined) {
+      this.entries.delete(uri);
+      this.entries.set(uri, entry);
+    }
+    return entry;
   }
 
   all(): readonly AnalyzedDocument[] {
@@ -133,7 +158,17 @@ export class DocumentAnalysisService {
       });
     }
     const analyzed: AnalyzedDocument = { document, syntax, semantic };
+    // Refresh recency on every analysis so eviction targets the least recently
+    // used document while keeping the retained set bounded.
+    this.entries.delete(document.uri);
     this.entries.set(document.uri, analyzed);
+    while (this.entries.size > this.maxDocuments) {
+      const oldest = this.entries.keys().next().value;
+      if (oldest === undefined) {
+        break;
+      }
+      this.entries.delete(oldest);
+    }
     return analyzed;
   }
 }

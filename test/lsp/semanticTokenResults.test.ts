@@ -70,4 +70,27 @@ void test('semantic-token result cache is bounded, versioned and document-scoped
 void test('semantic-token result cache rejects an invalid bound', () => {
   assert.throws(() => new SemanticTokenResultCache(0), RangeError);
   assert.throws(() => new SemanticTokenResultCache(1.5), RangeError);
+  assert.throws(() => new SemanticTokenResultCache(2, 0), RangeError);
+  assert.throws(() => new SemanticTokenResultCache(2, 1.5), RangeError);
+});
+
+void test('semantic-token result cache bounds the number of cached documents', () => {
+  const cache = new SemanticTokenResultCache(2, 2);
+  const first = cache.store('file:///a.strudel', 1, [1]);
+  const second = cache.store('file:///b.strudel', 1, [2]);
+  const refreshed = cache.store('file:///a.strudel', 2, [3]);
+  const third = cache.store('file:///c.strudel', 1, [4]);
+
+  assert.equal(cache.documentCount, 2);
+  // `a` was refreshed before `c` arrived, so `b` is evicted first.
+  assert.equal(cache.get(second), undefined);
+  assert.notEqual(cache.get(first), undefined);
+  assert.notEqual(cache.get(refreshed), undefined);
+  assert.notEqual(cache.get(third), undefined);
+
+  cache.store('file:///d.strudel', 1, [5]);
+  assert.equal(cache.documentCount, 2);
+  assert.equal(cache.get(first), undefined);
+  assert.equal(cache.get(refreshed), undefined);
+  assert.notEqual(cache.get(third), undefined);
 });

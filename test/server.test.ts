@@ -633,10 +633,10 @@ void test('stdio server advertises and serves implemented language capabilities'
   assert.deepEqual(formatting, [
     {
       range: {
-        start: { line: 0, character: 0 },
-        end: { line: 2, character: 3 },
+        start: { line: 1, character: 2 },
+        end: { line: 2, character: 2 },
       },
-      newText: 'function f() {\n  return s("bd")\n}',
+      newText: 'return s("bd")\n',
     },
   ]);
 
