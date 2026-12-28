@@ -8,7 +8,7 @@ Version `0.3.0` was published on 2026-11-27 from tag `v0.3.0` at commit `b3451e2
 
 No changes are recorded here yet.
 
-## [1.9.3] - 2026-12-28
+## [1.9.4] - 2026-12-28
 
 Working-tree candidate only; no tag, GitHub release or npm publication has been performed. `1.8.0` remains the latest published release. ADR-204 records the dependency upgrade and corpus evidence.
 
@@ -19,6 +19,8 @@ Working-tree candidate only; no tag, GitHub release or npm publication has been 
 - Replaced the former upstream-gap parser tests with clean-parse coverage for `%`, `??`, `&&`, `||`, `?.`, compound assignments, Unicode identifiers and the `assignment_expression.operator` anonymous child. No named node types were added; the ADR-141 stable syntax projection and formatting adapter are unchanged.
 
 ### Fixed
+
+- Regenerated `validation/real-corpus.json` against the exact `tree-sitter-strudel@3.0.2` integrity after the intermediate `3.0.1` pin, resolving the CI corpus evidence drift check. No runtime dependency or behavior changed.
 
 - Remediated an unavailable `json-buffer@3.0.2` dev-dependency tarball in `package-lock.json` by resolving to the healthy `3.0.1` release with identical integrity. No runtime dependency or behavior changed.
 

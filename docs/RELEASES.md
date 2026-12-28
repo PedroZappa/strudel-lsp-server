@@ -4,9 +4,9 @@ A short map of published versions, their notes and the upgrade points that matte
 
 Published versions are immutable. Corrections use a new version through the same tag-gated workflow; no published artifact is replaced. `dist-tags.latest` follows the controlled publish itself, not a manual retag.
 
-## Working-tree candidate `1.9.3` (unpublished)
+## Working-tree candidate `1.9.4` (unpublished)
 
-The working tree declares `1.9.3` with exact pins `tree-sitter-strudel@3.0.2` and `strudel-formatter@0.3.1` under ADR-204, resolving a single deduped parser in `package-lock.json`. It closes the former upstream operator and Unicode-identifier gaps and deliberately regenerates `validation/real-corpus.json` to 484 clean parses and zero parser gaps. No tag, GitHub release, npm publication or registry mutation has been authorized or performed; `1.8.0` remains the latest published release.
+The working tree declares `1.9.4` with exact pins `tree-sitter-strudel@3.0.2` and `strudel-formatter@0.3.1` under ADR-204, resolving a single deduped parser in `package-lock.json`. It closes the former upstream operator and Unicode-identifier gaps and deliberately regenerates `validation/real-corpus.json` to 484 clean parses and zero parser gaps. No tag, GitHub release, npm publication or registry mutation has been authorized or performed; `1.8.0` remains the latest published release.
 
 ## Published versions
 
@@ -36,11 +36,11 @@ The latest published release is `1.8.0`. Pin an exact version for reproducible i
 
 ## Migration notes
 
-### To `1.9.3` (working-tree candidate) from `1.8.x`
+### To `1.9.4` (working-tree candidate) from `1.8.x`
 
 - The exact runtime pins move to `tree-sitter-strudel@3.0.2` and `strudel-formatter@0.3.1`, with `tree-sitter@0.25.1` unchanged and one deduped parser resolution.
 - `%` modulo, `??` nullish coalescing, `&&`, `||`, `?.`, compound assignments and Unicode identifiers parse cleanly; `assignment_expression` exposes the required `operator` child. The 484 pinned documentation examples now parse with zero errors and zero parser gaps.
-- No capability, trigger character, diagnostic code, severity, configuration key, supported platform or Strudel snapshot changed. Published `1.8.0` remains immutable on `2.2.1` / `0.2.0`; no publication of `1.9.3` is recorded.
+- No capability, trigger character, diagnostic code, severity, configuration key, supported platform or Strudel snapshot changed. Published `1.8.0` remains immutable on `2.2.1` / `0.2.0`; no publication of `1.9.4` is recorded.
 
 ### To `1.8.0` from `1.7.x`
 

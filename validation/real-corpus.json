@@ -18,7 +18,7 @@
   },
   "layers": {
     "parser": "3.0.2",
-    "parserIntegrity": "sha512-JSSFrRBLvcmITaSc0RzRyz5eS/UrazT9/5Vk8U1R87WMSpp5r0wNDthVOjTa1z8VPPlgJKt1mlozGBl0DndgHA==",
+    "parserIntegrity": "sha512-L+fNFMHy+1GiYFQhXPCYQnNpdwcZUFkpIr9QpPC0YqQkEedCMzasC8dGTvyKEAwIz8CjnCufeg6ET/W7ew5DBA==",
     "catalog": "strudel-1.3.0:983a9e82"
   },
   "checks": {
