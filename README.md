@@ -26,7 +26,7 @@ Published `1.5.0` (ADR-169/ADR-170/ADR-173) covers the complete pinned Strudel 1
 ## Quick start
 
 ```bash
-The working tree prepares an unpublished `1.9.1` candidate that upgrades the exact pins to `tree-sitter-strudel@3.0.2` and `strudel-formatter@0.3.1` under ADR-204; `1.8.0` remains the latest published release.
+The working tree prepares an unpublished `1.9.2` candidate that upgrades the exact pins to `tree-sitter-strudel@3.0.2` and `strudel-formatter@0.3.1` under ADR-204; `1.8.0` remains the latest published release.
 
 npm install --global strudel-lsp-server@1.8.0
 ```

@@ -3,7 +3,7 @@
   "description": "Editor-agnostic Language Server Protocol implementation for Strudel",
   "author": "Zedro",
   "license": "AGPL-3.0-or-later",
-  "version": "1.9.1",
+  "version": "1.9.2",
   "type": "module",
   "engines": {
     "node": "^24.0.0 || ^26.0.0",
