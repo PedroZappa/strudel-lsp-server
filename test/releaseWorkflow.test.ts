@@ -45,9 +45,8 @@ const packageLock = JSON.parse(readFileSync(join(repositoryRoot, 'package-lock.j
   version: string;
   packages: Record<string, { version?: string }>;
 };
-// 1.9.4 is a working-tree candidate: no publication has been authorized or
-// performed, so release notes and publication evidence remain pinned to the
-// latest published release (1.8.0).
+// ADR-205 records 1.9.4 as published from tag v1.9.4 at commit 6431c4d;
+// 1.8.0 remains the last version with a dated release-notes/report artifact.
 const latestPublishedVersion = '1.8.0';
 const latestPublishedReleaseNotes = readFileSync(
   join(repositoryRoot, '.github', `RELEASE_NOTES_v${latestPublishedVersion}.md`),
@@ -1719,7 +1718,7 @@ void test('ADR-138 records the exact v1.1.0 publication evidence', () => {
   assert.match(roadmap, /ADR-138 records the subsequent controlled publication/);
   assert.match(changelog, /Published the audited tag through unchanged workflow run `46305978190`/);
   assert.match(releaseNotesV1_1_0, /Published by operator `pedrozappa`/);
-  assert.match(readme, /latest published version is `1\.8\.0`/);
+  assert.match(readme, /latest published version is `1\.9\.4`/);
   assert.equal(packageJson.version, '1.9.4');
   assert.doesNotMatch(workflow, /1\.1\.0/);
 });
@@ -1829,7 +1828,7 @@ void test('ADR-144 records the completed v1.2.0 publication and visibility race'
   assert.match(decisions, /`1\.2\.0` is the latest published release/);
   assert.match(testingStrategy, /^## `v1\.2\.0` publication evidence \(ADR-144\)$/m);
   assert.match(changelog, /Published on 2026-12-02 from tag `v1\.2\.0`/);
-  assert.match(readme, /`1\.8\.0` is the latest published release/);
+  assert.match(readme, /`1\.9\.4` is the latest published release/);
   assert.match(publishedNotes, /Published by operator `pedrozappa`/);
   assert.match(publishedNotes, /visibility wait exhausted its 12 attempts/);
   assert.equal(packageJson.version, '1.9.4');
@@ -1884,7 +1883,7 @@ void test('ADR-148 records the completed v1.2.1 publication', () => {
   );
   assert.match(testingStrategy, /^## `v1\.2\.1` publication evidence \(ADR-148\)$/m);
   assert.match(changelog, /^## \[1\.2\.1\] - 2026-12-02$/m);
-  assert.match(readme, /`1\.8\.0` is the latest published release/);
+  assert.match(readme, /`1\.9\.4` is the latest published release/);
   assert.match(decisions, /`1\.2\.1` remains the latest published release/);
 });
 
@@ -2155,7 +2154,7 @@ void test('user manual and development notes split user guidance from process de
   assert.match(readme, /\[other editors cookbook\]\(docs\/EDITOR_SETUP\.md\)/);
 
   assert.match(formattingGuide, /^# Formatting Guide$/m);
-  assert.match(formattingGuide, /strudel-formatter@0\.2\.0/);
+  assert.match(formattingGuide, /strudel-formatter@0\.3\.1/);
   assert.match(protocolDoc, /^# LSP Protocol Reference$/m);
   assert.match(protocolDoc, /Content-Length: <byte length>/);
   assert.match(protocolDoc, /diagnosticProvider/);
@@ -2651,7 +2650,7 @@ void test('Phase 27 records controlled publication evidence without unapproved m
     releaseNotesV1_0_0,
     /No local publish, republish, deprecation, dist-tag change, unpublish or retag was performed/,
   );
-  assert.match(readme, /The latest published version is `1\.8\.0`/);
+  assert.match(readme, /The latest published version is `1\.9\.4`/);
 });
 
 void test('post-publication smoke plan covers registry, installed launch and release record', () => {
@@ -2730,7 +2729,7 @@ void test('Phase 19 publication evidence records the exact release and completed
   assert.match(roadmapArchive, /^### Phase 19 — `v0\.3\.0` controlled release \(complete\)$/m);
   assert.match(changelog, /Version `0\.3\.0` was published on 2026-11-27/);
   // The README is live documentation and must name the current registry release.
-  assert.match(readme, /latest published version is `1\.8\.0`/);
+  assert.match(readme, /latest published version is `1\.9\.4`/);
   assert.match(readme, /release was published from tag `v1\.3\.0`/);
 });
 

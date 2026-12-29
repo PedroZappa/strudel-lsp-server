@@ -44,7 +44,7 @@ The server deliberately does not advertise declaration, type-definition, impleme
 
 ## Formatting availability
 
-Formatting capabilities are advertised only when `strudel-formatter@0.3.1` loads successfully in the working-tree `1.9.4` candidate (published `1.8.0` uses `0.2.0`). A load failure is logged through the LSP console and the two formatting capabilities are omitted from `initialize`. Formatter config, parser and internal errors produce no edits rather than crashing the server. See [FORMATTING.md](FORMATTING.md#4-when-no-edit-is-returned).
+Formatting capabilities are advertised only when `strudel-formatter@0.3.1` loads successfully in published `1.9.4` (published `1.8.0` uses `0.2.0`). A load failure is logged through the LSP console and the two formatting capabilities are omitted from `initialize`. Formatter config, parser and internal errors produce no edits rather than crashing the server. See [FORMATTING.md](FORMATTING.md#4-when-no-edit-is-returned).
 
 ## Performance
 

@@ -27,9 +27,9 @@ Version `1.9.4` is the latest published npm release, published from tag `v1.9.4`
 | `1.6.0` | 2026-12-21 | [Release notes](../.github/RELEASE_NOTES_v1.6.0.md)                                            | Strudel 1.3.0/1.4.0 metadata upgrade with 62 added Pattern methods; no contract change.                                                                      |
 | `1.7.0` | 2026-12-22 | [Release notes](../.github/RELEASE_NOTES_v1.7.0.md)                                            | Parser pin upgraded to `tree-sitter-strudel@2.2.1` with sequenced Euclidean support; no contract change.                                                     |
 | `1.8.0` | 2026-12-25 | [Release notes](../.github/RELEASE_NOTES_v1.8.0.md)                                            | Full web-REPL Hydra/Strudel facts, curated sample names, formatter `0.2.0`, audit remediation; no contract change.                                           |
-| `1.9.4` | 2026-12-28 | [Changelog](../CHANGELOG.md#194---2026-12-28)                                                  | Parser `3.0.2` and formatter `0.3.1` pins; closes `%`, `??`, `&&`, `                                                                                         |     | `, `?.` and Unicode identifier gaps; no contract change. |
+| `1.9.4` | 2026-12-28 | [Changelog](../CHANGELOG.md#194---2026-12-28)                                                  | Parser `3.0.2` and formatter `0.3.1` pins; closes operator and Unicode identifier gaps; no contract change.                                                  |
 
-The latest published release is `1.8.0`. Pin an exact version for reproducible installs.
+The latest published release is `1.9.4` (ADR-205). Pin an exact version for reproducible installs.
 
 `1.6.0` was published on 2026-12-21 from the immutable `v1.6.0` tag under ADR-177, ADR-178 and ADR-179, with notes in `.github/RELEASE_NOTES_v1.6.0.md`. It carries the Strudel 1.3.0/1.4.0 metadata upgrade from ADR-175 and the `strudel-1.3.0:e760e616` catalog; ADR-180 records the exact publication evidence. Published `1.5.0` continues to describe the `strudel-1.2.6:49c5ecf8` catalog. `1.7.0` was published on 2026-12-22 from the immutable `v1.7.0` tag under ADR-182, ADR-183 and ADR-185, carrying the `tree-sitter-strudel@2.2.1` parser pin from ADR-181. ADR-184 corrected the post-publish visibility-wait timeout in the release workflow. `1.8.0` was published on 2026-12-25 from the immutable `v1.8.0` tag under ADR-192, ADR-193 and ADR-194, with ADR-125 exact tag-policy preflight id `72589183`; it carries the full web-REPL fact sweep, curated sample-name layer, formatter `0.2.0`, audit fixes and scoped dev overrides.
 
@@ -37,11 +37,11 @@ The latest published release is `1.8.0`. Pin an exact version for reproducible i
 
 ## Migration notes
 
-### To `1.9.4` (working-tree candidate) from `1.8.x`
+### Migration to `1.9.4` (published) from `1.8.x`
 
 - The exact runtime pins move to `tree-sitter-strudel@3.0.2` and `strudel-formatter@0.3.1`, with `tree-sitter@0.25.1` unchanged and one deduped parser resolution.
 - `%` modulo, `??` nullish coalescing, `&&`, `||`, `?.`, compound assignments and Unicode identifiers parse cleanly; `assignment_expression` exposes the required `operator` child. The 484 pinned documentation examples now parse with zero errors and zero parser gaps.
-- No capability, trigger character, diagnostic code, severity, configuration key, supported platform or Strudel snapshot changed. Published `1.8.0` remains immutable on `2.2.1` / `0.2.0`; no publication of `1.9.4` is recorded.
+- No capability, trigger character, diagnostic code, severity, configuration key, supported platform or Strudel snapshot changed. Published `1.8.0` remains immutable on `2.2.1` / `0.2.0`; `1.9.4` publication from tag `v1.9.4` at `6431c4d` is recorded in ADR-205.
 
 ### To `1.8.0` from `1.7.x`
 

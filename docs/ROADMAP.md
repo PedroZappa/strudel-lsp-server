@@ -113,7 +113,7 @@ ADR-151 selected the exact `1.3.0` candidate from tag `v1.3.0` with operator `pe
 
 ## Planning gates
 
-- A **proposed** item needs phase-specific authorization before implementation. A **candidate** needs a concrete usefulness and safety case. A **research** item produces evidence and an ADR recommendation, not a capability. A **watch item** has no phase until its trigger occurs. Phase 32 has that authorization under ADR-158; every other item below remains uncommitted.
+- A **proposed** item needs phase-specific authorization before implementation. A **candidate** needs a concrete usefulness and safety case. A **research** item produces evidence and an ADR recommendation, not a capability. A **watch item** has no phase until its trigger occurs. Phase 32 has that authorization under ADR-158; proposal-only items below remain uncommitted.
 - New capabilities, diagnostic codes and configuration keys are additive MINOR candidates under ADR-063. Removal, renaming or incompatible contract change requires explicit approval and a new ADR.
 - Semantic additions require pinned evidence from official Strudel documentation, source or bounded local declarations. Speculative runtime behaviour is never advertised.
 - Cross-file edits require a closed-world safety contract over verified ranges, exports, imports, cancellation and stale edits.
@@ -127,7 +127,7 @@ Before treating any item below as new work, check what the pinned dependencies a
 
 - `tree-sitter-strudel@3.0.2` provides syntax parsing, `mini_*` CST nodes and `@mini.*` highlight-query captures in the working tree (ADR-204; published `1.8.0` uses `2.2.1`, `1.3.0`–`1.6.0` use `2.1.1`). It does not perform semantic analysis, evaluation, diagnostics, navigation or formatting. Host `%`, `??`, `&&`, `||`, `?.`, compound assignments and Unicode identifiers now parse cleanly.
 - `strudel-formatter@0.3.1` in the working tree (ADR-204; published `1.8.0` uses `0.2.0`) already implements whole-document formatting, `formatRange` with `smallestSafeEnclosingRegion` selection, unsafe-region preservation and a wide configuration surface (`printWidth`, `quoteStyle`, `semi`, `trailingComma`, `bracketSpacing`, `bracketSameLine`, `arrowParens`, `endOfLine`, `chainStyle`, `multilineCalls`, `blankLines`, `errorPolicy`, `profile`). It preserves mini-notation content, strings and comments. It emits formatter diagnostics (`SYNTAX_ERROR`, `UNSAFE_REGION_PRESERVED`, `RANGE_NOT_SAFE`, and so on) but no language-server diagnostics, navigation or LSP transport.
-- The server currently exposes only `tabWidth` and `useTabs`, and converts a safe formatter result into a whole-document `TextEdit`. The useful future work is therefore at the server boundary, not reimplementing syntax, formatting rules or mini-notation recognition already present in these dependencies.
+- The server currently exposes only `tabWidth` and `useTabs`, and converts a safe formatter result into a narrow minimal-UTF-16-diff `TextEdit` (ADR-196). The useful future work is therefore at the server boundary, not reimplementing syntax, formatting rules or mini-notation recognition already present in these dependencies.
 
 ## `v1.2.1` — documentation patch (published)
 
