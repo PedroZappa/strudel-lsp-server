@@ -10,11 +10,13 @@ No changes are recorded here yet.
 
 ## [1.9.4] - 2026-12-28
 
-Working-tree candidate only; no tag, GitHub release or npm publication has been performed. `1.8.0` remains the latest published release. ADR-204 records the dependency upgrade and corpus evidence.
+Published to npm on 2026-12-28 from tag `v1.9.4` at commit
+`6431c4d97731ed4cf5ab541a61fe2b066baf231b` with integrity
+`sha512-j8tIYLOohpsUesGM1rBeDXDZ/kO99zW+OW5DqKkplFzaqA0aSZBQaRhdm/WDkMbW++ak7uUczKmStsydoclU5A==` (ADR-205). ADR-204 records the dependency upgrade and corpus evidence; later publication evidence and the remaining prebuild coverage gap are recorded in ADR-205.
 
 ### Changed
 
-- Upgraded the exact runtime pins to `tree-sitter-strudel@3.0.1` (`sha512-JSSFrRBLvcmITaSc0RzRyz5eS/UrazT9/5Vk8U1R87WMSpp5r0wNDthVOjTa1z8VPPlgJKt1mlozGBl0DndgHA==`) and `strudel-formatter@0.3.1` (`sha512-kfGYj32Or4n86RPmC9+ImXKA7kDn+/vMtehrOjtmF51flGzB7VwG6BMMv047we0kV4xADJIiHrigT4fipMoRqQ==`), both `AGPL-3.0-or-later`, resolving exactly one deduped parser in `package-lock.json`.
+- Upgraded the exact runtime pins to `tree-sitter-strudel@3.0.2` (`sha512-L+fNFMHy+1GiYFQhXPCYQnNpdwcZUFkpIr9QpPC0YqQkEedCMzasC8dGTvyKEAwIz8CjnCufeg6ET/W7ew5DBA==`) and `strudel-formatter@0.3.1` (`sha512-kfGYj32Or4n86RPmC9+ImXKA7kDn+/vMtehrOjtmF51flGzB7VwG6BMMv047we0kV4xADJIiHrigT4fipMoRqQ==`), both `AGPL-3.0-or-later`, resolving exactly one deduped parser in `package-lock.json`.
 - Deliberately regenerated `validation/real-corpus.json` under `3.0.2`: catalog `strudel-1.3.0:983a9e82`, 484 examples, 484 clean parses, zero parser gaps, zero error or missing nodes, 1,805 symbols, 2,170 references, 291 unresolved references, 485 mini-notation arguments, 2,415 recovery AST nodes and zero range/incremental invariant failures. The former `filterHaps` (`%`) and `register` (`??`) gaps now parse cleanly.
 - Replaced the former upstream-gap parser tests with clean-parse coverage for `%`, `??`, `&&`, `||`, `?.`, compound assignments, Unicode identifiers and the `assignment_expression.operator` anonymous child. No named node types were added; the ADR-141 stable syntax projection and formatting adapter are unchanged.
 

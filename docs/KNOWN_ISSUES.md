@@ -1,6 +1,6 @@
 # Known Issues and Boundaries
 
-A consolidated list of current limitations in the working-tree `1.9.4` candidate, with published `1.8.0` boundaries noted where they differ. Some are intentional live-coding policies and some are advisory operational notes. Detailed rationale lives in the linked documents and in [DECISIONS.md](DECISIONS.md).
+A consolidated list of current limitations in published `1.9.4`, with published `1.8.0` boundaries noted where they differ. Some are intentional live-coding policies and some are advisory operational notes. Detailed rationale lives in the linked documents and in [DECISIONS.md](DECISIONS.md).
 
 ## Behaviour by design
 
@@ -29,7 +29,7 @@ The working tree pins `tree-sitter-strudel@3.0.2` (ADR-204), which closes the pr
 
 Published `1.8.0` still pins `tree-sitter-strudel@2.2.1` and retains those operator and identifier gaps, with two accepted corpus gaps (`filterHaps` and `register`). The grammar remains an external npm dependency and is not vendored or patched; no frozen diagnostic code, capability or configuration key changed under ADR-204. See [PARSER_INTEGRATION.md](PARSER_INTEGRATION.md).
 
-**Upstream packaging blocker:** unlike `2.2.1`, the `tree-sitter-strudel@3.0.2` tarball ships no platform prebuilds. Installs with scripts enabled compile the native binding with `node-gyp-build`, but `npm run verify:package` and `npm run verify:consumer` fail in `--ignore-scripts` mode because their prebuild gate cannot find `prebuilds/<platform>-<arch>/tree-sitter-strudel.node`. The gate is deliberately not weakened; a new upstream parser release with prebuilds is needed before publishing `1.9.4`.
+**Upstream packaging gap:** unlike `2.2.1`, the `tree-sitter-strudel@3.0.2` tarball ships prebuilds only for `linux-x64` and `linux-arm64`. `--ignore-scripts` installs pass `npm run verify:package` and `npm run verify:consumer` on those Linux hosts; installs with scripts enabled compile the native binding via `node-gyp-build`. On macOS and Windows, the prebuild gate cannot find `prebuilds/<platform>-<arch>/tree-sitter-strudel.node`, so the required CI `verify` matrix on `macos-15` and the platform-advisory matrix do not have full `--ignore-scripts` evidence for `1.9.4`. The gate is deliberately not weakened; a new upstream parser release with macOS/Windows prebuilds is needed to close this gap. Publication of `1.9.4` itself is recorded in [DECISIONS.md](DECISIONS.md) (ADR-205).
 
 ## Platform and support boundaries
 

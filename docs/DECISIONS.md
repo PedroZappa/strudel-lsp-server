@@ -5144,3 +5144,52 @@ Consequences:
 - Current-state contract tests pin `1.9.4`, `3.0.2`, `0.3.1` and the new corpus totals; unpublished candidate status is asserted explicitly so no fabricated release notes or publication report are introduced.
 - `tree-sitter-strudel@3.0.2` ships native prebuilds (`prebuilds/linux-x64/` and `prebuilds/linux-arm64/`), so `npm run verify:package` and `npm run verify:consumer` pass in `--ignore-scripts` mode without weakening the verifier. Other platforms compile via `node-gyp-build` when install scripts are enabled.
 - No version tag, publication or registry mutation was performed; a future release still requires its own explicit authorization under ADR-063 and ADR-125.
+
+## ADR-205 — `1.9.4` publication evidence and current-state correction
+
+Status: accepted on 2026-12-29 as a current-state record. It does not authorize
+any new tag, GitHub release, `npm publish`, deprecation or dist-tag change.
+
+Problem: ADR-204 and the current-state sections of `CHANGELOG.md`,
+`docs/RELEASES.md`, `docs/ROADMAP.md` and `docs/KNOWN_ISSUES.md` described
+`1.9.4` as an unpublished working-tree candidate on `1.8.0`, while the npm
+registry serves `strudel-lsp-server@1.9.4` and `strudel-mcp@0.2.1` pins and
+installs it as an exact runtime dependency.
+
+Evidence:
+
+- Registry verification on 2026-12-29: `npm view
+strudel-lsp-server@1.9.4 version dist.integrity dist.tarball` returns version
+  `1.9.4`, integrity
+  `sha512-j8tIYLOohpsUesGM1rBeDXDZ/kO99zW+OW5DqKkplFzaqA0aSZBQaRhdm/WDkMbW++ak7uUczKmStsydoclU5A==`
+  and tarball
+  `https://registry.npmjs.org/strudel-lsp-server/-/strudel-lsp-server-1.9.4.tgz`.
+  The same integrity appears in `../strudel-mcp/package-lock.json`.
+- Local annotated tag `v1.9.4` points at commit
+  `6431c4d97731ed4cf5ab541a61fe2b066baf231b` (2026-12-28), which is also
+  `HEAD` of `main`.
+- Registry verification of `tree-sitter-strudel@3.0.2` confirms integrity
+  `sha512-L+fNFMHy+1GiYFQhXPCYQnNpdwcZUFkpIr9QpPC0YqQkEedCMzasC8dGTvyKEAwIz8CjnCufeg6ET/W7ew5DBA==`
+  and a tarball containing `prebuilds/linux-x64/tree-sitter-strudel.node` and
+  `prebuilds/linux-arm64/tree-sitter-strudel.node` only.
+
+Decision:
+
+1. Record `1.9.4` as published from tag `v1.9.4` at commit `6431c4d` with the
+   exact registry integrity above; treat the "unpublished candidate" status
+   lines in ADR-204 and the corrected current-state documents as superseded
+   current-state statements, without rewriting ADR-204's historical text.
+2. Correct `CHANGELOG.md`, `docs/RELEASES.md`, `docs/ROADMAP.md` and
+   `docs/KNOWN_ISSUES.md` to state that `1.9.4` is published, that
+   `tree-sitter-strudel@3.0.2` ships Linux prebuilds, and that macOS/Windows
+   `--ignore-scripts` prebuild coverage remains the open packaging gap.
+3. Keep the verifier unweakened; do not claim full non-Linux package-gate
+   evidence for `1.9.4`.
+
+Consequences:
+
+- Downstream `strdl.nvim` and `strudel-mcp` pins on `1.9.4` resolve to a real
+  published artifact, matching their documented compatibility matrix.
+- `1.8.0` and earlier published versions remain immutable.
+- Closing the macOS/Windows prebuild gap still requires a separate upstream
+  parser release and a dependent server release authorization.

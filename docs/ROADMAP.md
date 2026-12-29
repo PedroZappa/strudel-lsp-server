@@ -1,6 +1,6 @@
 # Roadmap
 
-Status: `v1.8.0` is the latest published release under ADR-194; it carries the full web-REPL fact sweep, curated offline sample-name facts, formatter `0.2.0` and audit remediation (ADR-186–192) on the `tree-sitter-strudel@2.2.1` parser pin (ADR-181/182/184). The working tree prepares an unpublished `1.9.4` candidate that upgrades the exact pins to `tree-sitter-strudel@3.0.2` and `strudel-formatter@0.3.1` under ADR-204, closing all remaining upstream operator and identifier gaps with 484 clean corpus parses and zero parser gaps; no tag, release or publication is authorized. `v1.6.0` was published under ADR-180; it carries the Strudel 1.3.0/1.4.0 metadata upgrade and 62 added Pattern methods (ADR-175/177/179). Phase 36 upgraded the parser pin to `tree-sitter-strudel@2.2.1` (ADR-181/182) and published `1.7.0` under ADR-183/185; ADR-184 fixed the post-publish visibility-wait timeout. `v1.4.0` published offline Hydra and Strudel runtime facts and authoritative Pattern return types (ADR-160/163) under ADR-164/165/166; `v1.3.0` corrected runtime-registered Pattern-method resolution (ADR-150) and pins `tree-sitter-strudel@2.1.1` (ADR-152); `v1.2.1` was a documentation-only PATCH recorded in ADR-148 and `v1.2.0` introduced formatter-backed formatting. All earlier phases and their evidence are archived in [ROADMAP_ARCHIVE.md](ROADMAP_ARCHIVE.md), including accepted Phases 28–31 and the full live roadmap as of 2026-12-02. This document carries forward planning from `v1.2.1` onward, including Phases 32–36. Phases 32–36 were accepted as additive MINOR increments and published in `v1.4.0`, `v1.5.0`, `v1.6.0` and `v1.7.0`. ADR-171 records the one-off dispatch publication exception for a newly surfaced prototype-client advisory; the ordinary release policy is unchanged. Phase 35 upgraded pinned metadata to the Strudel 1.3.0 core family and 1.4.0 audio/web family (ADR-175), was accepted by ADR-177, and published the `1.6.0` additive MINOR under ADR-179, with evidence in ADR-180.
+Status: `1.9.4` is the latest published npm release, published on 2026-12-28 from tag `v1.9.4` at commit `6431c4d97731ed4cf5ab541a61fe2b066baf231b` (ADR-205). It upgrades the exact pins to `tree-sitter-strudel@3.0.2` and `strudel-formatter@0.3.1` under ADR-204, closing all remaining upstream operator and identifier gaps with 484 clean corpus parses and zero parser gaps; `tree-sitter-strudel@3.0.2` ships Linux prebuilds only, so macOS/Windows `--ignore-scripts` prebuild coverage remains open. `v1.8.0` remains published under ADR-194 with the full web-REPL fact sweep, curated offline sample-name facts, formatter `0.2.0` and audit remediation (ADR-186–192) on the `tree-sitter-strudel@2.2.1` parser pin (ADR-181/182/184). `v1.6.0` was published under ADR-180; it carries the Strudel 1.3.0/1.4.0 metadata upgrade and 62 added Pattern methods (ADR-175/177/179). Phase 36 upgraded the parser pin to `tree-sitter-strudel@2.2.1` (ADR-181/182) and published `1.7.0` under ADR-183/185; ADR-184 fixed the post-publish visibility-wait timeout. `v1.4.0` published offline Hydra and Strudel runtime facts and authoritative Pattern return types (ADR-160/163) under ADR-164/165/166; `v1.3.0` corrected runtime-registered Pattern-method resolution (ADR-150) and pins `tree-sitter-strudel@2.1.1` (ADR-152); `v1.2.1` was a documentation-only PATCH recorded in ADR-148 and `v1.2.0` introduced formatter-backed formatting. All earlier phases and their evidence are archived in [ROADMAP_ARCHIVE.md](ROADMAP_ARCHIVE.md), including accepted Phases 28–31 and the full live roadmap as of 2026-12-02. This document carries forward planning from `v1.2.1` onward, including Phases 32–36. Phases 32–36 were accepted as additive MINOR increments and published in `v1.4.0`, `v1.5.0`, `v1.6.0` and `v1.7.0`. ADR-171 records the one-off dispatch publication exception for a newly surfaced prototype-client advisory; the ordinary release policy is unchanged. Phase 35 upgraded pinned metadata to the Strudel 1.3.0 core family and 1.4.0 audio/web family (ADR-175), was accepted by ADR-177, and published the `1.6.0` additive MINOR under ADR-179, with evidence in ADR-180.
 
 Authority: `AGENTS.md` sections 2–18, the specifications under `docs/`, and the decisions in [DECISIONS.md](DECISIONS.md).
 
@@ -10,8 +10,8 @@ Proposed from a cross-project status review. A-1 through A-5 were authorized
 and completed on 2026-12-28 under ADR-195–199; the issue #3 items below were
 authorized and implemented on the same day under ADR-200–202. Any further
 proposal still needs a phase-specific decision under the planning gates above.
-The current-state evidence is the published `v1.8.0` record (ADR-194) plus
-ADR-195–204.
+The current-state evidence is the published `1.9.4` record (ADR-204/205) plus
+ADR-195–203 and the published `v1.8.0` record (ADR-194).
 
 - **A-1 (P1): narrow formatting edits at the server boundary (complete,
   accepted in ADR-196).** The server converted a safe formatter result into a
@@ -71,14 +71,16 @@ ADR-195–204.
 
 ### Immediate follow-ups (needs operator decision)
 
-- [ ] Commit and push the uncommitted issue #3 remediation (ADR-200–202,
-      `kabelsalat.ts`, corpus refresh, documentation and tests), then decide
-      whether to close issue #3.
+- [x] Commit and push the issue #3 remediation (ADR-200–202, `kabelsalat.ts`,
+      corpus refresh, documentation and tests) in `c79d8d2` and `47e61a3`;
+      published in `1.9.4`. Deciding whether to close GitHub issue #3 remains
+      an operator action.
 - [ ] Rerun the `macos-15` Node 26 `verify` job when GitHub runner capacity
       allows, to complete the full non-Linux Node matrix evidence (ADR-199).
-- [ ] Decide whether to prepare a release carrying A-1–A-5 and I-1–I-3; any
-      release requires a separate exact version, tag, commit and operator
-      authorization under ADR-063/065 and the ADR-125 tag-policy preflight.
+- [ ] Close the remaining `--ignore-scripts` prebuild gap on macOS/Windows by
+      authorizing a future `tree-sitter-strudel` release with full platform
+      prebuilds, then a dependent server release under ADR-063/065 and the
+      ADR-125 tag-policy preflight. `1.9.4` is already published (ADR-205).
 
 ## Published baseline
 

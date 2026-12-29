@@ -2179,7 +2179,12 @@ void test('user manual and development notes split user guidance from process de
   assert.match(userManual, /\[Known issues\]\(KNOWN_ISSUES\.md\)/);
 
   assert.match(currentRoadmap, /^# Roadmap$/m);
-  assert.match(currentRoadmap, /`v1\.8\.0` is the latest published release/);
+  assert.match(currentRoadmap, /`1\.9\.4` is the latest published npm release/);
+  assert.match(
+    currentRoadmap,
+    /published on 2026-12-28 from tag `v1\.9\.4` at commit `6431c4d97731ed4cf5ab541a61fe2b066baf231b`/,
+  );
+  assert.match(currentRoadmap, /ADR-205/);
   assert.match(currentRoadmap, /documentation-only PATCH recorded in ADR-148/);
   assert.match(currentRoadmap, /^## Dependency coverage check$/m);
   assert.match(currentRoadmap, /smallestSafeEnclosingRegion/);

@@ -4,9 +4,9 @@ A short map of published versions, their notes and the upgrade points that matte
 
 Published versions are immutable. Corrections use a new version through the same tag-gated workflow; no published artifact is replaced. `dist-tags.latest` follows the controlled publish itself, not a manual retag.
 
-## Working-tree candidate `1.9.4` (unpublished)
+## Published `1.9.4` (2026-12-28)
 
-The working tree declares `1.9.4` with exact pins `tree-sitter-strudel@3.0.2` and `strudel-formatter@0.3.1` under ADR-204, resolving a single deduped parser in `package-lock.json`. It closes the former upstream operator and Unicode-identifier gaps and deliberately regenerates `validation/real-corpus.json` to 484 clean parses and zero parser gaps. No tag, GitHub release, npm publication or registry mutation has been authorized or performed; `1.8.0` remains the latest published release.
+Version `1.9.4` is the latest published npm release, published from tag `v1.9.4` at commit `6431c4d97731ed4cf5ab541a61fe2b066baf231b` (ADR-205). It carries the exact pins `tree-sitter-strudel@3.0.2` and `strudel-formatter@0.3.1` under ADR-204, closes the former upstream operator and Unicode-identifier gaps, and deliberately regenerates `validation/real-corpus.json` to 484 clean parses and zero parser gaps. `tree-sitter-strudel@3.0.2` ships `linux-x64` and `linux-arm64` prebuilds; macOS and Windows `--ignore-scripts` prebuild coverage remains open (see `KNOWN_ISSUES.md`).
 
 ## Published versions
 
@@ -27,6 +27,7 @@ The working tree declares `1.9.4` with exact pins `tree-sitter-strudel@3.0.2` an
 | `1.6.0` | 2026-12-21 | [Release notes](../.github/RELEASE_NOTES_v1.6.0.md)                                            | Strudel 1.3.0/1.4.0 metadata upgrade with 62 added Pattern methods; no contract change.                                                                      |
 | `1.7.0` | 2026-12-22 | [Release notes](../.github/RELEASE_NOTES_v1.7.0.md)                                            | Parser pin upgraded to `tree-sitter-strudel@2.2.1` with sequenced Euclidean support; no contract change.                                                     |
 | `1.8.0` | 2026-12-25 | [Release notes](../.github/RELEASE_NOTES_v1.8.0.md)                                            | Full web-REPL Hydra/Strudel facts, curated sample names, formatter `0.2.0`, audit remediation; no contract change.                                           |
+| `1.9.4` | 2026-12-28 | [Changelog](../CHANGELOG.md#194---2026-12-28)                                                  | Parser `3.0.2` and formatter `0.3.1` pins; closes `%`, `??`, `&&`, `                                                                                         |     | `, `?.` and Unicode identifier gaps; no contract change. |
 
 The latest published release is `1.8.0`. Pin an exact version for reproducible installs.
 
