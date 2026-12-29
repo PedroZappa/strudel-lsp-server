@@ -1,0 +1,118 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-12-29T17:01:34.458Z",
+  "advisoryOnly": true,
+  "noThresholds": true,
+  "provenance": {
+    "gitCommit": "71709cb33c034b49f4aa5bb38934e3d2d9fa75d0",
+    "gitDirty": true,
+    "nodeVersion": "v26.15.1",
+    "packageVersion": "1.9.4",
+    "platform": "linux",
+    "arch": "x64",
+    "cpuModel": "12th Gen Intel(R) Core(TM) i9-12900KF",
+    "logicalCpus": 24,
+    "totalMemoryBytes": 33443446784,
+    "corpusHash": "6b18d3a9967c018069ec927b8a65ffd22369e8225453244a7929665b3a5be252"
+  },
+  "startup": {
+    "startup_profile": {
+      "serverInfo": null,
+      "capabilities": {
+        "textDocumentSync": 2,
+        "completionProvider": {
+          "triggerCharacters": ["."],
+          "resolveProvider": true
+        },
+        "codeActionProvider": {
+          "codeActionKinds": ["quickfix", "refactor.inline", "refactor.extract"],
+          "resolveProvider": false
+        },
+        "hoverProvider": true,
+        "signatureHelpProvider": {
+          "triggerCharacters": ["(", ","]
+        },
+        "definitionProvider": true,
+        "referencesProvider": true,
+        "documentHighlightProvider": true,
+        "callHierarchyProvider": true,
+        "documentSymbolProvider": true,
+        "workspaceSymbolProvider": {
+          "resolveProvider": true
+        },
+        "documentFormattingProvider": true,
+        "documentRangeFormattingProvider": true,
+        "foldingRangeProvider": true,
+        "selectionRangeProvider": true,
+        "inlayHintProvider": true,
+        "semanticTokensProvider": {
+          "legend": {
+            "tokenTypes": ["function", "method", "variable", "parameter", "number", "operator"],
+            "tokenModifiers": ["declaration", "defaultLibrary"]
+          },
+          "range": false,
+          "full": true
+        },
+        "renameProvider": {
+          "prepareProvider": true
+        }
+      },
+      "clientInfo": {
+        "name": "strudel-startup-bench",
+        "version": "1.0.0"
+      }
+    },
+    "initialize_ms": {
+      "samples": 10,
+      "min_ms": 82.462,
+      "p50_ms": 86.083,
+      "p95_ms": 89.747,
+      "p99_ms": 89.747,
+      "max_ms": 89.747
+    },
+    "first_diagnostics_ms": {
+      "samples": 10,
+      "min_ms": 5.105,
+      "p50_ms": 5.631,
+      "p95_ms": 7.275,
+      "p99_ms": 7.275,
+      "max_ms": 7.275
+    },
+    "peak_rss_mib": {
+      "samples": 10,
+      "min_ms": 85.43,
+      "p50_ms": 86.82,
+      "p95_ms": 87.32,
+      "p99_ms": 87.32,
+      "max_ms": 87.32
+    }
+  },
+  "corpus": {
+    "database_build_ms": {
+      "samples": 5,
+      "min_ms": 2.738,
+      "p50_ms": 4.254,
+      "p95_ms": 5.831,
+      "p99_ms": 5.831,
+      "max_ms": 5.831
+    },
+    "catalog_build_ms": {
+      "samples": 5,
+      "min_ms": 0.002,
+      "p50_ms": 0.003,
+      "p95_ms": 0.006,
+      "p99_ms": 0.006,
+      "max_ms": 0.006
+    },
+    "full_corpus_parse_analyze_ms": {
+      "samples": 5,
+      "min_ms": 107.176,
+      "p50_ms": 108.044,
+      "p95_ms": 112.124,
+      "p99_ms": 112.124,
+      "max_ms": 112.124
+    },
+    "corpus_examples": 484,
+    "map_indexes": ["globals", "methods", "samples", "indexes"]
+  }
+}

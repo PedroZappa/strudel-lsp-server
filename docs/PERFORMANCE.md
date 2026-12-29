@@ -165,3 +165,28 @@ ADR-103 changes only the workspace-root set used by existing on-demand scans and
 ADR-104 replaces repeated document-prefix scans in syntax-node position conversion with one ephemeral newline-start index per document and binary search. A V8 CPU profile of 80 measured `incremental-edit-large` cycles on darwin-arm64 with Node `v26.8.2` and an Apple M4 Pro attributed 518.2/967.1 ms (53.6%) to `offsetToPosition` before the change and 78.0/567.1 ms (13.8%) after; the remaining sampled time in that function comes from unchanged semantic-model callers, while native `Parser.parse` stayed at 1.7–2.1% and `Tree.edit` at 1.9–3.4%. The opt-in `--timing` aggregate fell from 1,469.3 ms to 924.9 ms for `document.syntax` and from 1,635.6 ms to 1,093.2 ms for `document.analyze` across all 5,460 document-analysis events. The authoritative `npm run benchmark:check` still kept all 20 advisory workloads within stored thresholds; `incremental-edit-large` improved from the committed 6.532/6.668/6.918 ms baseline to 2.584/2.900/6.031 ms, `incremental-edit-real-corpus` from 3.148/3.249/6.681 ms to 2.121/2.395/4.574 ms, and `parse-analyze-large` from 5.964/8.088/8.340 ms to 2.749/4.050/4.402 ms over 100 samples each. No committed baseline, stored threshold or dedicated workload was changed, and no editor frame-time or end-user latency claim is inferred.
 
 ADR-105 adds dedicated advisory layer workloads for two shipped v1 paths that previously had no measurements. On darwin-arm64 with Node `v26.8.2`, `tree-sitter-strudel` 2.0.2, Strudel core 1.2.6 and TypeScript 6.0.3, `npm run benchmark:check` recorded `completion-import-path` at 0.018/0.024/0.027 ms and `document-highlight-large` at 0.004/0.005/0.008 ms p50/p95/p99 over 100 samples each. The same run kept all 20 frozen baseline workloads within thresholds and reported two advisory workloads without thresholds. `benchmarks/baseline.json` was not changed; these figures are advisory server-side layer measurements, not editor-latency claims or new regression gates.
+
+## Startup and full-corpus timing (advisory)
+
+`npm run benchmark:startup-corpus` runs `scripts/benchmark-startup-corpus.mjs`,
+an opt-in harness outside `npm run check`, the 20-workload layer baseline and
+CI. It records two independent measurements with provenance (git commit and
+dirty flag, Node version, package version, hardware and validated corpus hash)
+in `benchmarks/startup-corpus.json` with `advisoryOnly: true` and no thresholds:
+
+- Fresh stdio server processes (10 iterations): `initialize` response latency,
+  first `publishDiagnostics` after `didOpen`, and Linux `VmHWM` peak RSS,
+  together with an `initialize` capability profile.
+- In-process metadata and corpus work (5 iterations after one warmup):
+  `createDefaultLanguageDatabase()` Map index construction (`buildIndex`),
+  catalog construction, and parse plus semantic analysis of all 484 clean
+  examples from `validation/real-corpus.json`.
+
+On linux x64 / i9-12900KF / Node v26.15.1 (commit `71709cb`, 2026-12-29),
+initialize p50/p95/p99 were 86.083/89.747/89.747 ms, first diagnostics
+5.166/5.569/5.569 ms, peak RSS ~87 MiB; `buildIndex` was 3.735/4.020/4.020 ms,
+catalog construction 0.003 ms p50, and full-corpus parse plus analysis
+108.044/112.124/112.124 ms. `buildIndex` already stores per-version `globals`,
+`methods`, `samples` and version indexes in `Map` instances, so no linear scan
+was found in startup metadata lookup. These are advisory observations, not
+approved budgets; any latency target requires separate operator approval.

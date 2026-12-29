@@ -55,3 +55,43 @@ void test('document-update quota rejects an invalid limit and keeps didChange bo
   }
   assert.equal(service.size, 2);
 });
+
+void test('total open-document bytes are bounded across documents', () => {
+  const engine = createSemanticEngine(
+    createCatalogFromLanguageDatabase(createDefaultLanguageDatabase()),
+  );
+  const service = new DocumentAnalysisService(createSyntaxAdapter(), engine, undefined, {
+    maxTotalDocumentBytes: 64,
+  });
+  service.open({
+    textDocument: {
+      uri: 'file:///bytes-a.strudel',
+      languageId: 'strudel',
+      version: 1,
+      text: 'a'.repeat(40),
+    },
+  });
+  assert.throws(
+    () =>
+      service.open({
+        textDocument: {
+          uri: 'file:///bytes-b.strudel',
+          languageId: 'strudel',
+          version: 1,
+          text: 'b'.repeat(40),
+        },
+      }),
+    /total open-document byte budget exceeded/,
+  );
+  assert.equal(service.size, 1);
+  service.close({ textDocument: { uri: 'file:///bytes-a.strudel' } });
+  service.open({
+    textDocument: {
+      uri: 'file:///bytes-b.strudel',
+      languageId: 'strudel',
+      version: 1,
+      text: 'b'.repeat(40),
+    },
+  });
+  assert.equal(service.size, 1);
+});

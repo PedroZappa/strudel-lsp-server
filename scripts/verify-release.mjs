@@ -192,6 +192,10 @@ function assertFileList(files) {
 function main() {
   const tag = process.env.RELEASE_TAG || '';
   const operator = process.env.RELEASE_OPERATOR || '';
+  const actor = process.env.RELEASE_ACTOR || '';
+  if (actor && operator !== actor) {
+    throw new Error('RELEASE_OPERATOR must match the GitHub actor');
+  }
   const expectedVersion =
     process.env.RELEASE_VERSION || (tag ? tag.replace(/^v/, '') : manifestVersion);
   if (!expectedVersion) throw new Error('set RELEASE_VERSION or RELEASE_TAG');

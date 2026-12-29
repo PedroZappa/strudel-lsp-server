@@ -376,3 +376,26 @@ void test('lockfile records every declared Oxc parser optional binding', () => {
     assert.match(binding.integrity ?? '', /^sha512-/);
   }
 });
+
+void test('startup-corpus benchmark stays advisory and outside the check gate', () => {
+  const script = packageJson.scripts['benchmark:startup-corpus'];
+  assert.match(script, /scripts\/benchmark-startup-corpus\.mjs$/);
+  assert.doesNotMatch(packageJson.scripts.check, /benchmark:startup-corpus/);
+  const report: {
+    advisoryOnly: boolean;
+    noThresholds: boolean;
+    corpus: { corpus_examples: number };
+    provenance: { corpusHash: string };
+  } = JSON.parse(
+    readFileSync(join(repositoryRoot, 'benchmarks', 'startup-corpus.json'), 'utf8'),
+  ) as {
+    advisoryOnly: boolean;
+    noThresholds: boolean;
+    corpus: { corpus_examples: number };
+    provenance: { corpusHash: string };
+  };
+  assert.equal(report.advisoryOnly, true);
+  assert.equal(report.noThresholds, true);
+  assert.equal(report.corpus.corpus_examples, 484);
+  assert.ok(report.provenance.corpusHash);
+});

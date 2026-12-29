@@ -25,9 +25,11 @@ export interface AnalyzedDocument {
 
 /** Upper bound on retained analyzed documents under hostile or long-lived clients. */
 export const MAX_OPEN_DOCUMENTS = 256;
+export const MAX_TOTAL_DOCUMENT_BYTES = 32 * 1024 * 1024;
 
 export interface DocumentAnalysisOptions {
   readonly maxDocuments?: number;
+  readonly maxTotalDocumentBytes?: number;
 }
 
 function snapshotOf(document: TextDocument): TextDocumentSnapshot {
@@ -66,6 +68,7 @@ export class DocumentAnalysisService {
   private readonly entries = new Map<string, AnalyzedDocument>();
 
   private readonly maxDocuments: number;
+  private readonly maxTotalDocumentBytes: number;
 
   constructor(
     private readonly adapter: SyntaxAdapter,
@@ -78,6 +81,11 @@ export class DocumentAnalysisService {
       throw new RangeError('maxDocuments must be a positive integer');
     }
     this.maxDocuments = maxDocuments;
+    const maxTotalDocumentBytes = options.maxTotalDocumentBytes ?? MAX_TOTAL_DOCUMENT_BYTES;
+    if (!Number.isInteger(maxTotalDocumentBytes) || maxTotalDocumentBytes < 1) {
+      throw new RangeError('maxTotalDocumentBytes must be a positive integer');
+    }
+    this.maxTotalDocumentBytes = maxTotalDocumentBytes;
   }
 
   get size(): number {
@@ -133,8 +141,17 @@ export class DocumentAnalysisService {
     previous?: AnalyzedDocument,
     edits: readonly SyntaxEdit[] = [],
   ): AnalyzedDocument {
-    const startedAt = this.timing === undefined ? undefined : performance.now();
     const snapshot = snapshotOf(document);
+    let otherBytes = 0;
+    for (const [entryUri, entry] of this.entries) {
+      if (entryUri !== document.uri) {
+        otherBytes += Buffer.byteLength(entry.document.getText(), 'utf8');
+      }
+    }
+    if (otherBytes + Buffer.byteLength(snapshot.text, 'utf8') > this.maxTotalDocumentBytes) {
+      throw new Error('total open-document byte budget exceeded');
+    }
+    const startedAt = this.timing === undefined ? undefined : performance.now();
     const incremental = previous !== undefined && edits.length > 0;
     const syntaxStartedAt = this.timing === undefined ? undefined : performance.now();
     const syntax =

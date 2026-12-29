@@ -54,6 +54,7 @@ jobs:
           RELEASE_TAG: ${{ github.event_name == 'push' && github.ref_name || '' }}
           RELEASE_VERSION: ${{ github.event_name == 'workflow_dispatch' && inputs.version || '' }}
           RELEASE_OPERATOR: ${{ github.event_name == 'workflow_dispatch' && inputs.operator || github.actor }}
+          RELEASE_ACTOR: ${{ github.actor }}
         run: npm run verify:release
 
       - name: Type check
@@ -252,6 +253,7 @@ jobs:
           RELEASE_VERSION: ${{ inputs.version }}
           RELEASE_TAG: ${{ inputs.ref }}
           RELEASE_OPERATOR: ${{ inputs.operator }}
+          RELEASE_ACTOR: ${{ github.actor }}
         run: npm run verify:release
 
       - name: Publish with trusted publishing

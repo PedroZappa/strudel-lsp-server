@@ -277,8 +277,9 @@ export async function readWorkspaceFiles(
             continue;
           }
         }
+        let canonicalPath: string | undefined;
         if (config.fileSystem.realpath !== undefined) {
-          const canonicalPath = await config.fileSystem.realpath(path);
+          canonicalPath = await config.fileSystem.realpath(path);
           if (!isWithinRoot(safeRootPath, canonicalPath)) {
             continue;
           }
@@ -287,6 +288,14 @@ export async function readWorkspaceFiles(
           config.fileSystem.readFileNoFollow === undefined
             ? await config.fileSystem.readFile(path)
             : await config.fileSystem.readFileNoFollow(path);
+        // Re-check the resolved parent after the read to narrow the TOCTOU
+        // window where a directory is swapped for a symlink mid-scan.
+        if (config.fileSystem.realpath !== undefined) {
+          const afterPath = await config.fileSystem.realpath(path);
+          if (!isWithinRoot(safeRootPath, afterPath) || afterPath !== canonicalPath) {
+            continue;
+          }
+        }
       } catch {
         continue;
       }

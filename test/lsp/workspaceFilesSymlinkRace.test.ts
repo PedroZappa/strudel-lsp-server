@@ -77,3 +77,28 @@ void test('workspace reads close the symlink race with lstat, realpath and no-fo
   );
   assert.deepEqual(noFollowReads, [SAFE]);
 });
+
+void test('workspace reads reject a parent swapped between realpath checks', async () => {
+  let realpathCalls = 0;
+  const fileSystem: WorkspaceScanFileSystem = {
+    readdir: () =>
+      Promise.resolve([
+        {
+          name: 'swapped.strudel',
+          isDirectory: () => false,
+          isFile: () => true,
+          isSymbolicLink: () => false,
+        },
+      ]),
+    stat: () => Promise.resolve(details(10)),
+    readFile: () => Promise.reject(new Error('unexpected plain readFile')),
+    lstat: () => Promise.resolve(details(10)),
+    realpath: (path) => {
+      realpathCalls += 1;
+      return Promise.resolve(realpathCalls === 1 ? path : resolve('/outside', 'escaped.strudel'));
+    },
+    readFileNoFollow: () => Promise.resolve('const leaked = "outside";'),
+  };
+  const files = await readWorkspaceFiles([ROOT_URI], { fileSystem });
+  assert.deepEqual(files, [], 'text read after a path swap must be discarded');
+});
